@@ -101,7 +101,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.58.0";
+ const v="3.59.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -516,7 +516,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.58.0";
+const CAT_VER="3.59.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -4467,10 +4467,11 @@ if(typeof bkCard==="function"){const _bc=bkCard;bkCard=function(x,i){const h=_bc
 function pbCodeSheet(id){const c=((PT.m&&PT.m.codes)||{})[id];const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(id))||{};if(!c||!c.i)return;
  sheet(`<h2 style="margin:0 0 6px">🏷️ ${esc(it.n||"")}</h2><div class="pb-bar">${pbSvg(c.i,56)}</div>
  <div class="pt-list"><div class="pt-row"><span>الرمز الداخلي للمنصة</span><span class="sp"></span><b dir="ltr">${esc(c.i)}</b></div>${c.b?`<div class="pt-row"><span>الباركود المطبوع</span><span class="sp"></span><b dir="ltr">${esc(c.b)}</b></div>`:""}${c.s?`<div class="pt-row"><span>رمز SKU</span><span class="sp"></span><b dir="ltr">${esc(c.s)}</b></div>`:""}</div>
+ ${c.v&&Object.keys(c.v).length?`<h3 style="margin:12px 0 6px">🧩 الخيارات</h3><div class="pt-list">${Object.keys(c.v).map(k=>`<div class="pt-row"><span>${esc(k)}</span><span class="sp"></span><b dir="ltr">${esc(c.v[k].i||"")}</b>${c.v[k].i?`<button class="lnk" data-a="pbPrintV" data-v="${esc(id)}" data-k="${esc(k)}">🖨️</button>`:""}</div>`).join("")}</div>`:""}
  <div class="note">الرمز الداخلي ثابت لا يتغير ولو تغيّر الاسم أو السعر أو الصورة. اطبعه على ملصق ليُقرأ بكاميرا الهاتف أو قارئ الباركود.</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" data-a="pbPrint" data-v="${esc(id)}">🖨️ طباعة ملصق</button><button class="btn" data-a="pbDl" data-v="${esc(id)}">⬇️ تنزيل الباركود</button><button class="btn" data-a="pbClose">إغلاق</button></div>`)}
-function pbPrint(id,n){const c=((PT.m&&PT.m.codes)||{})[id];const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(id))||{};if(!c||!c.i)return;
- const one=`<div class="lb"><div class="nm">${esc(it.n||"")}</div><div class="bd">${pbSvg(c.i,38,false).replace('width="100%"','width="100%" height="100%" preserveAspectRatio="none"')}</div><div class="ft"><b>${it.p?(+it.p||0).toFixed(3)+" ر.ع":""}</b><span dir="ltr">${esc(c.i)}</span></div></div>`;
+function pbPrint(id,n,vk){const c0=((PT.m&&PT.m.codes)||{})[id];const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(id))||{};if(!c0)return;const c=vk?{i:((c0.v||{})[vk]||{}).i||""}:c0;if(!c.i)return;
+ const one=`<div class="lb"><div class="nm">${esc((it.n||"")+(vk?" — "+vk:""))}</div><div class="bd">${pbSvg(c.i,38,false).replace('width="100%"','width="100%" height="100%" preserveAspectRatio="none"')}</div><div class="ft"><b>${it.p?(+it.p||0).toFixed(3)+" ر.ع":""}</b><span dir="ltr">${esc(c.i)}</span></div></div>`;
  const html=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملصق</title><style>@page{size:50mm 30mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#000}.lb{width:50mm;height:30mm;padding:1.5mm 2mm;display:flex;flex-direction:column;overflow:hidden;page-break-after:always}.nm{font-size:8.5pt;font-weight:700;line-height:1.2;max-height:2.4em;overflow:hidden}.bd{flex:1;min-height:0;margin:.8mm 0}.bd svg{display:block;width:100%;height:100%}.ft{display:flex;justify-content:space-between;font-size:7.5pt}.ft span{font-family:ui-monospace,Menlo,monospace}</style></head><body>${one.repeat(Math.max(1,n||1))}</body></html>`;
  document.querySelectorAll("iframe.pbf").forEach(x=>x.remove());const f=document.createElement("iframe");f.className="pbf";f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";document.body.appendChild(f);const d=f.contentDocument;d.open();d.write(html);d.close();
  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),60000)},300)}
@@ -4480,10 +4481,22 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
  else if(a==="pbSendAny"){const m=document.getElementById("pp_msg");if(m)m.innerHTML="";const add=document.querySelector('[data-a="ptAdd"]');if(add){add.dataset.pbok="1";add.click();setTimeout(()=>{delete add.dataset.pbok},0)}}
  else if(a==="pbBkAll"){BK.list.forEach(x=>x.warn="");BK._pbok=1;bkGo()}
  else if(a==="pbBkSkip"){const keep=BK.list.filter(x=>x.warn);BK.list=BK.list.filter(x=>!x.warn);if(!BK.list.length){BK.list=keep;return}BK._pbok=1;await bkGo();BK.list=BK.list.concat(keep);bkSave();if(keep.length)BK.msg=(BK.msg||"")+` بقيت ${keep.length} ${keep.length===1?"بطاقة متشابهة":"بطاقات متشابهة"} محفوظة هنا لمراجعتها.`;bkDraw()}
- else if(a==="pbCode")pbCodeSheet(b.dataset.v);else if(a==="pbPrint")pbPrint(b.dataset.v,1);else if(a==="pbDl")pbDl(b.dataset.v);else if(a==="pbClose")closeS()});
+ else if(a==="pbCode")pbCodeSheet(b.dataset.v);else if(a==="pbPrint")pbPrint(b.dataset.v,1);else if(a==="pbPrintV")pbPrint(b.dataset.v,1,b.dataset.k);else if(a==="pbDl")pbDl(b.dataset.v);else if(a==="pbClose")closeS()});
 document.head.insertAdjacentHTML("beforeend",`<style>.pb-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;margin:6px 0}.pb-h{display:block;font-size:12px;margin-top:3px}
 .pb-w{display:grid;gap:6px;text-align:start}.pb-wh{background:color-mix(in srgb,#c98a1b 12%,transparent);color:inherit;border-color:#c98a1b}.pb-l{display:grid;gap:3px;font-size:13px}.pb-cd{font-size:12px;margin-top:3px;align-self:flex-start}
 .bk-er.pb-yel{color:#8a5a00;background:color-mix(in srgb,#c98a1b 14%,transparent)}.pb-bar{background:#fff;border-radius:10px;padding:8px;margin:8px 0}.pb-bar svg{display:block}</style>`);
+
+/* ===== (3.59) الخيارات — the shop: a sold-out (or stopped) size / colour cannot be chosen; its chip is crossed out ===== */
+const vxK=(s,c)=>[s,c].filter(Boolean).join(" / ");
+if(typeof fsPick==="function"){const _fpk=fsPick;fsPick=function(id,sel){const r=_fpk.apply(this,arguments);try{const p=((S.cat&&S.cat.products)||[]).find(x=>x.id===id);const out=(p&&p.vout)||[];if(out.length){
+ const s=(sel||{}).s||"",c=(sel||{}).c||"",hS=!!(p.sizes&&p.sizes.length),hC=!!(p.colors&&p.colors.length);
+ document.querySelectorAll('#scrim [data-a="fsSel"]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v;const keys=k==="s"?(hC?(c?[vxK(v,c)]:p.colors.map(x=>vxK(v,x))):[vxK(v,"")]):(hS?(s?[vxK(s,v)]:p.sizes.map(x=>vxK(x,v))):[vxK("",v)]);
+  if(keys.every(x=>out.includes(x))){b.classList.add("vx-out");b.title=LL("غير متوفر حاليًا","Out of stock")}});
+ if((!hS||s)&&(!hC||c)&&out.includes(vxK(s,c))){const m=document.getElementById("fs-msg");if(m)m.innerHTML=`<div class="err">${LL("هذا الخيار غير متوفر حاليًا — اختر غيره","This option is out of stock — choose another")}</div>`}}}catch(e){}return r}}
+/* the shop's own click handler listens on the document in the capture phase, so this one listens on the window */
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="fsAdd"]');if(!b)return;try{const k=S._pk;const p=k&&((S.cat&&S.cat.products)||[]).find(x=>x.id===k.id);const out=(p&&p.vout)||[];
+ if(out.length&&out.includes(vxK(k.sel.s,k.sel.c))){e.stopPropagation();e.preventDefault();const m=document.getElementById("fs-msg");if(m)m.innerHTML=`<div class="err">${LL("هذا الخيار غير متوفر حاليًا — اختر غيره","This option is out of stock — choose another")}</div>`}}catch(x){}},true);
+document.head.insertAdjacentHTML("beforeend",`<style>.fs-chip.vx-out{opacity:.45;text-decoration:line-through}</style>`);
 
 
 }
