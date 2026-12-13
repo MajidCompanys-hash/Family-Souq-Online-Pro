@@ -101,7 +101,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.59.0";
+ const v="3.60.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -516,7 +516,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.59.0";
+const CAT_VER="3.60.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -4497,6 +4497,53 @@ if(typeof fsPick==="function"){const _fpk=fsPick;fsPick=function(id,sel){const r
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="fsAdd"]');if(!b)return;try{const k=S._pk;const p=k&&((S.cat&&S.cat.products)||[]).find(x=>x.id===k.id);const out=(p&&p.vout)||[];
  if(out.length&&out.includes(vxK(k.sel.s,k.sel.c))){e.stopPropagation();e.preventDefault();const m=document.getElementById("fs-msg");if(m)m.innerHTML=`<div class="err">${LL("هذا الخيار غير متوفر حاليًا — اختر غيره","This option is out of stock — choose another")}</div>`}}catch(x){}},true);
 document.head.insertAdjacentHTML("beforeend",`<style>.fs-chip.vx-out{opacity:.45;text-decoration:line-through}</style>`);
+
+/* ===== (3.60) مسح الباركود في صفحة الشريك — المرحلة 5: camera (scan.min.js from this site, loaded only when needed), a photo,
+   a USB / Bluetooth reader, or typing. The code is matched against the partner's own products and variants only; the result
+   shows price, quantity and sales, with «توفّر المخزون» (sent to the platform for approval), edit and label. ===== */
+const SCP_AR={"ض":"Q","ص":"W","ث":"E","ق":"R","ف":"T","غ":"Y","ع":"U","ه":"I","خ":"O","ح":"P","ش":"A","س":"S","ي":"D","ب":"F","ل":"G","ا":"H","ت":"J","ن":"K","م":"L","ئ":"Z","ء":"X","ؤ":"C","ر":"V","ى":"N","ة":"M"};
+const scpLatin=t=>{t=String(t||"").trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));if(!/[ء-ي]/.test(t))return t;return t.replace(/لا/g,"B").replace(/[ء-ي]/g,c=>SCP_AR[c]||c)};
+function scpLib(){return window.__Html5QrcodeLibrary__?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="scan.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function scpFormats(){const F=(window.__Html5QrcodeLibrary__||{}).Html5QrcodeSupportedFormats||{};return["CODE_128","EAN_13","EAN_8","UPC_A","UPC_E","QR_CODE","CODE_39","ITF"].map(k=>F[k]).filter(x=>x!==undefined)}
+let SCP=null;async function scpStop(){const q=SCP;SCP=null;if(q){try{await q.stop()}catch(e){}try{q.clear()}catch(e){}}}
+{const _cs=closeS;closeS=function(){if(SCP)scpStop();return _cs.apply(this,arguments)}}
+function scpFind(raw){raw=String(raw||"").trim();const C=(PT.m&&PT.m.codes)||{},items=(PT.m&&PT.m.items)||[];const out=[];
+ try{if(/^https?:\/\//i.test(raw)){const pd=new URL(raw).searchParams.get("pd");const it=pd&&items.find(x=>String(x.id)===pd);if(it)out.push({it});return out}}catch(e){}
+ const t=scpLatin(raw),n=pbN(t),nd=n.replace(/-/g,""),low=t.toLowerCase();if(!nd)return out;
+ for(const it of items){const c=C[it.id]||{};if((c.i&&c.i.replace(/-/g,"")===nd)||(c.b&&c.b===n)||(c.s&&c.s.toLowerCase()===low)||String(it.id)===raw){out.push({it});continue}
+  const k=Object.keys(c.v||{}).find(k=>{const y=c.v[k]||{};return(y.i&&y.i.replace(/-/g,"")===nd)||(y.b&&y.b===n)});if(k)out.push({it,k})}
+ return out}
+async function scpOpen(){await scpStop();
+ sheet(`<h2 style="margin:0 0 6px">📷 مسح الباركود</h2><div id="scp_v" class="scp-v"></div><div id="scp_st" class="note" style="text-align:center">جارٍ تشغيل الكاميرا…</div>
+ <label class="pf"><span>أو اكتب الرمز — أو امسحه بقارئ الباركود</span><input id="scp_in" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FS-PRD-000001 · 6281…"></label>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-a="scpGo">بحث</button><label class="btn" for="scp_f">🖼️ من صورة</label><input id="scp_f" type="file" accept="image/*" hidden><div id="scp_tmp" hidden></div></div>`);
+ const inp=document.getElementById("scp_in");inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();scpResolve(inp.value)}});
+ document.getElementById("scp_f").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const st=document.getElementById("scp_st");if(st)st.textContent="جارٍ قراءة الصورة…";
+  try{await scpLib();await scpStop();const q=new window.__Html5QrcodeLibrary__.Html5Qrcode("scp_tmp",{formatsToSupport:scpFormats(),verbose:false});const t=await q.scanFile(f,false);try{q.clear()}catch(x){}scpResolve(t)}
+  catch(x){if(st)st.textContent="لم أجد باركودًا في الصورة — صوّره أقرب، أو اكتب الرمز."}});
+ if(!window.isSecureContext||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){document.getElementById("scp_st").textContent="الكاميرا غير متاحة هنا — استخدم «من صورة» أو اكتب الرمز.";return}
+ try{await scpLib();if(!document.getElementById("scp_v"))return;const q=new window.__Html5QrcodeLibrary__.Html5Qrcode("scp_v",{formatsToSupport:scpFormats(),verbose:false,experimentalFeatures:{useBarCodeDetectorIfSupported:true}});SCP=q;let done=false;
+  await q.start({facingMode:"environment"},{fps:12,qrbox:(w,h)=>({width:Math.max(120,Math.min(Math.floor(w*.9),360)),height:Math.max(80,Math.min(Math.floor(h*.5),170))})},t=>{if(done)return;done=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}scpStop().then(()=>scpResolve(t))},()=>{});
+  const st=document.getElementById("scp_st");if(st)st.textContent="وجّه الكاميرا إلى الباركود"}
+ catch(e){const st=document.getElementById("scp_st");if(st)st.textContent=/Permission|NotAllowed/i.test(String(e))?"لم يُسمح باستخدام الكاميرا — اسمح بها من إعدادات المتصفح، أو استخدم «من صورة».":"تعذّر تشغيل الكاميرا — استخدم «من صورة» أو اكتب الرمز."}}
+function scpResolve(t){const L=scpFind(t);scpStop();
+ if(!L.length)return sheet(`<h2 style="margin:0 0 6px">🔎 لا يوجد منتج بهذا الرمز في متجرك</h2><p dir="ltr" style="text-align:center;font-size:18px">${esc(scpLatin(t))}</p><p class="note">يحصل كل منتج على رمزه الداخلي بعد اعتماده ونشره. إن كان منتجًا جديدًا فأضفه من «إضافة».</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-a="scpOpen">📷 مسح آخر</button><button class="btn" data-a="ptTab" data-v="add">إضافة منتج</button></div>`);
+ if(L.length>1){PT._scpL=L;return sheet(`<h2 style="margin:0 0 6px">🔎 أكثر من منتج</h2><div class="pt-list">${L.map((x,i)=>`<button class="pt-row" data-a="scpPick" data-i="${i}" style="width:100%;text-align:start"><b>${esc(x.it.n)}${x.k?" — "+esc(x.k):""}</b></button>`).join("")}</div>`)}
+ scpShow(L[0])}
+function scpShow(x){const it=x.it,c=((PT.m&&PT.m.codes)||{})[it.id]||{};const code=x.k?((c.v||{})[x.k]||{}).i:c.i;PT._scpC={id:it.id,k:x.k||""};const stv={on:"معروض",out:"نفد",rej:"مرفوض",off:"موقوف"};
+ sheet(`<h2 style="margin:0 0 4px">📦 ${esc(it.n||"")}${x.k?` <span class="pill">${esc(x.k)}</span>`:""}</h2>${code?`<div class="pb-bar">${pbSvg(code,44)}</div>`:""}
+ <div class="pt-list"><div class="pt-row"><span>الحالة</span><span class="sp"></span><b>${esc(stv[it.s]||it.s||"")}</b></div>${it.p?`<div class="pt-row"><span>سعر البيع</span><span class="sp"></span><b>${pm(it.p)}</b></div>`:""}${it.y?`<div class="pt-row"><span>نصيبك</span><span class="sp"></span><b>${pm(it.y)}</b></div>`:""}
+ <div class="pt-row"><span>المتوفر${x.k?" (كل الخيارات)":""}</span><span class="sp"></span><b class="num">${+it.k||0}</b></div><div class="pt-row"><span>المبيعات</span><span class="sp"></span><b class="num">${+it.d||0}</b></div>${c.i?`<div class="pt-row"><span>الرمز الداخلي</span><span class="sp"></span><b dir="ltr">${esc(c.i)}</b></div>`:""}${c.b?`<div class="pt-row"><span>الباركود</span><span class="sp"></span><b dir="ltr">${esc(c.b)}</b></div>`:""}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" data-a="ptRs" data-v="${esc(it.id)}">📦 توفّر المخزون</button><button class="btn" data-a="scpEdit" data-v="${esc(it.id)}">✏️ تعديل</button>${code?`<button class="btn" data-a="${x.k?"pbPrintV":"pbPrint"}" data-v="${esc(it.id)}" data-k="${esc(x.k||"")}">🖨️ ملصق</button>`:""}<button class="btn" data-a="scpOpen">📷 مسح التالي</button></div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a==="scpOpen")scpOpen();else if(a==="scpGo")scpResolve((document.getElementById("scp_in")||{}).value);else if(a==="scpPick"){const x=(PT._scpL||[])[+b.dataset.i];if(x)scpShow(x)}
+ else if(a==="scpEdit"){closeS();PT.tab="items";PT.edit=b.dataset.v;ptDraw();setTimeout(()=>{const r=document.querySelector(`[data-a="ptEditGo"][data-v="${CSS.escape(b.dataset.v)}"]`);if(r)r.scrollIntoView({behavior:"smooth",block:"center"})},80)}});
+/* «منتجاتي»: a scan button; a USB / Bluetooth reader works anywhere on the partner page */
+if(typeof ptDraw==="function"){const _pdS=ptDraw;ptDraw=function(){const r=_pdS.apply(this,arguments);try{if(PT.tab==="items"&&PT.m&&!document.getElementById("scp_btn")){const l=document.querySelector("main .pt-list");if(l)l.insertAdjacentHTML("beforebegin",`<button id="scp_btn" class="btn primary scp-btn" data-a="scpOpen">📷 مسح باركود منتج</button>`)}}catch(e){}return r}}
+if(typeof MT!=="undefined"&&MT){let buf="",last=0;document.addEventListener("keydown",e=>{const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const n=Date.now();if(n-last>80)buf="";last=n;if(e.key==="Enter"){if(buf.length>=6&&PT.m){e.preventDefault();const c=buf;buf="";scpResolve(c)}buf="";return}
+ const m=/^Key([A-Z])$/.exec(e.code||"")||/^(?:Digit|Numpad)(\d)$/.exec(e.code||"");const ch=m?m[1]:(e.code==="Minus"||e.code==="NumpadSubtract")?"-":e.key&&e.key.length===1?e.key:"";if(ch)buf+=ch},true)}
+document.head.insertAdjacentHTML("beforeend",`<style>.scp-v{width:100%;border-radius:14px;overflow:hidden;background:#000;min-height:40px;margin-bottom:6px}.scp-v video{width:100%!important;display:block}.scp-btn{width:100%;margin:0 0 10px}</style>`);
 
 
 }
