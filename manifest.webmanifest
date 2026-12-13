@@ -1,0 +1,29 @@
+{
+ "name": "السوق العائلي",
+ "short_name": "السوق العائلي",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#FBF9FA",
+ "theme_color": "#143630",
+ "icons": [
+  {
+   "src": "icons/pf-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/pf-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/pf-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
