@@ -101,7 +101,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.56.0";
+ const v="3.58.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -337,7 +337,7 @@ function ptAccT(){const m=PT.m,st=m.st||{};return`<div class="pt-list"><div clas
  <h3 style="margin:14px 0 6px">بنود عقدك</h3><ol class="terms">${(m.terms||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${m.accAt?`<div class="note">وقّعته باسم «${esc(m.accBy||"")}» في ${esc(m.accAt)}</div>`:""}`}
 async function ptSend(prod,msgEl,btn,label){btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الإرسال…";
  try{const j=await apiP({action:"msub",token:MT,prod});if(!j.ok)throw j.error;PT.m.pend=(PT.m.pend||[]).concat([{ts:Date.now(),kind:prod.kind,name:prod.name||"",price:+prod.price||0}]);return true}
- catch(e){btn.disabled=false;btn.textContent=old;if(msgEl)msgEl.innerHTML=`<div class="err">${e==="rate"?"أرسلت طلبات كثيرة خلال ساعة. حاول لاحقًا.":e==="img"?"الصورة كبيرة جدًا. اختر صورة أخرى.":e==="token"?"الرابط أُوقف. تواصل مع الإدارة.":"تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى."}</div>`;return false}}
+ catch(e){btn.disabled=false;btn.textContent=old;if(msgEl)msgEl.innerHTML=`<div class="err">${e==="rate"?"أرسلت طلبات كثيرة خلال ساعة. حاول لاحقًا.":e==="img"?"الصورة كبيرة جدًا. اختر صورة أخرى.":e==="token"?"الرابط أُوقف. تواصل مع الإدارة.":e==="dup"?"هذا المنتج موجود مسبقًا في متجرك (نفس الباركود أو رمز SKU). عدّله من «منتجاتي» بدل إضافته مرة أخرى.":"تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى."}</div>`;return false}}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;const g=id=>{const x=document.getElementById(id);return x?x.value.trim():""};
  if(a==="ptnOpen"){if(b.dataset.v==="merchant"&&!b.dataset.o){const u=new URL(location.href);u.searchParams.set("join","1");u.searchParams.delete("st");location.href=u.toString()}else ptnForm(b.dataset.v,b.dataset.o)}else if(a==="ptnOpps")ptnOpps();else if(a==="ptnSend")ptnSend(b.dataset.v,b);
  else if(a==="st"){S.st=b.dataset.v||"";try{const u=new URL(location.href);if(S.st)u.searchParams.set("st",S.st);else u.searchParams.delete("st");if(u.href!==location.href)history.pushState({st:S.st},"",u)}catch(x){}draw();window.scrollTo({top:0,behavior:"smooth"})}
@@ -516,7 +516,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.56.0";
+const CAT_VER="3.58.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -3596,7 +3596,7 @@ async function bkImgs(files){const L=[...files].filter(f=>/^image\//.test(f.type
  BK.msg=k?`✓ أُضيفت ${k} بطاقة — اكتب الاسم والسعر لكل منتج، أو استخدم «تطبيق على الكل».`:"تعذّر فتح الصور.";bkSave();bkDraw();
  const f=document.querySelector('.bk-c [data-bk="'+(BK.list.find(x=>!x.name)?"name":"price")+'"]');if(f)f.focus({preventScroll:true})}
 /* ---------- Excel / CSV ---------- */
-const BK_COLS={name:/^(اسم|الاسم|اسم المنتج|المنتج|name|product|item)$/i,price:/^(السعر|سعر|سعر البيع|price)$/i,qty:/^(الكمية|كمية|المخزون|qty|quantity|stock)$/i,unit:/^(الوحدة|وحدة|unit)$/i,cat:/^(القسم|قسم|الفئة|التصنيف|category)$/i,desc:/^(الوصف|وصف|description|desc)$/i,sku:/^(الباركود|باركود|sku|barcode)$/i};
+const BK_COLS={name:/^(اسم|الاسم|اسم المنتج|المنتج|name|product|item)$/i,price:/^(السعر|سعر|سعر البيع|price)$/i,qty:/^(الكمية|كمية|المخزون|qty|quantity|stock)$/i,unit:/^(الوحدة|وحدة|unit)$/i,cat:/^(القسم|قسم|الفئة|التصنيف|category)$/i,desc:/^(الوصف|وصف|description|desc)$/i,sku:/^(الباركود|باركود|sku|barcode|رمز sku|ean|upc)$/i};
 function bkLib(){return window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function bkSheet(file){BK.msg="جارٍ قراءة الملف…";bkDraw();try{await bkLib();const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});const ws=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:""});
   let hi=rows.findIndex(r=>r.some(c=>BK_COLS.name.test(String(c).trim())));const map={};if(hi<0){hi=-1;Object.assign(map,{name:0,price:1,qty:2,unit:3,cat:4,desc:5})}else rows[hi].forEach((c,j)=>{for(const k in BK_COLS)if(map[k]==null&&BK_COLS[k].test(String(c).trim()))map[k]=j});
@@ -3611,7 +3611,7 @@ async function bkGo(){const L=BK.list;let bad=0;L.forEach(x=>{const e=[];if(Stri
  if(bad){BK.msg=`⚠️ ${bad} ${bad===1?"بطاقة ينقصها":"بطاقات ينقصها"} الاسم أو السعر — مُعلَّمة بالأحمر.`;bkDraw();const f=document.querySelector(".bk-e");if(f)f.scrollIntoView({behavior:"smooth",block:"center"});return}
  const tot=L.length;let ok=0,stop="";for(const x of [...L]){BK.busy=`${ok+1}/${tot}`;BK.msg="";bkDraw();
   try{const j=await apiP({action:"msub",token:MT,prod:{kind:"prod",name:x.name.trim(),price:+bkN(x.price),qty:bkN(x.qty).replace(/\D/g,""),unit:x.unit,category:x.cat,desc:x.desc,sku:x.sku,img:x.img||""}});
-   if(!j.ok){if(j.error==="rate"||j.error==="limit"){stop=j.error;break}x.err="x";x.errT=j.error==="img"?"الصورة كبيرة جدًا — اختر غيرها":"تعذّر الإرسال";continue}
+   if(!j.ok){if(j.error==="rate"||j.error==="limit"){stop=j.error;break}x.err="x";x.errT=j.error==="img"?"الصورة كبيرة جدًا — اختر غيرها":j.error==="dup"?"موجود مسبقًا في متجرك"+(j.name?": «"+j.name+"»":""):"تعذّر الإرسال";continue}
    ok++;BK.list=BK.list.filter(y=>y!==x);PT.m.pend=(PT.m.pend||[]).concat([{ts:Date.now(),kind:"prod",name:x.name,price:+bkN(x.price)}]);bkSave()}
   catch(e){x.err="x";x.errT="تعذّر الإرسال — تحقق من الاتصال";}}
  BK.busy=0;bkSave();BK.msg=(ok?`✅ نُشر ${ok} ${ok===1?"منتج":"منتجات"}. `:"")+(stop==="rate"?"وصلت حد الإرسال في الساعة — المتبقي محفوظ هنا، انشره بعد ساعة.":stop==="limit"?"وصلت حد منتجات باقتك — رقِّ باقتك من «باقتي وخدماتي» لإضافة المزيد.":BK.list.length?"راجع البطاقات المتبقية وأعد المحاولة.":"تجدها في «منتجاتي».");
@@ -4401,6 +4401,91 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   if(!j.ok)return msg(j.error==="state"?LL("لا يمكن الإلغاء من هنا بعد الموافقة — تواصل مع المتجر.","Can't cancel here after agreeing — contact the store."):SPC_WHY.db);await spcLoad();spcList()}});
 
 load();
+/* ===== (3.58) هوية المنتج والباركود في صفحة الشريك — المرحلة 3 من «النظام الذكي لإدارة المنتجات ومنع التكرار والباركود».
+   Adding a product: the printed barcode (EAN/UPC, check digit verified here), the partner's own SKU, brand, model and size.
+   Before sending, the partner's own store is checked (the same rules as the database): same barcode / same SKU → refused with the
+   existing product; same or nearly the same name with nothing different → a warning, sent only on purpose; a real difference → allowed.
+   A batch (photos / Excel) is checked in one call, and duplicates inside the batch are marked. The server refuses a certain duplicate
+   whatever page sends it. Every product the partner has gets its platform code FS-PRD-…, shown with a scannable barcode. ===== */
+const pbN=v=>String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[\s\-_.]/g,"").toUpperCase();
+const pbG=v=>{v=String(v||"");if(!/^\d+$/.test(v)||![8,12,13,14].includes(v.length)||/^0+$/.test(v))return false;const n=v.length;let s=0;for(let i=0;i<n-1;i++)s+=(+v[i])*((n-1-i)%2===1?3:1);return(10-s%10)%10===+v[n-1]};
+const pbNm=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const pbV=id=>{const x=document.getElementById(id);return x?String(x.value||"").trim():""};
+/* Code 128 (B, switching to C for the trailing digits) */
+const PBC="212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112".split(" ");
+function pbSvg(t,h,txt){t=String(t||"");if(!t||/[^\x20-\x7e]/.test(t))return"";const v=[];
+ if(/^\d+$/.test(t)&&t.length>=4&&t.length%2===0){v.push(105);for(let i=0;i<t.length;i+=2)v.push(+t.slice(i,i+2))}
+ else{const m=t.match(/^(.*?)(\d{4,})$/);let a=t,d="";if(m){d=m[2];a=m[1];if(d.length%2){a+=d[0];d=d.slice(1)}}v.push(104);for(const ch of a)v.push(ch.charCodeAt(0)-32);if(d){v.push(99);for(let i=0;i<d.length;i+=2)v.push(+d.slice(i,i+2))}}
+ let s=v[0];for(let i=1;i<v.length;i++)s+=v[i]*i;v.push(s%103,106);let x=10;const r=[];h=h||46;
+ for(const k of v){const w=PBC[k];for(let i=0;i<w.length;i++){if(i%2===0)r.push(`<rect x="${x}" y="0" width="${w[i]}" height="${h}"/>`);x+=+w[i]}}
+ const W=x+10,H=h+(txt===false?0:13);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" shape-rendering="crispEdges"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${r.join("")}</g>${txt===false?"":`<text x="${W/2}" y="${H-2}" font-size="10" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">${esc(t)}</text>`}</svg>`}
+
+/* ---- the add form: barcode, SKU, brand, model, size ---- */
+if(typeof ptDraw==="function"){const _pd=ptDraw;ptDraw=function(){const r=_pd.apply(this,arguments);try{
+ const sk=document.getElementById("pp_sku");if(sk&&!document.getElementById("pp_bc")){const lb=sk.closest("label");const sp=lb&&lb.querySelector("span");if(sp)sp.textContent="رمز SKU الخاص بك (اختياري)";sk.removeAttribute("inputmode");sk.placeholder="مثل: OUD-100";
+  lb.insertAdjacentHTML("beforebegin",`<div class="pb-box"><b>🏷️ الباركود والهوية</b><label class="pf"><span>الباركود المطبوع على المنتج (EAN / UPC) — اختياري</span><input id="pp_bc" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="اتركه فارغًا إن لم يوجد"><small id="pp_bch" class="pb-h"></small></label>
+  <div class="pf2"><label class="pf"><span>العلامة التجارية (اختياري)</span><input id="pp_brand" autocomplete="off"></label><label class="pf"><span>الموديل (اختياري)</span><input id="pp_model" autocomplete="off"></label></div>
+  <label class="pf"><span>الحجم أو الوزن أو العبوة (اختياري — يميّز الأصناف المتشابهة)</span><input id="pp_size" placeholder="مثل: 100 مل · 1 كغ · علبة 6" autocomplete="off"></label>
+  <div class="note">يحصل كل منتج على رمز داخلي للمنصة (FS-PRD-…) تلقائيًا، فلا تحتاج باركودًا إن لم يكن على المنتج.</div></div>`);
+  const bc=document.getElementById("pp_bc"),hh=document.getElementById("pp_bch");const hint=()=>{const v=pbN(bc.value);hh.textContent=!v?"":pbG(v)?"✓ باركود صحيح":/^\d+$/.test(v)?"✗ رقم الفحص (آخر رقم) لا يطابق — راجع الأرقام":"✗ الباركود أرقام فقط — ضع الرموز الأخرى في «رمز SKU»";hh.style.color=!v?"":pbG(v)?"var(--ok)":"var(--bad)"};bc.addEventListener("input",hint)}
+ const C=(PT.m&&PT.m.codes)||{};document.querySelectorAll('.pt-row [data-a="ptEdit"][data-v]').forEach(b=>{const c=C[b.dataset.v];const n=b.closest(".pt-row");const t=n&&n.querySelector(".pt-n");if(c&&c.i&&t&&!t.querySelector(".pb-cd"))t.insertAdjacentHTML("beforeend",`<button class="lnk pb-cd" data-a="pbCode" data-v="${esc(b.dataset.v)}">🏷️ <span dir="ltr">${esc(c.i)}</span>${c.b?` · <span dir="ltr">${esc(c.b)}</span>`:""}</button>`)})
+ }catch(e){console.warn(e)}return r}}
+/* the request carries the barcode (a valid GTIN typed in «SKU» by an older page is read as the barcode) and brand / model / size */
+{const _ap=apiP;apiP=function(b){try{if(b&&b.action==="msub"&&b.prod&&(b.prod.kind||"prod")==="prod"){const p=b.prod;
+  if(document.getElementById("pp_bc")&&p.name&&p.name===pbV("pp_name")){p.bc=pbN(pbV("pp_bc"));const inf={};["brand","model","size"].forEach(k=>{const v=pbV("pp_"+k);if(v)inf[k]=v.slice(0,80)});if(Object.keys(inf).length)p.info={...(p.info||{}),...inf}}
+  if(!p.bc&&pbG(pbN(p.sku))){p.bc=pbN(p.sku);p.sku=""}if(p.bc)p.info={...(p.info||{}),bc:p.bc}}}catch(e){}return _ap.apply(this,arguments)}}
+
+/* ---- one product: check before sending ---- */
+const pbList=(l,lbl)=>`<div class="pb-l">${l.slice(0,5).map(x=>`<div><b>${esc(x.name)}</b> <span class="muted">${esc(lbl(x))}${x.internal?` · <span dir="ltr">${esc(x.internal)}</span>`:""}</span></div>`).join("")}</div>`;
+const PB_R={same_barcode:"نفس الباركود",same_sku:"نفس رمز SKU",same_name:"نفس الاسم",similar_name:"اسم متشابه جدًا"};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a="ptAdd"]');if(!b||b.dataset.pbok==="1")return;
+ e.stopPropagation();e.preventDefault();const msg=document.getElementById("pp_msg");const bc=pbN(pbV("pp_bc"));
+ if(bc&&!pbG(bc)){if(msg)msg.innerHTML=`<div class="err">الباركود غير صحيح: ${/^\d+$/.test(bc)?"رقم الفحص (آخر رقم) لا يطابق":"الباركود أرقام فقط (8 أو 12 أو 13 أو 14 رقمًا)"}. صحّحه أو اتركه فارغًا.</div>`;return}
+ const go=()=>{b.dataset.pbok="1";b.click();setTimeout(()=>{delete b.dataset.pbok},0)};
+ if(!pbV("pp_name")||!(+pbV("pp_price").replace(",",".")>0))return go();
+ const old=b.textContent;b.disabled=true;b.textContent="جارٍ التحقق من عدم التكرار…";let j=null;
+ try{j=await apiP({action:"mpcheck",token:MT,q:{name:pbV("pp_name"),bc,sku:pbV("pp_sku"),unit:pbV("pp_unit"),info:{brand:pbV("pp_brand"),model:pbV("pp_model"),size:pbV("pp_size")}}})}catch(x){}
+ b.disabled=false;b.textContent=old;const R=j&&j.ok&&j.one;if(!R)return go();
+ if((R.certain||[]).length){if(msg)msg.innerHTML=`<div class="err pb-w"><b>⛔ هذا المنتج موجود مسبقًا في متجرك</b>${pbList(R.certain,x=>PB_R[x.reason]||"")}<div>لا يُضاف المنتج نفسه مرتين. عدّل المنتج الموجود من «منتجاتي» بدل إضافة نسخة جديدة.</div><button class="btn sm" data-a="ptTab" data-v="items">فتح «منتجاتي»</button></div>`;return}
+ if((R.high||[]).length){if(msg)msg.innerHTML=`<div class="err pb-w pb-wh"><b>⚠️ في متجرك منتج مشابه جدًا</b>${pbList(R.high,x=>PB_R[x.reason]||"")}<div>إن كان صنفًا مختلفًا فعلًا فاكتب ما يميّزه في «الحجم أو الوزن أو العبوة» أو «الموديل»، أو أرسله كما هو.</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-a="pbBack">رجوع وتعديل</button><button class="btn sm primary" data-a="pbSendAny">إنه منتج مختلف — أرسله</button></div></div>`;return}
+ return go()},true);
+
+/* ---- a batch: duplicates inside the batch, then one check for all against the store ---- */
+if(typeof bkGo==="function"){const _bg=bkGo;bkGo=async function(){if(BK._pbok){BK._pbok=0;return _bg.apply(this,arguments)}const L=BK.list;
+ if(!L.length||L.some(x=>String(x.name||"").trim().length<2||!(+bkN(x.price)>0)))return _bg.apply(this,arguments);
+ const seen={};let inb=0;L.forEach(x=>{x.warn="";if(x.err==="d"){x.err="";x.errT=""}const c=pbN(x.sku);const k=c?"c:"+c:"n:"+pbNm(x.name)+"|"+pbNm(x.unit);if(seen[k]){x.err="d";x.errT="مكرر في هذه الدفعة — "+(c?"نفس الباركود":"نفس الاسم")+" في بطاقة أخرى";inb++}else seen[k]=1});
+ if(inb){BK.msg=`⚠️ ${inb} ${inb===1?"بطاقة مكررة":"بطاقات مكررة"} داخل الدفعة — احذفها أو غيّر اسمها ثم انشر.`;bkDraw();return}
+ BK.msg="جارٍ التحقق من عدم تكرار المنتجات في متجرك…";bkDraw();let j=null;
+ try{j=await apiP({action:"mpcheck",token:MT,l:L.map(x=>({name:x.name,sku:x.sku,unit:x.unit}))})}catch(e){}
+ if(j&&j.ok&&Array.isArray(j.r)){let c=0,h=0;j.r.forEach((r,i)=>{const x=L[i];if(!x||!r||r.err)return;if((r.certain||[]).length){x.err="d";x.errT="موجود مسبقًا في متجرك: «"+r.certain[0].name+"»";c++}else if((r.high||[]).length){x.warn="يشبه منتجًا في متجرك: «"+r.high[0].name+"»";h++}});
+  if(c){BK.msg=`⛔ ${c} ${c===1?"منتج موجود":"منتجات موجودة"} مسبقًا في متجرك — مُعلَّمة بالأحمر. احذفها من الدفعة، وعدّل الموجود من «منتجاتي».`;bkDraw();return}
+  if(h){BK.msg=`⚠️ ${h} ${h===1?"بطاقة تشبه":"بطاقات تشبه"} منتجات موجودة في متجرك (مُعلَّمة بالأصفر). <span style="display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm primary" data-a="pbBkAll">إنها مختلفة — انشر الكل</button><button class="btn sm" data-a="pbBkSkip">انشر غير المتشابهة فقط</button></span>`;bkDraw();return}}
+ BK.msg="";return _bg.apply(this,arguments)}}
+if(typeof bkCard==="function"){const _bc=bkCard;bkCard=function(x,i){const h=_bc.apply(this,arguments);return x&&x.warn&&!x.err?h.replace('</div><button class="bk-x"',`<div class="bk-er pb-yel">${esc(x.warn)}</div></div><button class="bk-x"`):h}}
+
+/* ---- the platform code of each product: barcode, label, download ---- */
+function pbCodeSheet(id){const c=((PT.m&&PT.m.codes)||{})[id];const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(id))||{};if(!c||!c.i)return;
+ sheet(`<h2 style="margin:0 0 6px">🏷️ ${esc(it.n||"")}</h2><div class="pb-bar">${pbSvg(c.i,56)}</div>
+ <div class="pt-list"><div class="pt-row"><span>الرمز الداخلي للمنصة</span><span class="sp"></span><b dir="ltr">${esc(c.i)}</b></div>${c.b?`<div class="pt-row"><span>الباركود المطبوع</span><span class="sp"></span><b dir="ltr">${esc(c.b)}</b></div>`:""}${c.s?`<div class="pt-row"><span>رمز SKU</span><span class="sp"></span><b dir="ltr">${esc(c.s)}</b></div>`:""}</div>
+ <div class="note">الرمز الداخلي ثابت لا يتغير ولو تغيّر الاسم أو السعر أو الصورة. اطبعه على ملصق ليُقرأ بكاميرا الهاتف أو قارئ الباركود.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" data-a="pbPrint" data-v="${esc(id)}">🖨️ طباعة ملصق</button><button class="btn" data-a="pbDl" data-v="${esc(id)}">⬇️ تنزيل الباركود</button><button class="btn" data-a="pbClose">إغلاق</button></div>`)}
+function pbPrint(id,n){const c=((PT.m&&PT.m.codes)||{})[id];const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(id))||{};if(!c||!c.i)return;
+ const one=`<div class="lb"><div class="nm">${esc(it.n||"")}</div><div class="bd">${pbSvg(c.i,38,false).replace('width="100%"','width="100%" height="100%" preserveAspectRatio="none"')}</div><div class="ft"><b>${it.p?(+it.p||0).toFixed(3)+" ر.ع":""}</b><span dir="ltr">${esc(c.i)}</span></div></div>`;
+ const html=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملصق</title><style>@page{size:50mm 30mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#000}.lb{width:50mm;height:30mm;padding:1.5mm 2mm;display:flex;flex-direction:column;overflow:hidden;page-break-after:always}.nm{font-size:8.5pt;font-weight:700;line-height:1.2;max-height:2.4em;overflow:hidden}.bd{flex:1;min-height:0;margin:.8mm 0}.bd svg{display:block;width:100%;height:100%}.ft{display:flex;justify-content:space-between;font-size:7.5pt}.ft span{font-family:ui-monospace,Menlo,monospace}</style></head><body>${one.repeat(Math.max(1,n||1))}</body></html>`;
+ document.querySelectorAll("iframe.pbf").forEach(x=>x.remove());const f=document.createElement("iframe");f.className="pbf";f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";document.body.appendChild(f);const d=f.contentDocument;d.open();d.write(html);d.close();
+ setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),60000)},300)}
+function pbDl(id){const c=((PT.m&&PT.m.codes)||{})[id];if(!c||!c.i)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pbSvg(c.i,60)],{type:"image/svg+xml"}));a.download="باركود-"+c.i+".svg";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a==="pbBack"){const m=document.getElementById("pp_msg");if(m)m.innerHTML="";const s=document.getElementById("pp_size");if(s)s.focus()}
+ else if(a==="pbSendAny"){const m=document.getElementById("pp_msg");if(m)m.innerHTML="";const add=document.querySelector('[data-a="ptAdd"]');if(add){add.dataset.pbok="1";add.click();setTimeout(()=>{delete add.dataset.pbok},0)}}
+ else if(a==="pbBkAll"){BK.list.forEach(x=>x.warn="");BK._pbok=1;bkGo()}
+ else if(a==="pbBkSkip"){const keep=BK.list.filter(x=>x.warn);BK.list=BK.list.filter(x=>!x.warn);if(!BK.list.length){BK.list=keep;return}BK._pbok=1;await bkGo();BK.list=BK.list.concat(keep);bkSave();if(keep.length)BK.msg=(BK.msg||"")+` بقيت ${keep.length} ${keep.length===1?"بطاقة متشابهة":"بطاقات متشابهة"} محفوظة هنا لمراجعتها.`;bkDraw()}
+ else if(a==="pbCode")pbCodeSheet(b.dataset.v);else if(a==="pbPrint")pbPrint(b.dataset.v,1);else if(a==="pbDl")pbDl(b.dataset.v);else if(a==="pbClose")closeS()});
+document.head.insertAdjacentHTML("beforeend",`<style>.pb-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;margin:6px 0}.pb-h{display:block;font-size:12px;margin-top:3px}
+.pb-w{display:grid;gap:6px;text-align:start}.pb-wh{background:color-mix(in srgb,#c98a1b 12%,transparent);color:inherit;border-color:#c98a1b}.pb-l{display:grid;gap:3px;font-size:13px}.pb-cd{font-size:12px;margin-top:3px;align-self:flex-start}
+.bk-er.pb-yel{color:#8a5a00;background:color-mix(in srgb,#c98a1b 14%,transparent)}.pb-bar{background:#fff;border-radius:10px;padding:8px;margin:8px 0}.pb-bar svg{display:block}</style>`);
+
+
 }
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
