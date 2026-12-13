@@ -101,7 +101,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.65.0";
+ const v="3.66.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -314,8 +314,8 @@ function ptDraw(){const m=PT.m,st=m.st||{};const signed=store.get("acc_"+MT,0);
  document.getElementById("app").innerHTML=`${ptHead(m)}<main class="wrap pt">${m.active===false?`<div class="err">حسابك موقوف حاليًا. تواصل مع إدارة المنصة.</div>`:""}
  <div class="pt-cards"><div class="pt-c hi"><span>قابل للصرف الآن</span><b>${pm(st.avail)}</b></div><div class="pt-c"><span>قيد فترة الضمان</span><b>${pm(st.hold)}</b><i>يُصرف بعد ${st.hd||0} يومًا من البيع</i></div><div class="pt-c"><span>تم تحويله لك</span><b>${pm(st.paid)}</b></div><div class="pt-c"><span>مبيعات هذا الشهر</span><b>${pm(st.mSales)}</b><i>${st.mUnits||0} قطعة</i></div></div>
  ${m.link?`<div class="pt-deal">🏬 صفحة متجرك في المنصة: <a href="${esc(m.link)}" target="_blank" rel="noopener">فتح</a> · <button class="lnk" data-a="ptCopy" data-v="${esc(m.link)}">نسخ الرابط</button></div>`:""}
- <div class="pt-tabs">${tab("items","منتجاتي")}${tab("add","＋ منتج")}${tab("store","صفحة متجري")}${tab("recv","الاستلامات")}${tab("acc","الحساب")}${tab("help","الدعم والشكاوى")}</div>
- ${PT.tab==="help"?ptHelp():PT.tab==="add"?ptForm():PT.tab==="store"?ptStore():PT.tab==="recv"?ptRecv():PT.tab==="acc"?ptAccT():
+ <div class="pt-tabs">${tab("items","منتجاتي")}${tab("add","＋ منتج")}${tab("chat","💬 الرسائل"+(CH.n?` <span class="pill warn">${CH.n}</span>`:""))}${tab("store","صفحة متجري")}${tab("recv","الاستلامات")}${tab("acc","الحساب")}${tab("help","الدعم والشكاوى")}</div>
+ ${PT.tab==="chat"?ptChat():PT.tab==="help"?ptHelp():PT.tab==="add"?ptForm():PT.tab==="store"?ptStore():PT.tab==="recv"?ptRecv():PT.tab==="acc"?ptAccT():
  `<div class="pt-list">${pend.map(p=>`<div class="pt-row"><div class="pt-n"><b>${esc(p.name||pk[p.kind]||"")}</b><span>${pk[p.kind||"prod"]}${p.price?" · "+pm(p.price):""}</span></div><span class="pill warn">بانتظار الموافقة</span></div>`).join("")}
   ${items.map(x=>{const s=stv[x.s]||stv.on;return`<div class="pt-row"><div class="pt-n"><b>${esc(x.n)}</b><span>${x.p?`سعر البيع ${pm(x.p)}`:""}${x.y?` · نصيبك ${pm(x.y)}`:""} · المتوفر ${x.k||0} · بيع ${x.d||0}</span>${x.r?`<span style="color:var(--bad)">${esc(x.r)}</span>`:""}
    ${PT.edit===x.id?`<div class="pf2" style="margin-top:6px"><label class="pf"><span>${m.model==="price"?"سعرك الجديد للقطعة":"سعر البيع المقترح"}</span><input id="ed_p" type="number" inputmode="decimal" dir="ltr" value="${m.model==="price"?(x.y||""):(x.p||"")}"></label><label class="pf"><span>ملاحظة / وصف جديد</span><input id="ed_d"></label></div><button class="btn primary" data-a="ptEditGo" data-v="${esc(x.id)}" data-n="${esc(x.n)}" style="margin-top:6px">إرسال طلب التعديل</button>`:""}</div>
@@ -516,7 +516,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.65.0";
+const CAT_VER="3.66.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -4859,6 +4859,183 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .ux-need{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed var(--brand);border-radius:12px;padding:8px 10px;font-size:13.5px}.ux-need.on{animation:uxF .25s ease-out}.ux-need .btn{white-space:nowrap;flex:0 0 auto}
 .ix-lkc{font-size:12.5px;color:var(--muted);white-space:nowrap}.ix-lkc b{color:var(--ink)}
 @media (max-width:360px){.ux-add{font-size:14px;padding:0 10px}.ux-bar{gap:6px}}
+</style>`);
+
+/* ===== (3.66) الرسائل مع المتجر — المرحلة 4.
+   · A private conversation between one customer and one store (one thread per store; starting from a product adds that product's
+     card to the first message). Opened from 💬 in the product bar, «✉️ راسل المتجر» on a store's page, or «رسائلي» in the account.
+   · The partner's page gets a «💬 الرسائل» tab (staff need «الرد على الأسئلة»): the list with unread counts, quick replies,
+     block and report. The owner answers the house store's messages in «إدارة أعمالي».
+   · Photos are shrunk on the phone (≤1280px) before they are sent; ✓ sent · ✓✓ read; a failed message stays with «إعادة المحاولة»
+     and is never sent twice (each message carries its own id). An open conversation checks for news every few seconds with a tiny
+     request; the 💬 count on «حسابي» every minute.
+   · Phone numbers and links are not accepted in messages (as in the questions), so dealing stays inside the platform. ===== */
+const CH={v:"",n:0,cur:null,poll:0,after:null,list:null};
+const chOn=()=>!(S.cat&&S.cat.chat&&S.cat.chat.on===false);
+const chSide=()=>MT?"seller":"customer";
+const chStName=mid=>{if(!mid||mid==="__house__")return(S.cat&&(S.cat.name||S.cat.title))||LL("المتجر","Store");const s=stOf(mid);return(s&&s.name)||LL("المتجر","Store")};
+const CHE={session:["سجّل الدخول من جديد ثم أعد المحاولة.","Please sign in again."],phone:["لا تُرسل أرقام الهواتف — تابع المحادثة هنا داخل المنصة لحمايتك.","Phone numbers can't be sent — keep the conversation here."],link:["الروابط غير مسموحة في الرسائل.","Links can't be sent in messages."],rate:["رسائل كثيرة في وقت قصير — انتظر قليلًا.","Too many messages — wait a little."],blocked:["لا يمكن إرسال رسائل في هذه المحادثة.","Messages can't be sent in this conversation."],size:["الصورة كبيرة جدًا.","The photo is too large."],type:["نوع الملف غير مدعوم — أرسل صورة.","Only photos can be sent."],upload:["تعذّر رفع الصورة.","The photo couldn't be uploaded."],off:["الرسائل غير مفعّلة حاليًا.","Messages are not available right now."],token:["الرابط أُوقف.","This link was stopped."],perm:["ليست لديك صلاحية الرد على الرسائل.","You don't have permission to answer messages."],net:["تعذّر الاتصال. تحقق من الإنترنت.","Couldn't connect. Check the internet."]};
+const chErrT=e=>{const x=CHE[e]||CHE.net;return LL(x[0],x[1])};
+async function chApi(op,o){const body={action:(MT?"mch":"ch")+op,...(o||{})};if(MT)body.token=MT;else body.s=lkAcc();try{const j=await apiP(body);return j&&typeof j==="object"?j:{ok:false,error:"net"}}catch(e){return{ok:false,error:"net"}}}
+const chT=a=>{try{return new Date(a).toLocaleTimeString(S.lang==="en"?"en-GB":"ar-OM-u-nu-latn",{hour:"numeric",minute:"2-digit"})}catch(e){return""}};
+const chD=a=>{try{const d=new Date(a),n=new Date();const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===n.toDateString())return LL("اليوم","Today");if(d.toDateString()===y.toDateString())return LL("أمس","Yesterday");return d.toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM-u-nu-latn",{day:"numeric",month:"long"})}catch(e){return""}};
+const chAgo=a=>{const m=Math.round((Date.now()-new Date(a).getTime())/60000);if(!(m>=0))return"";if(m<1)return LL("الآن","now");if(m<60)return LL(`قبل ${m} د`,`${m}m`);if(m<1440)return chT(a);return chD(a)};
+const chEl=()=>document.querySelector("#scrim .ch");
+function chTip(t,bad){const c=chEl();if(!c){uxTip(t);return}let n=c.querySelector(".ch-tip");if(!n){n=document.createElement("div");n.className="ch-tip";n.setAttribute("role","status");c.querySelector(".ch-f").before(n)}n.textContent=t;n.classList.toggle("bad",!!bad);n.classList.remove("on");void n.offsetWidth;n.classList.add("on");clearTimeout(chTip.tm);chTip.tm=setTimeout(()=>n.classList.remove("on"),bad?6000:2500)}
+/* ---- one message ---- */
+function chProdCard(p,live){if(!p)return"";const lp=uxP&&!MT?uxP(p.id):null;const img=p.img||(lp&&((lp.imgs||[])[0]||lp.img))||"";
+ return`<div class="ch-pc">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="ch-pi">🛍️</span>`}<div><b>${esc(p.name||(lp&&pname(lp))||"")}</b><small>${p.price!=null?money(+p.price):lp?money(+lp.price||0):""}${p.out?" · "+LL("نفد","Sold out"):""}</small></div>${lp&&!MT?`<button type="button" class="btn sm" data-a="chPd" data-v="${esc(p.id)}">${LL("عرض","View")}</button>`:""}${live?`<button type="button" class="ch-x" data-a="chPcX" aria-label="${LL("إزالة","Remove")}">✕</button>`:""}</div>`}
+function chMsg(m,me,read){const mine=m.from===me;if(m.from==="system")return`<div class="ch-sys">${esc(m.body||"")}</div>`;
+ if(m.hidden)return`<div class="ch-m ${mine?"me":"them"} hid"><p>🚫 ${LL("أُخفيت هذه الرسالة لمخالفتها شروط المنصة.","This message was hidden by the platform.")}</p></div>`;
+ const st=m.st==="sending"?`<span class="ch-s">⏳</span>`:m.st==="fail"?`<button type="button" class="ch-re" data-a="chRetry" data-v="${esc(m.cid)}">⚠️ ${esc(chErrT(m.err))} · ${LL("إعادة المحاولة","Retry")}</button>`:mine?(read&&m.at&&m.at<=read?`<span class="ch-s rd" title="${LL("قُرئت","Read")}">✓✓</span>`:`<span class="ch-s" title="${LL("أُرسلت","Sent")}">✓</span>`):"";
+ const imgs=(m.att||[]).map(a=>a.url||a.local?`<a class="ch-img" href="${esc(a.url||a.local)}" target="_blank" rel="noopener"><img src="${esc(a.url||a.local)}" alt="${LL("صورة","Photo")}" loading="lazy"${a.w&&a.h?` width="${+a.w}" height="${+a.h}"`:""}></a>`:`<span class="ch-noimg">📷 ${LL("صورة","Photo")}</span>`).join("");
+ return`<div class="ch-m ${mine?"me":"them"}${m.st==="fail"?" fail":""}" data-id="${esc(m.id||m.cid||"")}">${!mine&&me==="seller"&&m.label?"":(!mine&&m.label?`<small class="ch-who">${esc(m.label)}</small>`:"")}${m.product?chProdCard(m.product):""}${imgs}${m.body?`<p>${esc(m.body)}</p>`:""}<span class="ch-meta">${m.at?chT(m.at):""} ${st}</span>${!mine&&m.id?`<button type="button" class="ch-flag" data-a="chFlag" data-v="${esc(m.id)}" aria-label="${LL("إبلاغ عن الرسالة","Report message")}" title="${LL("إبلاغ","Report")}">⚑</button>`:""}</div>`}
+function chList(){const c=CH.cur;if(!c)return"";const me=c.role;const all=[...(c.msgs||[]),...(c.pend||[]).filter(p=>!(c.msgs||[]).some(m=>m.id&&m.id===p.id))];let day="";
+ if(!all.length)return`<div class="ch-empty">${c.loading?LL("جارٍ التحميل…","Loading…"):me==="customer"?LL("اكتب سؤالك للمتجر — الرد يصلك هنا وبإشعار.","Write your question — the reply comes here and as a notification."):LL("لا رسائل بعد.","No messages yet.")}</div>`;
+ return all.map(m=>{const d=m.at?chD(m.at):"";const sep=d&&d!==day?`<div class="ch-day"><span>${esc(d)}</span></div>`:"";if(d)day=d;return sep+chMsg(m,me,c.read)}).join("")}
+function chHead(){const c=CH.cur||{};const me=c.role;const name=me==="customer"?chStName(c.mid):(c.name||LL("زبون","Customer"));
+ const sub=c.blocked?`<span class="ch-bk">⛔ ${c.blocked==="customer"&&me==="customer"||c.blocked==="seller"&&me==="seller"?LL("حظرت هذه المحادثة","You blocked this conversation"):LL("المحادثة موقوفة","Conversation stopped")}</span>`:me==="customer"?(c.on?`<span class="ch-on">● ${LL("متصل الآن","Online now")}</span>`:c.rt?`<span>${LL("يرد عادة خلال ","Usually replies within ")}${c.rt<60?LL(`${c.rt} دقيقة`,`${c.rt} min`):LL(`${Math.round(c.rt/60)} ساعة`,`${Math.round(c.rt/60)} h`)}</span>`:`<span>${LL("محادثة خاصة مع المتجر","Private chat with the store")}</span>`):`<span>${LL("زبون","Customer")}</span>`;
+ return`<div class="ch-h"><span class="ch-av">${me==="customer"?"🏪":"👤"}</span><div class="ch-hn"><b>${esc(name)}</b><small>${sub}</small></div><button type="button" class="ch-mn" data-a="chMenu" aria-label="${LL("خيارات","Options")}" aria-expanded="false">⋯</button></div>
+ <div class="ch-menu" hidden><button type="button" data-a="chBlock">${c.blocked===(me==="customer"?"customer":"seller")?LL("إلغاء الحظر","Unblock"):LL("⛔ حظر هذه المحادثة","⛔ Block this conversation")}</button><button type="button" data-a="chFlag" data-v="">🚩 ${LL("إبلاغ الإدارة عن المحادثة","Report this conversation")}</button>${me==="customer"?`<button type="button" data-a="chInbox">✉️ ${LL("كل رسائلي","All my messages")}</button>`:""}</div>`}
+const chQRL=()=>CH.qr&&CH.qr.length?CH.qr:["أهلًا بك، كيف أقدر أخدمك؟","نعم، متوفر حاليًا.","للأسف نفد، وسنبلغك عند توفره.","يمكنك الطلب من صفحة المنتج مباشرة."];
+function chQR(){if(CH.cur.role!=="seller")return"";const l=chQRL();return`<div class="ch-qr">${l.map((t,i)=>`<button type="button" data-a="chQR" data-i="${i}">${esc(t.slice(0,32))}</button>`).join("")}</div>`}
+function chSheetHTML(){const c=CH.cur;return`<div class="ch" data-role="${c.role}">${chHead()}<div class="ch-safe">🔒 ${c.role==="customer"?LL("محادثة خاصة بينك وبين المتجر فقط — لا يراها غيركما. لا تشارك بيانات بطاقتك.","Private between you and the store only. Never share card details."):LL("محادثة خاصة بين متجرك وهذا الزبون فقط.","Private between your store and this customer only.")}</div>
+ <div class="ch-old"${c.more?"":" hidden"}><button type="button" class="lnk" data-a="chOlder">${LL("عرض رسائل أقدم","Show older messages")}</button></div><div class="ch-l" id="ch_l" aria-live="polite">${chList()}</div>
+ <div class="ch-f">${c.pid?`<div class="ch-pend">${chProdCard({id:c.pid},true)}<small>${LL("ستُرسل بطاقة المنتج مع رسالتك","The product card goes with your message")}</small></div>`:""}${chQR()}<div class="ch-fr"><button type="button" class="ch-ib" data-a="chImg" aria-label="${LL("إرسال صورة","Send a photo")}" title="${LL("صورة","Photo")}">📷</button><textarea id="ch_t" rows="1" maxlength="1000" placeholder="${LL("اكتب رسالتك…","Write a message…")}" aria-label="${LL("الرسالة","Message")}"></textarea><button type="button" class="btn primary ch-sb" data-a="chSend">${LL("إرسال","Send")}</button><input type="file" id="ch_file" accept="image/*" hidden></div></div></div>`}
+function chPaint(keep){const l=document.getElementById("ch_l");if(!l||!CH.cur)return;const sh=l.closest(".sheet");const near=sh&&(sh.scrollHeight-sh.scrollTop-sh.clientHeight<140);l.innerHTML=chList();
+ const h=chEl()&&chEl().querySelector(".ch-h");if(h){const t=document.createElement("div");t.innerHTML=chHead();h.replaceWith(t.firstElementChild);const mn=chEl().querySelector(".ch-menu");const nm=t.querySelector(".ch-menu");if(mn&&nm){mn.innerHTML=nm.innerHTML}}
+ const o=chEl()&&chEl().querySelector(".ch-old");if(o)o.hidden=!CH.cur.more;if(sh&&(!keep||near))sh.scrollTop=sh.scrollHeight}
+function chOpenSheet(){sheet(chSheetHTML());const sh=document.querySelector("#scrim .sheet");if(sh){sh.classList.add("ch-sheet");requestAnimationFrame(()=>{sh.scrollTop=sh.scrollHeight})}
+ const ta=document.getElementById("ch_t");if(ta){ta.addEventListener("input",()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"});ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(hover:hover)").matches){e.preventDefault();chSend()}})}
+ const f=document.getElementById("ch_file");if(f)f.addEventListener("change",()=>{const x=f.files&&f.files[0];f.value="";if(x)chImgSend(x)});chPollStart()}
+async function chLoad(keep){const c=CH.cur;if(!c||!c.conv)return;const j=await chApi("msgs",{conv:c.conv});if(CH.cur!==c)return;c.loading=false;
+ if(!j.ok){if(!chEl())return;chPaint(true);chTip(chErrT(j.error),true);return}c.msgs=j.l||[];c.read=j.read_upto||"";c.blocked=j.blocked||"";if(j.on!=null)c.on=j.on;if(j.name)c.name=j.name;c.v=j.v||c.v;c.more=(j.l||[]).length>=50;
+ c.pend=(c.pend||[]).filter(p=>p.st!=="sent"||!c.msgs.some(m=>m.id===p.id));if(chEl())chPaint(keep);chBadge()}
+/* ---- opening ---- */
+async function chStart(mid,pid){if(!chOn())return;mid=mid||"__house__";if(!lkAcc()){CH.after={mid,pid};uxTip(LL("سجّل الدخول لتراسل المتجر","Sign in to message the store"));acOpen("login");return}
+ CH.cur={role:"customer",mid,pid:pid||null,msgs:[],pend:[],loading:true};chOpenSheet();const c=CH.cur;const j=await chApi("open",{st:mid});if(CH.cur!==c)return;
+ if(!j.ok){c.loading=false;chPaint(true);chTip(chErrT(j.error),true);if(j.error==="session"){setTimeout(()=>acOpen("login"),1500)}return}c.conv=j.conv;c.on=!!j.on;c.rt=+j.rt||0;chLoad(false)}
+function chOpenConv(conv,o){CH.cur={role:chSide(),conv,msgs:[],pend:[],loading:true,...(o||{})};chOpenSheet();chLoad(false)}
+/* ---- sending ---- */
+const chCid=()=>"k"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function chPost(m){const c=CH.cur;m.st="sending";chPaint(false);const j=await chApi("send",{conv:c.conv,text:m.body||"",pid:m.pid||"",client:m.cid,img:m.img||"",w:m.w||0,h:m.h||0});
+ if(j.ok){m.st="sent";m.id=j.id;m.at=j.at||m.at;delete m.img;if(CH.cur===c){chPaint(false);chLoad(false)}return true}
+ if(j.error==="phone"||j.error==="link"){c.pend=c.pend.filter(x=>x!==m);const ta=document.getElementById("ch_t");if(ta&&!ta.value)ta.value=m.body||"";if(m.pid)c.pid=m.pid;chPaint(true);chTip(chErrT(j.error),true);return false}
+ m.st="fail";m.err=j.error;if(j.error==="blocked")c.blocked=j.by||"seller";chPaint(true);return false}
+async function chSend(){const c=CH.cur;if(!c||!c.conv||c.busy)return;const ta=document.getElementById("ch_t");const t=(ta&&ta.value||"").trim().slice(0,1000);if(!t&&!c.pid)return;
+ const m={cid:chCid(),from:c.role,body:t,pid:c.pid||"",product:c.pid?{id:c.pid}:null,at:new Date().toISOString(),st:"sending"};c.pend.push(m);if(ta){ta.value="";ta.style.height="auto"}c.pid=null;const pe=chEl()&&chEl().querySelector(".ch-pend");if(pe)pe.remove();
+ c.busy=1;try{await chPost(m)}finally{c.busy=0}}
+function chShrink(file){return new Promise((res,rej)=>{if(!/^image\//.test(file.type||"")){rej("type");return}const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{try{const k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k));
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);let q=.82,d=cv.toDataURL("image/jpeg",q);while(d.length>1900000&&q>.4){q-=.12;d=cv.toDataURL("image/jpeg",q)}URL.revokeObjectURL(u);if(d.length>2090000){rej("size");return}res({d,w,h,local:u})}catch(e){rej("type")}};im.onerror=()=>{URL.revokeObjectURL(u);rej("type")};im.src=u})}
+async function chImgSend(file){const c=CH.cur;if(!c||!c.conv)return;let r;try{r=await chShrink(file)}catch(e){chTip(chErrT(e==="size"?"size":"type"),true);return}
+ const m={cid:chCid(),from:c.role,body:"",img:r.d,w:r.w,h:r.h,att:[{local:r.d,w:r.w,h:r.h}],at:new Date().toISOString(),st:"sending"};c.pend.push(m);await chPost(m)}
+/* ---- checking for news: an open conversation every 5 s, the badge every minute ---- */
+function chPollStart(){clearInterval(CH.poll);CH.poll=setInterval(async()=>{if(!chEl()){clearInterval(CH.poll);CH.poll=0;return}if(document.hidden||!CH.cur||!CH.cur.conv||CH.cur.pbusy)return;CH.cur.pbusy=1;try{const j=await chApi("v");if(j.ok&&j.v&&j.v!==CH.cur.v){CH.cur.v=j.v;await chLoad(true)}}finally{if(CH.cur)CH.cur.pbusy=0}},5000)}
+function chBadgePaint(){const n=CH.n;if(MT){document.querySelectorAll('[data-v="chat"]').forEach(b=>{if(!/^(ptTab|ptGo)$/.test(b.dataset.a||"")&&!b.classList.contains("ptn-b"))return;let p=b.querySelector(".pill,em");if(!n){if(p)p.remove();return}if(!p){p=document.createElement("span");p.className="pill warn";b.appendChild(p)}p.textContent=n});return}
+ document.querySelectorAll('header.top .ac-b,#nv-d [data-a="acOpen"]').forEach(b=>{let p=b.querySelector(".ch-c");if(!n){if(p)p.remove();return}if(!p){p=document.createElement("span");p.className="ch-c";b.appendChild(p)}p.textContent=n>9?"9+":n;b.setAttribute("aria-label",LL(`حسابي — ${n} رسائل جديدة`,`My account — ${n} new messages`))});
+ const r=document.querySelector("#scrim .ch-acc b.ch-cn");if(r)r.textContent=n?String(n):""}
+async function chBadge(force){try{if(!chOn()||(MT?false:!lkAcc())||(IT&&!MT))return;const j=await chApi("v");if(!j.ok)return;if(!force&&j.v===CH.bv)return;CH.bv=j.v;
+ if(MT){const l=await chApi("list");if(l.ok){CH.list=l.l||[];CH.qr=l.qr||[];CH.n=CH.list.reduce((a,x)=>a+(+x.unread||0),0);chBadgePaint();if(PT.tab==="chat"&&!document.getElementById("scrim"))chListPaint()}}
+ else{const u=await chApi("unread");if(u.ok){CH.n=+u.n||0;chBadgePaint()}}}catch(e){}}
+setTimeout(()=>chBadge(true),MT?3000:4500);setInterval(()=>{if(!document.hidden)chBadge(false)},MT?30000:60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)chBadge(false)});
+/* ---- the customer's list ---- */
+function chRow(x,me){return`<button type="button" class="ch-row${+x.unread?" nw":""}" data-a="chConv" data-v="${esc(x.id)}" data-m="${esc(x.store||"")}" data-n="${esc(x.name||"")}"><span class="ch-av">${me==="customer"?"🏪":"👤"}${x.on?`<i class="ch-dot" title="${LL("متصل","Online")}"></i>`:""}</span><span class="ch-rt"><b>${esc(me==="customer"?(x.store==="__house__"?(x.store_name||chStName("")):chStName(x.store)):(x.name||LL("زبون","Customer")))}</b><small>${x.from===me?LL("أنت: ","You: "):""}${esc(x.prev||"")}</small></span><span class="ch-rm"><small>${x.at?esc(chAgo(x.at)):""}</small>${+x.unread?`<em>${+x.unread}</em>`:""}${x.blocked?`<small>⛔</small>`:""}</span></button>`}
+async function chInbox(){if(!lkAcc()){acOpen("login");return}sheet(`<div class="ch-in"><h2>✉️ ${LL("رسائلي","My messages")}</h2><p class="note">${LL("محادثاتك الخاصة مع المتاجر.","Your private conversations with stores.")}</p><div class="ch-rows"><p class="note">${LL("جارٍ التحميل…","Loading…")}</p></div></div>`);
+ const j=await chApi("list");const w=document.querySelector("#scrim .ch-in .ch-rows");if(!w)return;if(!j.ok){w.innerHTML=`<p class="err">${esc(chErrT(j.error))}</p>`;return}
+ w.innerHTML=(j.l||[]).length?j.l.map(x=>chRow(x,"customer")).join(""):`<p class="note">${LL("لا توجد رسائل بعد. اضغط 💬 في صفحة أي منتج أو «راسل المتجر» في صفحة المتجر.","No messages yet. Tap 💬 on any product or «Message the store» on a store page.")}</p>`}
+/* ---- the partner's tab ---- */
+function chListPaint(){const w=document.getElementById("ch_pt");if(!w)return;const l=CH.list;if(!l){w.innerHTML=`<p class="note">${LL("جارٍ التحميل…","Loading…")}</p>`;return}
+ const f=CH.f||"all";const show=f==="new"?l.filter(x=>+x.unread):l;w.innerHTML=show.length?show.map(x=>chRow(x,"seller")).join(""):`<p class="note">${f==="new"?"لا رسائل جديدة 👌":"لا توجد رسائل بعد. عندما يراسلك زبون من صفحة منتج أو من صفحة متجرك تظهر المحادثة هنا ويصلك إشعار."}</p>`}
+function ptChat(){if(!CH.list)chApi("list").then(j=>{if(j.ok){CH.list=j.l||[];CH.qr=j.qr||[];CH.n=CH.list.reduce((a,x)=>a+(+x.unread||0),0);chBadgePaint()}else CH.list=[];chListPaint()});const n=(CH.list||[]).filter(x=>+x.unread).length;
+ return`<section class="pt-sec ch-pt"><div class="ch-pth"><div class="pg-tabs"><button class="${(CH.f||"all")==="all"?"on":""}" data-a="chF" data-v="all">الكل</button><button class="${CH.f==="new"?"on":""}" data-a="chF" data-v="new">غير مقروءة${n?` (${n})`:""}</button></div><button class="btn sm ghost" data-a="chRe">↻ تحديث</button></div>
+ <div id="ch_pt" class="ch-rows"></div><details class="ch-qre"><summary>⚡ الردود السريعة</summary><textarea id="ch_qr" rows="5" placeholder="سطر لكل رد">${esc((CH.qr||[]).join("\n"))}</textarea><p class="note" style="margin:4px 0">سطر لكل رد (حتى 12). تظهر فوق خانة الكتابة في كل محادثة.</p><button type="button" class="btn" data-a="chQRSave">حفظ</button></details>
+ <p class="note">🔒 لا يرى محادثات متجرك غيرك ومن تمنحه صلاحية «الرد على الأسئلة». لا تُقبل أرقام الهواتف والروابط في الرسائل.</p></section>`}
+if(MT){try{ACC_TAB.chat=["qa.reply"]}catch(e){}try{PTL.chat=["الرسائل","محادثات خاصة مع زبائنك قبل الشراء وبعده — ردك يصل الزبون بإشعار"]}catch(e){}try{PIC.chat='<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>'}catch(e){}
+ const _pd6=ptDraw;ptDraw=function(){const r=_pd6.apply(this,arguments);try{if(PT.tab==="chat")chListPaint();chBadgePaint()}catch(e){}return r}}
+/* ---- clicks ---- */
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a^="ch"]');if(!b)return;const a=b.dataset.a;
+ const known=["chStart","chStore","chConv","chInbox","chSend","chImg","chPcX","chPd","chMenu","chBlock","chFlag","chRetry","chOlder","chQR","chQRSave","chF","chRe","chRep"];if(!known.includes(a))return;e.preventDefault();e.stopPropagation();
+ if(a==="chStart"){const p=uxP(b.dataset.v);chStart(p?(p.m||"__house__"):"__house__",b.dataset.v)}
+ else if(a==="chStore")chStart(b.dataset.v||"__house__",null);
+ else if(a==="chInbox")chInbox();
+ else if(a==="chConv")chOpenConv(b.dataset.v,MT?{name:b.dataset.n}:{mid:b.dataset.m});
+ else if(a==="chSend")chSend();
+ else if(a==="chImg"){const f=document.getElementById("ch_file");if(f)f.click()}
+ else if(a==="chPcX"){if(CH.cur)CH.cur.pid=null;const p=b.closest(".ch-pend");if(p)p.remove()}
+ else if(a==="chPd"){const id=b.dataset.v;closeS();setTimeout(()=>{try{pdOpen(id)}catch(x){}},60)}
+ else if(a==="chMenu"){const m=chEl()&&chEl().querySelector(".ch-menu");if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden))}}
+ else if(a==="chBlock"){const c=CH.cur;if(!c||!c.conv)return;const mine=c.role==="customer"?"customer":"seller";const on=c.blocked!==mine;if(on&&!confirm(c.role==="customer"?LL("حظر هذه المحادثة؟ لن تصلك رسائل من هذا المتجر حتى تلغي الحظر.","Block? You won't get messages from this store until you unblock."):"حظر هذا الزبون؟ لن يستطيع مراسلة متجرك حتى تلغي الحظر."))return;
+  const j=await chApi("block",{conv:c.conv,on});if(j.ok){c.blocked=j.blocked||"";chPaint(true);chTip(on?LL("تم الحظر","Blocked"):LL("أُلغي الحظر","Unblocked"))}else chTip(chErrT(j.error),true)}
+ else if(a==="chFlag"){const c=CH.cur;if(!c||!c.conv)return;const m=chEl()&&chEl().querySelector(".ch-menu");if(m)m.hidden=true;let f=chEl().querySelector(".ch-rp");if(f)f.remove();
+  chEl().querySelector(".ch-f").insertAdjacentHTML("beforebegin",`<div class="ch-rp" data-v="${esc(b.dataset.v||"")}"><b>🚩 ${b.dataset.v?LL("الإبلاغ عن رسالة","Report a message"):LL("الإبلاغ عن المحادثة","Report the conversation")}</b><div class="ch-rr">${[["spam",LL("إزعاج أو رسائل متكررة","Spam")],["abuse",LL("إساءة أو كلام غير لائق","Abuse")],["fraud",LL("احتيال أو طلب دفع خارج المنصة","Fraud / off-platform payment")],["other",LL("سبب آخر","Other")]].map(([k,l],i)=>`<label><input type="radio" name="ch_r" value="${k}"${i?"":" checked"}> ${l}</label>`).join("")}</div><textarea rows="2" maxlength="500" placeholder="${LL("تفاصيل (اختياري)","Details (optional)")}"></textarea><div class="ch-rb"><button type="button" class="btn sm primary" data-a="chRep">${LL("إرسال البلاغ","Send report")}</button><button type="button" class="lnk" data-a="chRep" data-x="1">${LL("إلغاء","Cancel")}</button></div></div>`)}
+ else if(a==="chRep"){const f=b.closest(".ch-rp");if(!f)return;if(b.dataset.x){f.remove();return}const c=CH.cur;const r=(f.querySelector("input[name=ch_r]:checked")||{}).value||"other";b.disabled=true;
+  const j=await chApi("report",{conv:c.conv,msg:f.dataset.v||"",reason:r,note:f.querySelector("textarea").value.trim()});f.remove();chTip(j.ok?LL("وصل البلاغ إلى إدارة المنصة — شكرًا لك.","Report sent to the platform — thank you."):chErrT(j.error),!j.ok)}
+ else if(a==="chRetry"){const c=CH.cur;const m=c&&(c.pend||[]).find(x=>x.cid===b.dataset.v);if(m&&m.st==="fail")chPost(m)}
+ else if(a==="chOlder"){const c=CH.cur;if(!c||!c.msgs||!c.msgs.length)return;b.disabled=true;const j=await chApi("msgs",{conv:c.conv,before:c.msgs[0].at,mark:false});b.disabled=false;if(j.ok){const sh=document.querySelector("#scrim .sheet");const h0=sh?sh.scrollHeight:0;c.msgs=[...(j.l||[]),...c.msgs];c.more=(j.l||[]).length>=50;chPaint(true);if(sh)sh.scrollTop+=sh.scrollHeight-h0}}
+ else if(a==="chQR"){const t=chQRL()[+b.dataset.i]||"";const ta=document.getElementById("ch_t");if(ta){ta.value=(ta.value?ta.value+" ":"")+t;ta.focus();ta.dispatchEvent(new Event("input"))}}
+ else if(a==="chQRSave"){const v=(document.getElementById("ch_qr")||{}).value||"";const j=await chApi("qr",{list:v.split("\n").map(x=>x.trim()).filter(Boolean)});if(j.ok){CH.qr=j.qr||[];uxTip("حُفظت الردود السريعة ✓")}else uxTip(chErrT(j.error))}
+ else if(a==="chF"){CH.f=b.dataset.v;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));chListPaint()}
+ else if(a==="chRe"){CH.list=null;chListPaint();chBadge(true)}},true);
+/* ---- the entry points: 💬 in the product bar, «راسل المتجر» on a store page, «رسائلي» in the account ---- */
+{const _ib=ixBar;ixBar=function(id){const r=_ib.apply(this,arguments);try{if(chOn()&&!MT&&!IT){const bar=document.querySelector("#scrim .ux-bar");if(bar&&!bar.querySelector('[data-a="chStart"]')){const p=uxP(id);const add=bar.querySelector('[data-a="ixAdd"],.ux-add,.ux-out');const h=`<button type="button" class="ux-bb ch-bb" data-a="chStart" data-v="${esc(id)}" aria-label="${LL("اسأل المتجر عن هذا المنتج","Ask the store about this product")}" title="${LL("راسل المتجر","Message the store")}">💬</button>`;if(add)add.insertAdjacentHTML("beforebegin",h);else bar.insertAdjacentHTML("beforeend",h);bar.classList.add("ch-has");
+  /* a narrow phone: the add button keeps its whole meaning in a shorter word rather than being cut */
+  requestAnimationFrame(()=>{const ad=bar.querySelector(".ux-add");if(ad&&(bar.scrollWidth>bar.clientWidth+1||ad.scrollWidth>ad.clientWidth+1)){ad.setAttribute("aria-label",ad.textContent.trim());ad.textContent=LL("＋ للسلة","＋ Basket")}})}}}catch(e){}return r}}
+{const _dch=draw;draw=function(){const r=_dch.apply(this,arguments);try{if(chOn()&&!MT&&!IT&&S.st){const h=document.querySelector("#app .st-h");if(h&&!h.querySelector('[data-a="chStore"]')){const i=h.querySelector(".st-i")||h;i.insertAdjacentHTML("beforeend",`<button type="button" class="btn sm ch-stb" data-a="chStore" data-v="${esc(S.st)}">✉️ ${LL("راسل المتجر","Message the store")}</button>`)}}chBadgePaint()}catch(e){}return r}}
+{const _ah=acHome;acHome=function(a){const r=_ah.apply(this,arguments);try{if(chOn()){const sh=document.querySelector("#scrim .sheet");if(sh&&!sh.querySelector(".ch-acc")){const pos=sh.querySelector(".fs-lb");const h=`<button type="button" class="ch-acc" data-a="chInbox"><span>✉️ ${LL("رسائلي مع المتاجر","My messages with stores")}</span><b class="ch-cn">${CH.n||""}</b></button>`;if(pos)pos.insertAdjacentHTML("beforebegin",h);else sh.insertAdjacentHTML("beforeend",h)}}}catch(e){}return r}}
+/* after signing in from «راسل المتجر»: carry on to the conversation */
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-a="acLogin"],[data-a="acReg"]'))setTimeout(()=>{if(lkAcc()&&CH.after){const x=CH.after;CH.after=null;chStart(x.mid,x.pid)}chBadge(true)},2600)});
+/* opened from a notification: ?tab=chat&cv=… */
+{const tab=Q.get("tab"),cv=(Q.get("cv")||"").replace(/[^0-9a-f-]/gi,"").slice(0,40);if(tab==="chat"){if(MT){let once=false;const _pg=ptDraw;ptDraw=function(){const r=_pg.apply(this,arguments);if(!once&&PT.m&&PT.m.acc){once=true;if(cv)setTimeout(()=>chOpenConv(cv,{}),400)}return r}}
+ else setTimeout(()=>{if(lkAcc()){if(cv)chOpenConv(cv,{});else chInbox()}},2200)}}
+document.head.insertAdjacentHTML("beforeend",`<style>
+.ux-bar .ch-bb{font-size:18px}.ux-bar.ch-has{gap:6px}.ux-bar.ch-has>.ux-bb,.ux-bar.ch-has .lk button{min-width:42px;padding:0 6px}
+.ch-stb{margin-top:8px;display:inline-flex;gap:6px;align-items:center}
+.ch-c{position:absolute;top:-2px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#c0392b;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--card,#fff)}
+header.top .ac-b,#nv-d [data-a="acOpen"]{position:relative}.pt-tab .ch-c,.ptn-b .ch-c{position:static;margin-inline-start:4px;box-shadow:none}
+.ch-acc{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;min-height:48px}.ch-acc b:not(:empty){background:#c0392b;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
+.sheet.ch-sheet{padding-bottom:0}
+.ch{display:flex;flex-direction:column;gap:8px;min-height:min(70vh,560px)}
+.ch-h{position:sticky;top:calc(-1*max(18px,env(safe-area-inset-top,0px)));z-index:2;display:flex;align-items:center;gap:10px;background:var(--card);padding:8px 0;padding-inline-end:56px;border-bottom:1px solid var(--line)}
+.ch-av{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);font-size:19px}
+.ch-dot{position:absolute;bottom:1px;inset-inline-end:1px;width:10px;height:10px;border-radius:50%;background:#2e9e5b;box-shadow:0 0 0 2px var(--card)}
+.ch-hn{flex:1;min-width:0}.ch-hn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch-hn small{color:var(--muted);font-size:12.5px}.ch-on{color:#2e9e5b;font-weight:600}.ch-bk{color:var(--bad,#b3372e);font-weight:600}
+.ch-mn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:20px}
+.ch-menu{display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 8px 22px rgba(0,0,0,.12)}.ch-menu[hidden]{display:none}.ch-menu button{min-height:44px;text-align:start;border:0;background:none;color:var(--ink);font:inherit;padding:0 8px;border-radius:8px}.ch-menu button:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.ch-safe{font-size:12.5px;color:var(--muted);background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:10px;padding:7px 10px;text-align:center}
+.ch-old{text-align:center}.ch-old[hidden]{display:none}
+.ch-l{display:flex;flex-direction:column;gap:6px;flex:1}
+.ch-empty{color:var(--muted);text-align:center;padding:28px 10px;font-size:14px}
+.ch-day{text-align:center;margin:6px 0}.ch-day span{font-size:11.5px;color:var(--muted);background:color-mix(in srgb,currentColor 6%,transparent);padding:2px 10px;border-radius:9px}
+.ch-sys{align-self:center;font-size:12px;color:var(--muted)}
+.ch-m{position:relative;max-width:82%;padding:8px 11px 6px;border-radius:16px;line-height:1.55;font-size:15px;word-wrap:break-word;overflow-wrap:anywhere}
+.ch-m p{margin:0;white-space:pre-wrap}.ch-m.them{align-self:flex-start;background:color-mix(in srgb,currentColor 7%,var(--card));border-end-start-radius:5px}
+.ch-m.me{align-self:flex-end;background:color-mix(in srgb,var(--brand) 16%,var(--card));border-end-end-radius:5px}
+.ch-m.fail{outline:1px dashed var(--bad,#b3372e)}.ch-m.hid{opacity:.75;font-style:italic}
+.ch-who{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.ch-meta{display:flex;gap:4px;justify-content:flex-end;font-size:11px;color:var(--muted);margin-top:2px;direction:ltr}.ch-s.rd{color:#2a7fd4;font-weight:700}
+.ch-re{display:block;margin-top:4px;border:0;background:none;color:var(--bad,#b3372e);font:inherit;font-size:12.5px;text-align:start;padding:4px 0;min-height:32px}
+.ch-flag{position:absolute;top:2px;inset-inline-end:-30px;width:28px;height:28px;border:0;background:none;color:var(--muted);opacity:0;font-size:13px}.ch-m:hover .ch-flag,.ch-flag:focus{opacity:.8}@media (hover:none){.ch-flag{opacity:.45}}
+.ch-img{display:block;margin:2px 0 4px}.ch-img img{display:block;max-width:100%;height:auto;max-height:280px;border-radius:12px;object-fit:cover;background:color-mix(in srgb,currentColor 6%,transparent)}
+.ch-noimg{display:block;color:var(--muted);font-size:13px}
+.ch-pc{display:flex;align-items:center;gap:9px;padding:6px;margin:2px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:min(240px,60vw)}
+.ch-pc img,.ch-pi{width:48px;height:48px;border-radius:9px;object-fit:cover;flex:0 0 auto;display:grid;place-items:center;background:color-mix(in srgb,currentColor 6%,transparent)}
+.ch-pc>div{flex:1;min-width:0}.ch-pc b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch-pc small{color:var(--muted);font-size:12px}
+.ch-x{border:0;background:none;color:var(--muted);min-width:36px;min-height:36px;font-size:15px}
+.ch-pend{display:grid;gap:2px}.ch-pend small{color:var(--muted);font-size:11.5px;padding-inline-start:4px}.ch-pend .ch-pc{margin:0}
+.ch-f{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));z-index:3;display:grid;gap:6px;margin:4px calc(-1*max(18px,env(safe-area-inset-left))) calc(-22px - env(safe-area-inset-bottom));padding:8px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.ch-fr{display:flex;align-items:flex-end;gap:6px}
+.ch-fr textarea{flex:1;min-height:44px;max-height:140px;resize:none;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;background:var(--bg,var(--card));color:var(--ink)}
+.ch-ib{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:18px}.ch-sb{min-height:44px;white-space:nowrap}
+.ch-qr{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.ch-qr button{flex:0 0 auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:6px 11px;min-height:34px;white-space:nowrap}
+.ch-tip{font-size:13px;text-align:center;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--brand) 10%,var(--card));opacity:0;transition:opacity .2s;pointer-events:none}.ch-tip.on{opacity:1}.ch-tip.bad{background:color-mix(in srgb,var(--bad,#b3372e) 12%,var(--card));color:var(--bad,#b3372e)}
+.ch-rp{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}.ch-rr{display:grid;gap:4px}.ch-rr label{display:flex;gap:8px;align-items:center;min-height:36px}.ch-rp textarea{border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:16px}.ch-rb{display:flex;gap:12px;align-items:center}
+.ch-in h2{margin:0 0 4px}.ch-rows{display:grid;gap:6px;margin-top:8px}
+.ch-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:start;min-height:60px}
+.ch-row.nw{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 5%,var(--card))}.ch-rt{flex:1;min-width:0}.ch-rt b{display:block}.ch-rt small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ch-row.nw .ch-rt small{color:var(--ink);font-weight:600}.ch-rm{display:grid;justify-items:end;gap:3px;font-size:11.5px;color:var(--muted)}.ch-rm em{font-style:normal;background:#c0392b;color:#fff;border-radius:10px;padding:0 7px;font-weight:700;font-size:12px}
+.ch-pth{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ch-qre{margin-top:12px}.ch-qre textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+@media (min-width:900px){.ch-m{max-width:70%}}
 </style>`);
 
 
