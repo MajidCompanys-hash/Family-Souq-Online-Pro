@@ -101,7 +101,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.60.0";
+ const v="3.63.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -516,7 +516,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.60.0";
+const CAT_VER="3.63.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -4544,6 +4544,184 @@ if(typeof MT!=="undefined"&&MT){let buf="",last=0;document.addEventListener("key
  const n=Date.now();if(n-last>80)buf="";last=n;if(e.key==="Enter"){if(buf.length>=6&&PT.m){e.preventDefault();const c=buf;buf="";scpResolve(c)}buf="";return}
  const m=/^Key([A-Z])$/.exec(e.code||"")||/^(?:Digit|Numpad)(\d)$/.exec(e.code||"");const ch=m?m[1]:(e.code==="Minus"||e.code==="NumpadSubtract")?"-":e.key&&e.key.length===1?e.key:"";if(ch)buf+=ch},true)}
 document.head.insertAdjacentHTML("beforeend",`<style>.scp-v{width:100%;border-radius:14px;overflow:hidden;background:#000;min-height:40px;margin-bottom:6px}.scp-v video{width:100%!important;display:block}.scp-btn{width:100%;margin:0 0 10px}</style>`);
+
+/* ===== (3.61) «📊 تقرير منتجاتي» — المرحلة 6: the partner's own products only (the server takes the store from the link or the
+   session, never from the page). Best / least selling, highest value, idle, restock with days of cover, stock-out rate.
+   A staff member without «revenue.view» receives quantities without money. ===== */
+let PRP={d:30,r:null,busy:0};
+async function prpLoad(){if(PRP.busy)return;PRP.busy=1;PRP.r=null;prpDraw();
+ try{const r=await fetch(apiU("action=mprep&m="+encodeURIComponent(MT)+"&days="+PRP.d+"&idle=30&limit=8"));const j=await r.json();PRP.r=j&&j.ok&&!j.off?j:{err:(j&&(j.off?"off":j.error))||"err"}}catch(e){PRP.r={err:"net"}}
+ PRP.busy=0;prpDraw()}
+function prpRow(x,mode){const has=((PT.m&&PT.m.items)||[]).some(y=>String(y.id)===String(x.id));const mon=x.rev!==undefined;
+ const side=mode==="rev"?`<b>${pm(x.rev)}</b><small>${x.q} ${LL("قطعة","pcs")}</small>`:mode==="restock"?`<b class="${x.stock<=0?"prp-bad":""}">${x.stock<=0?LL("نفد","Out"):x.stock}</b><small>${x.cover!=null?LL("يكفي ≈ ","lasts ≈ ")+x.cover+LL(" يوم"," d"):LL("حد التنبيه ","alert at ")+x.thr}</small>`
+  :mode==="idle"?`<b>${x.last_at?String(x.last_at).slice(0,10):LL("لم يُبع","never sold")}</b><small>${x.last_at?LL("آخر بيع","last sale"):LL("أُضيف ","added ")+String(x.created_at||"").slice(0,10)}</small>`
+  :`<b class="num">${x.q}</b><small>${mon?pm(x.rev):""}</small>`;
+ return`<${has?`button data-a="prpOpen" data-v="${esc(x.id)}"`:"div"} class="prp-r"><span class="prp-m"><b>${esc(x.name||"")}</b><small>${x.internal?`<span dir="ltr">${esc(x.internal)}</span> · `:""}${LL("كل الفترات: ","All time: ")}${x.q_all||0} ${LL("قطعة في","pcs in")} ${x.orders_all||0} ${LL("طلب","orders")}</small></span><span class="prp-s">${side}</span></${has?"button":"div"}>`}
+function prpSec(t,L,mode,empty){return`<h3 class="prp-h">${t}</h3>${L&&L.length?`<div class="prp-l">${L.map(x=>prpRow(x,mode)).join("")}</div>`:`<p class="note">${empty}</p>`}`}
+function prpDraw(){const r=PRP.r;const ch=d=>`<button class="chip${PRP.d===d?" on":""}" data-a="prpD" data-v="${d}">${d===365?LL("سنة","Year"):d+LL(" يومًا"," days")}</button>`;
+ const head=`<h2 style="margin:0 0 6px">📊 ${LL("تقرير منتجاتي","My products report")}</h2><div class="prp-ch">${ch(7)}${ch(30)}${ch(90)}${ch(365)}</div>`;
+ if(!r){sheet(head+`<p class="note">${LL("جارٍ الحساب…","Calculating…")}</p>`);return}
+ if(r.err){sheet(head+`<p class="note">${r.err==="off"?LL("التقارير تعمل بعد ربط قاعدة بيانات المنصة.","Reports work once the platform database is connected."):r.err==="perm"?LL("ليست لديك صلاحية عرض المنتجات.","You don't have permission to view products."):r.err==="rate"?LL("طلبات كثيرة — حاول بعد قليل.","Too many requests — try again shortly."):LL("تعذّر جلب التقرير. تحقق من الاتصال وحاول مرة أخرى.","Couldn't load the report. Check your connection and try again.")}</p><button class="btn" data-a="prpRe">${LL("إعادة المحاولة","Retry")}</button>`);return}
+ const K=r.kpi||{};const rate=K.tracked?Math.round(K.out_now/K.tracked*100):0;
+ const k=(l,v,s,c)=>`<div class="prp-k${c?" "+c:""}"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
+ sheet(head+`<div class="prp-g">${k(LL("المنتجات","Products"),+K.total||0,`${+K.active||0} ${LL("معروض","live")} · ${+K.unpublished||0} ${LL("غير معروض","not live")}`)}
+ ${r.nomoney?k(LL("القطع المباعة","Units sold"),+K.q||0,`${+r.orders||0} ${LL("طلب","orders")}`,"ok"):k(LL("المبيعات","Sales"),pm(+K.rev||0),`${+K.q||0} ${LL("قطعة","pcs")} · ${+r.orders||0} ${LL("طلب","orders")}`,"ok")}
+ ${k(LL("تحتاج تخزين","Need restock"),(+K.out_now||0)+(+K.low||0),`${+K.out_now||0} ${LL("نفد","out")} · ${+K.low||0} ${LL("منخفض","low")}`,(+K.out_now||0)+(+K.low||0)?"warn":"")}
+ ${k(LL("نسبة النفاد","Out-of-stock rate"),rate+"%",`${+K.out_events||0} ${LL("مرة نفاد في الفترة","stock-outs in period")}`,rate>=30?"bad":"")}
+ ${k(LL("لم تتحرك 30 يومًا","Idle 30 days"),+K.idle||0,"",+K.idle?"warn":"")}${k(LL("برمز داخلي","With platform code"),+K.with_internal||0,`${+K.with_bc||0} ${LL("بباركود تجاري","with retail barcode")}`)}</div>
+ ${prpSec("🔥 "+LL("الأكثر مبيعًا","Best sellers"),r.top_qty,"q",LL("لا مبيعات في هذه الفترة.","No sales in this period."))}
+ ${r.nomoney?"":prpSec("💰 "+LL("الأعلى قيمة","Highest value"),r.top_rev,"rev",LL("لا مبيعات في هذه الفترة.","No sales in this period."))}
+ ${prpSec("📦 "+LL("تحتاج إعادة تخزين","Need restock"),r.restock,"restock",LL("لا شيء نافد أو قريب من النفاد ✓","Nothing out or running low ✓"))}
+ ${prpSec("🐢 "+LL("الأقل مبيعًا","Slow sellers"),r.least,"q","—")}
+ ${prpSec("💤 "+LL("لم تتحرك منذ 30 يومًا","No sales for 30 days"),r.idle_list,"idle",LL("كل منتجاتك المعروضة تحركت ✓","All your live products moved ✓"))}
+ <p class="note">${LL("يشمل كل الطلبات عبر المنصة. «يكفي» = المتوفر ÷ متوسط البيع اليومي في الفترة.","Includes every order through the platform. “Lasts” = stock ÷ average daily sales in the period.")}</p>`)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a==="prpGo"||a==="prpRe")prpLoad();else if(a==="prpD"){PRP.d=+b.dataset.v||30;prpLoad()}});
+/* a product line opens the same card as a scan */
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="prpOpen"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const it=((PT.m&&PT.m.items)||[]).find(y=>String(y.id)===String(b.dataset.v));if(it)scpShow({it})},true);
+if(typeof ptDraw==="function"){const _pdR=ptDraw;ptDraw=function(){const r=_pdR.apply(this,arguments);try{if(PT.tab==="items"&&PT.m&&!document.getElementById("prp_btn")){const s=document.getElementById("scp_btn");const h=`<button id="prp_btn" class="btn scp-btn" data-a="prpGo">📊 ${LL("تقرير منتجاتي","My products report")}</button>`;if(s)s.insertAdjacentHTML("afterend",h);else{const l=document.querySelector("main .pt-list");if(l)l.insertAdjacentHTML("beforebegin",h)}}}catch(e){}return r}}
+document.head.insertAdjacentHTML("beforeend",`<style>.prp-ch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.prp-ch .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line,#ddd);background:transparent;color:inherit;font:inherit;font-size:13px}.prp-ch .chip.on{background:var(--brand,#1f5c4a);color:#fff;border-color:transparent}
+.prp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}.prp-k{border:1px solid var(--line,#e3e3e3);border-radius:12px;padding:8px 10px;display:grid;gap:2px}.prp-k span{font-size:12px;opacity:.75}.prp-k b{font-size:19px}.prp-k small{font-size:11.5px;opacity:.75}.prp-k.ok b{color:#2c7a4b}.prp-k.warn b{color:#b07613}.prp-k.bad b{color:#b5452f}
+.prp-h{margin:14px 0 4px;font-size:15px}.prp-l{display:grid;gap:0;border:1px solid var(--line,#e3e3e3);border-radius:12px;overflow:hidden}.prp-r{display:flex;gap:8px;align-items:center;padding:9px 10px;border:0;border-bottom:1px solid var(--line,#eee);background:transparent;color:inherit;font:inherit;text-align:start;width:100%}.prp-r:last-child{border-bottom:0}
+.prp-m{flex:1;min-width:0;display:grid;gap:2px}.prp-m small,.prp-s small{font-size:11.5px;opacity:.7}.prp-s{display:grid;justify-items:end;gap:1px;min-width:80px}.prp-bad{color:#b5452f}</style>`);
+
+
+/* ===== (3.63) التنقل بالأصابع وحفظ حالة التصفح — المرحلة 1 من تطوير تجربة الزبون.
+   Customer pages only (not the partner page). Nothing in the boutiques' or shelves' design changes; this only adds movement:
+   · swipe from the screen edge = back (uses the site's own «رجوع»: closes a window, leaves a shelf, never leaves the site);
+     off in an iPhone browser tab, where Safari already does it;
+   · in a product: swipe left = next product, right = previous, only within the same boutique and in the order on screen
+     (category, search and filters kept); «‹ ›» buttons and the keyboard arrows do the same; the neighbours' photos preload;
+   · drag a window down from its top = close it (same as ✕); the photo gallery keeps its own sideways swipe;
+   · on a list: swipe sideways = next / previous category (or department on the home page);
+   · each gesture is decided once, by where it starts and which way it moves first, so two never fire together:
+     screen edge > photo gallery > anything that scrolls sideways > window > page;
+   · soft entrances instead of a blank redraw;
+   · the place is remembered: shelf, department, category, search, filters, layout, scroll position for each of them, and the
+     open product (in the address, so a reload or a shared link reopens it); coming back to a list returns to the same spot. ===== */
+const UX={pd:"",list:[],nav:0,pos:{},depth:0};
+const uxOn=()=>!(MT||IT);
+const uxRTL=()=>document.documentElement.dir!=="ltr";
+const uxReduce=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
+const uxIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const uxStand=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+const uxEdgeOn=()=>uxOn()&&!(uxIOS&&!uxStand());
+const uxField=el=>!!(el&&el.closest&&el.closest("input,textarea,select,[contenteditable=true],.qa-box,.lk,.ptr-no"));
+function uxSideScroll(el,stop){for(let n=el;n&&n!==stop&&n!==document.body&&n!==document.documentElement;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const o=getComputedStyle(n).overflowX;if(o==="auto"||o==="scroll")return n}}return null}
+function uxTip(t){let el=document.getElementById("ux-tip");if(!el){el=document.createElement("div");el.id="ux-tip";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(uxTip.tm);uxTip.tm=setTimeout(()=>el.classList.remove("on"),1300)}
+const uxKey=()=>[S.st||"",S.dept||"",S.c||"",String(S.q||"").trim().toLowerCase()].join("|");
+/* ---- the place in the shop ---- */
+const UXS="ux.nav",UXL="ux.last";
+const uxSettling=()=>document.documentElement.classList.contains("ux-lock")||Date.now()-(UX.closedAt||0)<1500;
+function uxSave(){if(!uxOn()||!S.cat)return;try{const sc=document.getElementById("scrim");if(!sc&&!uxSettling())UX.pos[uxKey()]=Math.round(scrollY);
+ const k=Object.keys(UX.pos);if(k.length>40)delete UX.pos[k[0]];
+ sessionStorage.setItem(UXS,JSON.stringify({v:1,at:Date.now(),st:S.st||"",dept:S.dept||"",c:S.c||"",q:S.q||"",fsF:S.fsF||null,view:S.view||"",pos:UX.pos,depth:UX.depth,pd:UX.pd||""}));
+ if(S.st||UX.pd){const s=stOf&&S.st?stOf(S.st):null;const o=store.get(UXL,{})||{};store.set(UXL,{st:S.st||o.st||"",stName:(s&&s.name)||(S.st?o.stName:"")||"",pd:UX.pd||"",at:Date.now()})}}catch(e){}}
+let uxSvT=0;const uxSaveSoon=()=>{clearTimeout(uxSvT);uxSvT=setTimeout(uxSave,250)};
+let uxRestored=false;
+function uxRestore(){if(uxRestored||!uxOn()||!S.cat)return;uxRestored=true;let o=null;try{o=JSON.parse(sessionStorage.getItem(UXS)||"null")}catch(e){}
+ if(!o||Date.now()-(+o.at||0)>6*3600e3)return false;UX.pos=o.pos||{};UX.depth=+o.depth||0;
+ /* same tab, same shelf in the address: bring back what the address does not carry */
+ if((o.st||"")!==(S.st||""))return false;let ch=false;
+ if(o.dept&&!S.dept){S.dept=o.dept;ch=true}if(o.c&&!S.c){S.c=o.c;ch=true}if(o.q&&!S.q){S.q=o.q;ch=true}
+ if(o.fsF&&typeof o.fsF==="object"&&S.fsF){S.fsF={...S.fsF,...o.fsF};ch=true}if(o.view&&!S.view){S.view=o.view;ch=true}
+ return{ch,y:UX.pos[[o.st||"",o.dept||"",o.c||"",String(o.q||"").trim().toLowerCase()].join("|")]||0}}
+/* ---- history depth: how many steps back stay inside the shop ---- */
+{const _ps=history.pushState.bind(history);history.pushState=function(){const r=_ps.apply(history,arguments);UX.depth++;uxSaveSoon();return r}}
+window.addEventListener("popstate",()=>{if(!uxOn())return;UX.depth=Math.max(0,UX.depth-1);UX.back=Date.now();
+ /* after the site's own handler has redrawn, return to where this list was */
+ setTimeout(()=>{if(document.getElementById("scrim")||Date.now()-(UX.closedAt||0)<700)return;const y=UX.pos[uxKey()];if(y!=null)window.scrollTo({top:y,behavior:"instant"});uxSave()},90)});
+/* ---- every redraw: a soft entrance when the place changed, and the scroll position for a place visited before ---- */
+{const _d=draw;draw=function(){const before=uxKey();const r=_d.apply(this,arguments);try{if(!uxOn())return r;
+ if(!uxRestored&&S.cat){const o=uxRestore();if(o&&o.ch){_d.apply(this,arguments)}if(o&&o.y&&!Q.get("pd"))setTimeout(()=>window.scrollTo({top:o.y,behavior:"instant"}),60)}
+ const after=uxKey();if(before!==after&&!uxReduce()){const m=document.querySelector("#app main");if(m){const d=UX.dir||0;UX.dir=0;m.classList.remove("ux-in","ux-in-l","ux-in-r");void m.offsetWidth;m.classList.add(d>0?"ux-in-l":d<0?"ux-in-r":"ux-in")}}
+ if(before!==after)uxSaveSoon()}catch(e){}return r}}
+/* leaving a shelf with the button or coming back to it: the list opens where it was left */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="st"]');if(!b||!uxOn())return;UX.pos[uxKey()]=Math.round(scrollY);
+ const to=[b.dataset.v||"",S.dept||"",S.c||"",String(S.q||"").trim().toLowerCase()].join("|");const y=UX.pos[to];if(y)setTimeout(()=>window.scrollTo({top:y,behavior:"instant"}),380)},true);
+addEventListener("scroll",()=>{if(uxOn()&&!document.getElementById("scrim"))uxSaveSoon()},{passive:true});
+addEventListener("pagehide",uxSave);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")uxSave()});
+/* ---- products: the neighbours in the same boutique, in the order on screen ---- */
+function uxList(id){const c=S.cat||{};const P=c.products||[];const cur=P.find(p=>p.id===id);if(!cur)return[];const same=p=>p&&(p.m||"")===(cur.m||"");
+ let ids=[...new Set([...document.querySelectorAll('#app [data-a="pdOpen"]')].map(e=>e.dataset.v))].filter(x=>same(P.find(p=>p.id===x)));
+ if(!ids.includes(id))ids=P.filter(p=>same(p)&&!(p.out&&c.showOut==="hide")).map(p=>p.id);return ids}
+const uxP=id=>((S.cat&&S.cat.products)||[]).find(p=>p.id===id);
+function uxPre(id){const p=uxP(id);if(!p)return;[p.img,...(p.gal||[])].filter(Boolean).slice(0,2).forEach(s=>{const i=new Image();i.decoding="async";i.src=s})}
+{const _po=pdOpen;pdOpen=function(id){const nav=UX.nav;UX.nav=0;if(!nav||!UX.list.includes(id))UX.list=uxList(id);const r=_po.apply(this,arguments);try{if(uxOn())uxDecor(id,nav)}catch(e){}return r}}
+function uxDecor(id,nav){const sc=document.getElementById("scrim");const sh=sc&&sc.querySelector(".sheet");if(!sh)return;if(!UX.pd&&!nav){const t=parseInt(document.body.style.top||"",10);UX.openY=t<0?-t:Math.round(scrollY);UX.openK=uxKey()}UX.pd=id;sh.dataset.uxpd=id;
+ if(nav){sc.classList.add("ux-swap");if(!uxReduce())sh.classList.add(nav>0?"ux-from-r":"ux-from-l")}
+ const L=UX.list,i=L.indexOf(id);
+ if(L.length>1&&i>=0&&!sh.querySelector(".ux-pn")){const w=document.createElement("div");w.className="ux-pn";w.setAttribute("dir",uxRTL()?"rtl":"ltr");
+  w.innerHTML=`<button type="button" data-a="uxPN" data-v="-1" ${i<=0?"disabled":""} aria-label="${LL("المنتج السابق","Previous product")}">${uxRTL()?"→":"←"} ${LL("السابق","Prev")}</button><span class="ux-pn-n">${i+1} ${LL("من","of")} ${L.length}</span><button type="button" data-a="uxPN" data-v="1" ${i>=L.length-1?"disabled":""} aria-label="${LL("المنتج التالي","Next product")}">${LL("التالي","Next")} ${uxRTL()?"←":"→"}</button>`;
+  const x=sh.querySelector(":scope > .ux-xw");if(x)x.after(w);else sh.prepend(w)}
+ if(i>=0){if(L[i+1])uxPre(L[i+1]);if(L[i-1])uxPre(L[i-1])}
+ /* the open product lives in the address of the window's own history step, so a reload or a shared link reopens it */
+ try{if(history.state&&history.state.sh){const u=new URL(location.href);if(u.searchParams.get("pd")!==id){u.searchParams.set("pd",id);history.replaceState(history.state,"",u)}}}catch(e){}
+ uxSave()}
+function uxPN(dir){const L=UX.list,i=L.indexOf(UX.pd),n=i+dir;if(i<0)return;
+ if(n<0||n>=L.length){uxTip(n<0?LL("هذا أول منتج في الرف","This is the first product"):LL("هذا آخر منتج في الرف","This is the last product"));const sh=document.querySelector("#scrim .sheet");if(sh&&!uxReduce()){sh.classList.remove("ux-bump");void sh.offsetWidth;sh.classList.add("ux-bump")}return}
+ const sh=document.querySelector("#scrim .sheet");const go=()=>{UX.nav=dir;pdOpen(L[n])};
+ if(sh&&!uxReduce()){sh.style.transition="transform .14s ease-in,opacity .14s ease-in";sh.style.transform=`translateX(${dir>0?-36:36}%)`;sh.style.opacity="0";setTimeout(go,130)}else go()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="uxPN"]');if(!b)return;e.preventDefault();e.stopPropagation();uxPN(+b.dataset.v)},true);
+/* closing a product: forget it in the saved place (the address goes back with the history step) */
+new MutationObserver(()=>{const open=!!document.getElementById("scrim");if(UX.wasOpen&&!open){UX.closedAt=Date.now();const y=UX.openY,k=UX.openK;if(y!=null&&k===uxKey())setTimeout(()=>{if(document.getElementById("scrim")||uxKey()!==k)return;UX.openY=null;if(Math.abs(scrollY-y)>40)window.scrollTo({top:y,behavior:"instant"})},650)}UX.wasOpen=open;if(UX.pd&&!open){UX.pd="";uxSaveSoon()}}).observe(document.body,{childList:true});
+/* keyboard: the arrows step through products (not while typing or inside the photo strip) */
+document.addEventListener("keydown",e=>{if(!uxOn()||!UX.pd||!document.getElementById("scrim"))return;if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ const a=document.activeElement;if(a&&(uxField(a)||a.closest(".gl-t")))return;const left=e.key==="ArrowLeft";e.preventDefault();uxPN(uxRTL()?(left?1:-1):(left?-1:1))});
+/* ---- categories by swiping a list ---- */
+function uxCat(dir){const chips=[...document.querySelectorAll(S.st?'#app [data-a="cat"]':'#app [data-a="fsDept"]')];const L=chips.length?chips:[...document.querySelectorAll('#app [data-a="cat"]')];if(L.length<2)return false;
+ let i=L.findIndex(b=>b.classList.contains("on"));if(i<0)i=0;const n=i+dir;if(n<0||n>=L.length){uxTip(n<0?LL("هذا أول تصنيف","First category"):LL("هذا آخر تصنيف","Last category"));return true}
+ UX.dir=dir;const b=L[n];b.click();try{const c=document.querySelectorAll(S.st?'#app [data-a="cat"]':'#app [data-a="fsDept"]')[n];if(c)c.scrollIntoView({block:"nearest",inline:"center",behavior:uxReduce()?"auto":"smooth"})}catch(e){}
+ uxTip((b.textContent||"").trim().slice(0,40));return true}
+/* ---- the edge = back ---- */
+function uxBack(){if(document.getElementById("scrim")){const x=document.querySelector("#scrim .ux-x");if(x)x.click();else nvBack();return}
+ if(S.st||UX.depth>0||Q.get("join")==="1"||Q.get("d")){nvBack();return}
+ if(S.q||S.c||S.dept){S.q="";S.c="";S.dept="";UX.dir=-1;draw();window.scrollTo({top:0});return}
+ uxTip(LL("أنت في الصفحة الرئيسية","You're on the home page"))}
+let uxEdge=null;const uxEdgeEl=()=>uxEdge||(uxEdge=Object.assign(document.createElement("div"),{id:"ux-edge",innerHTML:"<span></span>"}),document.body.appendChild(uxEdge),uxEdge);
+/* ---- one touch tracker decides which gesture a touch is, once ---- */
+let uxT=null;
+document.addEventListener("touchstart",e=>{uxT=null;if(!uxOn()||e.touches.length!==1)return;const t=e.touches[0],el=e.target;const sc=document.getElementById("scrim");const sh=sc&&sc.querySelector(".sheet");
+ uxT={x:t.clientX,y:t.clientY,t:Date.now(),el,mode:"",sh,inSh:!!(sh&&sh.contains(el)),gal:!!(el.closest&&el.closest(".gl-t,.gl")),hs:!!uxSideScroll(el,sh||null),field:uxField(el),
+  edge:t.clientX<=20?"L":t.clientX>=innerWidth-20?"R":"",top:sh?sh.scrollTop<=1:false,main:!!(el.closest&&el.closest("#app main"))}},{passive:true,capture:true});
+document.addEventListener("touchmove",e=>{if(!uxT||e.touches.length!==1)return;const t=e.touches[0];const dx=t.clientX-uxT.x,dy=t.clientY-uxT.y,ax=Math.abs(dx),ay=Math.abs(dy);
+ if(!uxT.mode){if(ax<10&&ay<10)return;
+  if(uxT.edge&&uxEdgeOn()&&ax>ay*1.4&&((uxT.edge==="L"&&dx>0)||(uxT.edge==="R"&&dx<0)))uxT.mode="back";
+  else if(uxT.sh&&uxT.inSh&&uxT.top&&!uxT.field&&dy>0&&ay>ax*1.3)uxT.mode="dismiss";
+  else if(uxT.sh&&uxT.inSh&&UX.pd&&uxT.sh.dataset.uxpd===UX.pd&&!uxT.gal&&!uxT.hs&&!uxT.field&&ax>ay*1.5&&UX.list.length>1)uxT.mode="prod";
+  else if(!uxT.sh&&uxT.main&&!uxT.hs&&!uxT.gal&&!uxT.field&&ax>ay*1.8)uxT.mode="cat";
+  else uxT.mode="none";
+  if(uxT.mode==="dismiss"||uxT.mode==="prod")uxT.sh.style.transition="none"}
+ if(uxT.mode==="back"){const el=uxEdgeEl();el.firstChild.textContent=uxT.edge==="L"?"→":"←";const p=Math.min(1,ax/90);el.className=uxT.edge==="L"?"l on":"r on";el.style.setProperty("--p",p);el.classList.toggle("go",ax>70)}
+ else if(uxT.mode==="dismiss"&&!uxReduce()){uxT.sh.style.transform=`translateY(${Math.max(0,dy)}px)`}
+ else if(uxT.mode==="prod"&&!uxReduce()){uxT.sh.style.transform=`translateX(${dx*.85}px)`;uxT.sh.style.opacity=String(Math.max(.4,1-ax/500))}
+ else if(uxT.mode==="cat"&&!uxReduce()){const m=document.querySelector("#app main");if(m){m.style.transition="none";m.style.transform=`translateX(${dx*.25}px)`}}},{passive:true,capture:true});
+function uxSpring(el){if(!el)return;el.style.transition="transform .2s ease-out,opacity .2s ease-out";el.style.transform="";el.style.opacity="";setTimeout(()=>{el.style.transition=""},220)}
+function uxEnd(e){if(!uxT)return;const M=uxT;uxT=null;if(!M.mode||M.mode==="none")return;const t=(e.changedTouches&&e.changedTouches[0])||{clientX:M.x,clientY:M.y};const dx=t.clientX-M.x,dy=t.clientY-M.y,ax=Math.abs(dx),ay=Math.abs(dy);const v=Math.max(ax,ay)/Math.max(1,Date.now()-M.t);
+ const cancel=e.type==="touchcancel";
+ if(M.mode==="back"){const el=uxEdgeEl();el.classList.remove("on","go");if(!cancel&&ax>70)uxBack()}
+ else if(M.mode==="dismiss"){if(!cancel&&(dy>110||(dy>45&&v>.55))){M.sh.style.transition="transform .16s ease-in";M.sh.style.transform="translateY(110%)";setTimeout(()=>{const x=document.querySelector("#scrim .ux-x");if(x)x.click();else{const sc=document.getElementById("scrim");if(sc)sc.dispatchEvent(new MouseEvent("click",{bubbles:true}))}},140)}else uxSpring(M.sh)}
+ else if(M.mode==="prod"){if(!cancel&&(ax>80||(ax>40&&v>.5))){const dir=dx<0?1:-1;const L=UX.list,i=L.indexOf(UX.pd);if(i+dir<0||i+dir>=L.length){uxSpring(M.sh);uxPN(dir)}else{M.sh.style.transition="transform .12s ease-in,opacity .12s ease-in";M.sh.style.transform=`translateX(${dx<0?-60:60}%)`;M.sh.style.opacity="0";setTimeout(()=>{UX.nav=dir;pdOpen(L[i+dir])},110)}}else uxSpring(M.sh)}
+ else if(M.mode==="cat"){const m=document.querySelector("#app main");uxSpring(m);if(!cancel&&ax>90&&v>.25)uxCat(dx<0?1:-1)}}
+document.addEventListener("touchend",uxEnd,{passive:true,capture:true});document.addEventListener("touchcancel",uxEnd,{passive:true,capture:true});
+/* ---- the last shelf visited, offered once when a new visit starts on the home page ---- */
+{const _d2=draw;draw=function(){const r=_d2.apply(this,arguments);try{if(uxOn()&&S.cat&&!S.st&&!S.q&&!S.c&&!document.getElementById("ux-res")&&!sessionStorage.getItem("ux.resOff")){const o=store.get(UXL,null);
+  const s=o&&o.st&&stOf&&stOf(o.st);const m=document.querySelector("#app main");if(s&&m&&Date.now()-(+o.at||0)<30*864e5&&!(sessionStorage.getItem(UXS)||"").includes('"st":"'+o.st)){
+   const el=document.createElement("div");el.id="ux-res";el.className="ux-res";el.innerHTML=`<button type="button" class="ux-res-go" data-a="st" data-v="${esc(s.id)}">↩︎ ${LL("تابع التسوّق في","Continue at")} «${esc(s.name)}»</button><button type="button" class="ux-res-x" data-a="uxResX" aria-label="${LL("إخفاء","Hide")}">✕</button>`;m.prepend(el)}}}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="uxResX"],.ux-res-go');if(!b)return;try{sessionStorage.setItem("ux.resOff","1")}catch(_){}const r=document.getElementById("ux-res");if(r)r.remove();if(b.dataset.a==="uxResX")e.stopPropagation()},true);
+document.head.insertAdjacentHTML("beforeend",`<style>
+html{overscroll-behavior-x:none}
+.ux-pn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px 0 -4px;padding-inline-end:44px}.ux-pn button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;min-height:34px}.ux-pn button:disabled{opacity:.35}.ux-pn span{font-size:12.5px;color:var(--muted)}
+.scrim.ux-swap{animation:none!important}.sheet.ux-from-r{animation:uxR .2s ease-out}.sheet.ux-from-l{animation:uxL .2s ease-out}.sheet.ux-bump{animation:uxB .28s ease-out}
+@keyframes uxR{from{transform:translateX(34%);opacity:.2}to{transform:none;opacity:1}}@keyframes uxL{from{transform:translateX(-34%);opacity:.2}to{transform:none;opacity:1}}
+@keyframes uxB{0%,100%{transform:none}30%{transform:translateX(10px)}60%{transform:translateX(-8px)}}
+#app main.ux-in{animation:uxF .22s ease-out}#app main.ux-in-l{animation:uxR .22s ease-out}#app main.ux-in-r{animation:uxL .22s ease-out}@keyframes uxF{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+#ux-tip{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:rgba(22,35,31,.92);color:#fff;padding:8px 14px;border-radius:999px;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ux-tip.on{opacity:1;transform:translateX(-50%)}
+#ux-edge{position:fixed;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--card,#fff);color:var(--brand,#1e4b41);box-shadow:0 4px 18px rgba(0,0,0,.18);display:grid;place-items:center;font-size:26px;z-index:70;opacity:0;pointer-events:none;transition:opacity .12s}
+#ux-edge.on{opacity:calc(.35 + var(--p,0)*.65)}#ux-edge.l{left:calc(var(--p,0)*28px - 10px)}#ux-edge.r{right:calc(var(--p,0)*28px - 10px)}#ux-edge.go{background:var(--brand,#1e4b41);color:#fff}
+.ux-res{display:flex;gap:6px;align-items:center;margin:10px 0 0}.ux-res-go{flex:1;text-align:start;border:1px dashed var(--brand,#1e4b41);background:transparent;color:var(--brand,#1e4b41);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}.ux-res-x{border:0;background:transparent;color:var(--muted);font-size:16px;padding:8px;min-width:36px;min-height:36px}
+@media (prefers-reduced-motion:reduce){.sheet.ux-from-r,.sheet.ux-from-l,.sheet.ux-bump,#app main.ux-in,#app main.ux-in-l,#app main.ux-in-r{animation:none}}
+</style>`);
 
 
 }
