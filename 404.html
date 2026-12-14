@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.70.0";
+ const v="3.71.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.70.0";
+const CAT_VER="3.71.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5260,6 +5260,42 @@ document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&
 /* a product deleted from the platform leaves the cart too (never ordered by mistake from an old cart) */
 {const _dw=draw;let _ck="";draw=function(){const r=_dw.apply(this,arguments);try{const c=S.cat;if(c&&c.products&&c.products.length&&!S._stPart){const k=String(c.pubTs||c.ts||"")+":"+c.products.length;if(k!==_ck){_ck=k;const ids=new Set(c.products.map(p=>p.id));let ch=0;
  Object.keys(S.cart||{}).forEach(x=>{if(!ids.has(String(x).split("|")[0])){delete S.cart[x];ch=1}});if(ch)saveCart()}}}catch(e){}return r}}
+
+/* ===== (3.71) delivery fees (server 45): the courier and the partner who delivers see whether to collect the fee, confirm it once at handover;
+   the customer sees the state of the fee of each order. The amount comes from the order — nobody types it. ===== */
+const DFT={unpaid:LL("غير مدفوعة","Unpaid"),awaiting_online:LL("بانتظار تأكيد الدفع الإلكتروني","Awaiting online payment"),paid_online:LL("مدفوعة إلكترونيًا","Paid online"),
+ due_on_delivery:LL("تُدفع عند الاستلام","Due on delivery"),collected:LL("دُفعت عند الاستلام","Paid on delivery"),failed:LL("تعذّر التحصيل","Not collected"),
+ refund_pending:LL("قيد الاسترداد","Refund in progress"),refunded:LL("مستردة","Refunded"),cancelled:LL("ملغاة","Cancelled")};
+function dfBox(o,pre){const f=o&&o.df;if(!f||!(+f.fee))return"";const n=esc(o.no);const amt=`<b class="num">${(+f.fee).toFixed(3)} ر.ع</b>`;
+ if(f.st==="paid_online")return`<div class="df-box ok">✅ رسوم التوصيل ${amt} مدفوعة عبر المنصة — <b>لا تطلبها من الزبون</b>.</div>`;
+ if(f.st==="collected")return`<div class="df-box ok">✅ رسوم التوصيل ${amt} حُصّلت.</div>`;
+ if(f.st==="due_on_delivery"||f.st==="failed")return`<div class="df-box due">💵 حصّل رسوم التوصيل من الزبون: ${amt}
+  <label class="df-ck"><input type="checkbox" id="${pre}${n}"><span>استلمت رسوم التوصيل ${amt} من الزبون</span></label><small>تُسجَّل مرة واحدة مع تأكيد التسليم، باسمك ووقت التسليم.</small></div>`;
+ if(f.st==="unpaid"||f.st==="awaiting_online")return`<div class="df-box wait">⏳ الزبون اختار دفع رسوم التوصيل (${amt}) إلكترونيًا ولم يُؤكَّد الدفع بعد. <b>لا تحصّلها نقدًا</b> — تواصل مع الإدارة.</div>`;
+ return`<div class="df-box">🚚 رسوم التوصيل ${amt}: ${esc(DFT[f.st]||f.st)}</div>`}
+document.head.insertAdjacentHTML("beforeend",`<style>.df-box{border:1px solid var(--line,#dfe3e1);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.6}
+.df-box.ok{border-color:#9cc9a8;background:#eef7f0}.df-box.due{border-color:#e2c27a;background:#fdf6e6}.df-box.wait{border-color:#e7a9a3;background:#fdf0ee}
+.df-box small{display:block;opacity:.75;font-size:12.5px}.df-ck{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:600}.df-ck input{width:22px;height:22px;flex:none}
+@media(prefers-color-scheme:dark){.df-box.ok{background:#16261c}.df-box.due{background:#2a2414}.df-box.wait{background:#2b1816}}
+.df-li{font-size:12.5px;margin-top:2px}</style>`);
+/* courier page */
+if(typeof drvDraw==="function"){const _dd3=drvDraw;drvDraw=function(){const r=_dd3.apply(this,arguments);try{const d=S.drv;if(!d)return r;
+ document.querySelectorAll("main.drv .drv-o").forEach(sec=>{if(sec.querySelector(".df-box"))return;const no=((sec.querySelector("b.num")||{}).textContent||"").trim();const o=d.orders.find(x=>x.no===no);const h=dfBox(o,"dvf_");
+  if(h){const at=sec.querySelector(".dir-cf");if(at)at.insertAdjacentHTML("beforebegin",h);else sec.insertAdjacentHTML("beforeend",h)}})}catch(e){}return r}}
+/* partner's direct orders */
+if(typeof ptDir==="function"){const _pd3=ptDir;ptDir=function(){let h=_pd3.apply(this,arguments);try{(PT.m.dord||[]).forEach(o=>{if(o.s==="done")return;const b=dfBox(o,"pdf_");if(!b)return;
+  const k=`id="dc_${esc(o.no)}"`;const i=h.indexOf(k);if(i<0)return;const j=h.lastIndexOf("<div",h.lastIndexOf("<label",i));if(j>0)h=h.slice(0,j)+b+h.slice(j)})}catch(e){}return h}}
+/* the fee must be ticked before the handover is confirmed (the server checks it again) */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a=drvOk],[data-a=ptDeliv]");if(!b)return;const no=b.dataset.v;const pre=b.dataset.a==="drvOk"?"dvf_":"pdf_";
+ const ck=document.getElementById(pre+no);if(ck&&!ck.checked){e.preventDefault();e.stopImmediatePropagation();const m=document.getElementById((b.dataset.a==="drvOk"?"dvm_":"dm_")+no);
+  if(m)m.innerHTML=`<div class="err">حصّل رسوم التوصيل من الزبون وعلّم «استلمت رسوم التوصيل» أولًا.</div>`;ck.closest("label").scrollIntoView({block:"center",behavior:"smooth"})}},true);
+{const _ap3=apiP;apiP=function(body){try{if(body&&(body.action==="ddeliv"||body.action==="mdeliv")){const ck=document.getElementById((body.action==="ddeliv"?"dvf_":"pdf_")+body.no);if(ck)body.fee={got:!!ck.checked,m:"cash"}}}catch(e){}
+ return _ap3.apply(this,arguments).then(j=>{try{if(j&&!j.ok&&j.error==="fee"){const m=document.getElementById((body.action==="ddeliv"?"dvm_":"dm_")+body.no);setTimeout(()=>{if(m)m.innerHTML=`<div class="err">يجب تأكيد استلام رسوم التوصيل (${(+j.fee||0).toFixed(3)} ر.ع) — حدّث الصفحة.</div>`},50)}}catch(e){}return j})}}
+/* the customer: «طلباتي» shows the state of each order's delivery fee */
+{const _mo3=myOrders;myOrders=function(){const r=_mo3.apply(this,arguments);try{const h=store.get("hist",[])||[];const ph=(S.me&&S.me.phone)||"";
+ document.querySelectorAll("#scrim .line").forEach((l,i)=>{if(i>5)return;const no=((l.querySelector("b.num")||{}).textContent||"").trim();const rec=h.find(x=>x.number===no);if(!rec||!(+rec.fee)||l.querySelector(".df-li"))return;
+  const box=l.querySelector(".note");if(!box)return;const tag=document.createElement("div");tag.className="note df-li";box.after(tag);
+  fetch(apiU("action=dfst&no="+encodeURIComponent(no)+"&ph="+encodeURIComponent(rec.phone||ph))).then(x=>x.json()).then(j=>{if(j&&j.ok&&j.st)tag.textContent="🚚 "+LL("رسوم التوصيل","Delivery fee")+" "+(+j.fee).toFixed(3)+": "+(DFT[j.st]||j.st);else tag.remove()}).catch(()=>tag.remove())})}catch(e){}return r}}
 
 
 }
