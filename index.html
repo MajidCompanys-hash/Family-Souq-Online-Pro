@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.71.0";
+ const v="3.72.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.71.0";
+const CAT_VER="3.72.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5554,6 +5554,31 @@ window.SGM={mount(el,api,who){R=el;A=api;T=who||"owner";S.admin=null;S.items=nul
   map:[["#ob_ci,#pt_city,#sp_city","wilayat",{also:["governorate"]}],["#f_addr,#ad_addr","address",{local:true}],["#f_name,#ob_n,#pt_name","person",{local:true}],
    ["#f_notes","customer_note"],["#ob_c,#pt_cat","category",{multi:true,extra:cats}],["#bka_cat","category",{extra:cats}],["#bka_unit","unit"],["#pp_brand","brand"],
    ["#pp_desc,#pi_desc","product_desc"],["#ob_s,#f_shop","shop",{local:true}]]})}
+
+/* ===== (3.72) partner page: discount proposals from the platform need the partner's consent (server 47) =====
+   The platform never discounts a partner's product by itself: the partner sees each proposal (old price → new price,
+   how long, why) at the top of his page and accepts or declines it. Nothing is applied before he accepts. */
+{const isM=typeof MT!=="undefined"&&!!MT;
+ if(isM){const DD={l:[],t:0,busy:0};
+  const mny=n=>(Math.round((+n||0)*1000)/1000).toFixed(3);
+  async function dpLoad(force){if(DD.busy||(!force&&Date.now()-DD.t<60e3))return;DD.busy=1;try{const j=await apiP({action:"mdisc",m:MT,sub:"list"});if(j&&j.ok){DD.l=j.l||[];DD.t=Date.now()}}catch(e){}finally{DD.busy=0}dpPaint()}
+  function dpPaint(){const box=document.querySelector("main.pt");if(!box)return;let el=document.getElementById("pt_dp");
+   const wait=DD.l.filter(r=>r.status==="awaiting_partner");
+   if(!wait.length){if(el)el.remove();return}
+   if(!el){el=document.createElement("section");el.id="pt_dp";el.className="pt-dp";box.insertBefore(el,box.firstChild)}
+   el.innerHTML=`<h3>🏷️ عروض خصم مقترحة من المنصة على منتجاتك (${wait.length})</h3><p class="note">لا يُطبَّق أي خصم على منتجاتك إلا بعد موافقتك. القرار لك.</p>
+   ${wait.map(r=>`<div class="pt-dpr"><div><b>${esc(r.product_name)}</b><div class="note">${mny(r.price)} ← <b>${mny(r.new_price)}</b> ر.ع (خصم ${(Math.round(+r.pct*10)/10)}%)${r.ends_at?" · حتى "+new Date(r.ends_at).toLocaleDateString("ar-OM"):""}</div>${r.reason?`<div class="note">السبب: ${esc(r.reason)}</div>`:""}</div>
+    <div class="pt-dpb"><button class="btn" data-dp="accept" data-id="${esc(r.id)}">أوافق</button><button class="btn ghost" data-dp="decline" data-id="${esc(r.id)}">لا أوافق</button></div></div>`).join("")}`}
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-dp]");if(!b)return;e.preventDefault();const dec=b.dataset.dp;let note="";
+   if(dec==="decline"){note=(prompt("سبب الرفض (اختياري — يصل للمنصة):")||"").trim()}
+   else if(!confirm("الموافقة على هذا الخصم؟ يظهر السعر الجديد للزبائن بعد أن تطبّقه المنصة."))return;
+   b.disabled=true;let j;try{j=await apiP({action:"mdisc",m:MT,sub:"decide",id:b.dataset.id,decision:dec,note})}catch(x){j=null}b.disabled=false;
+   if(!j||!j.ok){ptToast(j&&j.error==="state"?"هذا العرض لم يعد بانتظار قرارك":"لم يُحفظ قرارك — تحقق من الاتصال وحاول مرة أخرى");return dpLoad(true)}
+   ptToast(dec==="accept"?"✓ وافقت — سيُطبَّق الخصم قريبًا":"✓ رفضت العرض — أُبلغت المنصة");dpLoad(true)});
+  if(typeof ptDraw==="function"){const _pd=ptDraw;ptDraw=function(){const r=_pd.apply(this,arguments);try{dpPaint();dpLoad()}catch(e){}return r}}
+  setTimeout(()=>dpLoad(true),2500);
+  document.head.insertAdjacentHTML("beforeend",`<style>.pt-dp{border:1px solid color-mix(in srgb,var(--brand,#1e4b41) 35%,transparent);background:color-mix(in srgb,var(--brand,#1e4b41) 6%,transparent);border-radius:16px;padding:12px 14px;margin:10px 0}.pt-dp h3{margin:0 0 4px;font-size:16px}
+  .pt-dpr{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}.pt-dpb{display:flex;gap:6px}</style>`)}}
 
 
 }
