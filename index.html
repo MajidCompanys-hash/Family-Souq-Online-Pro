@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.69.0";
+ const v="3.70.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.69.0";
+const CAT_VER="3.70.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5234,6 +5234,32 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=pvTrack]
  l.querySelector("[data-a=inv]")?.insertAdjacentHTML("beforebegin",`<button class="hb" data-a="pvTrack" data-v="${esc(no)}" style="margin-inline-end:6px">⏳ ${lb}</button>`)})}catch(e){}return r}}
 /* a push about a boutique order opens its status */
 {const q=new URLSearchParams(location.search).get("pvo");if(q)setTimeout(()=>pvTrack(q.replace(/[^\w-]/g,"").slice(0,40)),1200)}
+
+/* ===== (3.70) one way to show pictures everywhere =====
+   • product pictures: the whole product, never cut or stretched (contain, centred, on a quiet background) — cards, shelves,
+     search, the product window, option pickers, the partner's product forms;
+   • banners, covers, logos and stories keep filling their frame (cover);
+   • a picture that fails to load is replaced by a tidy placeholder (never a broken frame);
+   • list pictures load lazily; the product window opens the full picture, which can be zoomed as before. */
+{const st=document.createElement("style");st.id="fsimg";st.textContent=`
+:root{--img-bg:color-mix(in srgb,var(--card,#fff) 88%,var(--brand,#1e4b41) 4%)}
+.ph img,.grid.shelf .ph img,.sp-i img,.pdf-p img,.qk-pk img,.qk-t img,.bk-im img,.md-pi img,.ph-c img,.fs-pk img,.pd-img img,.pt-img img,.gl-s img,img.fs-prod{object-fit:contain!important;object-position:center!important;background:var(--img-bg)}
+.ph:has(>img),.sp-i,.pd-img{background:var(--img-bg)}
+.ph img{width:100%;height:100%;max-width:100%;max-height:100%}
+.img-x{position:relative;display:grid;place-items:center;background:var(--img-bg)}
+.img-x>img{opacity:0!important}
+.img-x::after{content:attr(data-ini);position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(18px,4vw,34px)/1 var(--fd,inherit);color:color-mix(in srgb,var(--brand,#1e4b41) 55%,transparent);pointer-events:none}
+`;document.head.appendChild(st)}
+/* the failed picture → a placeholder with the product's first letter (or 🛍️) */
+const fsImgX=im=>{const box=im.closest(".ph,.sp-i,.pd-img,.pt-img,.fs-pk,.qk-pk,.qk-t,.bk-im,.md-pi,.ph-c,.mlg,.sto-i,.st-l")||im.parentElement;if(!box||box.classList.contains("img-x"))return;
+ let ini="🛍️";try{const c=im.closest(".card,.sp-c,.pd,.fs-pk");const n=c&&(c.querySelector(".pn,.sp-n,h2,b"));const t=n&&n.textContent.trim();if(t)ini=t.replace(/^[\s«"']+/,"")[0]}catch(e){}
+ box.classList.add("img-x");box.dataset.ini=ini};
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&!t.dataset.fsx){t.dataset.fsx=1;fsImgX(t)}},true);
+/* list pictures: lazy and off the main thread (the first two cards stay eager — see 3.68) */
+{const _c=card;card=function(){const h=_c.apply(this,arguments);return typeof h==="string"?h.replace(/<img (?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async" '):h}}
+/* a product deleted from the platform leaves the cart too (never ordered by mistake from an old cart) */
+{const _dw=draw;let _ck="";draw=function(){const r=_dw.apply(this,arguments);try{const c=S.cat;if(c&&c.products&&c.products.length&&!S._stPart){const k=String(c.pubTs||c.ts||"")+":"+c.products.length;if(k!==_ck){_ck=k;const ids=new Set(c.products.map(p=>p.id));let ch=0;
+ Object.keys(S.cart||{}).forEach(x=>{if(!ids.has(String(x).split("|")[0])){delete S.cart[x];ch=1}});if(ch)saveCart()}}}catch(e){}return r}}
 
 
 }
