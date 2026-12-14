@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.72.0";
+ const v="3.73.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.72.0";
+const CAT_VER="3.73.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5579,6 +5579,30 @@ window.SGM={mount(el,api,who){R=el;A=api;T=who||"owner";S.admin=null;S.items=nul
   setTimeout(()=>dpLoad(true),2500);
   document.head.insertAdjacentHTML("beforeend",`<style>.pt-dp{border:1px solid color-mix(in srgb,var(--brand,#1e4b41) 35%,transparent);background:color-mix(in srgb,var(--brand,#1e4b41) 6%,transparent);border-radius:16px;padding:12px 14px;margin:10px 0}.pt-dp h3{margin:0 0 4px;font-size:16px}
   .pt-dpr{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}.pt-dpb{display:flex;gap:6px}</style>`)}}
+
+/* ===== (3.73) «الطلب على غير المتوفر»: anonymous demand signals for the shop owner (server 49) =====
+   No name, phone or address leaves the device: only which product (or which words found nothing), and a random device
+   key so each device counts once a day. The customer is told exactly that next to «أبلغني عند توفره». */
+{const isM=typeof MT!=="undefined"&&!!MT;const isD=/[?&]d=/.test(location.search);
+ if(!isM&&!isD){
+  const DEV=(()=>{try{let d=localStorage.getItem("fs_dev");if(!d||d.length<16){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("fs_dev",d)}return d}catch(e){return""}})();
+  const Q=[];let qt=0;const sent=(()=>{try{return JSON.parse(sessionStorage.getItem("fs_dmd")||"{}")}catch(e){return{}}})();
+  const push=(ev)=>{const k=ev.k+"|"+(ev.p||ev.q||"");if(sent[k])return false;sent[k]=1;try{sessionStorage.setItem("fs_dmd",JSON.stringify(sent))}catch(e){}Q.push(ev);clearTimeout(qt);qt=setTimeout(flush,1200);return true};
+  async function flush(){if(!Q.length||!DEV||typeof apiP!=="function")return;const ev=Q.splice(0,20);try{await apiP({action:"dmd",d:DEV,ev})}catch(e){}}
+  addEventListener("pagehide",()=>{if(Q.length&&DEV&&typeof API!=="undefined"){try{navigator.sendBeacon(API,JSON.stringify({action:"dmd",d:DEV,ev:Q.splice(0,20)}))}catch(e){}}});
+  const P=id=>((S.cat&&S.cat.products)||[]).find(p=>p.id===id);
+  /* the existing «🔔 أبلغني عند توفره» on a sold-out product also tells the shop that someone wants it (no new button) */
+  const pdNote=()=>{const sh=document.querySelector("#scrim .sheet");const p0=sh&&sh.querySelector(".rs-pd");if(!sh||sh.querySelector(".dm-note")||!sh.querySelector('[data-a="rcWatch"]'))return;
+   const n=`<p class="note dm-note">${LL("ضغطك على «أبلغني» يُعلم المتجر أيضًا أن هناك من يطلب المنتج ليوفّره — دون اسمك أو رقمك.","Tapping «Notify me» also tells the shop someone wants it, so it can restock — without your name or number.")}</p>`;
+   if(p0)p0.insertAdjacentHTML("afterend",n);else sh.insertAdjacentHTML("beforeend",n)};
+  if(typeof pdOpen==="function"){const _o=pdOpen;pdOpen=function(id){const r=_o.apply(this,arguments);setTimeout(pdNote,60);return r}}
+  document.addEventListener("click",e=>{const b=e.target.closest('[data-a="rcWatch"]');if(!b)return;const p=P(b.dataset.v);if(p&&p.out)push({k:"want",p:p.id,n:p.name,s:p.m||""})},true);
+  /* an order that came back with items that ran out meanwhile */
+  if(typeof apiP==="function"){const _a=apiP;apiP=async function(body){const j=await _a.apply(this,arguments);try{if(j&&Array.isArray(j.skipped)&&j.skipped.length)j.skipped.forEach(n=>{const p=((S.cat&&S.cat.products)||[]).find(x=>x.name===n);if(p)push({k:"blocked",p:p.id,n:p.name,s:p.m||"",qty:1})})}catch(e){}return j}}
+  /* searches that found nothing */
+  let mt=0;document.addEventListener("input",e=>{if(e.target&&e.target.id==="q"){clearTimeout(mt);mt=setTimeout(()=>{const q=(e.target.value||"").trim();if(q.length<2)return;
+   const cards=document.querySelectorAll("#app [data-pid]").length;if(!cards)push({k:"miss",q:q.slice(0,60)})},1600)}},true);
+  document.head.insertAdjacentHTML("beforeend",`<style>.dm-note{font-size:12px;margin:6px 0 0;opacity:.8}</style>`)}}
 
 
 }
