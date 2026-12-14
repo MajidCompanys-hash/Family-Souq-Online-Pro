@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.68.0";
+ const v="3.69.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.68.0";
+const CAT_VER="3.69.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5095,8 +5095,9 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
  else if(a==="rcClear"){store.set("rcv",[]);const s=b.closest(".rc-sec,.rc-home");if(s)s.remove();uxTip(LL("مُسحت القائمة","Cleared"))}
  else if(a==="rcWatch"){const id=b.dataset.v;if(!lkAcc()){uxTip(LL("سجّل الدخول لنبلغك عند توفره","Sign in to be told when it's back"));acOpen("login");return}
   if(!favL().includes(id)){const f=document.querySelector(`#scrim .ux-bar [data-a="fsFav"][data-id="${CSS.escape(id)}"]`);if(f)f.click();else{store.set("fav",[id,...favL()].slice(0,200));try{fsFavCount()}catch(x){}}}
-  let push=typeof psOn!=="function"||psOn("c");if(!push&&typeof psEnable==="function"){try{await psEnable(null,"c")}catch(x){}push=typeof psOn!=="function"||psOn("c")}
-  b.classList.remove("primary");b.textContent="✓ "+LL("سنبلغك","We'll tell you");uxTip(push?LL("أضفناه لمفضلتك — يصلك إشعار عند توفره 🔔","Saved — you'll get a notification when it's back 🔔"):LL("أضفناه لمفضلتك — فعّل الإشعارات ليصلك التنبيه","Saved — turn on notifications to be told"))}},true);
+  let push=typeof psOn!=="function"||psOn("c");const iosTab=/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia("(display-mode: standalone)").matches;
+  if(!push&&!iosTab&&typeof psEnable==="function"){try{await psEnable(null,"c")}catch(x){}push=typeof psOn!=="function"||psOn("c")}
+  b.classList.remove("primary");b.textContent="✓ "+LL("سنبلغك","We'll tell you");uxTip(push?LL("أضفناه لمفضلتك — يصلك إشعار عند توفره 🔔","Saved — you'll get a notification when it's back 🔔"):iosTab?LL("أضفناه لمفضلتك — على iPhone تصل الإشعارات بعد حفظ السوق على الشاشة الرئيسية","Saved — on iPhone, notifications need the store saved to your home screen"):LL("أضفناه لمفضلتك — فعّل الإشعارات ليصلك التنبيه","Saved — turn on notifications to be told"))}},true);
 /* (fix) a ♡ tap is handled in the capture phase and stopped there, so the account copy of the favourites — which «back in stock»
    notifications are sent from — was only refreshed on the next visit. Send it after every ♡ tap. */
 window.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-a="fsFav"]')&&!MT&&!IT)setTimeout(()=>{try{secFav()}catch(x){}},400)},true);
@@ -5145,6 +5146,94 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 #app main .grid>.card{content-visibility:auto;contain-intrinsic-block-size:auto 250px}
 #app main .bq-sec,#fs-home .fs-sec:not(:first-child){content-visibility:auto;contain-intrinsic-block-size:auto 420px}
 </style>`);
+
+/* ===== (3.69) «متجري الخاص» for customers =====
+   • the owner's boutique appears like the other stores (its own logo and cover), plus an entry on the FamilySouq home.
+   • every product shows an honest availability label («متوفر» / «يُوفَّر عند الطلب خلال يومين» / «غير متوفر مؤقتًا»).
+   • an order holding these products waits for the owner to confirm availability and price: no online payment before that;
+     the customer follows it and confirms (or cancels) from «طلباتي». No purchase price, supplier or margin ever reaches the page. */
+const PV_ID="__private__";
+const pvStore=()=>stOf(PV_ID);
+const pvIs=p=>!!p&&(p.m===PV_ID||!!p.av);
+const pvLbl=p=>{const a=p&&p.av;if(!a)return"";return S.lang==="en"?(a.en||a.ar||""):(a.ar||"")};
+const pvCls=p=>{const s=p&&p.av&&p.av.s;return s==="ready"?"rd":s==="out"||s==="gone"?"ot":"oo"};
+{const st=document.createElement("style");st.textContent=`
+.pv-av{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;line-height:1.3;border-radius:999px;padding:2px 8px;margin-top:3px;max-width:100%;white-space:normal}
+.pv-av.oo{background:color-mix(in srgb,#C9973F 16%,transparent);color:color-mix(in srgb,#8a5f12 85%,var(--ink))}
+.pv-av.rd{background:color-mix(in srgb,#2f7f6a 14%,transparent);color:#1e6b57}
+.pv-av.ot{background:color-mix(in srgb,#b3261e 12%,transparent);color:#9a2a22}
+.pv-box{border:1px solid color-mix(in srgb,#C9973F 45%,var(--line));background:color-mix(in srgb,#C9973F 8%,var(--card));border-radius:14px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.6}
+.pv-box b{display:block;margin-bottom:2px}
+.pv-who{font-size:12.5px;color:var(--muted);margin:6px 0;line-height:1.6}
+.pv-cov{width:100%;aspect-ratio:3/1;border-radius:16px;overflow:hidden;margin-bottom:10px;background:var(--brand)}.pv-cov img{width:100%;height:100%;object-fit:cover;display:block}
+.pv-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);border-radius:18px;padding:12px;margin:12px 0 4px;background:var(--card);color:var(--ink);cursor:pointer;position:relative;overflow:hidden;min-height:84px}
+.pv-entry.has-cov{color:#fff;border:0;background-size:cover;background-position:center}
+.pv-entry.has-cov::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15))}
+.pv-entry>*{position:relative}.pv-entry .st-l{width:56px;height:56px}
+.pv-entry b{font-family:var(--fd);font-size:16px;display:block}.pv-entry small{display:block;font-size:12.5px;opacity:.9;margin-top:2px}.pv-entry .pv-go{margin-inline-start:auto;font-weight:700;font-size:13px;white-space:nowrap}
+.pv-st{display:grid;gap:8px;margin:10px 0}.pv-step{display:flex;gap:10px;align-items:center;font-size:13.5px;opacity:.5}.pv-step.on{opacity:1;font-weight:700}.pv-step i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);flex-shrink:0}.pv-step.on i{background:var(--brand);color:var(--on)}
+.pv-it{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}.pv-it s{opacity:.6}
+`;document.head.appendChild(st)}
+/* 1) the label on every product card of the boutique */
+{const _c=card;card=function(p){const h=_c.apply(this,arguments);if(!h||!pvIs(p)||p.out)return h;const l=pvLbl(p);if(!l)return h;
+ return h.replace(/(<div class="pr">[\s\S]*?<\/div>)/,`$1<div class="pv-av ${pvCls(p)}">${pvCls(p)==="rd"?"✓":"⏱"} ${esc(l)}</div>`)}}
+/* 2) the product window: availability, who sells it, what happens after ordering */
+{const _pd=pdOpen;pdOpen=function(id){const r=_pd.apply(this,arguments);try{const p=((S.cat||{}).products||[]).find(x=>x.id===id);if(!pvIs(p))return r;const sh=document.querySelector("#scrim .pd");if(!sh||sh.querySelector(".pv-box"))return r;
+ const s=pvStore()||{};const pr=sh.querySelector(".pd-pr");const ready=pvCls(p)==="rd";
+ const box=`<div class="pv-box"><b>${ready?"✓":"⏱"} ${esc(pvLbl(p)||LL("يُوفَّر عند الطلب","Sourced on order"))}</b>${p.out?"":ready?LL("التوفر مؤكد الآن. نؤكد لك السعر النهائي قبل التجهيز.","Availability confirmed now. We confirm the final price before preparing."):LL("نؤكد لك التوفر والسعر بعد طلبك، ولا يُطلب منك الدفع قبل التأكيد.","We confirm availability and price after you order — no payment before that.")}</div>
+ <div class="pv-who">🛍️ ${LL(`يُباع من «${esc(s.name||"متجري الخاص")}» — بإدارة المنصة مباشرة، ونوفّره من مورد معتمد. الضمان والاستبدال على المنصة.`,`Sold by «${esc(s.nameEn||s.name||"My Private Store")}» — run by the platform itself and sourced from an approved supplier. Warranty and returns are handled by the platform.`)}</div>`;
+ if(pr)pr.insertAdjacentHTML("afterend",box);else sh.insertAdjacentHTML("afterbegin",box)}catch(e){}return r}}
+/* 3) the store page: cover picture and how ordering works */
+function pvDecor(){try{if(S.st!==PV_ID)return;const s=pvStore();const h=document.querySelector("#pfs .st-h");if(!s||!h||h.dataset.pv)return;h.dataset.pv=1;
+ if(s.cover)h.insertAdjacentHTML("beforebegin",`<div class="pv-cov"><img src="${esc(s.cover)}" alt="" decoding="async"></div>`);
+ h.insertAdjacentHTML("afterend",`<div class="pv-box"><b>🛍️ ${LL("كيف يعمل هذا المتجر؟","How does this store work?")}</b>${LL("نوفّر منتجاته من موردين معتمدين. اطلب كالمعتاد، ونؤكد لك التوفر والسعر قبل تأكيد الطلب. لا دفع قبل التأكيد.","We source its products from approved suppliers. Order as usual — we confirm availability and price before confirming your order. No payment before that.")}${s.pol||s.ret?`<div class="pv-who" style="margin:6px 0 0">↩️ ${esc(s.pol||s.ret)}</div>`:""}</div>`)}catch(e){}}
+/* 4) the FamilySouq home: an entry to the boutique with a row of its products */
+{const _fh=fsHome;fsHome=function(){const h=_fh.apply(this,arguments);try{const s=pvStore();if(!s||!h)return h;const P=((S.cat||{}).products||[]).filter(p=>p.m===PV_ID&&!p.out);if(!P.length)return h;
+ const ent=`<button class="pv-entry${s.cover?" has-cov":""}" data-a="st" data-v="${PV_ID}"${s.cover?` style="background-image:url('${esc(s.cover)}')"`:""}><span class="st-l">${mLogo(s)}</span><span><b>${esc(S.lang==="en"&&s.nameEn?s.nameEn:s.name)}</b><small>${esc(String(s.about||LL("منتجات مختارة نوفّرها لك عند الطلب","Hand-picked products we source for you")).slice(0,90))}</small></span><span class="pv-go">${LL("تسوّق ←","Shop →")}</span></button>`;
+ const row=`<section class="fs-sec pv-sec"><div class="fs-row">${P.slice(0,12).map(p=>card(p)).join("")}</div></section>`;
+ return h.replace('<div id="fs-home">','<div id="fs-home">'+ent+row)}catch(e){return h}}}
+{const _dw=draw;draw=function(){const r=_dw.apply(this,arguments);pvDecor();return r}}
+new MutationObserver(()=>{if(S.st===PV_ID&&document.querySelector("#pfs .st-h:not([data-pv])"))pvDecor()}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
+/* 5) the cart: say it plainly, and hold back online / salary payment while availability is not confirmed */
+const pvInCart=()=>{try{return totals().l.filter(x=>pvIs(x.p))}catch(e){return[]}};
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const l=pvInCart();const sh=document.querySelector("#scrim .sheet");if(!l.length||!sh||sh.querySelector(".pv-box"))return r;
+ sh.querySelectorAll('input[name=pay]').forEach(i=>{if(i.value==="online"||i.value==="salary"){i.disabled=true;if(i.checked){i.checked=false;const c=[...sh.querySelectorAll('input[name=pay]')].find(x=>!x.disabled);if(c)c.checked=true}const lb=i.closest("label");if(lb){lb.style.opacity=".5";lb.title=LL("بعد تأكيد التوفر","After availability is confirmed")}}});
+ const tot=sh.querySelector("#tot");const box=`<div class="pv-box"><b>⏳ ${LL(`${l.length} من منتجات سلتك تحتاج تأكيد التوفر`,`${l.length} item(s) in your cart need availability confirmation`)}</b>${LL("نرسل طلبك الآن، ونتواصل معك لتأكيد التوفر والسعر. لا يُؤكَّد الطلب ولا يُطلب الدفع قبل ذلك. الدفع الإلكتروني يُفتح لك بعد التأكيد.","We send your order now and contact you to confirm availability and price. The order isn't confirmed and no payment is asked before that. Online payment opens after confirmation.")}</div>`;
+ const hd=sh.querySelector(".line")||sh.querySelector("#tot");if(hd)hd.insertAdjacentHTML("beforebegin",box);else sh.insertAdjacentHTML("beforeend",box)}catch(e){}return r}}
+/* 6) after sending: the order is waiting; it is remembered as such in «طلباتي» */
+{const _sd=send;send=async function(){const before=((store.get("hist",[])||[])[0]||{}).number;const r=await _sd.apply(this,arguments);
+ try{const j=S._ordRes||{};const h=store.get("hist",[])||[];if(j.ok&&j.pv&&h[0]&&h[0].number===j.number&&h[0].number!==before){h[0].pv=1;h[0].pvOk=0;store.set("hist",h);
+  const sh=document.querySelector("#scrim .sheet");if(sh&&!sh.querySelector(".pv-box")){const n=sh.querySelector("h2.center");const box=`<div class="pv-box"><b>⏳ ${LL("بانتظار تأكيد التوفر","Waiting for availability confirmation")}</b>${LL("طلبك وصل. نتحقق من توفر المنتجات وسعرها ونرسل لك للتأكيد قبل التجهيز — تابعه من «طلباتي».","Your order arrived. We check availability and price, then ask you to confirm before preparing — follow it from «My orders».")}<button class="btn sec" data-a="pvTrack" data-v="${esc(j.number)}" style="margin-top:8px;width:100%">${LL("متابعة حالة الطلب","Track this order")}</button></div>`;
+   if(n){n.textContent=LL("تم استلام طلبك","Order received");const sub=n.nextElementSibling;if(sub&&sub.classList.contains("note"))sub.remove();n.insertAdjacentHTML("afterend",box)}else sh.insertAdjacentHTML("afterbegin",box)}}}catch(e){}return r}}
+/* no payment page before confirmation (the server refuses it too) */
+{const _ps=payStart;payStart=function(no){const rec=(store.get("hist",[])||[]).find(x=>x.number===no);if(rec&&rec.pv&&!rec.pvOk){pvTrack(no);return}return _ps.apply(this,arguments)}}
+/* 7) following a boutique order */
+const PV_STEPS=[["wait","⏳","بانتظار تأكيد التوفر","Checking availability"],["ask","✅","متوفر — أكّد طلبك","Available — confirm your order"],["prep","📦","جارٍ التجهيز","Being prepared"],["way","🚚","في الطريق إليك","On the way"],["done","🎉","تم التسليم","Delivered"]];
+const pvPhase=j=>j.stage==="cancelled"?"cancel":j.ask?"ask":j.wait?"wait":["customer_confirmed","purchasing","goods_received","preparing"].includes(j.stage)?"prep":j.stage==="delivering"?"way":["delivered","closed"].includes(j.stage)?"done":"wait";
+async function pvTrack(no){const rec=(store.get("hist",[])||[]).find(x=>x.number===no)||{};const ph=rec.phone||(S.me||{}).phone||"";
+ sheet(`<h2>🛍️ ${LL("حالة طلبك","Your order")} <span class="num" dir="ltr">${esc(no)}</span></h2><div id="pv_t"><div class="note">${LL("جارٍ التحميل…","Loading…")}</div></div><button class="btn sec" data-a="close">${LL("إغلاق","Close")}</button>`);
+ let j=null;try{const r=await fetch(apiU("action=psord&no="+encodeURIComponent(no)+"&phone="+encodeURIComponent(ph)));j=await r.json()}catch(e){}
+ const box=document.getElementById("pv_t");if(!box)return;if(!j||!j.ok){box.innerHTML=`<div class="err">${LL("تعذر عرض الحالة الآن. حاول بعد قليل.","Couldn't load the status. Try again shortly.")}</div>`;return}
+ const ph0=pvPhase(j);const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===no);if(i>=0){h[i].pvOk=["prep","way","done"].includes(ph0)?1:0;h[i].pvSt=ph0;store.set("hist",h)}
+ const at=PV_STEPS.findIndex(x=>x[0]===ph0);
+ const items=(j.items||[]).map(x=>`<div class="pv-it"><span>${x.status==="ok"?"":"<s>"}${esc(x.name)} × ${+x.qty}${x.status==="ok"?"":"</s>"}</span><span>${x.status==="unavailable"?LL("غير متوفر","Unavailable"):x.status==="substituted"?LL("استُبدل","Substituted"):x.status==="cancelled"?LL("أُلغي","Cancelled"):""}</span></div>`).join("");
+ box.innerHTML=ph0==="cancel"?`<div class="pv-box"><b>✖ ${LL("أُلغي الطلب","Order cancelled")}</b>${esc(j.note||"")}</div>${items}`
+  :`<div class="pv-st">${PV_STEPS.map((s,k)=>`<div class="pv-step${k<=at?" on":""}"><i>${k<at?"✓":s[1]}</i><span>${LL(s[2],s[3])}</span></div>`).join("")}</div>${items}
+  ${ph0==="ask"?`<div class="pv-box"><b>${LL("المنتجات متوفرة","Your items are available")}</b>${j.total!=null?LL("الإجمالي النهائي: ","Final total: ")+money(j.total)+"<br>":""}${j.note?esc(j.note)+"<br>":""}${LL("أكّد ليبدأ التجهيز.","Confirm to start preparing.")}<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" data-a="pvConf" data-v="${esc(no)}" data-y="0" style="flex:1">${LL("إلغاء الطلب","Cancel order")}</button><button class="btn primary" data-a="pvConf" data-v="${esc(no)}" data-y="1" style="flex:2">${LL("أؤكد الطلب","Confirm order")}</button></div></div>`:""}
+  ${["prep","way"].includes(ph0)&&rec.pay==="online"&&!j.paid?`<button class="btn primary" data-a="pvPay" data-v="${esc(no)}" style="width:100%;margin-top:8px">${LL("ادفع الآن","Pay now")}</button>`:""}`}
+async function pvConf(no,yes,btn){const rec=(store.get("hist",[])||[]).find(x=>x.number===no)||{};if(btn){btn.disabled=true}
+ let j=null;try{j=await apiP({action:"psconf",no,phone:rec.phone||(S.me||{}).phone||"",yes:!!yes})}catch(e){}
+ if(!j||!j.ok){const b=document.getElementById("pv_t");if(btn)btn.disabled=false;b&&b.insertAdjacentHTML("beforeend",`<div class="err">${LL("لم يُرسَل. حاول مرة أخرى.","Not sent. Please try again.")}</div>`);return}
+ const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===no);if(i>=0){h[i].pvOk=yes?1:0;store.set("hist",h)}
+ if(yes&&rec.pay==="online"){payStart(no);return}pvTrack(no)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a=pvTrack],[data-a=pvConf],[data-a=pvPay]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const a=b.dataset.a;if(a==="pvTrack")pvTrack(b.dataset.v);else if(a==="pvConf"){if(b.dataset.y==="0"&&!confirm(LL("إلغاء هذا الطلب؟","Cancel this order?")))return;pvConf(b.dataset.v,b.dataset.y==="1",b)}else payStart(b.dataset.v)},true);
+/* «طلباتي»: a status button on boutique orders */
+{const _mo=myOrders;myOrders=function(){const r=_mo.apply(this,arguments);try{const h=store.get("hist",[])||[];document.querySelectorAll("#scrim .line").forEach(l=>{const no=(l.querySelector("b.num")||{}).textContent;const rec=h.find(x=>x.number===no);if(!rec||!rec.pv||l.querySelector("[data-a=pvTrack]"))return;
+ const lb=rec.pvSt==="cancel"?LL("ملغي","Cancelled"):rec.pvSt==="done"?LL("تم التسليم","Delivered"):rec.pvSt==="ask"?LL("أكّد طلبك","Confirm"):rec.pvOk?LL("قيد التجهيز","Preparing"):LL("بانتظار التأكيد","Waiting");
+ l.querySelector("[data-a=inv]")?.insertAdjacentHTML("beforebegin",`<button class="hb" data-a="pvTrack" data-v="${esc(no)}" style="margin-inline-end:6px">⏳ ${lb}</button>`)})}catch(e){}return r}}
+/* a push about a boutique order opens its status */
+{const q=new URLSearchParams(location.search).get("pvo");if(q)setTimeout(()=>pvTrack(q.replace(/[^\w-]/g,"").slice(0,40)),1200)}
 
 
 }
