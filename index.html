@@ -15,6 +15,17 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>/* never inside someone else's frame (clickjacking) */if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script>
+<script>/* (3.68) fast start: (1) the site's plain address uses the store address remembered from the last visit, so the page
+   is read once instead of twice (it is checked again in the background and corrected if the owner changed it);
+   (2) the catalog is requested now, while the rest of the page is still being read. */
+(()=>{try{const L=location;let Q=new URLSearchParams(L.search);
+ if(!Q.get("s")&&!Q.get("api")){const q=localStorage.getItem("fs_siteq")||"";if(/^(s|api)=/.test(q)){const n=new URLSearchParams(q);Q.forEach((v,k)=>{if(!n.has(k))n.set(k,v)});history.replaceState(history.state,"",L.pathname+"?"+n.toString()+L.hash);Q=n;
+   addEventListener("load",()=>setTimeout(()=>{fetch("site.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const nq=String((j&&j.q)||"");if(!/^(s|api)=/.test(nq)||nq===q)return;localStorage.setItem("fs_siteq",nq);const a=new URLSearchParams(q),b=new URLSearchParams(nq);if(a.get("s")!==b.get("s")||a.get("api")!==b.get("api")||a.get("b")!==b.get("b")){const c=new URLSearchParams(nq);new URLSearchParams(L.search).forEach((v,k)=>{if(!a.has(k)&&!c.has(k))c.set(k,v)});L.replace(L.pathname+"?"+c.toString()+L.hash)}}).catch(()=>{})},2500))}}
+ const sid=Q.get("s")||"";const api=Q.get("api")||(sid?"https://script.google.com/macros/s/"+sid+"/exec":"");if(!api)return;
+ const bz=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);const u=api+(api.includes("?")?"&":"?")+"action=catalog"+(bz?"&b="+bz:"");
+ window.__catPre={u,p:fetch(u+"&t="+Date.now()).catch(()=>null)}}catch(e){}})();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e4b41">
 <title>الكتالوج</title>
@@ -101,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.67.0";
+ const v="3.68.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -137,8 +148,8 @@ function areaFee(sub){const a=(S.cat.areas||[]).find(x=>x.name===S.me.area);if(!
 function totals(){const l=lines();const sub=r3(l.reduce((a,x)=>a+x.qty*x.price,0));const fee=r3(areaFee(sub));return{l,sub,fee,total:r3(sub+fee),n:l.reduce((a,x)=>a+x.qty,0)}}
 function saveCart(){for(const k in S.cart)if(!(S.cart[k]>0))delete S.cart[k];store.set("cart",S.cart)}
 async function load(){if(!API){const bad=()=>{$("#app").innerHTML=`<div class="empty" style="padding-top:30vh">${t("bad")}</div>`};if(window._siteTry){$("#app").innerHTML=`<div class="empty" style="padding-top:30vh">…</div>`;window._siteTry.then(ok=>{if(!ok)bad()})}else bad();return}
- const cached=store.get("cat",null);if(cached){S.cat=cached;draw()}
- try{const r=await fetch(API+(API.includes("?")?"&":"?")+"action=catalog"+(BZ?"&b="+BZ:"")+"&t="+Date.now());const j=await r.json();if(j.ok&&j.catalog&&j.catalog.products){S.cat=j.catalog;store.set("cat",S.cat);draw()}else if(!cached)throw 0}
+ const cached=store.get("cat",null);const pre0=window.__catPre;if(pre0&&cached){const pj=await Promise.race([pre0.p.then(x=>x&&x.ok?x.clone().json().catch(()=>null):null),new Promise(z=>setTimeout(()=>z(null),150))]);if(pj&&pj.ok&&pj.catalog&&pj.catalog.products){window.__catPre=null;S.cat=pj.catalog;store.set("cat",S.cat);draw();return}}if(cached){S.cat=cached;draw()}
+ try{const cu=API+(API.includes("?")?"&":"?")+"action=catalog"+(BZ?"&b="+BZ:"");const pre=window.__catPre;window.__catPre=null;const fr=()=>fetch(cu+"&t="+Date.now());const r=await(pre&&pre.u===cu?pre.p.then(x=>x&&x.ok?x:fr(),fr):fr());const j=await r.json();if(j.ok&&j.catalog&&j.catalog.products){S.cat=j.catalog;store.set("cat",S.cat);draw()}else if(!cached)throw 0}
  catch(e){if(!S.cat)$("#app").innerHTML=`<div class="empty" style="padding-top:30vh">${t("loadErr")}<br><br><button class="btn" onclick="location.reload()">${t("retry")}</button></div>`}}
 function draw(){const c=S.cat;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="en"?"ltr":"rtl";document.title=sname()||"Catalog";
  const view=btqView(S.view||c.view||"grid");const prods=c.products.filter(p=>!(p.out&&c.showOut==="hide")&&(typeof pfScope!=="function"||pfScope(p)));const cats=[...new Set(prods.map(p=>p.cat).filter(Boolean))];
@@ -516,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.67.0";
+const CAT_VER="3.68.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -756,7 +767,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* 1) old links on the app's site move to the separate store site automatically */
 {let _sd=0;const _dsite=draw;draw=function(){try{const c=S.cat;if(!_sd&&c&&c.site&&/catalog\.html$/.test(location.pathname)){const site=String(c.site).replace(/\/?$/,"/");if(!location.href.startsWith(site)){_sd=1;location.replace(site+location.search+location.hash);return}}}catch(e){}return _dsite.apply(this,arguments)}}
 /* 1b) the site's plain address (no ?s=) opens the store/platform from site.json, uploaded once by the owner */
-if(!API&&!window._siteTry){window._siteTry=fetch("site.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const q=String((j&&j.q)||"");if(!/^(s|api)=/.test(q))return false;const cur=new URLSearchParams(location.search);const n=new URLSearchParams(q);cur.forEach((v,k)=>{if(!n.has(k))n.set(k,v)});location.replace(location.pathname+"?"+n.toString()+location.hash);return true}).catch(()=>false)}
+if(!API&&!window._siteTry){window._siteTry=fetch("site.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const q=String((j&&j.q)||"");if(!/^(s|api)=/.test(q))return false;try{localStorage.setItem("fs_siteq",q)}catch(e){}const cur=new URLSearchParams(location.search);const n=new URLSearchParams(q);cur.forEach((v,k)=>{if(!n.has(k))n.set(k,v)});location.replace(location.pathname+"?"+n.toString()+location.hash);return true}).catch(()=>false)}
 /* 2) delivery choice in the cart: through the platform, or directly from the store (still ordered & recorded here) */
 const dirStoreOfCart=()=>{const c=S.cat||{};if(c.kind!=="platform")return null;let l=[];try{l=totals().l}catch(e){return null}if(!l.length)return null;const ms=[...new Set(l.map(x=>{const p=(c.products||[]).find(y=>y.id===x.id);return p&&p.m}))];if(ms.length!==1||!ms[0])return null;const st=(c.stores||[]).find(s=>s.id===ms[0]);if(st&&st.dlv){if(st.dlv==="pf")return null;return{...st,direct:true,mode:st.dlv}}return st&&st.direct?st:null};
 {const _oc2=openCart;openCart=function(){const r=_oc2.apply(this,arguments);try{const st=dirStoreOfCart();if(!st){S.ful="";return r}const P=document.querySelector(".pays");if(!P||document.querySelector(".ful-box"))return r;
@@ -1597,7 +1608,7 @@ function fsPost(){if(!fsOn())return;const c=S.cat;const main=document.querySelec
  if(!isStore&&!document.getElementById("fs-top")){const hd=document.querySelector("#app header.top");if(hd)hd.insertAdjacentHTML("afterend",fsTop(home))}
  if(!isStore&&!document.getElementById("fs-home")){const anchor=document.getElementById("pfs")||main;anchor.insertAdjacentHTML("beforebegin",home?fsHome():fsDeptHead())}
  const lb=document.querySelector("header.top [data-a=lang]");if(lb&&innerWidth<=430&&!lb.dataset.fs){lb.dataset.fs=1;lb.setAttribute("aria-label",lb.textContent.trim());lb.textContent=S.lang==="ar"?"EN":"ع"}
- const lg=document.querySelector("header.top .logo");if(lg&&!lg.querySelector("img")&&!lg.dataset.fs){lg.dataset.fs=1;lg.innerHTML=mlgBrand("pf");lg.classList.add("fs-logo","mlg-hd")}
+ const lg=document.querySelector("header.top .logo");if(lg&&!lg.querySelector("img")&&!lg.dataset.fs){lg.dataset.fs=1;lg.replaceChildren((window.__lgT||(window.__lgT=(()=>{const t=document.createElement("template");t.innerHTML=mlgBrand("pf");return t})())).content.cloneNode(true));lg.classList.add("fs-logo","mlg-hd")}
  const pfs=document.getElementById("pfs");if(pfs&&!isStore)pfs.style.display=S.dept?"none":"";
  document.querySelectorAll("#pfs .st-c[data-v]").forEach(t=>{const n=shelfNoOf(t.dataset.v);if(n&&!t.querySelector(".fs-sb"))t.insertAdjacentHTML("afterbegin",`<span class="fs-sb">${LL("رف","Shelf")} ${esc(n)}</span>`)});
  if(isStore){const h=document.querySelector("#pfs .st-i b");const n=shelfNoOf(Q.get("st"));if(h&&n&&!h.parentElement.querySelector(".fs-sb2")){const s=(c.shelves||[]).find(x=>x.mid===Q.get("st"));h.insertAdjacentHTML("afterend",`<span class="fs-sb2">${LL("رف","Shelf")} ${esc(n)}${s?" · "+esc(fsDN(s.dept)):""}</span>`)}}
@@ -1795,7 +1806,7 @@ header.top .wrap>.hb:not(.mn-b){min-height:38px;min-width:38px;display:inline-fl
   if(!hw.querySelector(":scope>.sp")){const t=hw.querySelector(':scope>div[style*="min-width:0"]');if(t)t.insertAdjacentHTML("afterend",'<span class="sp"></span>')}
   for(const b of hw.querySelectorAll(":scope>.hb")){const a=b.dataset.a;if(LB[a]){const l=LL(LB[a][0],LB[a][1]);if(b.dataset.l!==l){b.dataset.l=l;b.classList.add("hd-l")}}
    if(a==="lang"&&innerWidth<=640){const l=S.lang==="ar"?"English":"العربية";if(b.textContent.trim()!==l)b.textContent=l}}};
- new MutationObserver(()=>fix()).observe(document.body,{childList:true,subtree:true});fix();addEventListener("resize",fix)}
+ let fxq=0;new MutationObserver(()=>{if(!fxq)fxq=requestAnimationFrame(()=>{fxq=0;fix()})}).observe(document.body,{childList:true,subtree:true});fix();addEventListener("resize",fix)}
 
 /* ===== store/platform: moving ticker, boutique family phrases, "invite your family" ===== */
 {const st=document.createElement("style");st.textContent=`#tk-bar{overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:600;padding:8px 0;position:relative;z-index:1;cursor:default}
@@ -1893,7 +1904,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#px
  const tag=()=>{if(!proFx()||!io)return;const vh=innerHeight;/* (3.31) read all positions, then change once */const L=[...document.querySelectorAll("main .card:not(.px-rv):not(.px-in),#pfs .st-c:not(.px-rv):not(.px-in),#fs-home section:not(.px-rv):not(.px-in),#bq-fam:not(.px-rv):not(.px-in)")].slice(0,150);const tops=L.map(el=>el.getBoundingClientRect().top);L.forEach((el,i)=>{if(tops[i]>vh){el.classList.add("px-rv");io.observe(el)}})
   for(const im of document.querySelectorAll("main .card img:not(.px-im),#pfs img:not(.px-im)")){im.classList.add("px-im");if(im.complete&&im.naturalWidth)im.classList.add("px-ok");else{im.addEventListener("load",()=>im.classList.add("px-ok"),{once:true});im.addEventListener("error",()=>im.classList.add("px-ok"),{once:true})}}};
  let t2=0;new MutationObserver(()=>{clearTimeout(t2);t2=setTimeout(()=>{try{proTitle()}catch(e){}try{proNoProd()}catch(e){}try{tag()}catch(e){}try{fl()}catch(e){}},90)}).observe(document.body,{childList:true,subtree:true});
- addEventListener("load",()=>{try{proNoProd();tag();fl()}catch(e){}})}
+ {const _dn=draw;draw=function(){const r=_dn.apply(this,arguments);try{proNoProd();proTitle()}catch(e){}return r}}addEventListener("load",()=>{try{proNoProd();tag();fl()}catch(e){}})}
 /* 4) «عن المنصة»: why it was made and how it works — in the store menu */
 function aboutHTML(){const c=proCat()||{};const nm=c.store||"";const t=proTerm();const many=t?(/^ال/.test(t.many)?t.many:"ال"+t.many):"الشركاء";
  const why=(c.about&&c.about.why)||"صُمّمت هذه المنصة لتجمع أفراد العائلة في سوق واحد يعرف فيه البائع الزبون، ويبقى فيه الخير داخل العائلة.";
@@ -2608,7 +2619,7 @@ const wlOpen=()=>{sheet(wlHTML());const s=document.querySelector("#scrim .sheet"
 const wlInstOpen=()=>{sheet(`<div class="wl">${wlInstallHTML()}<button type="button" class="wl-go" data-a="close" style="margin-top:12px">تم</button></div>`)};
 /* first visit only (customers on the market, not members, couriers or the join page) */
 if(!MT&&!IT&&!Q.get("d")&&Q.get("join")!=="1"&&!Q.get("pq")){let n=0;const t=()=>{if(store.get("wl_seen",0))return;if(!S.cat||!document.querySelector("header.top")){if(++n<60)setTimeout(t,250);return}if(document.getElementById("scrim")||document.getElementById("ob")){if(++n<120)setTimeout(t,500);return}
- store.set("wl_seen",Date.now());try{store.set("ob_cust",1)}catch(e){}wlOpen()};setTimeout(t,900)}
+ store.set("wl_seen",Date.now());try{store.set("ob_cust",1)}catch(e){}wlOpen()};setTimeout(t,350)}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a^="wl"]');if(!b)return;const a=b.dataset.a;e.preventDefault();
  if(a==="wlOpen"){wlMnOff();wlOpen()}else if(a==="wlInstOpen"){wlMnOff();wlInstOpen()}else if(a==="wlDone"){try{closeS()}catch(_){}}
  else if(a==="wlTab"){const w=b.closest(".wl-in");w.querySelectorAll(".wl-tabs button").forEach(x=>x.classList.toggle("on",x===b));w.querySelectorAll(".wl-st").forEach(o=>o.hidden=o.dataset.k!==b.dataset.v)}
@@ -4648,7 +4659,7 @@ function uxList(id){const c=S.cat||{};const P=c.products||[];const cur=P.find(p=
 const uxP=id=>((S.cat&&S.cat.products)||[]).find(p=>p.id===id);
 function uxPre(id){const p=uxP(id);if(!p)return;[p.img,...(p.gal||[])].filter(Boolean).slice(0,2).forEach(s=>{const i=new Image();i.decoding="async";i.src=s})}
 {const _po=pdOpen;pdOpen=function(id){const nav=UX.nav;UX.nav=0;if(!nav||!UX.list.includes(id))UX.list=uxList(id);const r=_po.apply(this,arguments);try{if(uxOn())uxDecor(id,nav)}catch(e){}return r}}
-function uxDecor(id,nav){const sc=document.getElementById("scrim");const sh=sc&&sc.querySelector(".sheet");if(!sh)return;if(!UX.pd&&!nav){const t=parseInt(document.body.style.top||"",10);UX.openY=t<0?-t:Math.round(scrollY);UX.openK=uxKey()}UX.pd=id;sh.dataset.uxpd=id;
+function uxDecor(id,nav){const sc=document.getElementById("scrim");const sh=sc&&sc.querySelector(".sheet");if(!sh)return;if(!UX.pd&&!nav){const t=parseInt(document.body.style.top||"",10);UX.openY=t<0?-t:Math.round(UX.y0!=null&&performance.now()-UX.y0t<1500?UX.y0:scrollY);UX.openK=uxKey()}UX.pd=id;sh.dataset.uxpd=id;
  if(nav){sc.classList.add("ux-swap");if(!uxReduce())sh.classList.add(nav>0?"ux-from-r":"ux-from-l")}
  const L=UX.list,i=L.indexOf(id);
  if(L.length>1&&i>=0&&!sh.querySelector(".ux-pn")){const w=document.createElement("div");w.className="ux-pn";w.setAttribute("dir",uxRTL()?"rtl":"ltr");
@@ -4728,6 +4739,9 @@ html{overscroll-behavior-x:none}
 .ux-res{display:flex;gap:6px;align-items:center;margin:10px 0 0}.ux-res-go{flex:1;text-align:start;border:1px dashed var(--brand,#1e4b41);background:transparent;color:var(--brand,#1e4b41);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}.ux-res-x{border:0;background:transparent;color:var(--muted);font-size:16px;padding:8px;min-width:36px;min-height:36px}
 @media (prefers-reduced-motion:reduce){.sheet.ux-from-r,.sheet.ux-from-l,.sheet.ux-bump,#app main.ux-in,#app main.ux-in-l,#app main.ux-in-r{animation:none}}
 </style>`);
+
+/* (3.68) the page position is read at the moment of the tap (cheap), not right after the window is added (that forced a full layout) */
+addEventListener("pointerdown",()=>{UX.y0=scrollY;UX.y0t=performance.now()},{capture:true,passive:true});
 
 
 /* ===== (3.64) التحديث بالسحب لأسفل، والتحقق من الأسعار والتوفر قبل الإرسال، والاتصال الضعيف — المرحلة 2.
@@ -5105,6 +5119,31 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .rc-ver{display:inline-block;font-size:11.5px;color:#2e7d4f;font-weight:600;margin-inline-start:4px}.rc-vn{margin:2px 0 6px;font-size:12px;color:var(--muted)}
 .ux-bar .rc-w{flex:1;min-height:44px;white-space:nowrap}
 @media (min-width:900px){.rc-c{flex-basis:150px}}
+</style>`);
+
+/* ===== (3.68) الأداء — المرحلة 6.
+   · The platform home no longer jumps: «stores only» is applied in the same frame the page is drawn (it waited for a timer,
+     so the partners' grid replaced the products in front of the customer — most of the measured layout shift).
+   · Products and sections out of view are not laid out or painted until they come near the screen (content-visibility),
+     so a full redraw after «أضف» or closing a window costs a fraction of before; the browser remembers each card's real size.
+   · A tap that redraws the whole page (أضف/−/+, closing a window, a department or «all products») first lets the phone show the press, then redraws in the
+     next frame — the answer to the tap appears at once instead of after the whole page is rebuilt.
+   · The product window's extra rows (also bought / similar / recently viewed) are added just after it opens, not before.
+   · Photos decode off the main thread; the first two visible photos are fetched first.
+   (The start-up part — no second load of the page from the site address, and the catalog requested while the page is still
+    being read — is a small script at the top of the page.) ===== */
+{const _dP=draw;let pend=0;const LIGHT={inc:1,dec:1,mode:1,close:1,x:1,pfAll:1,fsDept:1,cat:1};
+ draw=function(){const ev=window.event;const b=ev&&(ev.type==="click"||ev.type==="pointerup")&&ev.target&&ev.target.closest&&ev.target.closest("[data-a]");
+  const light=(b&&LIGHT[b.dataset.a])||(ev&&(ev.type==="popstate"||((ev.type==="click"||ev.type==="pointerup")&&ev.target&&ev.target.closest&&ev.target.closest(".ux-x,#scrim"))));
+  if(light&&document.querySelector("#app header.top")){if(pend)return;pend=1;
+   requestAnimationFrame(()=>setTimeout(()=>{pend=0;try{_dP.call(this)}catch(e){console.error(e)}},0));return}
+  pend=0;const r=_dP.apply(this,arguments);try{pfFast()}catch(e){}return r}}
+function pfFast(){/* the photos first in line load first and decode off the main thread */
+ const im=document.querySelectorAll("#app main .card .ph img");im.forEach((x,i)=>{if(!x.decoding||x.decoding==="auto")x.decoding="async";if(i<2&&x.getAttribute("fetchpriority")!=="high"){x.setAttribute("fetchpriority","high");x.loading="eager"}})}
+{const _p8=rcPd;rcPd=function(id){const a=arguments,t=this;requestAnimationFrame(()=>setTimeout(()=>{const sh=document.querySelector("#scrim .sheet");if(!sh||(sh.dataset.uxpd&&sh.dataset.uxpd!==id))return;try{_p8.apply(t,a)}catch(e){}},0))}}
+document.head.insertAdjacentHTML("beforeend",`<style>
+#app main .grid>.card{content-visibility:auto;contain-intrinsic-block-size:auto 250px}
+#app main .bq-sec,#fs-home .fs-sec:not(:first-child){content-visibility:auto;contain-intrinsic-block-size:auto 420px}
 </style>`);
 
 
