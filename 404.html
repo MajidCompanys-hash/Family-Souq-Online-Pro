@@ -101,7 +101,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.66.0";
+ const v="3.67.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -143,7 +143,7 @@ async function load(){if(!API){const bad=()=>{$("#app").innerHTML=`<div class="e
 function draw(){const c=S.cat;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="en"?"ltr":"rtl";document.title=sname()||"Catalog";
  const view=btqView(S.view||c.view||"grid");const prods=c.products.filter(p=>!(p.out&&c.showOut==="hide")&&(typeof pfScope!=="function"||pfScope(p)));const cats=[...new Set(prods.map(p=>p.cat).filter(Boolean))];
  const q=S.q.trim().toLowerCase();let list=prods.filter(p=>(!S.c||p.cat===S.c)&&(!q||(p.name+" "+(p.nameEn||"")+" "+(p.cat||"")+" "+(p.catEn||"")).toLowerCase().includes(q)));
- list.sort((a,b)=>(a.out?1:0)-(b.out?1:0)||(b.pop||0)-(a.pop||0)||pname(a).localeCompare(pname(b),S.lang));
+ list.sort((a,b)=>(a.out?1:0)-(b.out?1:0)||rkCmp(a,b)||pname(a).localeCompare(pname(b),S.lang));
  const tt=totals();const pays=(c.pay||["cash"]);
  $("#app").innerHTML=`<header class="top"><div class="wrap"><div class="logo">${typeof mLogo==="function"?mlgSVG(mlgOf({id:"own:"+sname(),name:sname(),about:(c.products||[]).slice(0,40).map(p=>p.cat||p.category||"").join(" ")})):esc((sname()||"?").trim()[0])}</div><div style="min-width:0"><div class="sname">${esc(sname())}</div><div class="ssub">${esc(S.lang==="en"&&c.welcomeEn?c.welcomeEn:(c.welcome||""))}</div></div><span class="sp"></span><button class="hb" data-a="lang">${t("lang")}</button></div></header>
  <div class="strip"><div class="wrap">${c.deliveryNote?`<span>${I.truck}${esc(S.lang==="en"&&c.deliveryNoteEn?c.deliveryNoteEn:c.deliveryNote)}</span>`:""}${+c.minOrder?`<span>${t("min")}: ${money(c.minOrder)}</span>`:""}<span>${c.vatInc!==false?t("vatInc"):t("vatEx")}</span></div></div>
@@ -516,7 +516,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.66.0";
+const CAT_VER="3.67.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -2691,7 +2691,7 @@ async function stLoad(_ld){if(/catalog\.html$/.test(location.pathname))return fa
  const want=[...ix.pc].sort((a,b)=>(b.k===S.st)-(a.k===S.st));const got={};let t=0;const redraw=()=>{clearTimeout(t);t=setTimeout(()=>{try{draw()}catch(e){}},250)};
  if(S._stPart){let i=0;const one=async()=>{while(i<want.length){const pc=want[i++];try{const r=await fetch(`data/${ST_B()}/${pc.f}`);if(r.ok){got[pc.k]=await r.json();S.cat.products=want.flatMap(x=>got[x.k]||[]);redraw()}}catch(e){}}};await Promise.all([one(),one(),one(),one()]);S._stPart=false;S.cat.products=want.flatMap(x=>got[x.k]||[]);try{store.set("cat",S.cat)}catch(e){}draw()}
  /* the overlay — never blocks the page; if the server has a newer publish than these files, use the server copy */
- fetch(apiU("action=ovl"+(BZ?"&b="+BZ:""))).then(r=>r.json()).then(o=>{if(o&&o.ok&&o.pts&&ix.pubTs&&o.pts>ix.pubTs+5000){_ld();return}stApply(o);redraw()}).catch(()=>{});return true}
+ fetch(apiU("action=ovl"+(BZ?"&b="+BZ:""))).then(r=>r.json()).then(o=>{if(o&&o.ok&&o.pts&&ix.pubTs&&o.pts>ix.pubTs+5000){_ld();return}stApply(o);try{if(o.ab)S.cat.ab=o.ab;RC.ov=(RC.ov||0)+1}catch(e){}redraw()}).catch(()=>{});return true}
 {const _ld=load;load=async function(){if(MT||IT||Q.get("d"))return _ld.apply(this,arguments);if(await stLoad(()=>_ld.apply(this,arguments)))return;return _ld.apply(this,arguments)}}
 /* tapping a product of a store that is still loading waits for it */
 {const _p=pdOpen;pdOpen=function(id){if(S._stPart&&!((S.cat||{}).products||[]).some(p=>p.id===id)){const w=setInterval(()=>{if(!S._stPart||S.cat.products.some(p=>p.id===id)){clearInterval(w);_p.call(this,id)}},150);return}return _p.apply(this,arguments)}}
@@ -5036,6 +5036,75 @@ header.top .ac-b,#nv-d [data-a="acOpen"]{position:relative}.pt-tab .ch-c,.ptn-b 
 .ch-row.nw .ch-rt small{color:var(--ink);font-weight:600}.ch-rm{display:grid;justify-items:end;gap:3px;font-size:11.5px;color:var(--muted)}.ch-rm em{font-style:normal;background:#c0392b;color:#fff;border-radius:10px;padding:0 7px;font-weight:700;font-size:12px}
 .ch-pth{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ch-qre{margin-top:12px}.ch-qre textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}
 @media (min-width:900px){.ch-m{max-width:70%}}
+</style>`);
+
+/* ===== (3.67) التقييمات والتوصيات — المرحلة 5.
+   · Inside the product window, under its reviews: «يشتريه الزبائن معه» (from real orders in the platform database — codes only),
+     «منتجات مشابهة» (same kind, close price, the same store first) and «شاهدتها مؤخرًا». Small cards that open the product.
+   · Home: «👀 شاهدتها مؤخرًا», «⭐ الأعلى تقييمًا» and «👍 الأكثر إعجابًا» after the existing rows (each can be switched off like them).
+   · The default order of products (shelves, departments, search) now weighs sales, stars, likes, stock and novelty together;
+     sold-out still last. «الأكثر مبيعًا» stays a pure sales row.
+   · A sold-out product offers «🔔 أبلغني عند توفره»: it is kept in the customer's favourites, which already send a notification
+     the moment it is back, and the phone's notifications are switched on if they are not.
+   · Every published review comes from a verified order; the window now says so («✓ مشترٍ موثّق»).
+   · «شاهدتها مؤخرًا» stays on this phone only (20 products) and can be cleared. ===== */
+const RC={};
+/* the score: sales 40% · stars 25% (with a prior, so one 5★ doesn't beat fifty 4.6★) · likes 20% · new / back / offer 15% */
+function rkScore(p){if(!p)return 0;if(p._rk!==undefined&&p._rkT===RC.t)return p._rk;const P=(S.cat&&S.cat.products)||[];if(RC.t!==RC.t0||!RC.mx){RC.mx={pop:1,lk:1};P.forEach(x=>{RC.mx.pop=Math.max(RC.mx.pop,+x.pop||0);RC.mx.lk=Math.max(RC.mx.lk,+((x.lk||[])[0])||0)});RC.t0=RC.t}
+ const pop=Math.log1p(+p.pop||0)/Math.log1p(RC.mx.pop);const lk=Math.log1p(+((p.lk||[])[0])||0)/Math.log1p(RC.mx.lk);const rv=p.rv&&+p.rv.n?((+p.rv.avg*+p.rv.n+3.6*3)/(+p.rv.n+3)-1)/4:.5;
+ const fresh=(p.isNew?.6:0)+(p.back?.5:0)+(+p.was>+p.price?.4:0);const s=.4*pop+.25*rv+.2*lk+.15*Math.min(1,fresh)-(p.out?10:0);p._rk=s;p._rkT=RC.t;return s}
+/* (a list drawn before this part has loaded falls back to the old order) */
+function rkCmp(a,b){try{return rkScore(b)-rkScore(a)}catch(e){return(+b.pop||0)-(+a.pop||0)}}
+{const _d7=draw;draw=function(){RC.t=(S.cat&&S.cat.pubTs||0)+":"+((S.cat&&S.cat.products)||[]).length+":"+(RC.ov||0);return _d7.apply(this,arguments)}}
+/* ---- what this phone looked at ---- */
+const rcSeen=()=>{const l=store.get("rcv",[]);return Array.isArray(l)?l:[]};
+function rcMark(id){if(!id)return;store.set("rcv",[id,...rcSeen().filter(x=>x!==id)].slice(0,20))}
+const rcP=id=>((S.cat&&S.cat.products)||[]).find(p=>p.id===id);
+const rcKind=p=>{try{return typeof fsDeptOf==="function"?fsDeptOf(p)||p.cat||"":p.cat||""}catch(e){return p.cat||""}};
+function rcSimilar(p,n){const P=(S.cat&&S.cat.products)||[];const k=rcKind(p),c=p.cat||"";const pr=+p.price||0;
+ return P.filter(x=>x.id!==p.id&&!x.out&&(x.cat&&x.cat===c||rcKind(x)===k&&k)).map(x=>{const d=pr?Math.abs((+x.price||0)-pr)/pr:0;return{x,s:(x.cat===c?1:0)+(x.m===p.m?.6:0)+(d<.35?.5:d<.8?.2:0)+rkScore(x)}}).sort((a,b)=>b.s-a.s).slice(0,n||10).map(o=>o.x)}
+function rcAlso(p){const ab=(S.cat&&S.cat.ab)||{};return(ab[p.id]||[]).map(rcP).filter(x=>x&&!x.out&&x.id!==p.id).slice(0,8)}
+function rcMini(p){const img=(p.imgs&&p.imgs[0])||p.img||"";return`<button type="button" class="rc-c" data-a="rcOpen" data-v="${esc(p.id)}"><span class="rc-i">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async">`:`<span>${esc((pname(p)||"؟")[0])}</span>`}${+p.was>+p.price?`<em>${LL("عرض","Offer")}</em>`:""}</span><span class="rc-n">${esc(pname(p))}</span><span class="rc-p">${money(+p.price||0)}</span>${p.rv&&+p.rv.n?`<span class="rc-s">★ ${(+p.rv.avg).toFixed(1)} <small>(${+p.rv.n})</small></span>`:+((p.lk||[])[0])?`<span class="rc-s">👍 ${+p.lk[0]}</span>`:""}</button>`}
+const rcRow=(t,L,extra)=>L&&L.length?`<section class="rc-sec"><div class="rc-h"><h3>${t}</h3>${extra||""}</div><div class="rc-row">${L.map(rcMini).join("")}</div></section>`:"";
+/* ---- inside the product window ---- */
+{const _po7=pdOpen;pdOpen=function(id){const r=_po7.apply(this,arguments);try{if(!MT&&!IT){rcMark(id);rcPd(id)}}catch(e){}return r}}
+function rcPd(id){const sh=document.querySelector("#scrim .sheet");const p=rcP(id);if(!sh||!p||sh.dataset.rc===id)return;sh.dataset.rc=id;
+ /* reviews: say they come from real buyers */
+ const rl=sh.querySelector(".rv-l");if(rl&&!rl.querySelector(".rc-ver")){rl.querySelectorAll(".rv-i b").forEach(b=>b.insertAdjacentHTML("afterend",` <span class="rc-ver">✓ ${LL("مشترٍ موثّق","Verified buyer")}</span>`));const lb=rl.querySelector(".fs-lb");if(lb)lb.insertAdjacentHTML("afterend",`<p class="rc-vn">${LL("كل التقييمات من زبائن اشتروا المنتج فعلًا، وتُراجع قبل النشر.","Every review is from a real order and checked before it is published.")}</p>`)}
+ const seen=rcSeen().filter(x=>x!==id).map(rcP).filter(Boolean).slice(0,10);const al=rcAlso(p);const sim=rcSimilar(p,10).filter(x=>!al.includes(x));
+ const h=`<div class="rc-pd">${rcRow("🛒 "+LL("يشتريه الزبائن معه","Customers also bought"),al)}${rcRow("🧩 "+LL("منتجات مشابهة","Similar products"),sim)}${rcRow("👀 "+LL("شاهدتها مؤخرًا","Recently viewed"),seen)}</div>`;
+ const bar=sh.querySelector(".ux-bar");if(h!=='<div class="rc-pd"></div>'){if(bar)bar.insertAdjacentHTML("beforebegin",h);else sh.insertAdjacentHTML("beforeend",h)}
+ /* sold out: be told when it is back */
+ if(p.out&&bar&&!bar.querySelector('[data-a="rcWatch"]')){const o=bar.querySelector(".ux-out");const on=favL().includes(id)&&(typeof psOn!=="function"||psOn("c"));const b=`<button type="button" class="btn ${on?"":"primary "}rc-w" data-a="rcWatch" data-v="${esc(id)}" aria-label="${LL("أبلغني عند توفره","Tell me when it's back")}">${on?"✓ "+LL("سنبلغك","We'll tell you"):"🔔 "+LL("أبلغني عند توفره","Notify me")}</button>`;if(o)o.outerHTML=b;else bar.insertAdjacentHTML("beforeend",b)}}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a="rcOpen"],[data-a="rcWatch"],[data-a="rcClear"]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.a;
+ if(a==="rcOpen"){const id=b.dataset.v;if(document.getElementById("scrim"))closeS();setTimeout(()=>{try{pdOpen(id)}catch(x){}},40)}
+ else if(a==="rcClear"){store.set("rcv",[]);const s=b.closest(".rc-sec,.rc-home");if(s)s.remove();uxTip(LL("مُسحت القائمة","Cleared"))}
+ else if(a==="rcWatch"){const id=b.dataset.v;if(!lkAcc()){uxTip(LL("سجّل الدخول لنبلغك عند توفره","Sign in to be told when it's back"));acOpen("login");return}
+  if(!favL().includes(id)){const f=document.querySelector(`#scrim .ux-bar [data-a="fsFav"][data-id="${CSS.escape(id)}"]`);if(f)f.click();else{store.set("fav",[id,...favL()].slice(0,200));try{fsFavCount()}catch(x){}}}
+  let push=typeof psOn!=="function"||psOn("c");if(!push&&typeof psEnable==="function"){try{await psEnable(null,"c")}catch(x){}push=typeof psOn!=="function"||psOn("c")}
+  b.classList.remove("primary");b.textContent="✓ "+LL("سنبلغك","We'll tell you");uxTip(push?LL("أضفناه لمفضلتك — يصلك إشعار عند توفره 🔔","Saved — you'll get a notification when it's back 🔔"):LL("أضفناه لمفضلتك — فعّل الإشعارات ليصلك التنبيه","Saved — turn on notifications to be told"))}},true);
+/* (fix) a ♡ tap is handled in the capture phase and stopped there, so the account copy of the favourites — which «back in stock»
+   notifications are sent from — was only refreshed on the next visit. Send it after every ♡ tap. */
+window.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-a="fsFav"]')&&!MT&&!IT)setTimeout(()=>{try{secFav()}catch(x){}},400)},true);
+/* ---- home rows ---- */
+if(typeof fsHome==="function"){const _h7=fsHome;fsHome=function(){let h=_h7.apply(this,arguments);try{const c=S.cat||{};const rw=(c.fsq&&c.fsq.rows)||{};const P=(c.products||[]).filter(p=>!p.out);
+ const seen=rcSeen().map(rcP).filter(p=>p&&!p.out).slice(0,12);
+ const rated=P.filter(p=>p.rv&&+p.rv.n&&+p.rv.avg>=4).sort((a,b)=>((+b.rv.avg*+b.rv.n+3.6*3)/(+b.rv.n+3))-((+a.rv.avg*+a.rv.n+3.6*3)/(+a.rv.n+3))).slice(0,12);
+ const liked=P.filter(p=>+((p.lk||[])[0])>0).sort((a,b)=>(+b.lk[0])-(+a.lk[0])||rkCmp(a,b)).slice(0,12);
+ const sec=(t,L,x)=>L.length?`<section class="fs-sec rc-home"><div class="fs-h"><h2>${t}</h2>${x||""}</div><div class="fs-row">${L.map(p=>card(p)).join("")}</div></section>`:"";
+ const add=(rw.recent!==false?sec("👀 "+LL("شاهدتها مؤخرًا","Recently viewed"),seen,`<button class="lnk" data-a="rcClear">${LL("مسح","Clear")}</button>`):"")+(rw.rated!==false&&rated.length>=2?sec("⭐ "+LL("الأعلى تقييمًا","Top rated"),rated):"")+(rw.liked!==false&&liked.length>=2?sec("👍 "+LL("الأكثر إعجابًا","Most liked"),liked):"");
+ if(add){const i=h.lastIndexOf("</div>");if(i>0)h=h.slice(0,i)+add+h.slice(i)}}catch(e){}return h}}
+document.head.insertAdjacentHTML("beforeend",`<style>
+.rc-pd{display:grid;gap:14px;margin:16px 0 8px}
+.rc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.rc-h h3{margin:0;font-size:15.5px}
+.rc-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.rc-c{flex:0 0 132px;scroll-snap-align:start;display:grid;gap:3px;text-align:start;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;padding:6px;min-height:44px}
+.rc-i{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:color-mix(in srgb,currentColor 6%,transparent)}.rc-i img{width:100%;height:100%;object-fit:cover;display:block}.rc-i>span{display:grid;place-items:center;height:100%;font-size:28px;color:var(--muted)}
+.rc-i em{position:absolute;top:5px;inset-inline-start:5px;font-style:normal;font-size:11px;font-weight:700;background:#c0392b;color:#fff;border-radius:7px;padding:1px 6px}
+.rc-n{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}.rc-p{font-weight:700;font-size:13.5px}.rc-s{font-size:12px;color:var(--muted)}
+.rc-ver{display:inline-block;font-size:11.5px;color:#2e7d4f;font-weight:600;margin-inline-start:4px}.rc-vn{margin:2px 0 6px;font-size:12px;color:var(--muted)}
+.ux-bar .rc-w{flex:1;min-height:44px;white-space:nowrap}
+@media (min-width:900px){.rc-c{flex-basis:150px}}
 </style>`);
 
 
