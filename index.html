@@ -34,9 +34,9 @@
 <style>
 @view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 /* Store catalog: green shop-front header, product shelf grid, sticky basket bar, bottom-sheet checkout */
-:root{--bg:#f3f5f2;--card:#fff;--ink:#16231f;--muted:#5d6b64;--line:#dbe2dd;--brand:#1e4b41;--brand2:#2c6a5a;--on:#fff;--accent:#c98a1b;--ok:#2e7a4d;--bad:#b3372e;
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2420;--muted:#5a625b;--line:#e0d9cb;--brand:#174a3d;--brand2:#2b6656;--on:#fffdf8;--accent:#946512;--ok:#2a6f45;--bad:#a8372d;--warn:#935f0b;--field-line:#958d7c;--img-bg:#ffffff;
  --fd:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1714;--card:#17221e;--ink:#e6ece9;--muted:#9aa8a1;--line:#2a3833;--brand:#5cae99;--brand2:#3d8a76;--on:#06120e;--accent:#e2a94a;--ok:#5bc189;--bad:#ef7d72;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#111714;--card:#1a221e;--ink:#e8e4da;--muted:#a7a397;--line:#313c36;--brand:#6cbaa4;--brand2:#4e9c87;--on:#0a1511;--accent:#d9ad5c;--ok:#67c18f;--bad:#ee8478;--warn:#e0b057;--field-line:#66716a;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{font-size:16px}
@@ -99,7 +99,23 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @supports (aspect-ratio:1/1){.ph{height:auto}}
 button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px}
+
+/* (3.82) colour system — shared rules; every colour comes from the tokens above */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){border-color:var(--fl,var(--field-line,var(--line)))}
+:is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+:is(button,.btn,input,select,textarea)[disabled],:is(button,.btn):disabled{opacity:.5;cursor:not-allowed;filter:saturate(.6)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* audit fixes (text 4.5:1): faded labels and steps get the muted colour instead of transparency */
+html body .fs-d{opacity:1!important}html body .fs-d:not(.on) span{color:var(--muted)}
+html body .st-c .fs-sb{color:var(--on)}
+html body .mr-cr{opacity:1!important;color:var(--muted)}
+html body .pf-hint{color:var(--muted)}
+html body .wz-s{opacity:1!important;color:var(--muted)}html body .wz-s.on{color:var(--ink)}
+html body .jp-jh span{color:#8a5f3f}
+html body .ps-x{opacity:1;color:var(--muted)}
 </style>
+<script>try{(function(){var v=localStorage.getItem("fs_thv_"+(new URLSearchParams(location.search).get("b")||""));if(v){var st=document.createElement("style");st.id="thv";st.textContent=v;document.head.appendChild(st)}})()}catch(e){}</script>
+
 </head>
 <body><script>/* ===== welcome screen while the store loads: a friendly message instead of a blank page ===== */
 (()=>{if(document.getElementById("sp-w"))return;const H=document.documentElement;const en=/^en/i.test(new URLSearchParams(location.search).get("lang")||"");
@@ -112,7 +128,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.81.0";
+ const v="3.82.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +543,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.81.0";
+const CAT_VER="3.82.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -2755,7 +2771,8 @@ qaSend=async function(btn){const box=btn.closest(".qa-box");const inp=box.queryS
  if(j&&j.ok){if(el){el.outerHTML=qaItem(j.q)}const n=L.querySelector(`[data-id="${(j.q||{}).id}"]`);if(n){n.classList.add("qa-done");setTimeout(()=>n.classList.remove("qa-done"),1500)}msg.innerHTML=`<div class="note">✓ ${LL("نُشر — يصلك الرد في «حسابي ← أسئلتي».","Posted — the reply will reach you in «My account → My questions».")}</div>`;try{document.dispatchEvent(new CustomEvent("qa:posted",{detail:{box}}))}catch(_){}return}
  if(!j){fqSet([...fqGet(),{...body,at:Date.now()}]);if(el){el.querySelector(".qa-st").textContent="📶 "+LL("سيُرسل تلقائيًا عند عودة الاتصال","will send when you're back online")}return}
  if(el)el.remove();inp.value=v;msg.innerHTML=`<div class="err">${E[j.error]||E.net}</div>`;if(j.error==="session"){try{store.set("acs","");store.set("acp",null)}catch(_){}}};
-async function fqFlush(){const l=fqGet();if(!l.length||!navigator.onLine)return;const left=[];for(const b of l){const j=await fastPost(b,1);if(!j)left.push(b)}fqSet(left);if(left.length<l.length){document.querySelectorAll(".qa-pend .qa-st").forEach(s=>s.textContent="✓ "+LL("أُرسل","sent"))}}
+async function fqFlush(){if(window.__fqP)return window.__fqP;window.__fqP=fqFlush0().finally(()=>{window.__fqP=null});return window.__fqP}
+async function fqFlush0(){const l=fqGet();if(!l.length||!navigator.onLine)return;const left=[];for(const b of l){const j=await fastPost(b,1);if(!j)left.push(b)}fqSet(left);if(left.length<l.length){document.querySelectorAll(".qa-pend .qa-st").forEach(s=>s.textContent="✓ "+LL("أُرسل","sent"))}}
 addEventListener("online",fqFlush);setTimeout(fqFlush,4000);
 /* the member's reply: shown at once too */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="qaMRep"]');if(!b)return;const card=b.closest("[data-id]");if(!card)return;const t=card.querySelector(".qa-rin");if(!t||(t.value||"").trim().length<2)return;
@@ -6000,6 +6017,79 @@ main.pt .pk-panel{background:var(--card,#fff)}
 .pk-wait .pk-ic{width:20px;height:20px;animation:pkPulse 1s ease-in-out infinite}@keyframes pkPulse{50%{opacity:.35}}
 #scrim .sheet button.btn[data-a="acOut"]{background:none;border:0;box-shadow:none;color:var(--muted,#777);font-size:13.5px;font-weight:500;text-decoration:underline;min-height:40px;width:auto;margin:8px auto 0;display:block}
 </style>`);
+
+/* ===== (3.82.0) colour system «زمردي فاخر»: one set of tokens, WCAG AA, no flash, product photos untouched ===== */
+(function(){
+ /* the colours the page last used are kept on this device, so the next visit paints them at once (no white/black flash) */
+ const k="fs_thv_"+(new URLSearchParams(location.search).get("b")||"");
+ const keep=()=>{try{const st=document.getElementById("thv");const v=st?st.textContent:"";if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
+ if(typeof applyTh==="function"){const _t=applyTh;applyTh=function(){const r=_t.apply(this,arguments);keep();return r}}
+ /* partner page themes: the same AA check (text 4.5:1) — only colours that fail are nudged */
+ const h2r=h=>{h=String(h||"").replace("#","");const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+ const lu=h=>{const[r,g,b]=h2r(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+ const ra=(a,b)=>{const x=lu(a),y=lu(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const mx=(a,b,t)=>{const x=h2r(a),y=h2r(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+ const fit=(c,bg,need,dk)=>{for(let i=0;i<24&&ra(c,bg)<need;i++)c=mx(c,dk?"#ffffff":"#000000",.06);return c};
+ if(typeof PTH==="object"&&PTH){
+  PTH.emerald={...PTH.emerald,n:"زمردي فاخر",d:"الهوية الرسمية",bg:"#F6F3EC",card:"#FFFDF8",ink:"#1D2420",muted:"#5A625B",line:"#E0D9CB",brand:"#174A3D",brand2:"#2B6656",accent:"#946512",on:"#FFFDF8"};
+  PTH.night={...PTH.night,bg:"#111714",card:"#1A221E",ink:"#E8E4DA",muted:"#A7A397",line:"#313C36",brand:"#6CBAA4",brand2:"#4E9C87",accent:"#D9AD5C",on:"#0A1511"};
+  Object.values(PTH).forEach(T=>{const dk=!!T.dark;T.muted=fit(T.muted,T.card,4.5,dk);T.muted=fit(T.muted,T.bg,4.5,dk);T.accent=fit(T.accent,T.card,4.5,dk);if(ra(T.on,T.brand)<4.5)T.on=ra("#ffffff",T.brand)>=ra("#0b0b0b",T.brand)?"#ffffff":"#0b0b0b";T.fl=fit(mx(T.line,T.ink,.38),T.card,3,dk)});
+  if(typeof ptApply==="function"){const _p=ptApply;ptApply=function(){const r=_p.apply(this,arguments);try{const pr=ptPref();const T=PTH[pr.p]||PTH.emerald;const e=document.documentElement;e.style.setProperty("--fl",T.fl);e.style.setProperty("--ok",T.dark?"#67c18f":"#2a6f45");e.style.setProperty("--bad",T.dark?"#ee8478":"#a8372d")}catch(x){}return r}}
+ }
+ if(typeof TH_K!=="undefined"&&Array.isArray(TH_K)&&!TH_K.includes("fl"))TH_K.push("fl");
+})();
+
+/* ===== (3.82.0) smart connectivity indicator: a small icon in the top bar instead of the offline banner =====
+   grey/red = no internet · orange = comments waiting to be sent · green for a moment = back online and refreshed.
+   Honest about what is kept: the basket is on this device; an order is only sent with a connection. No polling. */
+(function(){
+ const IC={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.3a9.5 9.5 0 0 1 13 0"/><path d="M8.6 15.6a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/></svg>',
+  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 9.5-3.9M5.5 12.3a9.5 9.5 0 0 1 4.3-2.4M8.6 15.6a5 5 0 0 1 3.4-1.4"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>',
+  q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .6-8.6A6 6 0 0 0 6.3 11a3.8 3.8 0 0 0 .7 7.5z"/><path d="M12 15.5v-5M9.8 12.6 12 10.4l2.2 2.2"/></svg>',
+  done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.3a9.5 9.5 0 0 1 9.2-2.7"/><path d="M13.6 17.2l2.4 2.3 4.5-5"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/></svg>'};
+ const C={st:"",t:0,busy:0};window.__CI=C;
+ const fq=()=>{try{return(typeof fqGet==="function"?fqGet():[]).length}catch(e){return 0}};
+ const cartOk=()=>{try{const k=Object.keys(S.cart||{}).filter(x=>S.cart[x]>0);if(!k.length)return 0;const v=store.get("cart",null);return v&&k.every(x=>v[x]===S.cart[x])?k.length:-1}catch(e){return-1}};
+ const state=()=>!navigator.onLine?"off":C.st==="done"?"done":fq()?"q":"ok";
+ const label=s=>s==="off"?LL("لا يوجد اتصال بالإنترنت","You're offline"):s==="q"?LL("تعليقات تنتظر الإرسال","Comments waiting to send"):s==="done"?LL("تم تحديث البيانات","Up to date"):LL("متصل","Online");
+ function draw(){try{const h=document.querySelector("header.top .wrap");if(!h)return;let b=h.querySelector(".ci-b");const s=state();
+  /* the icon only appears when there is something to say (offline, waiting, just synced) — the bar stays clean otherwise */
+  if(s==="ok"){if(b)b.remove();return}
+  if(!b){const lg=h.querySelector("[data-a=lang]");(lg||h.lastElementChild).insertAdjacentHTML("beforebegin",`<button type="button" class="hb ci-b" data-ci="1"></button>`);b=h.querySelector(".ci-b")}
+  if(b.dataset.st===s&&b.dataset.n===String(fq()))return;const ch=!!b.dataset.st&&b.dataset.st!==s;b.dataset.st=s;b.dataset.n=String(fq());
+  b.className="hb ci-b ci-"+s+(ch||!b.dataset.seen?" ci-ch":"");b.dataset.seen=1;b.innerHTML=IC[s]+(s==="q"?`<em>${fq()}</em>`:"");b.setAttribute("aria-label",label(s));b.title=label(s);setTimeout(()=>b.classList.remove("ci-ch"),400)}catch(e){}}
+ function msg(html,kind,ms){const b=document.querySelector("header.top .ci-b");let m=document.getElementById("ci_msg");if(!m){m=document.createElement("div");m.id="ci_msg";m.setAttribute("role","status");m.setAttribute("aria-live","polite");document.body.appendChild(m)}
+  m.className="ci-msg ci-"+kind;m.innerHTML=html;const W=document.documentElement.clientWidth,w=Math.min(320,W-24);m.style.width=w+"px";
+  if(b){const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+"px";m.style.left=Math.round(Math.max(12,Math.min(W-w-12,r.left+r.width/2-w/2)))+"px"}else{m.style.top="calc(env(safe-area-inset-top,0px) + 64px)";m.style.left=Math.round((W-w)/2)+"px"}
+  clearTimeout(C.t);if(ms)C.t=setTimeout(()=>{const x=document.getElementById("ci_msg");if(x)x.remove()},ms)}
+ function tap(){if(document.getElementById("ci_msg")){document.getElementById("ci_msg").remove();return}const s=state();const c=cartOk();const n=fq();
+  if(s==="off")msg(`<b>${LL("لا يوجد اتصال بالإنترنت حاليًا.","You're offline right now.")}</b> ${LL("تُعرض آخر نسخة محفوظة من المتجر.","You're seeing the last saved copy of the store.")}${c>0?" "+LL("سلتك محفوظة على هذا الجهاز.","Your basket is saved on this device."):c<0?" "+LL("تعذّر حفظ السلة على هذا الجهاز — لا تغلق الصفحة.","Couldn't save the basket on this device — keep this page open."):""} ${LL("إرسال الطلب يحتاج اتصالًا، ولن يُرسل شيء قبل عودته.","Sending an order needs a connection; nothing is sent until it's back.")}${n?"<br>"+LL(`${n} تعليق سيُرسل تلقائيًا عند عودة الاتصال.`,`${n} comment(s) will send when you're back online.`):""}`,"off",0);
+  else if(s==="q")msg(`<b>${LL(`${n} تعليق ينتظر الإرسال.`,`${n} comment(s) waiting.`)}</b> ${LL("سيُرسل تلقائيًا.","They'll send automatically.")}`,"q",0);
+  else msg(`<b>${LL("متصل.","Online.")}</b>`,"ok",2000)}
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".ci-b")){e.preventDefault();e.stopPropagation();tap();return}const m=document.getElementById("ci_msg");if(m&&!e.target.closest("#ci_msg"))m.remove()},true);
+ /* the old banner becomes the icon */
+ if(typeof rfNet==="function")rfNet=function(off){const b=document.getElementById("ux-net");if(b)b.remove();if(off){C.st=""}draw()};
+ async function back(){if(C.busy)return;C.busy=1;C.st="";draw();msg(LL("عاد الاتصال بالإنترنت، جارٍ مزامنة البيانات","Back online — syncing"),"q",0);
+  let ok=false;try{ok=await(document.getElementById("scrim")?Promise.resolve(true):rfRun("",true))}catch(e){}
+  try{if(!ok&&typeof RF==="object"){for(let i=0;i<60&&RF.busy;i++)await new Promise(r=>setTimeout(r,200));ok=Date.now()-(RF.at||0)<15000}}catch(e){}
+  try{if(typeof fqFlush==="function")await fqFlush()}catch(e){}C.busy=0;if(!navigator.onLine){draw();return}
+  if(ok&&!fq()){C.st="done";draw();msg("✓ "+LL("تم تحديث البيانات بنجاح","Updated"),"done",2600);setTimeout(()=>{if(C.st==="done"){C.st="";draw()}},2800)}
+  else{draw();msg(fq()?LL(`عاد الاتصال — ${fq()} تعليق لم يُرسل بعد، وستُعاد المحاولة.`,"Back online — some comments are still waiting."):LL("عاد الاتصال، لكن تعذّر تحديث المتجر الآن — اسحب الصفحة للمحاولة.","Back online, but the store couldn't refresh — pull to try again."),"q",4500)}}
+ addEventListener("offline",()=>{const m=document.getElementById("ci_msg");if(m)m.remove();C.st="";draw()},true);
+ addEventListener("online",e=>{e.stopImmediatePropagation();back()},true);
+ document.head.insertAdjacentHTML("beforeend",`<style>#ux-net{display:none!important}
+ .ci-b{position:relative;display:inline-grid!important;place-items:center;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;padding:0!important}.ci-b svg{width:20px;height:20px}
+ .ci-b.ci-off{color:#ffb4a8}.ci-b.ci-q{color:#ffcf7a}.ci-b.ci-done{color:#9fe3bf}
+ .ci-b em{position:absolute;top:2px;inset-inline-end:1px;min-width:15px;height:15px;border-radius:8px;background:#8a5200;color:#fff;font:600 10px/15px var(--fb);font-style:normal;padding:0 3px}
+ .ci-b.ci-ch{animation:ciPop .35s ease-out}@keyframes ciPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+ .ci-msg{position:fixed;z-index:90;background:var(--card);color:var(--ink);border:1px solid var(--line);border-inline-start:3px solid var(--muted);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.55;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+ .ci-msg.ci-off{border-inline-start-color:var(--bad)}.ci-msg.ci-q{border-inline-start-color:var(--warn,#935f0b)}.ci-msg.ci-done,.ci-msg.ci-ok{border-inline-start-color:var(--ok)}.ci-msg b{font-weight:600}
+ @media (prefers-reduced-motion:reduce){.ci-b.ci-ch{animation:none}}</style>`);
+ window.__ciDraw=draw;
+})();
+{const _dci=draw;draw=function(){const r=_dci.apply(this,arguments);try{window.__ciDraw&&window.__ciDraw()}catch(e){}return r}}
+if(typeof qaSend==="function"){const _qs=qaSend;qaSend=async function(){const r=await _qs.apply(this,arguments);try{window.__ciDraw&&window.__ciDraw()}catch(e){}return r}}
+setTimeout(()=>{try{window.__ciDraw&&window.__ciDraw()}catch(e){}},1200);
 
 
 }
