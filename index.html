@@ -5918,7 +5918,7 @@ async function pkRegister(who,auth){const b=await acCall({action:"pkbeg",kind:"r
    while the server confirms — nothing is ordered or paid before the server's session arrives. */
 const PKC={};
 /* (3.81.0) customers sign in through Supabase (Edge Function «passkey»): a fraction of a second; the Google server stays as a fallback */
-const pkEdge=()=>{const u=String((S.cat&&S.cat.pkEdge)||"");return /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/passkey$/.test(u)?u:""};
+const pkEdge=()=>{if(+store.get("pkne",0)>Date.now())return "";const u=String((S.cat&&S.cat.pkEdge)||"");return /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/passkey$/.test(u)?u:""};
 async function pkEdgeCall(body){const u=pkEdge();if(!u)throw{net:1};const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
  try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});clearTimeout(tm);if(r.status>=500)throw{net:1};return await r.json()}catch(e){clearTimeout(tm);throw e&&e.net?e:{net:1}}}
 const pkBeg=async who=>{if(who==="c"&&pkEdge()){try{const b=await pkEdgeCall({op:"beg",who});if(b&&b.ok)return b}catch(e){}}return acCall({action:"pkbeg",kind:"get",who})};
@@ -5928,7 +5928,7 @@ const PKA={ctl:null,who:""};const pkStop=()=>{try{if(PKA.ctl)PKA.ctl.abort()}cat
 async function pkFinish(who,ch,cred){const r=cred.response;const id=pkS(cred.rawId);setTimeout(()=>pkPre(who).catch(()=>{}),300);
  const body={who,ch,id,cdj:pkS(r.clientDataJSON),ad:pkS(r.authenticatorData),sig:pkS(r.signature)};let j=null;
  if(who==="c"&&pkEdge()){try{j=await pkEdgeCall({op:"login",...body})}catch(e){j=null}
-  if(j&&!j.ok&&!["unknown","db","server"].includes(j.error))throw j.error||"net"; if(j&&!j.ok)j=null}
+  if(j&&!j.ok&&["verify","clone","origin"].includes(j.error))throw j.error; if(j&&!j.ok)j=null}
  if(!j)j=await acCall({action:"pklogin",...body});if(!j.ok)throw j.error||"net";j._id=id;return j}
 async function pkSignIn(who,cred,ch){if(!cred&&PKA.ctl){pkStop();await new Promise(r=>setTimeout(r,60))}else pkStop();if(!cred){ch=await pkTake(who);cred=await navigator.credentials.get({publicKey:{challenge:pkB(ch),userVerification:"required",timeout:60000}})}
  const id=pkS(cred.rawId);if(who==="c"){const cp=store.get("pkp_"+id,null);if(cp&&cp.phone){pkShowing=id;acHome({...cp,orders:cp.orders||[]});pkWait(true)}}
@@ -5944,7 +5944,7 @@ async function pkAuto(who,input){try{if(!(window.PublicKeyCredential&&PublicKeyC
 async function pkDone(who,b,cred,ch){if(b)b.disabled=true;try{const j=await pkSignIn(who,cred,ch);pkWait(false);if(who==="m"){store.set(pkFlag("m",j.m),j._id);return secGo(j.m)}
   const full=j.name!==undefined||j.orders!==undefined;const prof=full?j:{...(store.get("pkp_"+j._id,null)||{}),phone:j.phone};prof.s=j.s;
   store.set("acs",j.s);store.set("acp",prof);store.set(pkFlag("c",j.phone),j._id);if(full)pkKeep(j._id,j);pkShowing="";acFill(prof);acHome({...prof,orders:prof.orders||[]});acBadge();
-  if(!full)acRefresh().then(f=>{if(!f)return;pkKeep(j._id,f);if(document.querySelector('#scrim [data-a="acOut"]'))acHome(f);acFill(f)}).catch(()=>{})}
+  if(!full)acRefresh().then(f=>{if(!f){if(!store.get("acs")){store.set("pkne",Date.now()+864e5);pkShowing="";acOpen()}return}pkKeep(j._id,f);if(document.querySelector('#scrim [data-a="acOut"]'))acHome(f);acFill(f)}).catch(()=>{})}
  catch(x){if(b)b.disabled=false;pkWait(false);if(pkShowing){pkShowing="";store.set("acs","");acOpen()}pkMsg(document.querySelector("#scrim .pk-go")||b||document.body,pkErr(x))}}
 const pkFlag=(w,ref)=>"pk_"+w+"_"+ref;
 /* the sign-in forms: one big button on top */
