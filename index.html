@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.73.0";
+ const v="3.75.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.73.0";
+const CAT_VER="3.75.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5236,14 +5236,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=pvTrack]
 {const q=new URLSearchParams(location.search).get("pvo");if(q)setTimeout(()=>pvTrack(q.replace(/[^\w-]/g,"").slice(0,40)),1200)}
 
 /* ===== (3.70) one way to show pictures everywhere =====
-   • product pictures: the whole product, never cut or stretched (contain, centred, on a quiet background) — cards, shelves,
-     search, the product window, option pickers, the partner's product forms;
+   • product cover pictures (cards in every view incl. the boutique shelf, search, suggestions, cart, pickers) fill their frame
+     edge to edge (cover, centred, never stretched) — as before 3.70; (3.74.2: 3.70 had switched them to «contain», which left
+     small pictures with empty margins);
+   • the product window and the partner's product form show the whole picture (contain), as before;
    • banners, covers, logos and stories keep filling their frame (cover);
    • a picture that fails to load is replaced by a tidy placeholder (never a broken frame);
    • list pictures load lazily; the product window opens the full picture, which can be zoomed as before. */
 {const st=document.createElement("style");st.id="fsimg";st.textContent=`
 :root{--img-bg:color-mix(in srgb,var(--card,#fff) 88%,var(--brand,#1e4b41) 4%)}
-.rc-i img,.ch-pc img,.phc-th img,.ph img,.grid.shelf .ph img,.sp-i img,.pdf-p img,.qk-pk img,.qk-t img,.bk-im img,.md-pi img,.ph-c img,.fs-pk img,.pd-img img,.pt-img img,.gl-s img,img.fs-prod{object-fit:contain!important;object-position:center!important;background:var(--img-bg)}
+.rc-i img,.ch-pc img,.phc-th img,.ph img,.grid.shelf .ph img,.sp-i img,.pdf-p img,.qk-pk img,.qk-t img,.bk-im img,.md-pi img,.ph-c img,.fs-pk img,img.fs-prod,.ob-p .ph img{object-fit:cover!important;object-position:center!important;background:var(--img-bg)}
+.pd-img img,.pt-img img,.gl-s img{object-fit:contain!important;object-position:center!important;background:var(--img-bg)}
 .ph:has(>img),.sp-i,.pd-img{background:var(--img-bg)}
 .ph img{width:100%;height:100%;max-width:100%;max-height:100%}
 .img-x{position:relative;display:grid;place-items:center;background:var(--img-bg)}
@@ -5377,7 +5380,7 @@ function obRvDraw(){const j=OBR.j;const q=j.quote||{};const urls=j.urls||{};cons
  obRvEl().innerHTML=`<header class="top"><div class="wrap"><div class="logo">🏪</div><div style="min-width:0"><div class="sname">${esc(j.store||LL("متجرك","Your store"))}</div><div class="ssub">${LL("مراجعة منتجاتك قبل نشرها","Review your products before they go live")} · <span dir="ltr">${esc(j.ref)}</span></div></div></div></header>
  <main class="wrap" style="padding-bottom:40px"><p class="note">${LL("مرحبًا","Hello")} ${esc(j.name||"")} 👋 ${LL("جهّز فريق FamilySouq هذه المنتجات نيابة عنك. لا يُنشر أي منتج قبل موافقتك.","The FamilySouq team prepared these products for you. Nothing is published without your approval.")}${pend?` <b>${pend} ${LL("بانتظار قرارك","awaiting your decision")}</b>`:""}</p>
  ${fee>0||+q.monthly_fee>0?`<section class="ob-p"><b>💳 ${LL("رسوم الخدمة","Service fees")}</b><div class="note">${q.setup_free?LL("التجهيز الأولي مجاني","Initial setup is free")+" · ":""}${LL("مجانًا حتى","Free up to")} ${q.free_products} ${LL("منتج","products")}${q.extra?` · ${q.extra} ${LL("منتج إضافي ×","extra ×")} ${(+q.extra_fee).toFixed(3)} ر.ع`:""}${q.photo&&+q.photo_fee?` · ${LL("التصوير","Photography")} ${(+q.photo_fee).toFixed(3)} ر.ع`:""}${+q.monthly_fee?` · ${LL("باقة الإدارة الشهرية (اختيارية)","Optional monthly management")} ${(+q.monthly_fee).toFixed(3)} ر.ع`:""}</div>
-  ${fee>0?`<div><b class="num">${LL("المجموع","Total")}: ${fee.toFixed(3)} ر.ع</b> — ${LL("منفصلة عن عمولة المنصة 7%.","separate from the 7% commission.")}</div>`:""}${q.terms?`<div class="note">${esc(q.terms)}</div>`:""}
+  ${fee>0?`<div><b class="num">${LL("المجموع","Total")}: ${fee.toFixed(3)} ر.ع</b> — ${LL("منفصلة عن عمولة المنصة.","separate from the platform commission.")}</div>`:""}${q.terms?`<div class="note">${esc(q.terms)}</div>`:""}
   ${q.accepted_at?`<span class="pill ok">✓ ${LL("وافقت على الرسوم","You accepted the fees")}</span>`:`<button class="btn primary" data-a="rvQuote">${LL("أوافق على هذه الرسوم","I accept these fees")}</button><div class="note">${LL("لا تُطبَّق أي رسوم قبل موافقتك.","No fee applies before you accept.")}</div>`}</section>`:""}
  ${P.length?P.map(card).join(""):`<p class="note">${LL("لا منتجات للمراجعة بعد.","No products to review yet.")}</p>`}
  <section class="ob-p"><b>🤝 ${LL("أفوّض فريق FamilySouq بإدارة منتجات متجري","I authorise the FamilySouq team to manage my store's products")}</b><div class="note">${LL("اختر ما تسمح به فقط. التفويض العام لا يعني الموافقة على تغيير الأسعار — اختر ذلك منفصلًا. تستطيع تعديله أو إلغاءه في أي وقت، ولا يُحذف شيء عند الإلغاء.","Choose only what you allow; prices are separate. Change or withdraw any time.")}</div>
@@ -5603,6 +5606,157 @@ window.SGM={mount(el,api,who){R=el;A=api;T=who||"owner";S.admin=null;S.items=nul
   let mt=0;document.addEventListener("input",e=>{if(e.target&&e.target.id==="q"){clearTimeout(mt);mt=setTimeout(()=>{const q=(e.target.value||"").trim();if(q.length<2)return;
    const cards=document.querySelectorAll("#app [data-pid]").length;if(!cards)push({k:"miss",q:q.slice(0,60)})},1600)}},true);
   document.head.insertAdjacentHTML("beforeend",`<style>.dm-note{font-size:12px;margin:6px 0 0;opacity:.8}</style>`)}}
+
+/* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
+   The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
+   «اطلب خدمة تجهيز متجرك» box on the home page is removed; what it had (WhatsApp number, do you have products/photos,
+   need help photographing/entering, notes, follow-up) now lives inside the join form, in one section with one button:
+   «أريد من FamilySouq إنشاء متجري وإدارته». It sends the SAME registration (no second record, no second account) and a help
+   request tied to it (server 52). The commission for new merchants and «delivery fees are separate» are shown before sending. */
+{const isM=typeof MT!=="undefined"&&!!MT;if(!isM){
+/* 1) no separate box on the home page any more */
+if(typeof fsHome==="function"){const _h=fsHome;fsHome=function(){let h=_h.apply(this,arguments);try{h=h.replace(/<section class="ob-cta">[\s\S]*?<\/section>/,"")}catch(e){}return h}}
+/* anything that still asks for the old box goes to the join form's help section */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="obForm"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();jhGo()},true);
+function jhGo(){const s=document.getElementById("jh");if(s){s.scrollIntoView({behavior:"smooth",block:"start"});return}try{sessionStorage.setItem("jp_to","help")}catch(_){}const u=new URL(location.href);u.searchParams.set("join","1");u.searchParams.delete("st");location.href=u.toString()}
+const jhComm=()=>{const c=(S.cat||{}).comm;return c!=null&&c!==""&&isFinite(+c)?+c:null};
+const jhYN=(k,t)=>`<div class="jh-q"><span>${t}</span><div class="jh-yn">${[["yes","نعم"],["no","لا"]].map(x=>`<label><input type="radio" name="jh_${k}" value="${x[0]}"> ${x[1]}</label>`).join("")}</div></div>`;
+function jhSection(){const c=jhComm();return`<section class="jh" id="jh" aria-labelledby="jh_t">
+ <div class="jh-ic" aria-hidden="true">🤝</div><h3 id="jh_t">هل تحتاج إلى مساعدة في إنشاء متجرك؟</h3>
+ <p>«لا تقلق إذا لم تكن لديك خبرة في استخدام التطبيق أو إضافة المنتجات. فريق FamilySouq مستعد لمساعدتك في إنشاء متجرك وتجهيز منتجاتك وإدارة بيانات متجرك بطريقة احترافية.»</p>
+ <details class="jh-more"><summary>أخبرنا أكثر لنساعدك أسرع (اختياري)</summary>
+  <label class="jp-f"><span>رقم واتساب (إن كان مختلفًا عن رقم الهاتف)</span><input id="jh_wa" type="tel" inputmode="tel" dir="ltr" placeholder="9XXXXXXX"></label>
+  ${jhYN("hp","هل لديك منتجات جاهزة للبيع؟")}${jhYN("hf","هل لديك صور للمنتجات؟")}${jhYN("np","هل تحتاج مساعدة في تصوير المنتجات؟")}${jhYN("ne","هل تحتاج مساعدة في إدخال المنتجات والأسعار والكميات؟")}
+  <label class="jp-f"><span>ملاحظات</span><textarea id="jh_x" rows="2" placeholder="مثال: عندي 20 منتجًا وأفضّل التواصل مساءً"></textarea></label></details>
+ <div id="jh_msg" role="alert"></div>
+ <button type="button" class="jh-btn" data-a="jhSend">أريد من FamilySouq إنشاء متجري وإدارته</button>${obWa()?`<button type="button" class="jh-btn jh-wa" data-a="jhSendWa">💬 أرسل طلبك عبر واتساب</button>`:""}
+ <p class="jh-small">يستخدم بياناتك المكتوبة أعلاه نفسها — لا تكتبها مرتين، ولا يُنشأ لك حساب ثانٍ. يتواصل معك فريقنا بالهاتف أو واتساب لتحديد المنتجات والصور والأسعار والكميات، ونجهّز متجرك باسمك بعد موافقتك وتفويضك، ولا يُنشر شيء قبل أن تراجعه وتوافق عليه.${c!=null?` عمولة المنصة ${c}% من سعر بيع منتجاتك، ورسوم التوصيل منفصلة ولا تدخل في العمولة.`:""}</p>
+ <p class="jh-small"><a href="#" data-a="obTrack">لديك طلب مساعدة سابق؟ تابعه برقمه</a></p></section>`}
+/* the commission line before sending (both versions of the form) */
+const jhCommLine=()=>{const c=jhComm();return c==null?"":`<p class="jp-small jh-comm">عمولة المنصة للتجار الجدد <b>${c}%</b> من سعر بيع منتجاتك عبر المنصة، ورسوم التوصيل منفصلة ولا تدخل في العمولة. تراها في اتفاقك قبل توقيعه.</p>`};
+if(typeof jpPage==="function"){const _p=jpPage;jpPage=function(){let h=_p.apply(this,arguments);try{
+  const f=h.includes('<form id="lm_frm"')?'<form id="lm_frm"':h.includes('<form id="jp_frm"')?'<form id="jp_frm"':"";if(!f||h.includes('id="jh"'))return h;
+  const i=h.indexOf(f),j=h.indexOf("</form>",i);if(j<0)return h;
+  let form=h.slice(i,j);const sb=form.lastIndexOf('<div id="');if(sb>0&&!form.includes("jh-comm"))form=form.slice(0,sb)+jhCommLine()+form.slice(sb);
+  h=h.slice(0,i)+form+"</form>"+jhSection()+h.slice(j+7)}catch(e){}return h}}
+/* open at the help section when asked */
+{const _t=typeof jpToForm==="function"?jpToForm:null;if(_t)jpToForm=function(){let to="";try{to=sessionStorage.getItem("jp_to")||""}catch(_){}if(Q.get("to")==="help")to="help";
+  if(to==="help"){try{sessionStorage.removeItem("jp_to")}catch(_){}setTimeout(()=>{const s=document.getElementById("jh");if(s){s.scrollIntoView({behavior:"smooth",block:"start"});const n=document.getElementById("pt_name")||document.getElementById("lm_name");if(n)setTimeout(()=>n.focus({preventScroll:true}),600)}},350);return}return _t.apply(this,arguments)}}
+/* 2) send: the same registration + the help request */
+function jhRead(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():""};const r=k=>(document.querySelector(`input[name=jh_${k}]:checked`)||{}).value||"";
+ const lm=!!document.getElementById("lm_frm");const num=v=>String(v||"").replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15);
+ const a=lm?{name:g("lm_name"),phone:num(g("lm_phone")),email:g("lm_email"),brand:g("lm_brand"),city:"",category:"",link:"",about:"",code:g("lm_code")}
+  :{name:g("pt_name"),phone:num(g("pt_phone")),email:"",brand:g("pt_brand"),category:g("pt_cat"),city:g("pt_city"),link:g("pt_link"),about:g("pt_about")};
+ return{lm,a:{type:"merchant",opp:"",biz:(S.cat&&S.cat.biz)||(typeof BZ!=="undefined"?BZ:"")||"",amount:"",lang:S.lang,...a,assist:{wa:num(g("jh_wa")),has_products:r("hp"),has_photos:r("hf"),need_photo:r("np"),need_entry:r("ne"),notes:g("jh_x")}}}}
+async function jhSend(btn,viaWa){const{lm,a}=jhRead();const msg=document.getElementById("jh_msg");const er=(t,id)=>{msg.innerHTML=`<div class="err">${t}</div>`;if(id){const e=document.getElementById(id);if(e){e.focus();e.scrollIntoView({block:"center",behavior:"smooth"})}}};
+ const P=lm?"lm_":"pt_";if(a.name.length<2)return er("اكتب اسمك في النموذج أعلاه أولًا.",P+"name");if(a.phone.replace(/\D/g,"").length<7)return er("اكتب رقم هاتف صحيحًا في النموذج أعلاه.",P+"phone");
+ if(a.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email))return er("البريد الإلكتروني غير صحيح — صحّحه أو اتركه فارغًا.","lm_email");
+ if(lm&&!(document.getElementById("lm_ok")||{}).checked)return er("ضع علامة على الموافقة على شروط المنصة أعلاه.","lm_ok");
+ btn.disabled=true;const t0=btn.textContent;btn.textContent="جارٍ إرسال طلبك…";msg.innerHTML="";let j=null;
+ try{j=await apiP({action:"apply",app:a})}catch(e){}
+ if(!j||!j.ok){btn.disabled=false;btn.textContent=t0;return er(j&&j.error==="rate"?"وصلنا طلبك سابقًا من هذا الرقم. سيتواصل معك فريقنا قريبًا، أو تابع طلبك برقمه.":j&&j.error==="off"?"خدمة المساعدة غير متاحة الآن — أرسل التسجيل العادي وسنتواصل معك.":"تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى.")}
+ try{store.set("me",{...(S.me||{}),name:a.name,phone:a.phone});if(j.assist)store.set("onb",{ref:j.assist,ph:a.phone.replace(/\D/g,"").slice(-8)})}catch(e){}
+ const card=document.querySelector("#jp .jp-card");const html=`<div class="jp-done"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>${j.dup?"طلبك موجود لدينا":"وصل طلبك — سنساعدك في إنشاء متجرك"}</h2><p>شكرًا ${esc(a.name)}. سجّلنا طلب انضمامك${j.ref?` (رقم <b dir="ltr" class="num">${esc(j.ref)}</b>)`:""} وطلب المساعدة برقم <b dir="ltr" class="num">${esc(j.assist||"")}</b>.</p>
+  <p>يتواصل معك فريق FamilySouq على <b dir="ltr">${esc(a.phone)}</b> لتحديد المنتجات والصور والأسعار والكميات. نجهّز متجرك باسمك، وتراجعه وتوافق عليه قبل نشره.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="jp-btn" data-a="obTrack">متابعة الطلب وإرسال الصور</button>${j.link?`<a class="jp-ghost" href="${esc(j.link)}">افتح بوابة متجرك</a>`:""}</div>${jhWaBox(a,j,viaWa)}</div>`;
+ if(card)card.innerHTML=html}
+/* WhatsApp (optional): only after the request is saved; the person sees and can edit the message, agrees, then WhatsApp opens */
+function jhWaText(a,j){return["مرحبًا FamilySouq، أريد مساعدتكم في إنشاء متجري وإدارته.","الاسم: "+a.name,"الهاتف: "+a.phone,a.brand?"اسم المتجر: "+a.brand:"",a.category?"نوع المنتجات: "+a.category:"",a.city?"المدينة: "+a.city:"",j.ref?"رقم طلب الانضمام: "+j.ref:"",j.assist?"رقم طلب المساعدة: "+j.assist:""].filter(Boolean).join("\n")}
+function jhWaBox(a,j,open){if(!obWa())return"";
+ return`<div class="jh-wbox">${open?"":`<button type="button" class="jp-ghost" data-a="jhWaShow">💬 أرسل طلبك عبر واتساب أيضًا</button>`}
+ <div id="jh_wsec" ${open?"":"hidden"}><label class="jp-f"><span>هذه الرسالة التي ستُرسل — يمكنك تعديلها</span><textarea id="jh_wt" rows="7">${esc(jhWaText(a,j))}</textarea></label>
+ <label class="jh-ok"><input type="checkbox" id="jh_wok"> <span>أوافق على إرسال هذه البيانات إلى واتساب FamilySouq.</span></label><div id="jh_wm" role="alert"></div>
+ <button type="button" class="jh-btn jh-wa" data-a="jhWaGo">فتح واتساب</button></div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="jhSend"],[data-a="jhSendWa"],[data-a="jhWaShow"],[data-a="jhWaGo"]');if(!b)return;e.preventDefault();const k=b.dataset.a;
+ if(k==="jhSend")return jhSend(b,false);if(k==="jhSendWa")return jhSend(b,true);
+ if(k==="jhWaShow"){const x=document.getElementById("jh_wsec");if(x){x.hidden=false;b.remove();const t=document.getElementById("jh_wt");t&&t.focus()}return}
+ if(k==="jhWaGo"){const ok=document.getElementById("jh_wok");if(!ok||!ok.checked){document.getElementById("jh_wm").innerHTML='<div class="err">ضع علامة على الموافقة أولًا.</div>';return}
+  window.open("https://wa.me/"+obWa()+"?text="+encodeURIComponent((document.getElementById("jh_wt")||{}).value||""),"_blank","noopener")}});
+document.head.insertAdjacentHTML("beforeend",`<style>
+.jh{margin-top:22px;border-radius:20px;padding:20px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand,#1e4b41) 10%,var(--card,#fff)),color-mix(in srgb,var(--brand,#1e4b41) 4%,var(--card,#fff)));border:1px solid color-mix(in srgb,var(--brand,#1e4b41) 25%,transparent);display:grid;gap:10px}
+.jh-ic{font-size:30px;line-height:1}.jh h3{margin:0;font-size:19px;line-height:1.4}.jh p{margin:0;line-height:1.75}
+.jh-btn{min-height:52px;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--brand,#1e4b41);color:var(--brand-ink,#fff);box-shadow:0 6px 18px color-mix(in srgb,var(--brand,#1e4b41) 30%,transparent)}
+.jh-btn:disabled{opacity:.6;cursor:progress}.jh-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--brand,#1e4b41) 50%,transparent);outline-offset:2px}
+.jh-small{font-size:13px;opacity:.85}.jh-more summary{cursor:pointer;font-weight:600;padding:6px 0}.jh-more[open]{display:grid;gap:8px}
+.jh-q{display:grid;gap:4px}.jh-q>span{font-weight:600;font-size:14px}.jh-yn{display:flex;gap:6px;flex-wrap:wrap}.jh-yn label{border:1px solid var(--line,#dfe3e1);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:4px}
+.jh-comm{margin:6px 0}
+.jh-wa{background:#1f7a4d;color:#fff;box-shadow:none}.jh-wbox{margin-top:16px;display:grid;gap:10px;text-align:start}.jh-wbox #jh_wsec{display:grid;gap:10px}.jh-wbox #jh_wsec[hidden]{display:none}.jh-ok{display:flex;gap:8px;align-items:flex-start;line-height:1.6}.jh-ok input{margin-top:5px;width:18px;height:18px}.jh-wbox textarea{width:100%;box-sizing:border-box}
+</style>`);
+}}
+
+/* ===== store 3.74 · dark mode: readable text, buttons and fields (the join page keeps its light design) ===== */
+(function(){try{const s=document.createElement("style");s.id="dg_css";s.textContent=":root.dg-dark:not(.jp-on){color-scheme:dark}\n:root.dg-dark option{background:#1b2420;color:#e6ece9}\n:root.dg-dark :is(button,a,select,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--brand,#5cae99);outline-offset:2px}\n#jp .jh-btn{background:#2f6f5e;color:#fff}\n#jp .jp-ms button{color:#2f6f5e}";document.head.appendChild(s)}catch(e){}})();
+/* ===== Dark-mode guard (admin 3.77 · store 3.74 · staff page) =====
+   In dark mode some screens kept colours made for the light mode (white panels, pale badges, light text on light buttons),
+   so words and buttons became hard to read. This guard checks what is on screen — text, buttons, fields and choices —
+   and, only where the contrast is too low, switches that one element to a readable colour (light text on dark, dark
+   text on light) and gives fields a visible edge. Nothing changes in the light mode, and nothing is changed in the data. */
+(function(){if(window.__dg)return;window.__dg=1;
+ const P=s=>{const m=/rgba?\(([^)]+)\)/.exec(s||"");if(!m)return null;const a=m[1].split(/[ ,/]+/).filter(Boolean).map(Number);return[a[0],a[1],a[2],a.length>3?a[3]:1]};
+ const L=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+ const R=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const B=(t,b)=>{const a=t[3];return[t[0]*a+b[0]*(1-a),t[1]*a+b[1]*(1-a),t[2]*a+b[2]*(1-a),1]};
+ const rootBg=()=>{let c=P(getComputedStyle(document.documentElement).backgroundColor);if(!c||c[3]===0)c=P(getComputedStyle(document.body).backgroundColor);return c&&c[3]>0?c:[255,255,255,1]};
+ let RB=[255,255,255,1];
+ const isDark=()=>{try{const cs=getComputedStyle(document.documentElement);if(/dark/.test(cs.colorScheme||"")&&!/light/.test(cs.colorScheme||""))return true;RB=rootBg();return L(RB)<.12}catch(e){return false}};
+ let cache=new WeakMap();
+ function bgOf(el){const st=[];let e=el,grad=false;while(e&&e.nodeType===1){if(cache.has(e)){const c=cache.get(e);let b=c.b;while(st.length)b=B(st.pop(),b);return{b,grad:grad||c.grad}}
+   const cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=="none"&&/gradient|url\(/.test(cs.backgroundImage))grad=true;const c=P(cs.backgroundColor);if(c&&c[3]>0){st.push(c);if(c[3]>=.99)break}e=e.parentElement}
+  let b=st.length&&st[st.length-1][3]>=.99?st.pop():RB;while(st.length)b=B(st.pop(),b);cache.set(el,{b,grad});return{b,grad}}
+ const LIGHT="#F1F5F3",DARK="#141816";
+ function fix(el){if(el.nodeType!==1||el.closest("svg,script,style,noscript,[data-dg-off]"))return;const tag=el.tagName;const ctl=/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(tag);
+  if(tag==="INPUT"&&/^(checkbox|radio|range|color|file|hidden|image)$/.test(el.type))return;
+  const own=ctl||[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());if(!own)return;
+  const r0=el.getBoundingClientRect();if(r0.width<2||r0.height<2)return;const cs=getComputedStyle(el);if(cs.visibility==="hidden"||cs.display==="none")return;
+  let fg=P(cs.color);if(!fg)return;const{b,grad}=bgOf(el);if(grad&&!ctl)return;if(fg[3]<1)fg=B(fg,b);
+  const fs=parseFloat(cs.fontSize)||14,bold=+cs.fontWeight>=600;const need=(fs>=24||(fs>=18.6&&bold))?3:4.5;
+  if(R(fg,b)<need){const c=L(b)<.3?LIGHT:DARK;el.style.setProperty("color",c,"important");el.dataset.dg="1"}
+  if(ctl&&tag!=="BUTTON"){const pb=bgOf(el.parentElement||document.body).b;const bc=P(cs.borderTopColor)||[0,0,0,0];const bw=parseFloat(cs.borderTopWidth)||0;
+   const edge=bw>0&&bc[3]>0?R(B(bc,pb),pb):1;if(edge<1.3&&R(b,pb)<1.15){el.style.setProperty("border",(bw>0?bw:1)+"px solid rgba(255,255,255,.28)","important");el.dataset.dg="1"}}}
+ let q=new Set(),t=0,all=false;
+ function run(){t=0;const dk=isDark();document.documentElement.classList.toggle("dg-dark",dk);if(!dk){q.clear();all=false;return}cache=new WeakMap();RB=rootBg();
+  const roots=all?[document.body]:[...q];q.clear();all=false;for(const r of roots){if(!r||!r.isConnected)continue;if(r.nodeType===1)fix(r);(r.querySelectorAll?r.querySelectorAll("*"):[]).forEach(fix)}}
+ const later=()=>{if(!t)t=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(run,{timeout:400})},90)};
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>{if(n.nodeType===1)q.add(n)});else if(m.target&&m.target.nodeType===1&&!(m.attributeName==="style"&&m.target.dataset&&m.target.dataset.dg))q.add(m.target)}if(q.size>400){q.clear();all=true}later()})
+  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class","data-theme"]});
+ /* the mode itself changed: re-check everything (and undo our fixes in light mode) */
+ const reset=()=>{document.querySelectorAll("[data-dg]").forEach(e=>{e.style.removeProperty("color");e.style.removeProperty("border");delete e.dataset.dg});all=true;later()};
+ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",reset)}catch(e){}
+ new MutationObserver(reset).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+ window.DG={run:()=>{all=true;run()},reset};
+ if(document.readyState!=="loading")setTimeout(()=>{all=true;later()},300);else addEventListener("DOMContentLoaded",()=>{all=true;later()});})();
+
+/* ===== (3.75.0) FamilySouq product-card standard — ONE central place for the card layout =====
+   Every product card (grid, small, large and the boutique shelf) has the same 4 parts, top to bottom:
+     1) cover picture  2) name / description  3) price / availability  4) action row («أضف» or the − 1 + stepper, or «غير متوفر»)
+   • the action row always sits at the bottom of the card, so in a row of cards all buttons are at the same height,
+     whatever the length of the name or description, on every screen (phones, iPad portrait/landscape, laptops, desktops);
+   • «أضف», the stepper and «غير متوفر» have one fixed height (42px, easy to tap) and the card's full width;
+   • the photo count («📷 2») and «التفاصيل» no longer sit on top of each other in Arabic (they share a corner since an RTL slip),
+     and on the shelf «التفاصيل» stays a small label (it was anchored top and bottom, so it stretched into a tall dark bar);
+   • nothing else in the card or the boutique design changes. New card rules belong here, not scattered in other blocks. */
+{const st=document.createElement("style");st.id="fs-card-std";st.textContent=`
+:root{--fs-btn-h:42px}
+#app .grid:not(.list)>.card{display:flex;flex-direction:column}
+#app .grid:not(.list)>.card>.ph{flex:0 0 auto}
+#app .grid:not(.list)>.card>.cb{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+#app .grid:not(.list)>.card>.cb>.info{min-width:0;overflow-wrap:anywhere}
+#app .grid:not(.list)>.card>.cb>.act{margin-top:auto;display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}
+#app .grid:not(.list)>.card .act>.add,#app .grid:not(.list)>.card .act>.step,#app .grid:not(.list)>.card .act>.out{box-sizing:border-box;margin:0;width:100%;height:var(--fs-btn-h);min-height:var(--fs-btn-h)}
+#app .grid:not(.list)>.card .act>.add{display:flex;align-items:center;justify-content:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .grid:not(.list)>.card .act>.step{display:flex;align-items:stretch}
+#app .grid:not(.list)>.card .act>.step>button{height:auto;flex:0 0 auto;width:clamp(30px,28%,42px)}
+#app .grid:not(.list)>.card .act>.step>input{flex:1 1 auto;min-width:0;width:auto;text-align:center}
+#app .grid:not(.list)>.card .act>.out{display:flex;align-items:center;justify-content:center;padding:0 8px;line-height:1.2;text-align:center}
+html[dir=rtl] .ph>.gl-n{inset-inline-end:auto;right:auto;left:6px}
+.grid.shelf .ph>.pd-i{bottom:auto;height:auto;line-height:1.5}
+/* product window action bar (👍 👎 ♡ ↗ 💬 + the main button): one row, same heights; on the narrowest phones (<380px)
+   the main button gets its own full-width line instead of being cut off */
+#scrim .ux-bar [data-a=ixAdd],#scrim .ux-bar .rc-w,#scrim .ux-bar .ux-out{min-width:0;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:379px){#scrim .ux-bar{flex-wrap:wrap;row-gap:8px;justify-content:space-between}
+ #scrim .ux-bar [data-a=ixAdd],#scrim .ux-bar .rc-w,#scrim .ux-bar .ux-out{flex:1 0 100%;order:9;min-height:52px}}
+`;document.head.appendChild(st)}
 
 
 }
