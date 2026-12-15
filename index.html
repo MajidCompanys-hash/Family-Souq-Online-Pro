@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.79.0";
+ const v="3.81.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.79.0";
+const CAT_VER="3.81.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5889,8 +5889,12 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 /* a clear icon instead of a long label: face (iPhone, iPad, Mac) or fingerprint (Android, Windows) */
 const PK_FACE='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V7a4 4 0 0 1 4-4h3M22 3h3a4 4 0 0 1 4 4v3M29 22v3a4 4 0 0 1-4 4h-3M10 29H7a4 4 0 0 1-4-4v-3"/><path d="M11 12v2M21 12v2M16 12v6h-1.5M12 21.5c2.3 2 5.7 2 8 0"/></svg>';
 const PK_FP='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5A10.5 10.5 0 0 1 26.5 16v2"/><path d="M5.5 13A10.5 10.5 0 0 1 7 10.5M5.5 19v-3"/><path d="M10 25c1-2 1.5-4.5 1.5-9a4.5 4.5 0 0 1 9 0v3"/><path d="M16 16c0 5-1 8.5-3 11.5M20.5 22c-.3 2-.9 3.7-1.8 5.2M24.7 24.5c.5-1.6.8-3.3.8-5"/></svg>';
-const pkFace=()=>/iPhone|iPad|Macintosh/.test(navigator.userAgent||"");
-const pkIc=()=>pkFace()?PK_FACE:PK_FP;const pkName=()=>pkFace()?"Face ID":LL("البصمة","Fingerprint");
+const PK_KEY='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="5.5"/><path d="M16.5 16H29M24 16v4.5M28 16v3"/></svg>';
+const pkKind=()=>{const u=navigator.userAgent||"";const ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ if(/iPhone/.test(u)||ipad)return"apple";if(/Macintosh/.test(u))return"mac";if(/Windows/.test(u))return"win";if(/Android/.test(u))return"android";return"other"};
+const pkFace=()=>pkKind()==="apple";
+const pkIc=()=>{const k=pkKind();return k==="apple"||k==="win"?PK_FACE:k==="mac"||k==="android"?PK_FP:PK_KEY};
+const pkName=()=>({apple:"Face ID",mac:"Touch ID",win:"Windows Hello",android:LL("البصمة","Fingerprint"),other:LL("مفتاح المرور","Passkey")})[pkKind()];
 const pkB=s=>{s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 const pkS=b=>{const u=new Uint8Array(b);let t="";for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 let PK_OK=false;const pkOk=async()=>{if(PK_OK)return true;try{PK_OK=!!(window.PublicKeyCredential&&navigator.credentials&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){PK_OK=false}return PK_OK};
@@ -5904,39 +5908,83 @@ const PKE={unknown:LL("هذا المفتاح غير مسجّل لهذا الحس
 const pkErr=e=>{const n=e&&e.name;if(n==="NotAllowedError"||n==="AbortError")return LL("أُلغي — لم يتم شيء.","Cancelled.");if(n==="InvalidStateError")return LL("Face ID مفعّل على هذا الجهاز مسبقًا.","Already on for this device.");return PKE[e]||PKE[(e&&e.error)||""]||PKE.net};
 async function pkRegister(who,auth){const b=await acCall({action:"pkbeg",kind:"reg",who,...auth});if(!b.ok)throw b.error||"net";
  const cred=await navigator.credentials.create({publicKey:{challenge:pkB(b.ch),rp:{name:(S.cat&&(S.cat.storeAr||S.cat.store||S.cat.name))||LL("المتجر","Store")},user:{id:pkB(b.uid),name:String(b.name),displayName:String(b.display||b.name)},
-  pubKeyCredParams:[{type:"public-key",alg:-7}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"},timeout:60000,attestation:"none"}});
+  pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{residentKey:"required",requireResidentKey:true,userVerification:"required"},hints:["client-device"],timeout:60000,attestation:"none",
+  excludeCredentials:(store.get("pkx_"+who+"_"+(who==="m"?MT:((acGet()||{}).phone||"")),[])||[]).map(id=>({type:"public-key",id:pkB(id)}))}});
  const r=cred.response;const pk=r.getPublicKey?r.getPublicKey():null;if(!pk||!r.getAuthenticatorData)throw "old";
- const j=await acCall({action:"pkreg",who,...auth,ch:b.ch,id:pkS(cred.rawId),cdj:pkS(r.clientDataJSON),ad:pkS(r.getAuthenticatorData()),pk:pkS(pk),alg:r.getPublicKeyAlgorithm?r.getPublicKeyAlgorithm():-7,dev:pkDev()});
+ const j=await acCall({action:"pkreg",who,...auth,ch:b.ch,id:pkS(cred.rawId),cdj:pkS(r.clientDataJSON),ad:pkS(r.getAuthenticatorData()),pk:pkS(pk),alg:r.getPublicKeyAlgorithm?r.getPublicKeyAlgorithm():-7,dev:pkDev()+" · "+pkName()});
  if(!j.ok)throw j.error||"net";return pkS(cred.rawId)}
-async function pkSignIn(who){const b=await acCall({action:"pkbeg",kind:"get",who});if(!b.ok)throw b.error||"net";
- const cred=await navigator.credentials.get({publicKey:{challenge:pkB(b.ch),userVerification:"required",timeout:60000}});const r=cred.response;
- const id=pkS(cred.rawId);const j=await acCall({action:"pklogin",who,ch:b.ch,id,cdj:pkS(r.clientDataJSON),ad:pkS(r.authenticatorData),sig:pkS(r.signature)});if(!j.ok)throw j.error||"net";j._id=id;return j}
+/* (3.80.0) speed: the challenge is fetched when the sign-in window opens (one server trip less after the touch), the phone
+   suggests the passkey above the keyboard, and the customer's own account (kept on this device) shows right after Face ID
+   while the server confirms — nothing is ordered or paid before the server's session arrives. */
+const PKC={};
+/* (3.81.0) customers sign in through Supabase (Edge Function «passkey»): a fraction of a second; the Google server stays as a fallback */
+const pkEdge=()=>{const u=String((S.cat&&S.cat.pkEdge)||"");return /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/passkey$/.test(u)?u:""};
+async function pkEdgeCall(body){const u=pkEdge();if(!u)throw{net:1};const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
+ try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});clearTimeout(tm);if(r.status>=500)throw{net:1};return await r.json()}catch(e){clearTimeout(tm);throw e&&e.net?e:{net:1}}}
+const pkBeg=async who=>{if(who==="c"&&pkEdge()){try{const b=await pkEdgeCall({op:"beg",who});if(b&&b.ok)return b}catch(e){}}return acCall({action:"pkbeg",kind:"get",who})};
+async function pkPre(who,force){const c=PKC[who];if(!force&&c&&(c.p||Date.now()-c.at<230000))return c.p||c;const p=pkBeg(who).then(b=>{if(!b.ok)throw b.error||"net";PKC[who]={ch:b.ch,at:Date.now()};return PKC[who]});PKC[who]={p,at:Date.now()};try{return await p}catch(e){delete PKC[who];throw e}}
+async function pkTake(who){let c=PKC[who];if(c&&c.p)c=await c.p;if(!c||!c.ch||Date.now()-c.at>230000)c=await pkPre(who,true);delete PKC[who];return c.ch}
+const PKA={ctl:null,who:""};const pkStop=()=>{try{if(PKA.ctl)PKA.ctl.abort()}catch(e){}PKA.ctl=null};
+async function pkFinish(who,ch,cred){const r=cred.response;const id=pkS(cred.rawId);setTimeout(()=>pkPre(who).catch(()=>{}),300);
+ const body={who,ch,id,cdj:pkS(r.clientDataJSON),ad:pkS(r.authenticatorData),sig:pkS(r.signature)};let j=null;
+ if(who==="c"&&pkEdge()){try{j=await pkEdgeCall({op:"login",...body})}catch(e){j=null}
+  if(j&&!j.ok&&!["unknown","db","server"].includes(j.error))throw j.error||"net"; if(j&&!j.ok)j=null}
+ if(!j)j=await acCall({action:"pklogin",...body});if(!j.ok)throw j.error||"net";j._id=id;return j}
+async function pkSignIn(who,cred,ch){if(!cred&&PKA.ctl){pkStop();await new Promise(r=>setTimeout(r,60))}else pkStop();if(!cred){ch=await pkTake(who);cred=await navigator.credentials.get({publicKey:{challenge:pkB(ch),userVerification:"required",timeout:60000}})}
+ const id=pkS(cred.rawId);if(who==="c"){const cp=store.get("pkp_"+id,null);if(cp&&cp.phone){pkShowing=id;acHome({...cp,orders:cp.orders||[]});pkWait(true)}}
+ return pkFinish(who,ch,cred)}
+let pkShowing="";const pkWait=on=>{const sh=document.querySelector("#scrim .sheet");if(!sh)return;let w=sh.querySelector(".pk-wait");if(on&&!w)sh.insertAdjacentHTML("afterbegin",`<div class="pk-wait">${pkIc()}<span>${LL("جارٍ التأكيد…","Confirming…")}</span></div>`);if(!on&&w)w.remove()};
+const pkKeep=(id,j)=>{try{store.set("pkp_"+id,{name:j.name||"",phone:j.phone,email:j.email||"",addr:j.addr||[],fav:j.fav||[],pts:+j.pts||0,orders:(j.orders||[]).slice(0,10),since:j.since})}catch(e){}};
+/* the phone's own suggestion: passkeys listed above the keyboard of the number field */
+async function pkAuto(who,input){try{if(!(window.PublicKeyCredential&&PublicKeyCredential.isConditionalMediationAvailable&&await PublicKeyCredential.isConditionalMediationAvailable()))return;
+  const ac=String(input.getAttribute("autocomplete")||"username");if(!/webauthn/.test(ac))input.setAttribute("autocomplete",ac.replace(/\s*webauthn/,"")+" webauthn");
+  pkStop();const ch=await pkTake(who);pkPre(who).catch(()=>{});const ctl=new AbortController();PKA.ctl=ctl;PKA.who=who;const tm=setTimeout(()=>{if(PKA.ctl===ctl){pkStop();if(document.body.contains(input))pkAuto(who,input)}},225000);
+  let cred=null;try{cred=await navigator.credentials.get({mediation:"conditional",signal:ctl.signal,publicKey:{challenge:pkB(ch),userVerification:"required",timeout:240000}})}catch(e){clearTimeout(tm);return}
+  clearTimeout(tm);if(!cred||!document.body.contains(input))return;const btn=document.querySelector(`#scrim [data-a="pkIn"][data-w="${who}"]`)||input;await pkDone(who,btn,cred,ch)}catch(e){}}
+async function pkDone(who,b,cred,ch){if(b)b.disabled=true;try{const j=await pkSignIn(who,cred,ch);pkWait(false);if(who==="m"){store.set(pkFlag("m",j.m),j._id);return secGo(j.m)}
+  const full=j.name!==undefined||j.orders!==undefined;const prof=full?j:{...(store.get("pkp_"+j._id,null)||{}),phone:j.phone};prof.s=j.s;
+  store.set("acs",j.s);store.set("acp",prof);store.set(pkFlag("c",j.phone),j._id);if(full)pkKeep(j._id,j);pkShowing="";acFill(prof);acHome({...prof,orders:prof.orders||[]});acBadge();
+  if(!full)acRefresh().then(f=>{if(!f)return;pkKeep(j._id,f);if(document.querySelector('#scrim [data-a="acOut"]'))acHome(f);acFill(f)}).catch(()=>{})}
+ catch(x){if(b)b.disabled=false;pkWait(false);if(pkShowing){pkShowing="";store.set("acs","");acOpen()}pkMsg(document.querySelector("#scrim .pk-go")||b||document.body,pkErr(x))}}
 const pkFlag=(w,ref)=>"pk_"+w+"_"+ref;
 /* the sign-in forms: one big button on top */
 function pkLoginBox(who){const lbl=who==="m"?LL("دخول التاجر بـ ","Seller sign-in with ")+pkName():LL("الدخول بـ ","Sign in with ")+pkName();return`<div class="pk-box" data-w="${who}"><button class="pk-go" data-a="pkIn" data-w="${who}" aria-label="${esc(lbl)}" title="${esc(lbl)}">${pkIc()}<span>${pkName()}</span></button><div class="pk-or"><span>${LL("أو بالرقم والرمز","or number and PIN")}</span></div></div>`}
 function pkInAppNote(){return`<div class="pk-note">🔐 ${LL("للدخول بـ Face ID أو البصمة افتح هذه الصفحة في Safari أو Chrome.","To use Face ID or fingerprint, open this page in Safari or Chrome.")} <button class="lnk" data-a="pkCopy">${LL("نسخ الرابط","Copy link")}</button></div>`}
 /* the panel in «حسابي» and in the partner page */
-function pkPanel(who,ref){const on=!!store.get(pkFlag(who,ref),"");return`<section class="pk-panel" data-w="${who}" data-r="${esc(ref)}"><b class="pk-t">${pkIc()}${pkName()}</b>
- <p class="note" style="margin:4px 0 8px">${on?LL("دخول بلمسة، بدون رمز.","One-touch sign-in, no PIN."):LL("ادخل بلمسة بدل الرمز.","Sign in with a touch instead of a PIN.")}</p>
- <div class="pk-row">${on?`<span class="pk-on">✓ ${LL("مفعّل","On")}</span><button class="btn" data-a="pkOff">${LL("إيقاف","Turn off")}</button>`:`<button class="btn primary pk-onb" data-a="pkOn">${pkIc()}${LL("تفعيل","Turn on")}</button>`}<button class="lnk" data-a="pkDevs">${LL("أجهزتي","My devices")}</button></div><div class="pk-devs"></div><div class="pk-msg"></div></section>`}
+function pkPanel(who,ref){const on=!!store.get(pkFlag(who,ref),"");return`<section class="pk-panel" data-w="${who}" data-r="${esc(ref)}"><div class="pk-hd"><b class="pk-t">${pkIc()}${LL("أجهزة تسجيل الدخول الآمن","Secure sign-in devices")}</b></div>
+ <p class="note" style="margin:4px 0 8px">${LL("ادخل بـ ","Sign in with ")+pkName()+LL(" بدل الرمز. بصمتك أو وجهك لا يخرجان من جهازك. الرمز السري يبقى طريقة بديلة.",", not a PIN. Your face or fingerprint never leaves your device. Your PIN stays as a backup.")}</p>
+ <div class="pk-devs"><p class="note" style="margin:0">⏳</p></div>
+ <div class="pk-row">${on?`<span class="pk-on">✓ ${LL("هذا الجهاز مفعّل","This device is on")}</span>`:`<button class="btn primary pk-onb" data-a="pkOn">${pkIc()}${LL("إضافة هذا الجهاز","Add this device")}</button>`}${who==="c"?`<button class="lnk" data-a="pkAllOut">${LL("تسجيل الخروج من كل الأجهزة","Sign out on all devices")}</button>`:""}</div><div class="pk-msg"></div></section>`}
+async function pkDevs(pan){const w=pan.dataset.w;const me=store.get(pkFlag(w,pkRef(w)),"");const j=await acCall({action:"pklist",who:w,...pkAuth(w),me:me||undefined});const box=pan.querySelector(".pk-devs");if(!box)return;
+ if(!j.ok){box.innerHTML=`<p class="err" style="margin:0">${esc(pkErr(j.error))}</p>`;return}
+ if(me&&!j.l.some(d=>d.me)){store.set(pkFlag(w,pkRef(w)),"");const np=pkPanel(w,pkRef(w));pan.outerHTML=np;return}
+ store.set("pkx_"+w+"_"+pkRef(w),me?[me]:[]);
+ box.innerHTML=j.l.length?j.l.map(x=>`<div class="pk-dev${x.me?" me":""}"><span>${x.me?"📍 ":"📱 "}${esc(x.dev||LL("جهاز","Device"))}${x.me?` <em>${LL("هذا الجهاز","this device")}</em>`:""}</span><small>${LL("أُضيف","Added")} ${new Date(x.ts).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM")}${x.last?" · "+LL("آخر دخول","last")+" "+new Date(x.last).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM"):""}</small><button class="lnk" data-a="pkDel" data-k="${esc(x.k)}" data-me="${x.me?1:""}">${LL("إزالة","Remove")}</button></div>`).join(""):`<p class="note" style="margin:0">${LL("لا توجد أجهزة بعد.","No devices yet.")}</p>`}
 const pkAuth=w=>w==="m"?{m:MT}:{s:acS()};
 const pkRef=w=>w==="m"?MT:((acGet()||{}).phone||"");
 async function pkMount(){const sh=document.querySelector("#scrim .sheet");if(sh){
   const cl=sh.querySelector('[data-a="acLogin"]'),ml=sh.querySelector('[data-a="secMLogin"]');const w=ml?"m":cl?"c":"";
-  if(w&&!sh.querySelector(".pk-box,.pk-note")){const ok=await pkOk();const tabs=sh.querySelector(".ac-tabs");if(tabs&&!sh.querySelector(".pk-box,.pk-note")){if(ok)tabs.insertAdjacentHTML("afterend",pkLoginBox(w));else if(pkInApp())tabs.insertAdjacentHTML("afterend",pkInAppNote())}}
-  const out=sh.querySelector('[data-a="acOut"]');if(out&&acS()&&!sh.querySelector(".pk-panel")&&await pkOk()&&!sh.querySelector(".pk-panel")){const msg=sh.querySelector("#ac_msg")||out;msg.insertAdjacentHTML("beforebegin",pkPanel("c",pkRef("c")))}}
- const main=document.querySelector("main.pt");if(main&&MT&&!/^ss/.test(MT)&&!main.querySelector(".pk-panel")&&await pkOk()&&!main.querySelector(".pk-panel")){const at=main.querySelector(".pw-box");if(at)at.insertAdjacentHTML("afterend",pkPanel("m",MT))}}
+  if(w&&!sh.querySelector(".pk-box,.pk-note")){const ok=await pkOk();const tabs=sh.querySelector(".ac-tabs");if(tabs&&!sh.querySelector(".pk-box,.pk-note")){if(ok){tabs.insertAdjacentHTML("afterend",pkLoginBox(w));pkPre(w).catch(()=>{});const inp=sh.querySelector(w==="m"?"#ms_lg":"#ac_ph");if(inp)pkAuto(w,inp)}else if(pkInApp())tabs.insertAdjacentHTML("afterend",pkInAppNote())}}
+  const out=sh.querySelector('[data-a="acOut"]');if(out&&acS()&&!sh.querySelector(".pk-panel")&&await pkOk()&&!sh.querySelector(".pk-panel")){const msg=sh.querySelector("#ac_msg")||out;msg.insertAdjacentHTML("beforebegin",pkPanel("c",pkRef("c")));const pn=sh.querySelector(".pk-panel");if(pn)pkDevs(pn);
+   const ph=pkRef("c");if(!store.get(pkFlag("c",ph),"")&&Date.now()-(+store.get("pkask_"+ph,0)||0)>30*864e5&&!sh.querySelector(".pk-ask")){const hd=sh.querySelector(".ac-h");if(hd)hd.insertAdjacentHTML("afterend",`<div class="pk-ask">${pkIc()}<div><b>${LL("فعّل الدخول السريع والآمن","Turn on quick, secure sign-in")}</b><small>${LL("في المرة القادمة ادخل بـ ","Next time sign in with ")+pkName()+LL(" بدل الرمز.",", not a PIN.")}</small></div><button class="btn primary" data-a="pkOn" data-w="c">${LL("تفعيل","Turn on")}</button><button class="lnk" data-a="pkLater">${LL("لاحقًا","Later")}</button></div>`)}}}
+ const main=document.querySelector("main.pt");if(main&&MT&&!/^ss/.test(MT)&&!main.querySelector(".pk-panel")&&await pkOk()&&!main.querySelector(".pk-panel")){const at=main.querySelector(".pw-box");if(at){at.insertAdjacentHTML("afterend",pkPanel("m",MT));const pn=main.querySelector(".pk-panel");if(pn)pkDevs(pn)}}}
 let pkq=0;new MutationObserver(()=>{if(!pkq)pkq=requestAnimationFrame(()=>{pkq=0;pkMount()})}).observe(document.body,{childList:true,subtree:true});
 const pkMsg=(el,t,ok)=>{const box=el.closest(".pk-panel,.sheet,main");const m=box&&(box.querySelector(".pk-msg")||box.querySelector("#ms_msg")||box.querySelector("#ac_msg"));if(m)m.innerHTML=`<div class="${ok?"note":"err"}" style="margin-top:8px">${esc(t)}</div>`;else if(typeof uxTip==="function")uxTip(t)};
-document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a^="pk"]');if(!b)return;const a=b.dataset.a;if(!/^pk(In|On|Off|Devs|Del|Copy)$/.test(a))return;e.preventDefault();e.stopPropagation();
- const pan=b.closest(".pk-panel");const w=b.dataset.w||(pan&&pan.dataset.w)||"c";
+document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest('#scrim [data-a="acOut"]');if(!o||o.dataset.ok)return;
+ if(!confirm(LL("تسجيل الخروج من حسابك على هذا الجهاز؟ ستحتاج Face ID أو الرمز للدخول مرة أخرى.","Sign out on this device? You'll need Face ID or your PIN to come back."))){e.preventDefault();e.stopImmediatePropagation();return}},true);
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a^="pk"]');if(!b)return;const a=b.dataset.a;if(!/^pk(In|On|Off|Devs|Del|Copy|AllOut|Later)$/.test(a))return;e.preventDefault();e.stopPropagation();
+ let pan=b.closest(".pk-panel");const w=b.dataset.w||(pan&&pan.dataset.w)||"c";if(!pan)pan=document.querySelector(`.pk-panel[data-w="${w}"]`);
  if(a==="pkCopy"){try{await navigator.clipboard.writeText(location.href);b.textContent=LL("✓ نُسخ — الصقه في Safari","✓ Copied — paste it in Safari")}catch(x){}return}
- if(a==="pkIn"){b.disabled=true;try{const j=await pkSignIn(w);if(w==="m"){store.set(pkFlag("m",j.m),j._id);return secGo(j.m)}store.set("acs",j.s);store.set("acp",j);store.set(pkFlag("c",j.phone),j._id);acFill(j);acHome(j);acBadge()}catch(x){b.disabled=false;pkMsg(b,pkErr(x))}return}
- if(a==="pkOn"){b.disabled=true;try{const id=await pkRegister(w,pkAuth(w));store.set(pkFlag(w,pkRef(w)),id);pan.outerHTML=pkPanel(w,pkRef(w));const np=document.querySelector(`.pk-panel[data-w="${w}"]`);if(np)pkMsg(np.querySelector(".btn")||np,"✅ "+LL("تم","Done"),true)}catch(x){b.disabled=false;pkMsg(b,pkErr(x))}return}
+ if(a==="pkIn"){await pkDone(w,b);return}
+ if(a==="pkOn"){b.disabled=true;try{const id=await pkRegister(w,pkAuth(w));store.set(pkFlag(w,pkRef(w)),id);if(w==="c"&&acGet())pkKeep(id,acGet());pan.outerHTML=pkPanel(w,pkRef(w));const np=document.querySelector(`.pk-panel[data-w="${w}"]`);if(np){pkDevs(np);pkMsg(np.querySelector(".pk-on")||np,"✅ "+LL("تم","Done"),true)}const ask=document.querySelector(".pk-ask");if(ask)ask.remove()}catch(x){b.disabled=false;pkMsg(b,pkErr(x))}return}
  if(a==="pkOff"){const id=store.get(pkFlag(w,pkRef(w)),"");b.disabled=true;const j=await acCall({action:"pkdel",who:w,...pkAuth(w),id});if(!j.ok){b.disabled=false;return pkMsg(b,pkErr(j.error))}store.set(pkFlag(w,pkRef(w)),"");pan.outerHTML=pkPanel(w,pkRef(w));return}
- if(a==="pkDevs"||a==="pkDel"){if(a==="pkDel"){await acCall({action:"pkdel",who:w,...pkAuth(w),k:b.dataset.k})}const j=await acCall({action:"pklist",who:w,...pkAuth(w)});const box=pan.querySelector(".pk-devs");if(!j.ok)return pkMsg(b,pkErr(j.error));
-  box.innerHTML=j.l.length?j.l.map(x=>`<div class="pk-dev"><span>📱 ${esc(x.dev||LL("جهاز","Device"))}</span><small>${LL("أُضيف","Added")} ${new Date(x.ts).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM")}${x.last?" · "+LL("آخر دخول","last")+" "+new Date(x.last).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM"):""}</small><button class="lnk" data-a="pkDel" data-k="${esc(x.k)}">${LL("إزالة","Remove")}</button></div>`).join(""):`<p class="note" style="margin:0">${LL("لا توجد أجهزة.","No devices.")}</p>`;
-  if(a==="pkDel"&&!j.l.length){store.set(pkFlag(w,pkRef(w)),"");pan.outerHTML=pkPanel(w,pkRef(w))}}},true);
+ if(a==="pkDel"){if(!confirm(LL("إزالة هذا الجهاز من الدخول الآمن؟","Remove this device from secure sign-in?")))return;b.disabled=true;const j=await acCall({action:"pkdel",who:w,...pkAuth(w),k:b.dataset.k});if(!j.ok){b.disabled=false;return pkMsg(b,pkErr(j.error))}
+  if(b.dataset.me)store.set(pkFlag(w,pkRef(w)),"");const np=pkPanel(w,pkRef(w));pan.outerHTML=np;const q=document.querySelector(`.pk-panel[data-w="${w}"]`);if(q)pkDevs(q);return}
+ if(a==="pkDevs"){pkDevs(pan);return}
+ if(a==="pkAllOut"){if(!confirm(LL("تسجيل الخروج من حسابك على كل الأجهزة (ومنها هذا الجهاز)؟ تستطيع الدخول مجددًا بـ ","Sign out on every device (this one too)? You can sign in again with ")+pkName()+LL(" أو الرمز."," or your PIN.")))return;
+  const j=await acCall({action:"acoutall",s:acS()});if(!j.ok)return pkMsg(b,pkErr(j.error));store.set("acs","");store.set("acp",null);closeS();acBadge();if(typeof uxTip==="function")uxTip(LL("خرجت من كل الأجهزة ✓","Signed out on every device ✓"));return}
+ if(a==="pkLater"){store.set("pkask_"+pkRef("c"),Date.now());const x=b.closest(".pk-ask");if(x)x.remove();return}
+},true);
 document.head.insertAdjacentHTML("beforeend",`<style>
 .pk-box{margin:12px 0 4px;display:flex;flex-direction:column;align-items:center}
 .pk-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:96px;height:96px;border-radius:26px;border:0;background:var(--brand,#1e4b41);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--brand,#1e4b41) 35%,transparent);transition:transform .12s}
@@ -5944,8 +5992,13 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .pk-t{display:inline-flex;align-items:center;gap:8px;font-size:15px}.pk-t .pk-ic{width:24px;height:24px;color:var(--brand,#1e4b41)}.pk-onb{display:inline-flex;align-items:center;gap:6px}.pk-onb .pk-ic{width:20px;height:20px}.pk-or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--muted,#777);font-size:13px}.pk-or:before,.pk-or:after{content:"";flex:1;height:1px;background:var(--line,#e3e3e3)}
 .pk-note{margin:10px 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand,#1e4b41) 8%,transparent);font-size:13.5px}
 .pk-panel{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#e3e3e3);border-radius:14px}.pk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pk-on{color:#1a7f37;font-weight:700}
+.pk-hd{display:flex;align-items:center;justify-content:space-between}.pk-dev.me em{font-style:normal;font-size:12px;color:var(--brand,#1e4b41);font-weight:700}
+.pk-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--brand,#1e4b41) 9%,var(--card,#fff))}.pk-ask>.pk-ic{width:34px;height:34px;color:var(--brand,#1e4b41)}.pk-ask div{flex:1;min-width:150px}.pk-ask small{display:block;color:var(--muted,#666)}
 .pk-dev{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line,#eee);font-size:13.5px}.pk-dev small{color:var(--muted,#777)}.pk-dev .lnk{margin-inline-start:auto}
 main.pt .pk-panel{background:var(--card,#fff)}
+.pk-wait{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px 0 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand,#1e4b41) 10%,var(--card,#fff));color:var(--brand,#1e4b41);font-size:13.5px;font-weight:700}
+.pk-wait .pk-ic{width:20px;height:20px;animation:pkPulse 1s ease-in-out infinite}@keyframes pkPulse{50%{opacity:.35}}
+#scrim .sheet button.btn[data-a="acOut"]{background:none;border:0;box-shadow:none;color:var(--muted,#777);font-size:13.5px;font-weight:500;text-decoration:underline;min-height:40px;width:auto;margin:8px auto 0;display:block}
 </style>`);
 
 
