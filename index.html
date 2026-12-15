@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.76.0";
+ const v="3.77.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.76.0";
+const CAT_VER="3.77.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5792,6 +5792,71 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .pd>.fs-no i{font-style:normal;font-size:12px;opacity:.6}
 .pd>.fs-no:hover{background:color-mix(in srgb,var(--brand,#1e4b41) 11%,transparent)}.pd>.fs-no:focus-visible{outline:2px solid var(--brand,#1e4b41);outline-offset:2px}
 .pd>.fs-no.ok{border-color:var(--brand,#1e4b41);background:color-mix(in srgb,var(--brand,#1e4b41) 14%,transparent)}.pd>.fs-no.ok i::before{content:"✓ "}
+</style>`);
+
+/* ===== (3.77.0) «قاعدة 500 بيسة» — what the customer sees in the cart equals what the server charges =====
+   The total, the delivery fee and the coupon discount in 500-baisa steps (nearest 0.500, a half goes up), exactly as the
+   server computes the order (server 54). Item prices already come rounded in the catalog. A catalog published with the rule
+   turned off (r500:false) keeps exact baisa. */
+const r5S=n=>{const b=Math.round((+n||0)*1000);const s=b<0?-1:1;return s*Math.floor((Math.abs(b)+250)/500)*500/1000};
+const r5SOn=()=>!(S.cat&&S.cat.r500===false);
+{const _t=totals;totals=function(){const t=_t.apply(this,arguments);if(!r5SOn())return t;const fee=t.fee?r5S(t.fee):0;const raw=r3(t.sub+fee);const total=r5S(raw);return{...t,fee,total,rnd:r3(total-raw)}}}
+{const _d=cpDiscPreview;cpDiscPreview=function(){const d=_d.apply(this,arguments);if(!d||!r5SOn())return d;let sub=0;try{sub=totals().sub}catch(e){}return Math.min(r5S(d),sub||r5S(d))}}
+
+/* ===== (3.77.0) «معاينة الفاتورة» — the invoice shows at once after the order; the PDF only when asked =====
+   • Right after the order is confirmed, the invoice appears inside the success screen — the same design as the official
+     proforma, with every item, quantity, price, discount, delivery, rounding and total — drawn instantly (no file made).
+   • «🧾 معاينة الفاتورة» opens it full screen, clean and fitted to the phone / iPad / computer width, ready for a screenshot.
+   • «📥 تحميل الفاتورة PDF» makes the file only when pressed (the old way, on demand). «طلباتي» opens the same preview.
+   • The invoice now also lists the discount (coupon / points) and the «تقريب لأقرب 500 بيسة» line, so it always adds up. */
+const IVP_T={ar:{pv:"🧾 معاينة الفاتورة",pdf:"📥 تحميل الفاتورة PDF",shot:"📸 خذ لقطة شاشة لحفظها في هاتفك — أو حمّلها PDF",close:"إغلاق",disc:"الخصم",rnd:"تقريب لأقرب 500 بيسة",tap:"اضغط لعرضها بحجم كامل"},
+ en:{pv:"🧾 View invoice",pdf:"📥 Download invoice PDF",shot:"📸 Take a screenshot to keep it on your phone — or download the PDF",close:"Close",disc:"Discount",rnd:"Rounding to 500 baisa",tap:"Tap to view full size"}};
+const ivT=k=>(IVP_T[S.lang==="en"?"en":"ar"]||IVP_T.ar)[k];
+const ivRec=n=>(store.get("hist",[])||[]).find(x=>x.number===n)||null;
+/* the invoice lists the discount and the rounding line */
+{const _h=invHTML;invHTML=function(r){let h=_h.apply(this,arguments);try{const m=n=>(+n||0).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3});const row=(l,v)=>`<tr><td style="padding:6px 10px">${l}</td><td style="padding:6px 10px;direction:ltr;text-align:center">${v}</td></tr>`;
+ let add="";if(+r.disc>0)add+=row(ivT("disc"),"−"+m(r.disc));if(+r.rnd)add+=row(ivT("rnd"),(+r.rnd>0?"+":"−")+m(Math.abs(+r.rnd)));
+ if(add){const k='<tr style="background:#1e4b41;color:#fff;font-weight:700">';const i=h.lastIndexOf(k);if(i>0)h=h.slice(0,i)+add+h.slice(i)}}catch(e){}return h}}
+/* keep the discount and rounding of each new order with it on the device */
+{const _sd=send;send=async function(){const r=await _sd.apply(this,arguments);try{const j=S._ordRes||{};if(j&&j.ok&&j.number){const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===j.number);if(i>=0&&(+j.disc||+j.rnd)){h[i]={...h[i],disc:+j.disc||0,rnd:+j.rnd||0,coupon:j.coupon||""};store.set("hist",h)}}ivMount();ivRefresh()}catch(e){}return r}}
+function ivRefresh(){const x=document.querySelector("#scrim .ivp-in");if(!x)return;const r=ivRec(x.dataset.n);const f=x.querySelector(".ivp-fit");if(r&&f){f.innerHTML=invHTML(r);ivFit(f)}}
+/* fit the 794-px invoice to the available width (phone, iPad, computer) */
+function ivFit(box){const inner=box.firstElementChild;if(!inner)return;const W=box.clientWidth||Math.min(innerWidth-24,794);
+ /* narrow screens (phones): the same design flows at the screen width with readable text, instead of a shrunk A4 page */
+ if(W<600){inner.style.width="100%";inner.style.minHeight="0";inner.style.padding=W<380?"16px 12px":"20px 16px";inner.style.fontSize="13.5px";inner.style.transform="none";
+  inner.querySelectorAll("table").forEach(t=>{t.style.fontSize="13px";t.style.minWidth="0"});inner.querySelectorAll("th,td").forEach(c=>{c.style.padding="6px 5px"});
+  const hd=inner.firstElementChild;if(hd&&hd.style.display==="flex"){hd.style.flexWrap="wrap";hd.style.gap="8px"}box.style.height="auto";return}
+ const s=Math.min(1,W/794);inner.style.transform=`scale(${s})`;inner.style.transformOrigin=(getComputedStyle(inner).direction==="ltr"?"top left":"top right");box.style.height=Math.ceil(inner.offsetHeight*s)+"px"}
+function ivMount(){const sh=document.querySelector("#scrim .sheet");if(!sh)return;const b=sh.querySelector('button.btn[data-a="inv"]');if(!b||sh.querySelector(".ivp-in"))return;const r=ivRec(b.dataset.n);if(!r)return;
+ b.insertAdjacentHTML("beforebegin",`<div class="ivp-in" data-a="ivOpen" data-n="${esc(r.number)}" role="button" tabindex="0" aria-label="${ivT("pv")}"><div class="ivp-fit">${invHTML(r)}</div><span class="ivp-tap">${ivT("tap")}</span></div>
+  <div class="ivp-btns"><button class="btn primary" data-a="ivOpen" data-n="${esc(r.number)}">${ivT("pv")}</button><button class="btn sec" data-a="ivPdf" data-n="${esc(r.number)}">${ivT("pdf")}</button></div>`);
+ b.remove();requestAnimationFrame(()=>{const f=sh.querySelector(".ivp-in .ivp-fit");if(f)ivFit(f)})}
+new MutationObserver(()=>{if(document.querySelector('#scrim .sheet button.btn[data-a="inv"]'))ivMount();const L=document.querySelectorAll('#scrim .sheet button.hb[data-a="inv"]');L.forEach(x=>{if(!x.dataset.ivp){x.dataset.ivp=1;x.textContent="🧾"+(S.lang==="en"?" Invoice":" الفاتورة")}})}).observe(document.body,{childList:true,subtree:true});
+function ivOpen(n){const r=ivRec(n);if(!r)return;let o=document.getElementById("invpv");if(o)o.remove();
+ document.body.insertAdjacentHTML("beforeend",`<div id="invpv" role="dialog" aria-modal="true" aria-label="${ivT("pv")}"><div class="ivp-bar"><button class="btn sec" data-a="ivClose">✕ ${ivT("close")}</button><button class="btn primary" data-a="ivPdf" data-n="${esc(r.number)}">${ivT("pdf")}</button></div><div class="ivp-hint">${ivT("shot")}</div><div class="ivp-page"><div class="ivp-fit">${invHTML(r)}</div></div></div>`);
+ o=document.getElementById("invpv");S._ivScrim=document.getElementById("scrim");document.documentElement.classList.add("ivp-on");requestAnimationFrame(()=>{const f=o.querySelector(".ivp-fit");if(f)ivFit(f)});try{history.pushState({ivp:1},"")}catch(e){}}
+function ivClose(fromPop){const o=document.getElementById("invpv");if(!o)return;o.remove();document.documentElement.classList.remove("ivp-on");if(!fromPop)try{if(history.state&&history.state.ivp)history.replaceState({sh:1},"")}catch(e){}}
+/* the phone «back» while the preview is open closes only the preview: if the store's own «back» also closed the screen under it, the screen is put back */
+addEventListener("popstate",()=>{if(!document.getElementById("invpv"))return;ivClose(true);const sc=S._ivScrim;if(sc&&!sc.isConnected){document.body.appendChild(sc);const f=sc.querySelector(".ivp-in .ivp-fit");if(f)requestAnimationFrame(()=>ivFit(f))}S._ivScrim=null});
+addEventListener("resize",()=>{document.querySelectorAll("#invpv .ivp-fit,.ivp-in .ivp-fit").forEach(ivFit)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("invpv"))ivClose()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="inv"],[data-a="ivOpen"],[data-a="ivPdf"],[data-a="ivClose"]');if(!b)return;const a=b.dataset.a;
+ if(a==="ivClose"){e.preventDefault();e.stopPropagation();return ivClose()}
+ if(a==="inv"||a==="ivOpen"){e.preventDefault();e.stopPropagation();return ivOpen(b.dataset.n)}
+ if(a==="ivPdf"){e.preventDefault();e.stopPropagation();const r=ivRec(b.dataset.n);if(r)saveInv(r,b)}},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('.ivp-in[data-a="ivOpen"]')){e.preventDefault();ivOpen(e.target.dataset.n)}});
+document.head.insertAdjacentHTML("beforeend",`<style>
+.ivp-in{position:relative;display:block;margin:12px 0 8px;border:1px solid var(--line,#dfe3e1);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+.ivp-in .ivp-fit{max-height:300px;overflow:hidden}.ivp-in{padding-bottom:22px}.ivp-tap{position:absolute;inset-inline:0;bottom:0;padding:6px;text-align:center;font-size:12px;color:#1e4b41;background:linear-gradient(transparent,#fff 60%)}
+.ivp-btns{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:4px 0 8px}@media (max-width:379px){.ivp-btns{grid-template-columns:1fr}}
+.ivp-btns .btn{min-height:46px}
+#invpv{position:fixed;inset:0;z-index:2147483000;background:#eef1ef;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+#invpv .ivp-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:space-between;max-width:794px;margin:0 auto 6px;padding:6px 0;background:#eef1ef}
+#invpv .ivp-bar .btn{min-height:44px;flex:0 1 auto}#invpv .ivp-hint{max-width:794px;margin:0 auto 8px;font-size:12.5px;color:#5b6a63;text-align:center}
+#invpv .ivp-page{max-width:794px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 8px 30px -12px rgba(0,0,0,.3);overflow:hidden}
+#invpv .ivp-fit{overflow:hidden}
+html.ivp-on,html.ivp-on body{overflow:hidden}
+@media print{body>*:not(#invpv){display:none!important}#invpv{position:static;padding:0;background:#fff}#invpv .ivp-bar,#invpv .ivp-hint{display:none}#invpv .ivp-fit>div{transform:none!important}}
 </style>`);
 
 
