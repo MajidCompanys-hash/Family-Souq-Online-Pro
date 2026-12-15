@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.75.0";
+ const v="3.76.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.75.0";
+const CAT_VER="3.76.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5757,6 +5757,42 @@ html[dir=rtl] .ph>.gl-n{inset-inline-end:auto;right:auto;left:6px}
 @media (max-width:379px){#scrim .ux-bar{flex-wrap:wrap;row-gap:8px;justify-content:space-between}
  #scrim .ux-bar [data-a=ixAdd],#scrim .ux-bar .rc-w,#scrim .ux-bar .ux-out{flex:1 0 100%;order:9;min-height:52px}}
 `;document.head.appendChild(st)}
+
+/* ===== (3.76.0) «رقم المنتج» — a compact product-number badge (text only, no barcode picture) =====
+   • Every product page, in every boutique (incl. «متجري الخاص»), shows «رقم المنتج FSQ-000125» under the name, small and quiet,
+     so it never competes with the name or the price. A tap copies it — a customer can send it on WhatsApp or say it on the phone.
+   • The number comes with the catalog (p.no). It is the platform's fixed code, so it never changes when the name, price,
+     picture or description change.
+   • Search: typing «FSQ-000125» (or «fsq125», «FSQ 125») in any search box and pressing Enter — or typing the full 6 digits —
+     opens that product directly.
+   Follows the FamilySouq UI standard: one central rule set, nothing else on the page moves. */
+const pnoN=v=>{const m=/^\s*fsq[\s\-_]*0*(\d{1,9})\s*$/i.exec(String(v||""));return m?"FSQ-"+String(m[1]).padStart(6,"0"):""};
+const pnoP=id=>{try{return((S.cat&&S.cat.products)||[]).find(p=>String(p.id)===String(id))||null}catch(e){return null}};
+const pnoById=no=>{try{return((S.cat&&S.cat.products)||[]).find(p=>p.no&&String(p.no).toUpperCase()===no)||null}catch(e){return null}};
+function pnoHTML(p){if(!p||!p.no)return"";const n=esc(String(p.no));
+ return`<button type="button" class="fs-no" data-a="pnoCopy" data-v="${n}" aria-label="${LL("رقم المنتج","Product No.")} ${n} — ${LL("اضغط للنسخ","tap to copy")}"><span>${LL("رقم المنتج","Product No.")}</span><b dir="ltr">${n}</b><i aria-hidden="true">⧉</i></button>`}
+function pnoMount(){const pd=document.querySelector("#scrim .sheet .pd");if(!pd)return;const h=pd.querySelector(":scope>h2");if(!h||(h.nextElementSibling&&h.nextElementSibling.classList.contains("fs-no")))return;
+ const src=pd.querySelector('[data-a="v38Ask"][data-id]')||pd.querySelector('.lk[data-t^="p_"]')||pd.querySelector('[data-a="inc"][data-k]');let id="";
+ if(src){id=src.dataset.id||(src.dataset.t||"").replace(/^p_/,"")||String(src.dataset.k||"").split("|")[0]}
+ const p=pnoP(id);const html=pnoHTML(p);if(html)h.insertAdjacentHTML("afterend",html)}
+new MutationObserver(()=>{if(document.querySelector("#scrim .sheet .pd>h2"))pnoMount()}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a="pnoCopy"]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.v;let ok=false;
+ try{await navigator.clipboard.writeText(v);ok=true}catch(_){try{const t=document.createElement("textarea");t.value=v;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(__){}}
+ b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1400);
+ try{uxTip(ok?LL("نُسخ رقم المنتج ","Copied ")+v:LL("رقم المنتج: ","Product No.: ")+v)}catch(_){}},true);
+/* search by the number: Enter, or the full six digits typed */
+function pnoGo(inp){const no=pnoN(inp.value);if(!no)return false;const p=pnoById(no);if(!p)return false;try{inp.blur()}catch(_){}try{pdOpen(p.id)}catch(_){return false}return true}
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=e.target;if(!t||t.tagName!=="INPUT"||!/^(search|text)$/.test(t.type||"text"))return;if(t.closest("#scrim .sheet form,#jp"))return;if(pnoGo(t)){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("input",e=>{const t=e.target;if(!t||t.tagName!=="INPUT"||!/^(search|text)$/.test(t.type||"text")||t.closest("#scrim .sheet form,#jp"))return;const m=/^\s*fsq[\s\-_]*(\d{6})\s*$/i.exec(t.value||"");if(m)pnoGo(t)},true);
+document.head.insertAdjacentHTML("beforeend",`<style>
+.pd>.fs-no{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:-2px 0 2px;padding:3px 10px;min-height:28px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--brand,#1e4b41) 20%,transparent);background:color-mix(in srgb,var(--brand,#1e4b41) 6%,transparent);color:var(--mut,#5f6f69);
+ font:inherit;font-size:12px;line-height:1.4;cursor:pointer;max-width:100%;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+.pd>.fs-no span{font-weight:500}.pd>.fs-no b{color:var(--ink,#1d2522);font-weight:700;letter-spacing:.4px;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pd>.fs-no i{font-style:normal;font-size:12px;opacity:.6}
+.pd>.fs-no:hover{background:color-mix(in srgb,var(--brand,#1e4b41) 11%,transparent)}.pd>.fs-no:focus-visible{outline:2px solid var(--brand,#1e4b41);outline-offset:2px}
+.pd>.fs-no.ok{border-color:var(--brand,#1e4b41);background:color-mix(in srgb,var(--brand,#1e4b41) 14%,transparent)}.pd>.fs-no.ok i::before{content:"✓ "}
+</style>`);
 
 
 }
