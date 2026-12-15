@@ -112,7 +112,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.78.0";
+ const v="3.79.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -527,7 +527,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.78.0";
+const CAT_VER="3.79.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -5879,6 +5879,73 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 #ux-ptr>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-color-scheme:dark){#ux-ptr i.ios-sp{color:#c7c7cc;background:rgba(44,44,46,.92)!important}}html[data-theme=dark] #ux-ptr i.ios-sp,.dark #ux-ptr i.ios-sp{color:#c7c7cc;background:rgba(44,44,46,.92)!important}
 @media (prefers-reduced-motion:reduce){#ux-ptr.spin i.ios-sp{animation-duration:2s}}
+</style>`);
+
+/* ===== (3.79.0) sign-in with Face ID / Touch ID / fingerprint (passkeys) — customers and partners =====
+   • a big «🔐 الدخول بـ Face ID / البصمة» button above the phone + PIN form (customer) and the seller form;
+   • in «حسابي» and in the partner page: turn it on for this device (one touch), see the devices and remove any;
+   • the face / fingerprint never leaves the device; the server keeps a public key only (server 57 checks every signature);
+   • phones without it keep phone + PIN; inside WhatsApp / Instagram a note says to open the page in Safari or Chrome. */
+/* a clear icon instead of a long label: face (iPhone, iPad, Mac) or fingerprint (Android, Windows) */
+const PK_FACE='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V7a4 4 0 0 1 4-4h3M22 3h3a4 4 0 0 1 4 4v3M29 22v3a4 4 0 0 1-4 4h-3M10 29H7a4 4 0 0 1-4-4v-3"/><path d="M11 12v2M21 12v2M16 12v6h-1.5M12 21.5c2.3 2 5.7 2 8 0"/></svg>';
+const PK_FP='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5A10.5 10.5 0 0 1 26.5 16v2"/><path d="M5.5 13A10.5 10.5 0 0 1 7 10.5M5.5 19v-3"/><path d="M10 25c1-2 1.5-4.5 1.5-9a4.5 4.5 0 0 1 9 0v3"/><path d="M16 16c0 5-1 8.5-3 11.5M20.5 22c-.3 2-.9 3.7-1.8 5.2M24.7 24.5c.5-1.6.8-3.3.8-5"/></svg>';
+const pkFace=()=>/iPhone|iPad|Macintosh/.test(navigator.userAgent||"");
+const pkIc=()=>pkFace()?PK_FACE:PK_FP;const pkName=()=>pkFace()?"Face ID":LL("البصمة","Fingerprint");
+const pkB=s=>{s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const pkS=b=>{const u=new Uint8Array(b);let t="";for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+let PK_OK=false;const pkOk=async()=>{if(PK_OK)return true;try{PK_OK=!!(window.PublicKeyCredential&&navigator.credentials&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){PK_OK=false}return PK_OK};
+const pkInApp=()=>/Instagram|FBAN|FBAV|WhatsApp|Snapchat|Line\/|TikTok|musical_ly/i.test(navigator.userAgent||"");
+const pkDev=()=>{const u=navigator.userAgent||"";return /iPhone/.test(u)?"iPhone":/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(u)?"Android":/Macintosh/.test(u)?"Mac":/Windows/.test(u)?"Windows":LL("جهاز","Device")};
+const PKE={unknown:LL("هذا المفتاح غير مسجّل لهذا الحساب — ادخل بالرمز ثم فعّل Face ID من جديد.","This key isn't registered here — sign in with your PIN, then turn on Face ID again."),
+ origin:LL("هذا المفتاح لعنوان آخر — ادخل بالرمز ثم فعّل Face ID من جديد.","This key belongs to another address — sign in with your PIN and turn Face ID on again."),
+ verify:LL("لم يتم التحقق — حاول مرة أخرى.","Not verified — try again."),clone:LL("رُفض لأسباب أمنية — ادخل بالرمز.","Refused for security — sign in with your PIN."),
+ rate:LL("محاولات كثيرة، حاول بعد قليل.","Too many tries — wait a little."),session:LL("انتهت الجلسة — ادخل مرة أخرى.","Session ended — sign in again."),
+ old:LL("هذا المتصفح قديم ولا يدعم Face ID — حدّث النظام أو استخدم الرمز.","This browser is too old for Face ID — update it or use your PIN."),net:LL("تعذر الاتصال. تحقق من الإنترنت.","Connection failed.")};
+const pkErr=e=>{const n=e&&e.name;if(n==="NotAllowedError"||n==="AbortError")return LL("أُلغي — لم يتم شيء.","Cancelled.");if(n==="InvalidStateError")return LL("Face ID مفعّل على هذا الجهاز مسبقًا.","Already on for this device.");return PKE[e]||PKE[(e&&e.error)||""]||PKE.net};
+async function pkRegister(who,auth){const b=await acCall({action:"pkbeg",kind:"reg",who,...auth});if(!b.ok)throw b.error||"net";
+ const cred=await navigator.credentials.create({publicKey:{challenge:pkB(b.ch),rp:{name:(S.cat&&(S.cat.storeAr||S.cat.store||S.cat.name))||LL("المتجر","Store")},user:{id:pkB(b.uid),name:String(b.name),displayName:String(b.display||b.name)},
+  pubKeyCredParams:[{type:"public-key",alg:-7}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"},timeout:60000,attestation:"none"}});
+ const r=cred.response;const pk=r.getPublicKey?r.getPublicKey():null;if(!pk||!r.getAuthenticatorData)throw "old";
+ const j=await acCall({action:"pkreg",who,...auth,ch:b.ch,id:pkS(cred.rawId),cdj:pkS(r.clientDataJSON),ad:pkS(r.getAuthenticatorData()),pk:pkS(pk),alg:r.getPublicKeyAlgorithm?r.getPublicKeyAlgorithm():-7,dev:pkDev()});
+ if(!j.ok)throw j.error||"net";return pkS(cred.rawId)}
+async function pkSignIn(who){const b=await acCall({action:"pkbeg",kind:"get",who});if(!b.ok)throw b.error||"net";
+ const cred=await navigator.credentials.get({publicKey:{challenge:pkB(b.ch),userVerification:"required",timeout:60000}});const r=cred.response;
+ const id=pkS(cred.rawId);const j=await acCall({action:"pklogin",who,ch:b.ch,id,cdj:pkS(r.clientDataJSON),ad:pkS(r.authenticatorData),sig:pkS(r.signature)});if(!j.ok)throw j.error||"net";j._id=id;return j}
+const pkFlag=(w,ref)=>"pk_"+w+"_"+ref;
+/* the sign-in forms: one big button on top */
+function pkLoginBox(who){const lbl=who==="m"?LL("دخول التاجر بـ ","Seller sign-in with ")+pkName():LL("الدخول بـ ","Sign in with ")+pkName();return`<div class="pk-box" data-w="${who}"><button class="pk-go" data-a="pkIn" data-w="${who}" aria-label="${esc(lbl)}" title="${esc(lbl)}">${pkIc()}<span>${pkName()}</span></button><div class="pk-or"><span>${LL("أو بالرقم والرمز","or number and PIN")}</span></div></div>`}
+function pkInAppNote(){return`<div class="pk-note">🔐 ${LL("للدخول بـ Face ID أو البصمة افتح هذه الصفحة في Safari أو Chrome.","To use Face ID or fingerprint, open this page in Safari or Chrome.")} <button class="lnk" data-a="pkCopy">${LL("نسخ الرابط","Copy link")}</button></div>`}
+/* the panel in «حسابي» and in the partner page */
+function pkPanel(who,ref){const on=!!store.get(pkFlag(who,ref),"");return`<section class="pk-panel" data-w="${who}" data-r="${esc(ref)}"><b class="pk-t">${pkIc()}${pkName()}</b>
+ <p class="note" style="margin:4px 0 8px">${on?LL("دخول بلمسة، بدون رمز.","One-touch sign-in, no PIN."):LL("ادخل بلمسة بدل الرمز.","Sign in with a touch instead of a PIN.")}</p>
+ <div class="pk-row">${on?`<span class="pk-on">✓ ${LL("مفعّل","On")}</span><button class="btn" data-a="pkOff">${LL("إيقاف","Turn off")}</button>`:`<button class="btn primary pk-onb" data-a="pkOn">${pkIc()}${LL("تفعيل","Turn on")}</button>`}<button class="lnk" data-a="pkDevs">${LL("أجهزتي","My devices")}</button></div><div class="pk-devs"></div><div class="pk-msg"></div></section>`}
+const pkAuth=w=>w==="m"?{m:MT}:{s:acS()};
+const pkRef=w=>w==="m"?MT:((acGet()||{}).phone||"");
+async function pkMount(){const sh=document.querySelector("#scrim .sheet");if(sh){
+  const cl=sh.querySelector('[data-a="acLogin"]'),ml=sh.querySelector('[data-a="secMLogin"]');const w=ml?"m":cl?"c":"";
+  if(w&&!sh.querySelector(".pk-box,.pk-note")){const ok=await pkOk();const tabs=sh.querySelector(".ac-tabs");if(tabs&&!sh.querySelector(".pk-box,.pk-note")){if(ok)tabs.insertAdjacentHTML("afterend",pkLoginBox(w));else if(pkInApp())tabs.insertAdjacentHTML("afterend",pkInAppNote())}}
+  const out=sh.querySelector('[data-a="acOut"]');if(out&&acS()&&!sh.querySelector(".pk-panel")&&await pkOk()&&!sh.querySelector(".pk-panel")){const msg=sh.querySelector("#ac_msg")||out;msg.insertAdjacentHTML("beforebegin",pkPanel("c",pkRef("c")))}}
+ const main=document.querySelector("main.pt");if(main&&MT&&!/^ss/.test(MT)&&!main.querySelector(".pk-panel")&&await pkOk()&&!main.querySelector(".pk-panel")){const at=main.querySelector(".pw-box");if(at)at.insertAdjacentHTML("afterend",pkPanel("m",MT))}}
+let pkq=0;new MutationObserver(()=>{if(!pkq)pkq=requestAnimationFrame(()=>{pkq=0;pkMount()})}).observe(document.body,{childList:true,subtree:true});
+const pkMsg=(el,t,ok)=>{const box=el.closest(".pk-panel,.sheet,main");const m=box&&(box.querySelector(".pk-msg")||box.querySelector("#ms_msg")||box.querySelector("#ac_msg"));if(m)m.innerHTML=`<div class="${ok?"note":"err"}" style="margin-top:8px">${esc(t)}</div>`;else if(typeof uxTip==="function")uxTip(t)};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a^="pk"]');if(!b)return;const a=b.dataset.a;if(!/^pk(In|On|Off|Devs|Del|Copy)$/.test(a))return;e.preventDefault();e.stopPropagation();
+ const pan=b.closest(".pk-panel");const w=b.dataset.w||(pan&&pan.dataset.w)||"c";
+ if(a==="pkCopy"){try{await navigator.clipboard.writeText(location.href);b.textContent=LL("✓ نُسخ — الصقه في Safari","✓ Copied — paste it in Safari")}catch(x){}return}
+ if(a==="pkIn"){b.disabled=true;try{const j=await pkSignIn(w);if(w==="m"){store.set(pkFlag("m",j.m),j._id);return secGo(j.m)}store.set("acs",j.s);store.set("acp",j);store.set(pkFlag("c",j.phone),j._id);acFill(j);acHome(j);acBadge()}catch(x){b.disabled=false;pkMsg(b,pkErr(x))}return}
+ if(a==="pkOn"){b.disabled=true;try{const id=await pkRegister(w,pkAuth(w));store.set(pkFlag(w,pkRef(w)),id);pan.outerHTML=pkPanel(w,pkRef(w));const np=document.querySelector(`.pk-panel[data-w="${w}"]`);if(np)pkMsg(np.querySelector(".btn")||np,"✅ "+LL("تم","Done"),true)}catch(x){b.disabled=false;pkMsg(b,pkErr(x))}return}
+ if(a==="pkOff"){const id=store.get(pkFlag(w,pkRef(w)),"");b.disabled=true;const j=await acCall({action:"pkdel",who:w,...pkAuth(w),id});if(!j.ok){b.disabled=false;return pkMsg(b,pkErr(j.error))}store.set(pkFlag(w,pkRef(w)),"");pan.outerHTML=pkPanel(w,pkRef(w));return}
+ if(a==="pkDevs"||a==="pkDel"){if(a==="pkDel"){await acCall({action:"pkdel",who:w,...pkAuth(w),k:b.dataset.k})}const j=await acCall({action:"pklist",who:w,...pkAuth(w)});const box=pan.querySelector(".pk-devs");if(!j.ok)return pkMsg(b,pkErr(j.error));
+  box.innerHTML=j.l.length?j.l.map(x=>`<div class="pk-dev"><span>📱 ${esc(x.dev||LL("جهاز","Device"))}</span><small>${LL("أُضيف","Added")} ${new Date(x.ts).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM")}${x.last?" · "+LL("آخر دخول","last")+" "+new Date(x.last).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM"):""}</small><button class="lnk" data-a="pkDel" data-k="${esc(x.k)}">${LL("إزالة","Remove")}</button></div>`).join(""):`<p class="note" style="margin:0">${LL("لا توجد أجهزة.","No devices.")}</p>`;
+  if(a==="pkDel"&&!j.l.length){store.set(pkFlag(w,pkRef(w)),"");pan.outerHTML=pkPanel(w,pkRef(w))}}},true);
+document.head.insertAdjacentHTML("beforeend",`<style>
+.pk-box{margin:12px 0 4px;display:flex;flex-direction:column;align-items:center}
+.pk-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:96px;height:96px;border-radius:26px;border:0;background:var(--brand,#1e4b41);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--brand,#1e4b41) 35%,transparent);transition:transform .12s}
+.pk-go:active{transform:scale(.95)}.pk-go:disabled{opacity:.6}.pk-go .pk-ic{width:44px;height:44px}.pk-or{align-self:stretch}
+.pk-t{display:inline-flex;align-items:center;gap:8px;font-size:15px}.pk-t .pk-ic{width:24px;height:24px;color:var(--brand,#1e4b41)}.pk-onb{display:inline-flex;align-items:center;gap:6px}.pk-onb .pk-ic{width:20px;height:20px}.pk-or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--muted,#777);font-size:13px}.pk-or:before,.pk-or:after{content:"";flex:1;height:1px;background:var(--line,#e3e3e3)}
+.pk-note{margin:10px 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand,#1e4b41) 8%,transparent);font-size:13.5px}
+.pk-panel{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#e3e3e3);border-radius:14px}.pk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pk-on{color:#1a7f37;font-weight:700}
+.pk-dev{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line,#eee);font-size:13.5px}.pk-dev small{color:var(--muted,#777)}.pk-dev .lnk{margin-inline-start:auto}
+main.pt .pk-panel{background:var(--card,#fff)}
 </style>`);
 
 
