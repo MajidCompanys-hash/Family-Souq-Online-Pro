@@ -5637,5 +5637,28 @@ window.SGM={mount(el,api,who){R=el;A=api;T=who||"owner";S.admin=null;S.items=nul
  window.addEventListener("online",()=>bar());setTimeout(()=>bar(),2500);
 }catch(e){console.error(e)}})();
 </script>
+
+<script>
+/* (3.88) علامة المالك: نجمة هادئة على منتجات متاجري الخاصة، تظهر فقط على جهاز فعّلها (اكتب «نجمتي» في البحث) */
+(()=>{try{
+ const get=()=>{try{return localStorage.getItem("mine_star")==="1"}catch(e){return false}};let on=get();
+ const st=document.createElement("style");st.textContent='.mine-s{position:relative}.mine-s::after{content:"✦";position:absolute;top:4px;left:6px;z-index:3;font-size:13px;line-height:1;color:#c9a227;opacity:.75;text-shadow:0 0 3px #fff;pointer-events:none}';document.head.appendChild(st);
+ const _c=card;card=function(p){const h=_c.apply(this,arguments);
+  return on&&p&&(String(p.m||"").indexOf(PV_ID)===0||pvIs(p))?String(h).replace('class="','class="mine-s '):h};
+ document.addEventListener("input",e=>{const i=e.target;if(!i||String(i.value).trim()!=="نجمتي")return;
+  on=!on;try{localStorage.setItem("mine_star",on?"1":"0")}catch(x){}i.value="";alert(on?"فُعّلت نجمة متاجرك على هذا الجهاز ✦":"أُخفيت النجمة");location.reload()},true);
+}catch(e){console.error(e)}})();
+</script>
+
+<script>
+/* (3.90) واجهة هادئة: خلفية بسيطة حتى تكتمل الصورة ثم تظهر بنعومة، وعند فتح المنتج تظهر الخفيفة فورًا إلى أن تكتمل الكبيرة */
+(()=>{try{
+ const st=document.createElement("style");st.textContent='.card .ph{background:linear-gradient(135deg,rgba(128,140,135,.10),rgba(128,140,135,.20))}.card .ph img{transition:opacity .25s ease}.card .ph img.wait{opacity:0}';document.head.appendChild(st);
+ const prep=()=>document.querySelectorAll(".card .ph img:not([data-w])").forEach(i=>{i.dataset.w=1;i.decoding="async";if(i.complete)return;i.classList.add("wait");const done=()=>i.classList.remove("wait");i.addEventListener("load",done,{once:true});i.addEventListener("error",()=>i.remove(),{once:true})});
+ let light="";document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".card");const i=c&&c.querySelector(".ph img");if(c)light=i&&i.complete?i.currentSrc||i.src:""},true);
+ const under=()=>{if(!light)return;const b=document.querySelector("#scrim .gl-s:first-child, #scrim .pd-img");if(!b||b.dataset.u)return;b.dataset.u=1;b.style.background='center/contain no-repeat url("'+light.replace(/"/g,"%22")+'")'};
+ new MutationObserver(()=>{prep();under()}).observe(document.body,{childList:true,subtree:true});prep();
+}catch(e){console.error(e)}})();
+</script>
 </body>
 </html>
