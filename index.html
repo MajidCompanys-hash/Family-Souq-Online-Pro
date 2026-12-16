@@ -128,7 +128,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.84.0";
+ const v="3.85.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -215,6 +215,25 @@ async function send(){readMe();const tt=totals();const msg=$("#msg");msg.innerHT
   S.last={number:j.number,total:j.total,cart:{...S.cart}};store.set("last",S.last);{const rec={...done,dcode:j.dcode||"",ful:j.ful||"",ts:j.ts||Date.now(),lang:S.lang,store:sname(),wa:S.cat.wa||"",vatInc:S.cat.vatInc!==false,areaName:(S.cat.areas||[]).find(a=>a.name===done.area)};const h=store.get("hist",[]).filter(x=>x.number!==rec.number);h.unshift(rec);store.set("hist",h.slice(0,15))}store.set("pend",null);S.cart={};saveCart();const skip=(j.skipped||[]).length?`<div class="err">${t("skipped")}: ${esc(j.skipped.map(n=>{const p=S.cat.products.find(x=>x.name===n);return p?pname(p):n}).join("، "))}</div>`:"";
   sheet(`<div class="ok-ico">${I.ok}</div><h2 class="center">${t("done")}</h2><p class="center note" style="margin:0">${t("doneSub")}</p><div class="center"><div class="note">${t("num")}</div><div class="num" style="font-family:var(--fd);font-size:24px;font-weight:700">${esc(j.number)}</div><div>${money(j.total)}</div></div>${skip}<button class="btn" data-a="inv" data-n="${esc(j.number)}">${t("invSave")}</button>${S.cat.wa?`<a class="btn wa center" style="text-decoration:none" href="${waLink(done)}" target="_blank" rel="noopener">${t("waCopy")}</a>`:""}<button class="btn sec" data-a="close">${t("newOrder")}</button>`)}
  catch(e){b.disabled=false;b.innerHTML=`${t("send")} · ${money(tt.total)}`;msg.innerHTML=`<div class="err">${t("fail")}</div><div class="note">${t("failSub")}</div>${S.cat.wa?`<a class="btn wa center" style="text-decoration:none;display:block;margin-top:8px" href="${waLink(local)}" target="_blank" rel="noopener">${t("waOnly")}</a>`:""}`}}
+/* ===== (3.85) sending an order: nothing fails silently =====
+   • a message about the order (not sent, no connection, a store rule) is shown at the top of the window, whichever step is open,
+     with «إعادة المحاولة» and «إرسال عبر واتساب» so the order is never lost;
+   • a network failure is retried once by itself with the same order code (the server keeps one order per code — no duplicates);
+   • every failure is noted on the server with its reason, so the store owner can see what went wrong. */
+function ordDiag(stage,error,extra){try{if(!API)return;fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true,body:JSON.stringify({action:"ordfail",stage:String(stage).slice(0,30),error:String(error||"").slice(0,200),cid:((store.get("pend",null)||{}).cid||""),n:Object.keys(S.cart||{}).length,ua:navigator.userAgent.slice(0,120),...(extra||{})})}).catch(()=>{})}catch(e){}}
+{const _f=window.fetch;window.fetch=function(u,o){const isOrd=o&&o.method==="POST"&&typeof o.body==="string"&&o.body.indexOf('"action":"order"')>=0;const p=_f.apply(this,arguments);if(!isOrd)return p;
+ return p.then(r=>{if(!r.ok){ordDiag("http",String(r.status));}return r},e=>{ordDiag("net",String(e&&e.message||e));return new Promise(ok=>setTimeout(ok,2500)).then(()=>_f.call(window,u,o)).catch(e2=>{ordDiag("net2",String(e2&&e2.message||e2));throw e2})})}}
+{const _so=send;send=async function(){S._ordRes=null;const r=await _so.apply(this,arguments);try{const j=S._ordRes;const m=document.querySelector("#scrim #msg");const t=m&&m.querySelector(".err")?m.innerText.trim():"";
+ if(j&&!j.ok)ordDiag("reject",j.error||"?");else if(!j&&t)ordDiag("client",t.slice(0,160));ordShow()}catch(e){}return r}}
+function ordShow(){const sh=document.querySelector("#scrim .sheet");const m=sh&&sh.querySelector("#msg");if(!sh||!m)return;const old=sh.querySelector(".ord-al");
+ if(!m.querySelector(".err"))return;
+ const html=`<div class="ord-al" role="alert">${m.innerHTML}${m.querySelector(".note")?"":`<div class="note">${LL("لم يصل طلبك بعد. اضغط «إعادة المحاولة»، أو أرسله عبر واتساب.","Your order has not arrived yet. Press «Try again», or send it on WhatsApp.")}</div>`}<div class="ord-al-b"><button type="button" class="btn primary" data-a="send">${LL("إعادة المحاولة","Try again")}</button>${(S.cat&&S.cat.wa&&!m.querySelector(".wa"))?`<button type="button" class="btn wa" data-a="ordWa">${LL("إرسال عبر واتساب","Send on WhatsApp")}</button>`:""}</div></div>`;
+ if(old)old.outerHTML=html;else sh.insertAdjacentHTML("afterbegin",html);const a=sh.querySelector(".ord-al");m.innerHTML="";
+ try{sh.scrollTop=0;a.scrollIntoView({block:"start"})}catch(e){}try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="ordWa"]');if(!b)return;e.preventDefault();try{readMe();const tt=totals();const local={shop:S.me.shop,name:S.me.name,phone:S.me.phone,area:S.me.area||"",address:S.me.address,notes:S.me.notes,pay:S.me.pay||"",items:tt.l.map(x=>({id:x.id,name:pname(x.p),unit:x.unit,qty:x.qty,price:x.price})),subtotal:tt.sub,fee:tt.fee,total:tt.total};ordDiag("wa","sent on WhatsApp");window.open(waLink(local),"_blank","noopener")}catch(x){}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('.ord-al [data-a="send"]');if(b){const a=b.closest(".ord-al");if(a)a.remove()}},true);
+new MutationObserver(()=>{const m=document.querySelector("#scrim #msg");if(m&&m.querySelector(".err"))ordShow()}).observe(document.body,{childList:true,subtree:true});
+document.head.insertAdjacentHTML("beforeend",`<style>.ord-al{position:sticky;top:0;z-index:5;margin:0 0 12px;padding:12px;border-radius:14px;background:#fdecea;border:1px solid #f3b8b2;color:#7a1c14;box-shadow:0 4px 14px rgba(0,0,0,.08)}.ord-al .err{background:none;border:0;padding:0;margin:0;color:inherit;font-weight:700}.ord-al .note{color:#7a1c14;opacity:.85}.ord-al .ord-al-b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.ord-al .ord-al-b .btn{flex:1;min-width:130px;margin:0}.ord-al a.btn{display:block}</style>`);
 function sheet(h){closeS();const s=document.createElement("div");s.className="scrim";s.id="scrim";s.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;s.addEventListener("click",e=>{if(e.target===s){readMe();closeS();draw()}});document.body.appendChild(s)}
 function closeS(){const s=$("#scrim");if(s)s.remove()}
 function bump(k,d){S.cart[k]=Math.max(0,(+S.cart[k]||0)+d);saveCart()}
@@ -543,7 +562,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.84.0";
+const CAT_VER="3.85.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -4824,9 +4843,11 @@ function rfDiff(oldC,newC){const out=[];const O={},N={};(oldC.products||[]).forE
  const keys=Object.keys(S.cart||{}).filter(k=>S.cart[k]>0);if(!keys.length||!S.cat)return _sv.apply(this,arguments);
  if($("#tot"))readMe();const label=b?b.innerHTML:"";const msg=$("#msg");if(msg)msg.innerHTML="";
  if(b){b.dataset.rfBusy="1";b.disabled=true;b.textContent=LL("جارٍ التحقق من الأسعار والتوفر…","Checking prices and stock…")}
- let c=null;try{c=await rfFetch(10000,2)}catch(e){}
+ let c=null,cErr="";try{c=await rfFetch(8000,1)}catch(e){cErr=String(e&&e.message||e)}
  const done=()=>{const x=$("[data-a=send]");if(x){delete x.dataset.rfBusy;x.disabled=false;if(label)x.innerHTML=label}};
- if(!c){done();const m=$("#msg");if(m)m.innerHTML=`<div class="err">${navigator.onLine?LL("تعذّر التحقق من الأسعار والتوفر الآن. لم يُرسل الطلب — اضغط «إرسال» مرة أخرى بعد لحظات.","Couldn't check prices and stock right now. Nothing was sent — press «Send» again in a moment."):LL("لا يوجد اتصال بالإنترنت. لم يُرسل الطلب — اتصل ثم اضغط «إرسال» مرة أخرى.","You're offline. Nothing was sent — reconnect and press «Send» again.")}</div>`;return}
+ /* (3.85) a slow or failed check never stops the order: the server checks prices and stock again when it receives it */
+ if(!c&&navigator.onLine){done();ordDiag("check",cErr||"bad");return _sv.apply(this,arguments)}
+ if(!c){done();ordDiag("offline","offline");const m=$("#msg");if(m)m.innerHTML=`<div class="err">${navigator.onLine?LL("تعذّر التحقق من الأسعار والتوفر الآن. لم يُرسل الطلب — اضغط «إرسال» مرة أخرى بعد لحظات.","Couldn't check prices and stock right now. Nothing was sent — press «Send» again in a moment."):LL("لا يوجد اتصال بالإنترنت. لم يُرسل الطلب — اتصل ثم اضغط «إرسال» مرة أخرى.","You're offline. Nothing was sent — reconnect and press «Send» again.")}</div>`;return}
  const ch=rfDiff(S.cat,c);S.cat=c;store.set("cat",c);RF.at=Date.now();
  if(ch.length){ch.filter(x=>x.why!=="price").forEach(x=>{delete S.cart[x.k]});saveCart();done();
   if(!totals().n){closeS();draw();uxTip(LL("المنتجات في سلتك لم تعد متوفرة","The items in your basket are no longer available"));return}
