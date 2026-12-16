@@ -128,7 +128,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.82.0";
+ const v="3.83.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -543,7 +543,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.82.0";
+const CAT_VER="3.83.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -1271,7 +1271,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 
 /* ===== product gallery in the store: photo count on the card, swipeable photos in the details sheet; images always stay inside their frame ===== */
 {const _cg=card;card=function(p){let h=_cg.apply(this,arguments);if(p&&p.gal&&p.gal.length&&p.img)h=h.replace(/(<div class="ph"[^>]*>)/,`$1<span class="gl-n">${p.gal.length+1} 📷</span>`);return h}}
-{const _pg=pdOpen;pdOpen=function(id){const r=_pg.apply(this,arguments);try{const c=S.cat||{};const p=(c.products||[]).find(x=>x.id===id);const box=document.querySelector("#scrim .pd-img");if(!p||!box||!p.gal||!p.gal.length)return r;const all=[p.img,...p.gal].filter(Boolean);
+{const _pg=pdOpen;pdOpen=function(id){const r=_pg.apply(this,arguments);try{const c=S.cat||{};const p=(c.products||[]).find(x=>x.id===id);const box=document.querySelector("#scrim .pd-img");if(!p||!box||!((p.gal&&p.gal.length)||(p.big&&p.big.length)))return r;const all=(p.big&&p.big.length?p.big:[p.img,...(p.gal||[])]).filter(Boolean);
  box.outerHTML=`<div class="gl" dir="ltr"><div class="gl-t" tabindex="0" aria-label="${LL("صور المنتج","Product photos")}">${all.map((s,i)=>`<div class="gl-s"><img src="${s}" alt="" ${i?'loading="lazy"':""}></div>`).join("")}</div>
  <button class="gl-a gl-p" data-a="glGo" data-v="-1" aria-label="‹">‹</button><button class="gl-a gl-nx" data-a="glGo" data-v="1" aria-label="›">›</button><div class="gl-d">${all.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;
  const t=document.querySelector("#scrim .gl-t");t.addEventListener("scroll",()=>{const i=Math.round(t.scrollLeft/t.clientWidth);t.parentElement.querySelectorAll(".gl-d i").forEach((d,k)=>d.classList.toggle("on",k===i))},{passive:true})}catch(e){}return r}}
@@ -2472,7 +2472,7 @@ const mkLogo=m=>mLogo({id:m.id,name:(typeof mkName==="function"?mkName(m):m.bran
 /* ===== photos & video, customer + member side: full-screen viewer with pinch/double-tap zoom and swipe,
    full-quality photos and the short video fetched from the server only when opened; members send up to 5 photos + one video ===== */
 const MDC={};async function mdGet(id){if(!id)return"";if(MDC[id])return MDC[id];try{const j=await(await fetch(apiU("action=media&id="+encodeURIComponent(id)))).json();if(j&&j.ok&&j.d){MDC[id]=j.d;return j.d}}catch(e){}return""}
-const mdAll=p=>{const th=[p.img,...(p.gal||[])].filter(Boolean);return th.map((s,i)=>({th:s,hi:(p.hi||[])[i]||""}))};
+const mdAll=p=>{const th=(p.big&&p.big.length?p.big:[p.img,...(p.gal||[])]).filter(Boolean);return th.map((s,i)=>({th:s,hi:(p.hi||[])[i]||""}))};
 /* the viewer */
 function zmOpen(items,start,vid){let i=Math.max(0,start||0);const n=items.length+(vid?1:0);const d=document.createElement("div");d.id="zm";d.setAttribute("role","dialog");d.setAttribute("aria-label",LL("عرض الصور","Photo viewer"));
  d.innerHTML=`<div class="zm-top"><span class="zm-c"></span><button type="button" class="zm-x" aria-label="${LL("إغلاق","Close")}">✕</button></div><div class="zm-st"></div>${n>1?`<button type="button" class="zm-a zm-p" aria-label="‹">‹</button><button type="button" class="zm-a zm-n" aria-label="›">›</button>`:""}<div class="zm-h">${LL("قرّب بإصبعين أو انقر مرتين","Pinch or double-tap to zoom")}</div>`;
