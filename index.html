@@ -116,6 +116,8 @@ html body .ps-x{opacity:1;color:var(--muted)}
 </style>
 <script>try{(function(){var v=localStorage.getItem("fs_thv_"+(new URLSearchParams(location.search).get("b")||""));if(v){var st=document.createElement("style");st.id="thv";st.textContent=v;document.head.appendChild(st)}})()}catch(e){}</script>
 
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(location.protocol==="http:"&&!/^(localhost|127\.|192\.168\.)/.test(location.hostname))location.replace("https:"+location.href.slice(5))</script>
 </head>
 <body><script>/* ===== welcome screen while the store loads: a friendly message instead of a blank page ===== */
 (()=>{if(document.getElementById("sp-w"))return;const H=document.documentElement;const en=/^en/i.test(new URLSearchParams(location.search).get("lang")||"");
