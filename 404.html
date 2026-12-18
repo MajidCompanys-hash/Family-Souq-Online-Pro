@@ -37,9 +37,9 @@
 <style>
 @view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 /* Store catalog: green shop-front header, product shelf grid, sticky basket bar, bottom-sheet checkout */
-:root{--bg:#f3f5f2;--card:#fff;--ink:#16231f;--muted:#5d6b64;--line:#dbe2dd;--brand:#1e4b41;--brand2:#2c6a5a;--on:#fff;--accent:#c98a1b;--ok:#2e7a4d;--bad:#b3372e;
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2420;--muted:#5a625b;--line:#e0d9cb;--brand:#174a3d;--brand2:#2b6656;--on:#fffdf8;--accent:#946512;--ok:#2a6f45;--bad:#a8372d;--warn:#935f0b;--field-line:#958d7c;--img-bg:#ffffff;
  --fd:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1714;--card:#17221e;--ink:#e6ece9;--muted:#9aa8a1;--line:#2a3833;--brand:#5cae99;--brand2:#3d8a76;--on:#06120e;--accent:#e2a94a;--ok:#5bc189;--bad:#ef7d72;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#111714;--card:#1a221e;--ink:#e8e4da;--muted:#a7a397;--line:#313c36;--brand:#6cbaa4;--brand2:#4e9c87;--on:#0a1511;--accent:#d9ad5c;--ok:#67c18f;--bad:#ee8478;--warn:#e0b057;--field-line:#66716a;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{font-size:16px}
@@ -102,7 +102,23 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @supports (aspect-ratio:1/1){.ph{height:auto}}
 button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px}
+
+/* (3.82) colour system — shared rules; every colour comes from the tokens above */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){border-color:var(--fl,var(--field-line,var(--line)))}
+:is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+:is(button,.btn,input,select,textarea)[disabled],:is(button,.btn):disabled{opacity:.5;cursor:not-allowed;filter:saturate(.6)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* audit fixes (text 4.5:1): faded labels and steps get the muted colour instead of transparency */
+html body .fs-d{opacity:1!important}html body .fs-d:not(.on) span{color:var(--muted)}
+html body .st-c .fs-sb{color:var(--on)}
+html body .mr-cr{opacity:1!important;color:var(--muted)}
+html body .pf-hint{color:var(--muted)}
+html body .wz-s{opacity:1!important;color:var(--muted)}html body .wz-s.on{color:var(--ink)}
+html body .jp-jh span{color:#8a5f3f}
+html body .ps-x{opacity:1;color:var(--muted)}
 </style>
+<script>try{(function(){var v=localStorage.getItem("fs_thv_"+(new URLSearchParams(location.search).get("b")||""));if(v){var st=document.createElement("style");st.id="thv";st.textContent=v;document.head.appendChild(st)}})()}catch(e){}</script>
+
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(location.protocol==="http:"&&!/^(localhost|127\.|192\.168\.)/.test(location.hostname))location.replace("https:"+location.href.slice(5))</script>
 </head>
@@ -117,7 +133,7 @@ button,a,label,.card,.chip{touch-action:manipulation;-webkit-user-select:none;us
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.73.0";
+ const v="3.97.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -156,7 +172,7 @@ async function load(){if(!API){const bad=()=>{$("#app").innerHTML=`<div class="e
  const cached=store.get("cat",null);const pre0=window.__catPre;if(pre0&&cached){const pj=await Promise.race([pre0.p.then(x=>x&&x.ok?x.clone().json().catch(()=>null):null),new Promise(z=>setTimeout(()=>z(null),150))]);if(pj&&pj.ok&&pj.catalog&&pj.catalog.products){window.__catPre=null;S.cat=pj.catalog;store.set("cat",S.cat);draw();return}}if(cached){S.cat=cached;draw()}
  try{const cu=API+(API.includes("?")?"&":"?")+"action=catalog"+(BZ?"&b="+BZ:"");const pre=window.__catPre;window.__catPre=null;const fr=()=>fetch(cu+"&t="+Date.now());const r=await(pre&&pre.u===cu?pre.p.then(x=>x&&x.ok?x:fr(),fr):fr());const j=await r.json();if(j.ok&&j.catalog&&j.catalog.products){S.cat=j.catalog;store.set("cat",S.cat);draw()}else if(!cached)throw 0}
  catch(e){if(!S.cat)$("#app").innerHTML=`<div class="empty" style="padding-top:30vh">${t("loadErr")}<br><br><button class="btn" onclick="location.reload()">${t("retry")}</button></div>`}}
-function draw(){const c=S.cat;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="en"?"ltr":"rtl";document.title=sname()||"Catalog";
+function draw(){if(window.__stApp){const f=window.__stApp;window.__stApp=null;return f()}const c=S.cat;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="en"?"ltr":"rtl";document.title=sname()||"Catalog";
  const view=btqView(S.view||c.view||"grid");const prods=c.products.filter(p=>!(p.out&&c.showOut==="hide")&&(typeof pfScope!=="function"||pfScope(p)));const cats=[...new Set(prods.map(p=>p.cat).filter(Boolean))];
  const q=S.q.trim().toLowerCase();let list=prods.filter(p=>(!S.c||p.cat===S.c)&&(!q||(p.name+" "+(p.nameEn||"")+" "+(p.cat||"")+" "+(p.catEn||"")).toLowerCase().includes(q)));
  list.sort((a,b)=>(a.out?1:0)-(b.out?1:0)||rkCmp(a,b)||pname(a).localeCompare(pname(b),S.lang));
@@ -205,6 +221,25 @@ async function send(){readMe();const tt=totals();const msg=$("#msg");msg.innerHT
   S.last={number:j.number,total:j.total,cart:{...S.cart}};store.set("last",S.last);{const rec={...done,dcode:j.dcode||"",ful:j.ful||"",ts:j.ts||Date.now(),lang:S.lang,store:sname(),wa:S.cat.wa||"",vatInc:S.cat.vatInc!==false,areaName:(S.cat.areas||[]).find(a=>a.name===done.area)};const h=store.get("hist",[]).filter(x=>x.number!==rec.number);h.unshift(rec);store.set("hist",h.slice(0,15))}store.set("pend",null);S.cart={};saveCart();const skip=(j.skipped||[]).length?`<div class="err">${t("skipped")}: ${esc(j.skipped.map(n=>{const p=S.cat.products.find(x=>x.name===n);return p?pname(p):n}).join("، "))}</div>`:"";
   sheet(`<div class="ok-ico">${I.ok}</div><h2 class="center">${t("done")}</h2><p class="center note" style="margin:0">${t("doneSub")}</p><div class="center"><div class="note">${t("num")}</div><div class="num" style="font-family:var(--fd);font-size:24px;font-weight:700">${esc(j.number)}</div><div>${money(j.total)}</div></div>${skip}<button class="btn" data-a="inv" data-n="${esc(j.number)}">${t("invSave")}</button>${S.cat.wa?`<a class="btn wa center" style="text-decoration:none" href="${waLink(done)}" target="_blank" rel="noopener">${t("waCopy")}</a>`:""}<button class="btn sec" data-a="close">${t("newOrder")}</button>`)}
  catch(e){b.disabled=false;b.innerHTML=`${t("send")} · ${money(tt.total)}`;msg.innerHTML=`<div class="err">${t("fail")}</div><div class="note">${t("failSub")}</div>${S.cat.wa?`<a class="btn wa center" style="text-decoration:none;display:block;margin-top:8px" href="${waLink(local)}" target="_blank" rel="noopener">${t("waOnly")}</a>`:""}`}}
+/* ===== (3.85) sending an order: nothing fails silently =====
+   • a message about the order (not sent, no connection, a store rule) is shown at the top of the window, whichever step is open,
+     with «إعادة المحاولة» and «إرسال عبر واتساب» so the order is never lost;
+   • a network failure is retried once by itself with the same order code (the server keeps one order per code — no duplicates);
+   • every failure is noted on the server with its reason, so the store owner can see what went wrong. */
+function ordDiag(stage,error,extra){try{if(!API)return;fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true,body:JSON.stringify({action:"ordfail",stage:String(stage).slice(0,30),error:String(error||"").slice(0,200),cid:((store.get("pend",null)||{}).cid||""),n:Object.keys(S.cart||{}).length,ua:navigator.userAgent.slice(0,120),...(extra||{})})}).catch(()=>{})}catch(e){}}
+{const _f=window.fetch;window.fetch=function(u,o){const isOrd=o&&o.method==="POST"&&typeof o.body==="string"&&o.body.indexOf('"action":"order"')>=0;const p=_f.apply(this,arguments);if(!isOrd)return p;
+ return p.then(r=>{if(!r.ok){ordDiag("http",String(r.status));}return r},e=>{ordDiag("net",String(e&&e.message||e));return new Promise(ok=>setTimeout(ok,2500)).then(()=>_f.call(window,u,o)).catch(e2=>{ordDiag("net2",String(e2&&e2.message||e2));throw e2})})}}
+{const _so=send;send=async function(){S._ordRes=null;const r=await _so.apply(this,arguments);try{const j=S._ordRes;const m=document.querySelector("#scrim #msg");const t=m&&m.querySelector(".err")?m.innerText.trim():"";
+ if(j&&!j.ok)ordDiag("reject",j.error||"?");else if(!j&&t)ordDiag("client",t.slice(0,160));ordShow()}catch(e){}return r}}
+function ordShow(){const sh=document.querySelector("#scrim .sheet");const m=sh&&sh.querySelector("#msg");if(!sh||!m)return;const old=sh.querySelector(".ord-al");
+ if(!m.querySelector(".err"))return;
+ const html=`<div class="ord-al" role="alert">${m.innerHTML}${m.querySelector(".note")?"":`<div class="note">${LL("لم يصل طلبك بعد. اضغط «إعادة المحاولة»، أو أرسله عبر واتساب.","Your order has not arrived yet. Press «Try again», or send it on WhatsApp.")}</div>`}<div class="ord-al-b"><button type="button" class="btn primary" data-a="send">${LL("إعادة المحاولة","Try again")}</button>${(S.cat&&S.cat.wa&&!m.querySelector(".wa"))?`<button type="button" class="btn wa" data-a="ordWa">${LL("إرسال عبر واتساب","Send on WhatsApp")}</button>`:""}</div></div>`;
+ if(old)old.outerHTML=html;else sh.insertAdjacentHTML("afterbegin",html);const a=sh.querySelector(".ord-al");m.innerHTML="";
+ try{sh.scrollTop=0;a.scrollIntoView({block:"start"})}catch(e){}try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="ordWa"]');if(!b)return;e.preventDefault();try{readMe();const tt=totals();const local={shop:S.me.shop,name:S.me.name,phone:S.me.phone,area:S.me.area||"",address:S.me.address,notes:S.me.notes,pay:S.me.pay||"",items:tt.l.map(x=>({id:x.id,name:pname(x.p),unit:x.unit,qty:x.qty,price:x.price})),subtotal:tt.sub,fee:tt.fee,total:tt.total};ordDiag("wa","sent on WhatsApp");window.open(waLink(local),"_blank","noopener")}catch(x){}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('.ord-al [data-a="send"]');if(b){const a=b.closest(".ord-al");if(a)a.remove()}},true);
+new MutationObserver(()=>{const m=document.querySelector("#scrim #msg");if(m&&m.querySelector(".err"))ordShow()}).observe(document.body,{childList:true,subtree:true});
+document.head.insertAdjacentHTML("beforeend",`<style>.ord-al{position:sticky;top:0;z-index:5;margin:0 0 12px;padding:12px;border-radius:14px;background:#fdecea;border:1px solid #f3b8b2;color:#7a1c14;box-shadow:0 4px 14px rgba(0,0,0,.08)}.ord-al .err{background:none;border:0;padding:0;margin:0;color:inherit;font-weight:700}.ord-al .note{color:#7a1c14;opacity:.85}.ord-al .ord-al-b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.ord-al .ord-al-b .btn{flex:1;min-width:130px;margin:0}.ord-al a.btn{display:block}</style>`);
 function sheet(h){closeS();const s=document.createElement("div");s.className="scrim";s.id="scrim";s.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;s.addEventListener("click",e=>{if(e.target===s){readMe();closeS();draw()}});document.body.appendChild(s)}
 function closeS(){const s=$("#scrim");if(s)s.remove()}
 function bump(k,d){S.cart[k]=Math.max(0,(+S.cart[k]||0)+d);saveCart()}
@@ -533,7 +568,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.73.0";
+const CAT_VER="3.85.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -1261,7 +1296,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 
 /* ===== product gallery in the store: photo count on the card, swipeable photos in the details sheet; images always stay inside their frame ===== */
 {const _cg=card;card=function(p){let h=_cg.apply(this,arguments);if(p&&p.gal&&p.gal.length&&p.img)h=h.replace(/(<div class="ph"[^>]*>)/,`$1<span class="gl-n">${p.gal.length+1} 📷</span>`);return h}}
-{const _pg=pdOpen;pdOpen=function(id){const r=_pg.apply(this,arguments);try{const c=S.cat||{};const p=(c.products||[]).find(x=>x.id===id);const box=document.querySelector("#scrim .pd-img");if(!p||!box||!p.gal||!p.gal.length)return r;const all=[p.img,...p.gal].filter(Boolean);
+{const _pg=pdOpen;pdOpen=function(id){const r=_pg.apply(this,arguments);try{const c=S.cat||{};const p=(c.products||[]).find(x=>x.id===id);const box=document.querySelector("#scrim .pd-img");if(!p||!box||!((p.gal&&p.gal.length)||(p.big&&p.big.length)))return r;const all=(p.big&&p.big.length?p.big:[p.img,...(p.gal||[])]).filter(Boolean);
  box.outerHTML=`<div class="gl" dir="ltr"><div class="gl-t" tabindex="0" aria-label="${LL("صور المنتج","Product photos")}">${all.map((s,i)=>`<div class="gl-s"><img src="${s}" alt="" ${i?'loading="lazy"':""}></div>`).join("")}</div>
  <button class="gl-a gl-p" data-a="glGo" data-v="-1" aria-label="‹">‹</button><button class="gl-a gl-nx" data-a="glGo" data-v="1" aria-label="›">›</button><div class="gl-d">${all.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;
  const t=document.querySelector("#scrim .gl-t");t.addEventListener("scroll",()=>{const i=Math.round(t.scrollLeft/t.clientWidth);t.parentElement.querySelectorAll(".gl-d i").forEach((d,k)=>d.classList.toggle("on",k===i))},{passive:true})}catch(e){}return r}}
@@ -2462,7 +2497,7 @@ const mkLogo=m=>mLogo({id:m.id,name:(typeof mkName==="function"?mkName(m):m.bran
 /* ===== photos & video, customer + member side: full-screen viewer with pinch/double-tap zoom and swipe,
    full-quality photos and the short video fetched from the server only when opened; members send up to 5 photos + one video ===== */
 const MDC={};async function mdGet(id){if(!id)return"";if(MDC[id])return MDC[id];try{const j=await(await fetch(apiU("action=media&id="+encodeURIComponent(id)))).json();if(j&&j.ok&&j.d){MDC[id]=j.d;return j.d}}catch(e){}return""}
-const mdAll=p=>{const th=[p.img,...(p.gal||[])].filter(Boolean);return th.map((s,i)=>({th:s,hi:(p.hi||[])[i]||""}))};
+const mdAll=p=>{const th=(p.big&&p.big.length?p.big:[p.img,...(p.gal||[])]).filter(Boolean);return th.map((s,i)=>({th:s,hi:(p.hi||[])[i]||""}))};
 /* the viewer */
 function zmOpen(items,start,vid){let i=Math.max(0,start||0);const n=items.length+(vid?1:0);const d=document.createElement("div");d.id="zm";d.setAttribute("role","dialog");d.setAttribute("aria-label",LL("عرض الصور","Photo viewer"));
  d.innerHTML=`<div class="zm-top"><span class="zm-c"></span><button type="button" class="zm-x" aria-label="${LL("إغلاق","Close")}">✕</button></div><div class="zm-st"></div>${n>1?`<button type="button" class="zm-a zm-p" aria-label="‹">‹</button><button type="button" class="zm-a zm-n" aria-label="›">›</button>`:""}<div class="zm-h">${LL("قرّب بإصبعين أو انقر مرتين","Pinch or double-tap to zoom")}</div>`;
@@ -2714,10 +2749,19 @@ async function stLoad(_ld){if(/catalog\.html$/.test(location.pathname))return fa
 {const _p=pdOpen;pdOpen=function(id){if(S._stPart&&!((S.cat||{}).products||[]).some(p=>p.id===id)){const w=setInterval(()=>{if(!S._stPart||S.cat.products.some(p=>p.id===id)){clearInterval(w);_p.call(this,id)}},150);return}return _p.apply(this,arguments)}}
 /* progressive drawing: the first 60 products, then more as you scroll — the page stays light with thousands of products */
 const ST_STEP=60;let stN=0,stIn=false,stKey="";
-{const _c=card;card=function(){if(stIn){stN++;if(stN>(S.lim||ST_STEP))return""}return _c.apply(this,arguments)}}
-{const _d=draw;draw=function(){const k=[S.st,S.q,S.c,S.dept,S._all].join("|");if(k!==stKey){stKey=k;S.lim=ST_STEP}stN=0;stIn=true;let r;try{r=_d.apply(this,arguments)}finally{stIn=false}
- try{const more=stN-(S.lim||ST_STEP);const g=document.querySelector("#app .grid");document.querySelectorAll(".st-more").forEach(x=>x.remove());if(more>0&&g){g.insertAdjacentHTML("afterend",`<button type="button" class="st-more" data-a="stMore">${LL(`عرض المزيد (${more})`,`Show more (${more})`)}</button>`);const b=document.querySelector(".st-more");if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();stMore()}},{rootMargin:"600px"});io.observe(b)}}}catch(e){}return r}}
-function stMore(){const y=scrollY;S.lim=(S.lim||ST_STEP)+ST_STEP;draw();scrollTo(0,y)}
+/* (3.84) the cards of the list are counted by their place in it (also when the page is drawn a moment later, inside a
+   transition); «show more» adds the next cards under the ones already on screen instead of drawing the whole page again,
+   and everything that dresses the cards (filters, marks, photos) still runs on them */
+let stL=null,stPQ=0;
+{const _c=card;card=function(p,i,a){if(Array.isArray(a)&&typeof i==="number"){stL=a;if(i===a.length-1&&!stPQ){stPQ=1;queueMicrotask(stPost)}if(i>=(S.lim||ST_STEP))return""}return _c.apply(this,arguments)}}
+{const _d=draw;draw=function(){const k=[S.st,S.q,S.c,S.dept,S._all].join("|");if(k!==stKey){stKey=k;S.lim=ST_STEP}if(!window.__stApp)stL=null;const r=_d.apply(this,arguments);if(!stL)try{document.querySelectorAll(".st-more").forEach(x=>x.remove())}catch(e){}return r}}
+function stPost(){stPQ=0;try{document.querySelectorAll(".st-more").forEach(x=>x.remove());const gs=document.querySelectorAll("#app main .grid");const g=gs[gs.length-1];const more=stL?stL.length-(S.lim||ST_STEP):0;
+ if(more>0&&g){(g.closest(".bq-sec")||g).insertAdjacentHTML("afterend",`<button type="button" class="st-more" data-a="stMore">${LL(`عرض المزيد (${more})`,`Show more (${more})`)}</button>`);const b=document.querySelector(".st-more");if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(b.isConnected)stMore()}},{rootMargin:"600px"});io.observe(b)}}}catch(e){}}
+function stMore(){const a=S.lim||ST_STEP,L=stL,g=document.querySelector("#app main .grid");S.lim=a+ST_STEP;
+ if(L&&g&&!document.querySelector("#app main .bq-sec")&&document.querySelectorAll("#app main .grid").length===1){let done=false;
+  window.__stApp=()=>{done=true;const h=L.slice(a,a+ST_STEP).map((p,i)=>card(p,a+i,L)).join("");g.insertAdjacentHTML("beforeend",h)};
+  try{draw()}catch(e){console.warn(e)}if(window.__stApp)window.__stApp=null;if(done){stL=L;stPost();return}}
+ const y=scrollY;draw();scrollTo(0,y)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-a="stMore"]')){e.preventDefault();stMore()}});
 {const st=document.createElement("style");st.textContent=`.st-more{display:block;margin:16px auto;border:1px solid color-mix(in srgb,currentColor 20%,transparent);background:transparent;color:inherit;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}`;document.head.appendChild(st)}
 /* photos load only when they come near the screen */
@@ -2761,7 +2805,8 @@ qaSend=async function(btn){const box=btn.closest(".qa-box");const inp=box.queryS
  if(j&&j.ok){if(el){el.outerHTML=qaItem(j.q)}const n=L.querySelector(`[data-id="${(j.q||{}).id}"]`);if(n){n.classList.add("qa-done");setTimeout(()=>n.classList.remove("qa-done"),1500)}msg.innerHTML=`<div class="note">✓ ${LL("نُشر — يصلك الرد في «حسابي ← أسئلتي».","Posted — the reply will reach you in «My account → My questions».")}</div>`;try{document.dispatchEvent(new CustomEvent("qa:posted",{detail:{box}}))}catch(_){}return}
  if(!j){fqSet([...fqGet(),{...body,at:Date.now()}]);if(el){el.querySelector(".qa-st").textContent="📶 "+LL("سيُرسل تلقائيًا عند عودة الاتصال","will send when you're back online")}return}
  if(el)el.remove();inp.value=v;msg.innerHTML=`<div class="err">${E[j.error]||E.net}</div>`;if(j.error==="session"){try{store.set("acs","");store.set("acp",null)}catch(_){}}};
-async function fqFlush(){const l=fqGet();if(!l.length||!navigator.onLine)return;const left=[];for(const b of l){const j=await fastPost(b,1);if(!j)left.push(b)}fqSet(left);if(left.length<l.length){document.querySelectorAll(".qa-pend .qa-st").forEach(s=>s.textContent="✓ "+LL("أُرسل","sent"))}}
+async function fqFlush(){if(window.__fqP)return window.__fqP;window.__fqP=fqFlush0().finally(()=>{window.__fqP=null});return window.__fqP}
+async function fqFlush0(){const l=fqGet();if(!l.length||!navigator.onLine)return;const left=[];for(const b of l){const j=await fastPost(b,1);if(!j)left.push(b)}fqSet(left);if(left.length<l.length){document.querySelectorAll(".qa-pend .qa-st").forEach(s=>s.textContent="✓ "+LL("أُرسل","sent"))}}
 addEventListener("online",fqFlush);setTimeout(fqFlush,4000);
 /* the member's reply: shown at once too */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="qaMRep"]');if(!b)return;const card=b.closest("[data-id]");if(!card)return;const t=card.querySelector(".qa-rin");if(!t||(t.value||"").trim().length<2)return;
@@ -4393,9 +4438,11 @@ function spcList(){const L=SPC.list||[];
  ${o.test?`<small class="note">${LL("طلب تجريبي","Test order")}</small>`:""}
  <div class="spc-rows" style="margin-top:6px"><span>${LL("الدفعة الأولى","First payment")}</span><b>${spcB(o.deposit)}</b><span>${LL("المؤجل","Deferred")}</span><b>${spcB(o.deferred)}</b><span>${LL("تاريخ السداد","Due on")}</span><b dir="ltr">${esc(o.due||"")}</b>${o.agreed?`<span>${LL("المتبقي","Outstanding")}</span><b>${spcB(o.outstanding)}</b>`:""}</div>
  ${o.status==="customer_agreement_pending"?`<button class="btn" data-a="spcAg" data-v="${esc(o.id)}" style="margin-top:8px">✍️ ${LL("اقرأ الاتفاقية ووافق","Read and accept the agreement")}</button>`:""}
- ${o.status==="deposit_pending"?`<p class="note" style="margin:6px 0 0">${LL("وافقت على الاتفاقية. سيتواصل معك المتجر لاستلام الدفعة الأولى بالتحويل البنكي، ويُحجز طلبك بعد التحقق منها.","You accepted. The store will contact you for the first payment by bank transfer; your order is reserved once it's verified.")}</p>`:""}
+ ${o.status==="deposit_pending"?`<p class="note" style="margin:6px 0 0">${LL("وافقت على الاتفاقية. حوّل الدفعة الأولى بالتحويل البنكي وارفع إثبات التحويل هنا؛ يُحجز طلبك بعد التحقق منه.","You accepted. Pay the first payment by bank transfer and upload the proof here; your order is reserved once it's verified.")}</p>`:""}
+ ${spcMsgs(o)}${spcEntries(o)}${spcDates(o)}${spcCanPay(o)?`<button class="btn" data-a="spcPay" data-v="${esc(o.id)}" style="margin-top:8px">📤 ${o.status==="deposit_pending"?LL("رفع إثبات تحويل الدفعة الأولى","Upload the first-payment transfer proof"):LL("رفع إثبات تحويل لسداد الرصيد","Upload a transfer proof for the balance")}</button>`:""}
+ ${spcCanDate(o)?`<button class="lnk" data-a="spcDate" data-v="${esc(o.id)}" style="margin-top:6px">📅 ${LL("طلب تعديل موعد السداد","Ask for another payment date")}</button>`:""}
  ${SPC_CANCEL.includes(o.status)?`<button class="lnk" data-a="spcCan" data-v="${esc(o.id)}" style="margin-top:6px">${LL("إلغاء الطلب","Cancel order")}</button>`:""}</div>`).join(""):`<p class="note">${LL("لا طلبات بالدفع عند الراتب.","No salary orders.")}</p>`}
- <div id="spc_msg"></div><button class="btn sec" data-a="acOpen">${LL("رجوع إلى حسابي","Back to my account")}</button>`)}
+ <div id="spc_msg"></div>${L.some(o=>o.agreed)?`<button class="btn sec" data-a="spcDocs">📁 ${LL("مستنداتي","My documents")}</button>`:""}<button class="btn sec" data-a="acOpen">${LL("رجوع إلى حسابي","Back to my account")}</button>`)}
 function spcAgView(o){const A=o.agreement||{};const P=A.policies||{};const it=A.items||[];
  sheet(`<h2>✍️ ${LL("اتفاقية الدفع عند الراتب","Salary payment agreement")}</h2><div class="spc-ag" tabindex="0">
  <p><b>${esc(A.platform||"")}</b> — ${LL("طلب","Order")} <b dir="ltr">${esc(A.order_ref||"")}</b> — ${LL("الإصدار","Version")} ${esc(A.terms_version||"")}</p>
@@ -4420,6 +4467,85 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   await spcLoad();spcList();const m=document.getElementById("spc_msg");if(m)m.innerHTML=`<div class="note">✅ ${LL("تم حفظ موافقتك ونسخة ثابتة من الاتفاقية. الخطوة التالية: الدفعة الأولى.","Your agreement and a fixed copy were saved. Next: the first payment.")}</div>`}
  else if(a==="spcCan"){if(!confirm(LL("إلغاء هذا الطلب؟ لا يترتب عليك أي التزام.","Cancel this order? You owe nothing.")))return;const j=await apiP({action:"spccan",s:acS(),id:b.dataset.v}).catch(()=>({ok:false}));
   if(!j.ok)return msg(j.error==="state"?LL("لا يمكن الإلغاء من هنا بعد الموافقة — تواصل مع المتجر.","Can't cancel here after agreeing — contact the store."):SPC_WHY.db);await spcLoad();spcList()}});
+
+/* ===== (3.57) phase 4: the customer uploads a transfer proof; the owner verifies it. Nothing counts until it is verified. ===== */
+const SPC_PAY=["reserved","partially_paid","preparing","out_for_delivery","delivered","balance_due","overdue"];
+const spcRoom=o=>o.status==="deposit_pending"?Math.max(0,(+o.deposit||0)-(+o.paid_deposit||0)-(o.entries||[]).filter(e=>e.kind==="deposit"&&e.status==="pending_verification").reduce((a,e)=>a+(+e.amount||0),0)):SPC_PAY.includes(o.status)?Math.max(0,(+o.outstanding||0)-(+o.pending||0)):0;
+const spcCanPay=o=>(o.status==="deposit_pending"||SPC_PAY.includes(o.status))&&spcRoom(o)>0;
+const SPC_ES={pending_verification:"⏳ "+LL("بانتظار التحقق","Waiting for verification"),verified:"✅ "+LL("تم التحقق","Verified"),rejected:"✖️ "+LL("لم يُقبل","Not accepted")};
+const SPC_EK={deposit:LL("الدفعة الأولى","First payment"),collection:LL("سداد من الرصيد","Balance payment"),reversal:LL("تصحيح (عكس قيد)","Correction (reversal)"),refund:LL("استرداد","Refund"),delivery_fee:LL("التوصيل","Delivery")};
+function spcEntries(o){const E=o.entries||[];if(!E.length)return"";return`<div class="spc-ent" style="margin-top:8px;font-size:13px">${E.map(e=>`<div class="row" style="justify-content:space-between;gap:8px;border-top:1px dashed var(--line,#ddd);padding-top:4px"><span>${esc(SPC_EK[e.kind]||e.kind)} · ${spcB(e.amount)}</span><span>${esc(e.kind==="reversal"?"↩️":SPC_ES[e.status]||e.status)}</span></div>${e.note?`<small class="note">${esc(e.note)}</small>`:""}`).join("")}</div>`}
+function spcBank(){const bk=(S.cat||{}).spbank||(S.cat||{}).bank;if(!bk||!(bk.a||bk.m))return"";return`<div class="spc-rows" style="margin:8px 0">${bk.b?`<span>${LL("البنك","Bank")}</span><b>${esc(bk.b)}</b>`:""}${bk.h?`<span>${LL("اسم الحساب","Account name")}</span><b>${esc(bk.h)}</b>`:""}${bk.a?`<span>${LL("رقم الحساب","Account no.")}</span><b dir="ltr">${esc(bk.a)}</b>`:""}${bk.m?`<span>${LL("التحويل برقم الهاتف","Pay by phone")}</span><b dir="ltr">${esc(bk.m)}</b>`:""}</div>`}
+function spcPayView(o){const room=spcRoom(o);
+ sheet(`<h2>📤 ${o.status==="deposit_pending"?LL("إثبات تحويل الدفعة الأولى","First-payment transfer proof"):LL("إثبات تحويل لسداد الرصيد","Balance transfer proof")}</h2>
+ <p class="note" style="margin:0">${LL("الطلب","Order")} <b dir="ltr">${esc(o.ref||"")}</b> — ${LL("المطلوب الآن","Due now")}: <b>${spcB(room)}</b></p>${spcBank()}
+ <label class="pf"><span>${LL("المبلغ المحوَّل (ر.ع)","Amount transferred (OMR)")}</span><input id="spp_amt" inputmode="decimal" dir="ltr" value="${(room/1000).toFixed(3)}"></label>
+ <label class="pf"><span>${LL("رقم العملية في الإيصال (اختياري)","Transaction number on the receipt (optional)")}</span><input id="spp_ref" type="text" dir="auto"></label>
+ <label class="pf"><span>${LL("صورة الإيصال أو ملف PDF","Receipt photo or PDF")}</span><input id="spp_file" type="file" accept="image/*,application/pdf"></label>
+ <p class="note" style="margin:6px 0 0">${LL("الملف خاص: لا يراه إلا المسؤول عن التحقق. لا يُحتسب المبلغ قبل التحقق منه.","The file is private: only the person who verifies it can see it. The amount counts only after it is verified.")}</p>
+ <div id="spc_msg"></div><button class="btn" data-a="spcPaySend" data-v="${esc(o.id)}" data-k="${o.status==="deposit_pending"?"deposit":"collection"}">${LL("إرسال الإثبات","Send the proof")}</button><button class="btn sec" data-a="spcOpen">${LL("رجوع","Back")}</button>`)}
+function spcRead(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
+async function spcShrink(f){const d=await spcRead(f);if(!/^image\/(jpeg|png|webp)/.test(f.type)||f.size<1200000)return d;
+ return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85))};im.onerror=()=>ok(d);im.src=d})}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a=spcPay],[data-a=spcPaySend]");if(!b)return;
+ const msg=x=>{const m=document.getElementById("spc_msg");if(m)m.innerHTML=x?`<div class="err">${esc(x)}</div>`:""};
+ if(b.dataset.a==="spcPay"){const o=(SPC.list||[]).find(x=>x.id===b.dataset.v);if(o)spcPayView(o);return}
+ const f=(document.getElementById("spp_file")||{}).files;const amt=Math.round(+String((document.getElementById("spp_amt")||{}).value||"").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632)*1000);
+ if(!(amt>0))return msg(LL("اكتب المبلغ المحوَّل.","Enter the amount transferred."));if(!f||!f[0])return msg(LL("أرفق صورة الإيصال أو ملف PDF.","Attach the receipt photo or PDF."));
+ if(f[0].size>10485760)return msg(LL("الملف أكبر من 10 ميجابايت.","The file is larger than 10 MB."));
+ b.disabled=true;b.textContent=LL("جارٍ الإرسال…","Sending…");const key=b.dataset.idem||(b.dataset.idem=Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+ let j;try{j=await apiP({action:"spcpr",s:acS(),id:b.dataset.v,kind:b.dataset.k,amount:amt,ref:(document.getElementById("spp_ref")||{}).value||"",data:await spcShrink(f[0]),idem:key})}catch(x){j={ok:false,error:"net"}}
+ if(!j.ok){b.disabled=false;b.textContent=LL("إرسال الإثبات","Send the proof");return msg(j.error==="too_much"?LL(`المبلغ أكبر من المطلوب (${((+j.room||0)/1000).toFixed(3)} ر.ع).`,`More than what is due (${((+j.room||0)/1000).toFixed(3)} OMR).`):j.error==="type"?LL("نوع الملف غير مدعوم — صورة أو PDF.","Unsupported file — use a photo or PDF."):j.error==="state"?LL("تغيّرت حالة الطلب. ارجع وحدّث القائمة.","The order changed. Go back and refresh."):j.error==="rate"?LL("محاولات كثيرة. حاول بعد قليل.","Too many tries. Try again later."):SPC_WHY.db)}
+ await spcLoad();spcList();const m=document.getElementById("spc_msg");if(m)m.innerHTML=`<div class="note">✅ ${LL("وصل الإثبات. سنتحقق منه ونبلغك، ولا يُحتسب قبل التحقق.","Proof received. We'll verify it and let you know; it counts only after verification.")}</div>`});
+
+/* ===== (3.57) phase 5: decisions in the account, payment-date requests and «مستنداتي» (PDFs made on the customer's own device) ===== */
+function spcMsgs(o){const M=o.msgs||[];if(!M.length)return"";return`<div class="note" role="status" style="margin-top:8px;padding:8px;border-radius:10px;background:var(--soft,#f5f5f5)">📩 ${esc(M[0].body)}</div>`}
+const SPC_DS={pending_admin_review:"⏳ "+LL("قيد المراجعة","Under review"),under_review:"⏳ "+LL("قيد المراجعة","Under review"),approved:"✅ "+LL("تمت الموافقة","Approved"),rejected:"✖️ "+LL("لم تتم الموافقة","Not approved")};
+function spcDates(o){const D=o.dates||[];if(!D.length)return"";const d=D[0];return`<div style="margin-top:6px;font-size:13px">📅 ${LL("طلب موعد","Date request")} <b dir="ltr">${esc(d.requested)}</b> — ${esc(SPC_DS[d.status]||d.status)}${d.reason?` <small class="note">(${esc(d.reason)})</small>`:""}</div>`}
+const spcCanDate=o=>SPC_PAY.includes(o.status)&&(+o.outstanding||0)>0&&!(o.dates||[]).some(d=>d.status==="pending_admin_review"||d.status==="under_review");
+function spcDateView(o){sheet(`<h2>📅 ${LL("طلب تعديل موعد السداد","Ask for another payment date")}</h2>
+ <p class="note" style="margin:0">${LL("الطلب","Order")} <b dir="ltr">${esc(o.ref||"")}</b> — ${LL("الموعد الحالي","Current date")} <b dir="ltr">${esc(o.due||"")}</b> — ${LL("المتبقي","Outstanding")} ${spcB(o.outstanding)}</p>
+ <label class="pf"><span>${LL("الموعد الذي تطلبه","The date you ask for")}</span><input id="spd_date" type="date" dir="ltr" min="${new Date(Date.now()+864e5).toISOString().slice(0,10)}"></label>
+ <label class="pf"><span>${LL("السبب (اختياري)","Reason (optional)")}</span><input id="spd_note" type="text" dir="auto"></label>
+ <p class="note" style="margin:6px 0 0">${LL("يبقى الموعد الحالي حتى توافق الإدارة على طلبك، ولا رسوم على التعديل.","The current date stays until the administration approves; no fee for changing it.")}</p>
+ <div id="spc_msg"></div><button class="btn" data-a="spcDateSend" data-v="${esc(o.id)}">${LL("إرسال الطلب","Send the request")}</button><button class="btn sec" data-a="spcOpen">${LL("رجوع","Back")}</button>`)}
+const spcDocsHead=(title,ref)=>`<div style="font-family:Tahoma,Arial,sans-serif;direction:rtl;width:760px;padding:36px;background:#fff;color:#111;line-height:1.7"><h1 style="font-size:22px;margin:0 0 4px">${esc(title)}</h1><div style="color:#555;font-size:13px;margin-bottom:14px">${esc(sname())} · ${LL("طلب","Order")} <span dir="ltr">${esc(ref||"")}</span> · ${new Date().toLocaleDateString("ar-OM")}</div>`;
+const spcTd=(a,b)=>`<tr><td style="padding:5px 6px;border-bottom:1px solid #eee;color:#555">${a}</td><td style="padding:5px 6px;border-bottom:1px solid #eee"><b>${b}</b></td></tr>`;
+const spcOMR=b=>((+b||0)/1000).toFixed(3)+" "+LL("ر.ع","OMR");
+function spcAgHTML(o,a){const A=a.snapshot||{},P=A.policies||{};return spcDocsHead(LL("اتفاقية الدفع عند الراتب","Salary payment agreement"),o.ref)+
+ `<table style="width:100%;border-collapse:collapse;font-size:14px">${spcTd(LL("الزبون","Customer"),esc((A.customer||{}).name||"")+" — <span dir=ltr>"+esc((A.customer||{}).phone||"")+"</span>")}${spcTd(LL("المتجر","Store"),esc((A.stores||[]).join("، ")))}
+ ${(A.items||[]).map(i=>spcTd(esc(i.name)+" × "+esc(i.qty),spcOMR(i.total))).join("")}${spcTd(LL("الإجمالي","Total"),spcOMR(A.total_baisa))}${spcTd(LL("الدفعة الأولى","First payment"),spcOMR(A.deposit_baisa))}${spcTd(LL("المبلغ المؤجل","Deferred"),spcOMR(A.deferred_baisa))}${spcTd(LL("تاريخ السداد","Due on"),"<span dir=ltr>"+esc(A.due_on||"")+"</span>")}${spcTd(LL("التوصيل","Delivery"),esc(SPC_DLV[A.delivery_choice]||""))}</table>
+ <p style="font-size:13px"><b>${LL("الإلغاء","Cancellation")}:</b> ${esc(P.cancel||"")}<br><b>${LL("الاسترداد","Refunds")}:</b> ${esc(P.refund||"")}<br><b>${LL("المسؤوليات","Responsibilities")}:</b> ${esc(P.responsibilities||"")}<br><b>${LL("الشكاوى","Complaints")}:</b> ${esc(P.complaints||"")}<br><b>${LL("التأخر","Late payment")}:</b> ${esc(P.delay||"")}<br>${esc(P.not_financing_entity||"")}</p>
+ <p style="font-size:12px;color:#555">${LL("وافق الزبون إلكترونيًا في","Accepted electronically on")} <span dir="ltr">${esc(String(a.at||"").slice(0,16).replace("T"," "))}</span> — ${LL("إصدار الشروط","Terms version")} ${esc(a.terms||"")} — ${LL("نسخة","Copy")} ${esc(a.version)}<br>${LL("البصمة الرقمية (SHA-256)","Digital fingerprint (SHA-256)")}: <span dir="ltr" style="font-family:monospace;font-size:11px;word-break:break-all">${esc(a.sha256)}</span></p></div>`}
+function spcRecHTML(o){return spcDocsHead(LL("كشف الدفعات وجدول السداد","Payments and schedule"),o.ref)+
+ `<h3 style="font-size:16px">${LL("جدول السداد","Schedule")}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">${(o.schedules||[]).map(x=>spcTd(LL("نسخة","Version")+" "+x.version+" — "+esc(x.reason||""),"<span dir=ltr>"+esc(x.due)+"</span> · "+spcOMR(x.amount))).join("")}</table>
+ <h3 style="font-size:16px">${LL("الدفعات المؤكدة","Verified payments")}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">${(o.receipts||[]).map(r=>spcTd("#"+r.no+" — "+esc(SPC_EK[r.kind]||r.kind)+(r.ref?" — "+esc(r.ref):"")+" — <span dir=ltr>"+esc(String(r.at||"").slice(0,10))+"</span>",(r.kind==="reversal"?"− ":"")+spcOMR(r.amount))).join("")||spcTd("—","")}</table>
+ <h3 style="font-size:16px">${LL("القرارات","Decisions")}</h3>${(o.decisions||[]).map(m=>`<p style="font-size:13px;margin:4px 0">• <span dir="ltr">${esc(String(m.at||"").slice(0,10))}</span> — ${esc(m.body)}</p>`).join("")||"<p>—</p>"}</div>`}
+async function spcPdf(html,name,btn){const old=btn.innerHTML;btn.disabled=true;btn.textContent=t("preparing");const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0";host.innerHTML=html;document.body.appendChild(host);
+ try{await loadJS("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");await loadJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const cv=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:"#fff",logging:false});const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"});const W=595.28,H=841.89;const h=cv.height*W/cv.width;let y=0;
+  while(y<h-1){if(y)pdf.addPage();pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,-y,W,h);y+=H}
+  const f=new File([pdf.output("blob")],name,{type:"application/pdf"});window.__lastSpDoc=f;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name})}catch(e){}}else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+  btn.textContent="✓ "+t("saved")}
+ catch(e){window.__lastSpDoc={html:true,name};const w=window.open("","_blank");if(w){w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(name)}</title></head><body style="margin:0">${html}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close()}btn.innerHTML=old}
+ finally{host.remove();btn.disabled=false;setTimeout(()=>{if(btn.isConnected)btn.innerHTML=old},2500)}}
+function spcDocsView(){const O=(SPC.docs||[]).filter(o=>(o.agreements||[]).length||(o.receipts||[]).length);
+ sheet(`<h2>📁 ${LL("مستنداتي","My documents")}</h2><p class="note" style="margin:0 0 8px">${LL("نسخك الثابتة: الاتفاقية كما وافقت عليها مع بصمتها الرقمية، وجدول السداد، والدفعات المؤكدة، والقرارات. تُصنع ملفات PDF على جهازك.","Your fixed copies: the agreement as you accepted it with its fingerprint, the schedule, verified payments and decisions. PDFs are made on your device.")}</p>
+ ${O.length?O.map(o=>`<div class="spc-o"><b dir="ltr">${esc(o.ref||"")}</b>${o.test?` <small class="note">(${LL("تجريبي","test")})</small>`:""}
+  ${(o.agreements||[]).map((a,i)=>`<button class="btn sec" data-a="spcDoc" data-v="${esc(o.id)}" data-k="ag" data-i="${i}" style="margin-top:6px">📄 ${LL("الاتفاقية","Agreement")} (${LL("نسخة","v")} ${a.version}) — PDF</button>`).join("")}
+  <button class="btn sec" data-a="spcDoc" data-v="${esc(o.id)}" data-k="rec" style="margin-top:6px">🧾 ${LL("كشف الدفعات وجدول السداد","Payments and schedule")} — PDF</button></div>`).join(""):`<p class="note">${LL("لا مستندات بعد.","No documents yet.")}</p>`}
+ <button class="btn sec" data-a="spcOpen">${LL("رجوع","Back")}</button>`)}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a=spcDate],[data-a=spcDateSend],[data-a=spcDocs],[data-a=spcDoc]");if(!b)return;const a=b.dataset.a;
+ const msg=x=>{const m=document.getElementById("spc_msg");if(m)m.innerHTML=x?`<div class="err">${esc(x)}</div>`:""};
+ if(a==="spcDate"){const o=(SPC.list||[]).find(x=>x.id===b.dataset.v);if(o)spcDateView(o)}
+ else if(a==="spcDateSend"){const d=(document.getElementById("spd_date")||{}).value;if(!d)return msg(LL("اختر الموعد.","Choose the date."));b.disabled=true;
+  const j=await apiP({action:"spcdr",s:acS(),id:b.dataset.v,date:d,note:(document.getElementById("spd_note")||{}).value||""}).catch(()=>({ok:false}));
+  if(!j.ok){b.disabled=false;return msg(j.error==="date"?LL(`اختر موعدًا بعد اليوم ولا يتجاوز ${j.max||""}.`,`Choose a date after today, no later than ${j.max||""}.`):j.error==="open"?LL("لديك طلب قيد المراجعة لهذا الطلب.","You already have a request under review."):SPC_WHY.db)}
+  await spcLoad();spcList();const m=document.getElementById("spc_msg");if(m)m.innerHTML=`<div class="note">✅ ${LL("وصل طلبك وسنبلغك بالقرار. يبقى الموعد الحالي حتى الموافقة.","Request received; we'll tell you the decision. The current date stays until then.")}</div>`}
+ else if(a==="spcDocs"){b.disabled=true;const j=await apiP({action:"spcdoc",s:acS()}).catch(()=>({ok:false}));b.disabled=false;if(j.ok){SPC.docs=j.orders||[];spcDocsView()}else msg(SPC_WHY.db)}
+ else if(a==="spcDoc"){const o=(SPC.docs||[]).find(x=>x.id===b.dataset.v);if(!o)return;
+  if(b.dataset.k==="ag"){const ag=(o.agreements||[])[+b.dataset.i];if(ag)spcPdf(spcAgHTML(o,ag),LL("اتفاقية-","Agreement-")+(o.ref||"")+".pdf",b)}else spcPdf(spcRecHTML(o),LL("كشف-دفعات-","Payments-")+(o.ref||"")+".pdf",b)}});
 
 load();
 /* ===== (3.58) هوية المنتج والباركود في صفحة الشريك — المرحلة 3 من «النظام الذكي لإدارة المنتجات ومنع التكرار والباركود».
@@ -4774,7 +4900,7 @@ async function rfFetch(ms,tries){let last="net";for(let i=0;i<tries;i++){const a
 function rfKind(sh){if(!sh)return"";if(sh.querySelector('[data-a="send"],#tot')||sh.querySelector('.line [data-a="inc"],.line [data-a="dec"]'))return"cart";if(sh.querySelector(".fs-fg"))return"fav";if(sh.querySelector(".ac-h"))return"acct";return""}
 function rfRedraw(kind){if(kind==="cart"){if($("#tot"))readMe();const y=(document.querySelector("#scrim .sheet")||{}).scrollTop||0;openCart();const s=document.querySelector("#scrim .sheet");if(s)s.scrollTop=y}
  else if(kind==="fav")fsFavOpen();else if(kind==="acct"&&typeof acRefresh==="function")return acRefresh().then(j=>{if(j&&j.ok!==false&&document.querySelector("#scrim .ac-h")&&typeof acHome==="function")acHome(j)})}
-let rfIndEl=null;const rfInd=()=>rfIndEl||(rfIndEl=Object.assign(document.createElement("div"),{id:"ux-ptr",innerHTML:'<i>↻</i><span></span>'}),document.body.appendChild(rfIndEl),rfIndEl);
+let rfIndEl=null;const rfInd=()=>rfIndEl||(rfIndEl=Object.assign(document.createElement("div"),{id:"ux-ptr",innerHTML:'<i class="ios-sp" aria-hidden="true">'+Array.from({length:12},(_,k)=>'<b style="--k:'+k+'"></b>').join('')+'</i><span></span>'}),document.body.appendChild(rfIndEl),rfIndEl);
 function rfShow(p,label,ready){const el=rfInd();el.classList.add("on");el.classList.toggle("ready",!!ready);el.style.setProperty("--p",Math.max(0,Math.min(1,p)));el.querySelector("span").textContent=label||""}
 function rfHide(){if(rfIndEl)rfIndEl.classList.remove("on","ready","spin")}
 async function rfRun(kind,quiet){if(!uxOn()||!S.cat)return false;
@@ -4808,9 +4934,11 @@ function rfDiff(oldC,newC){const out=[];const O={},N={};(oldC.products||[]).forE
  const keys=Object.keys(S.cart||{}).filter(k=>S.cart[k]>0);if(!keys.length||!S.cat)return _sv.apply(this,arguments);
  if($("#tot"))readMe();const label=b?b.innerHTML:"";const msg=$("#msg");if(msg)msg.innerHTML="";
  if(b){b.dataset.rfBusy="1";b.disabled=true;b.textContent=LL("جارٍ التحقق من الأسعار والتوفر…","Checking prices and stock…")}
- let c=null;try{c=await rfFetch(10000,2)}catch(e){}
+ let c=null,cErr="";try{c=await rfFetch(8000,1)}catch(e){cErr=String(e&&e.message||e)}
  const done=()=>{const x=$("[data-a=send]");if(x){delete x.dataset.rfBusy;x.disabled=false;if(label)x.innerHTML=label}};
- if(!c){done();const m=$("#msg");if(m)m.innerHTML=`<div class="err">${navigator.onLine?LL("تعذّر التحقق من الأسعار والتوفر الآن. لم يُرسل الطلب — اضغط «إرسال» مرة أخرى بعد لحظات.","Couldn't check prices and stock right now. Nothing was sent — press «Send» again in a moment."):LL("لا يوجد اتصال بالإنترنت. لم يُرسل الطلب — اتصل ثم اضغط «إرسال» مرة أخرى.","You're offline. Nothing was sent — reconnect and press «Send» again.")}</div>`;return}
+ /* (3.85) a slow or failed check never stops the order: the server checks prices and stock again when it receives it */
+ if(!c&&navigator.onLine){done();ordDiag("check",cErr||"bad");return _sv.apply(this,arguments)}
+ if(!c){done();ordDiag("offline","offline");const m=$("#msg");if(m)m.innerHTML=`<div class="err">${navigator.onLine?LL("تعذّر التحقق من الأسعار والتوفر الآن. لم يُرسل الطلب — اضغط «إرسال» مرة أخرى بعد لحظات.","Couldn't check prices and stock right now. Nothing was sent — press «Send» again in a moment."):LL("لا يوجد اتصال بالإنترنت. لم يُرسل الطلب — اتصل ثم اضغط «إرسال» مرة أخرى.","You're offline. Nothing was sent — reconnect and press «Send» again.")}</div>`;return}
  const ch=rfDiff(S.cat,c);S.cat=c;store.set("cat",c);RF.at=Date.now();
  if(ch.length){ch.filter(x=>x.why!=="price").forEach(x=>{delete S.cart[x.k]});saveCart();done();
   if(!totals().n){closeS();draw();uxTip(LL("المنتجات في سلتك لم تعد متوفرة","The items in your basket are no longer available"));return}
@@ -5246,14 +5374,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a=pvTrack]
 {const q=new URLSearchParams(location.search).get("pvo");if(q)setTimeout(()=>pvTrack(q.replace(/[^\w-]/g,"").slice(0,40)),1200)}
 
 /* ===== (3.70) one way to show pictures everywhere =====
-   • product pictures: the whole product, never cut or stretched (contain, centred, on a quiet background) — cards, shelves,
-     search, the product window, option pickers, the partner's product forms;
+   • product cover pictures (cards in every view incl. the boutique shelf, search, suggestions, cart, pickers) fill their frame
+     edge to edge (cover, centred, never stretched) — as before 3.70; (3.74.2: 3.70 had switched them to «contain», which left
+     small pictures with empty margins);
+   • the product window and the partner's product form show the whole picture (contain), as before;
    • banners, covers, logos and stories keep filling their frame (cover);
    • a picture that fails to load is replaced by a tidy placeholder (never a broken frame);
    • list pictures load lazily; the product window opens the full picture, which can be zoomed as before. */
 {const st=document.createElement("style");st.id="fsimg";st.textContent=`
 :root{--img-bg:color-mix(in srgb,var(--card,#fff) 88%,var(--brand,#1e4b41) 4%)}
-.rc-i img,.ch-pc img,.phc-th img,.ph img,.grid.shelf .ph img,.sp-i img,.pdf-p img,.qk-pk img,.qk-t img,.bk-im img,.md-pi img,.ph-c img,.fs-pk img,.pd-img img,.pt-img img,.gl-s img,img.fs-prod{object-fit:contain!important;object-position:center!important;background:var(--img-bg)}
+.rc-i img,.ch-pc img,.phc-th img,.ph img,.grid.shelf .ph img,.sp-i img,.pdf-p img,.qk-pk img,.qk-t img,.bk-im img,.md-pi img,.ph-c img,.fs-pk img,img.fs-prod,.ob-p .ph img{object-fit:cover!important;object-position:center!important;background:var(--img-bg)}
+.pd-img img,.pt-img img,.gl-s img{object-fit:contain!important;object-position:center!important;background:var(--img-bg)}
 .ph:has(>img),.sp-i,.pd-img{background:var(--img-bg)}
 .ph img{width:100%;height:100%;max-width:100%;max-height:100%}
 .img-x{position:relative;display:grid;place-items:center;background:var(--img-bg)}
@@ -5387,7 +5518,7 @@ function obRvDraw(){const j=OBR.j;const q=j.quote||{};const urls=j.urls||{};cons
  obRvEl().innerHTML=`<header class="top"><div class="wrap"><div class="logo">🏪</div><div style="min-width:0"><div class="sname">${esc(j.store||LL("متجرك","Your store"))}</div><div class="ssub">${LL("مراجعة منتجاتك قبل نشرها","Review your products before they go live")} · <span dir="ltr">${esc(j.ref)}</span></div></div></div></header>
  <main class="wrap" style="padding-bottom:40px"><p class="note">${LL("مرحبًا","Hello")} ${esc(j.name||"")} 👋 ${LL("جهّز فريق FamilySouq هذه المنتجات نيابة عنك. لا يُنشر أي منتج قبل موافقتك.","The FamilySouq team prepared these products for you. Nothing is published without your approval.")}${pend?` <b>${pend} ${LL("بانتظار قرارك","awaiting your decision")}</b>`:""}</p>
  ${fee>0||+q.monthly_fee>0?`<section class="ob-p"><b>💳 ${LL("رسوم الخدمة","Service fees")}</b><div class="note">${q.setup_free?LL("التجهيز الأولي مجاني","Initial setup is free")+" · ":""}${LL("مجانًا حتى","Free up to")} ${q.free_products} ${LL("منتج","products")}${q.extra?` · ${q.extra} ${LL("منتج إضافي ×","extra ×")} ${(+q.extra_fee).toFixed(3)} ر.ع`:""}${q.photo&&+q.photo_fee?` · ${LL("التصوير","Photography")} ${(+q.photo_fee).toFixed(3)} ر.ع`:""}${+q.monthly_fee?` · ${LL("باقة الإدارة الشهرية (اختيارية)","Optional monthly management")} ${(+q.monthly_fee).toFixed(3)} ر.ع`:""}</div>
-  ${fee>0?`<div><b class="num">${LL("المجموع","Total")}: ${fee.toFixed(3)} ر.ع</b> — ${LL("منفصلة عن عمولة المنصة 7%.","separate from the 7% commission.")}</div>`:""}${q.terms?`<div class="note">${esc(q.terms)}</div>`:""}
+  ${fee>0?`<div><b class="num">${LL("المجموع","Total")}: ${fee.toFixed(3)} ر.ع</b> — ${LL("منفصلة عن عمولة المنصة.","separate from the platform commission.")}</div>`:""}${q.terms?`<div class="note">${esc(q.terms)}</div>`:""}
   ${q.accepted_at?`<span class="pill ok">✓ ${LL("وافقت على الرسوم","You accepted the fees")}</span>`:`<button class="btn primary" data-a="rvQuote">${LL("أوافق على هذه الرسوم","I accept these fees")}</button><div class="note">${LL("لا تُطبَّق أي رسوم قبل موافقتك.","No fee applies before you accept.")}</div>`}</section>`:""}
  ${P.length?P.map(card).join(""):`<p class="note">${LL("لا منتجات للمراجعة بعد.","No products to review yet.")}</p>`}
  <section class="ob-p"><b>🤝 ${LL("أفوّض فريق FamilySouq بإدارة منتجات متجري","I authorise the FamilySouq team to manage my store's products")}</b><div class="note">${LL("اختر ما تسمح به فقط. التفويض العام لا يعني الموافقة على تغيير الأسعار — اختر ذلك منفصلًا. تستطيع تعديله أو إلغاءه في أي وقت، ولا يُحذف شيء عند الإلغاء.","Choose only what you allow; prices are separate. Change or withdraw any time.")}</div>
@@ -5614,6 +5745,473 @@ window.SGM={mount(el,api,who){R=el;A=api;T=who||"owner";S.admin=null;S.items=nul
    const cards=document.querySelectorAll("#app [data-pid]").length;if(!cards)push({k:"miss",q:q.slice(0,60)})},1600)}},true);
   document.head.insertAdjacentHTML("beforeend",`<style>.dm-note{font-size:12px;margin:6px 0 0;opacity:.8}</style>`)}}
 
+/* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
+   The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
+   «اطلب خدمة تجهيز متجرك» box on the home page is removed; what it had (WhatsApp number, do you have products/photos,
+   need help photographing/entering, notes, follow-up) now lives inside the join form, in one section with one button:
+   «أريد من FamilySouq إنشاء متجري وإدارته». It sends the SAME registration (no second record, no second account) and a help
+   request tied to it (server 52). The commission for new merchants and «delivery fees are separate» are shown before sending. */
+{const isM=typeof MT!=="undefined"&&!!MT;if(!isM){
+/* 1) no separate box on the home page any more */
+if(typeof fsHome==="function"){const _h=fsHome;fsHome=function(){let h=_h.apply(this,arguments);try{h=h.replace(/<section class="ob-cta">[\s\S]*?<\/section>/,"")}catch(e){}return h}}
+/* anything that still asks for the old box goes to the join form's help section */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="obForm"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();jhGo()},true);
+function jhGo(){const s=document.getElementById("jh");if(s){s.scrollIntoView({behavior:"smooth",block:"start"});return}try{sessionStorage.setItem("jp_to","help")}catch(_){}const u=new URL(location.href);u.searchParams.set("join","1");u.searchParams.delete("st");location.href=u.toString()}
+const jhComm=()=>{const c=(S.cat||{}).comm;return c!=null&&c!==""&&isFinite(+c)?+c:null};
+const jhYN=(k,t)=>`<div class="jh-q"><span>${t}</span><div class="jh-yn">${[["yes","نعم"],["no","لا"]].map(x=>`<label><input type="radio" name="jh_${k}" value="${x[0]}"> ${x[1]}</label>`).join("")}</div></div>`;
+function jhSection(){const c=jhComm();return`<section class="jh" id="jh" aria-labelledby="jh_t">
+ <div class="jh-ic" aria-hidden="true">🤝</div><h3 id="jh_t">هل تحتاج إلى مساعدة في إنشاء متجرك؟</h3>
+ <p>«لا تقلق إذا لم تكن لديك خبرة في استخدام التطبيق أو إضافة المنتجات. فريق FamilySouq مستعد لمساعدتك في إنشاء متجرك وتجهيز منتجاتك وإدارة بيانات متجرك بطريقة احترافية.»</p>
+ <details class="jh-more"><summary>أخبرنا أكثر لنساعدك أسرع (اختياري)</summary>
+  <label class="jp-f"><span>رقم واتساب (إن كان مختلفًا عن رقم الهاتف)</span><input id="jh_wa" type="tel" inputmode="tel" dir="ltr" placeholder="9XXXXXXX"></label>
+  ${jhYN("hp","هل لديك منتجات جاهزة للبيع؟")}${jhYN("hf","هل لديك صور للمنتجات؟")}${jhYN("np","هل تحتاج مساعدة في تصوير المنتجات؟")}${jhYN("ne","هل تحتاج مساعدة في إدخال المنتجات والأسعار والكميات؟")}
+  <label class="jp-f"><span>ملاحظات</span><textarea id="jh_x" rows="2" placeholder="مثال: عندي 20 منتجًا وأفضّل التواصل مساءً"></textarea></label></details>
+ <div id="jh_msg" role="alert"></div>
+ <button type="button" class="jh-btn" data-a="jhSend">أريد من FamilySouq إنشاء متجري وإدارته</button>${obWa()?`<button type="button" class="jh-btn jh-wa" data-a="jhSendWa">💬 أرسل طلبك عبر واتساب</button>`:""}
+ <p class="jh-small">يستخدم بياناتك المكتوبة أعلاه نفسها — لا تكتبها مرتين، ولا يُنشأ لك حساب ثانٍ. يتواصل معك فريقنا بالهاتف أو واتساب لتحديد المنتجات والصور والأسعار والكميات، ونجهّز متجرك باسمك بعد موافقتك وتفويضك، ولا يُنشر شيء قبل أن تراجعه وتوافق عليه.${c!=null?` عمولة المنصة ${c}% من سعر بيع منتجاتك، ورسوم التوصيل منفصلة ولا تدخل في العمولة.`:""}</p>
+ <p class="jh-small"><a href="#" data-a="obTrack">لديك طلب مساعدة سابق؟ تابعه برقمه</a></p></section>`}
+/* the commission line before sending (both versions of the form) */
+const jhCommLine=()=>{const c=jhComm();return c==null?"":`<p class="jp-small jh-comm">عمولة المنصة للتجار الجدد <b>${c}%</b> من سعر بيع منتجاتك عبر المنصة، ورسوم التوصيل منفصلة ولا تدخل في العمولة. تراها في اتفاقك قبل توقيعه.</p>`};
+if(typeof jpPage==="function"){const _p=jpPage;jpPage=function(){let h=_p.apply(this,arguments);try{
+  const f=h.includes('<form id="lm_frm"')?'<form id="lm_frm"':h.includes('<form id="jp_frm"')?'<form id="jp_frm"':"";if(!f||h.includes('id="jh"'))return h;
+  const i=h.indexOf(f),j=h.indexOf("</form>",i);if(j<0)return h;
+  let form=h.slice(i,j);const sb=form.lastIndexOf('<div id="');if(sb>0&&!form.includes("jh-comm"))form=form.slice(0,sb)+jhCommLine()+form.slice(sb);
+  h=h.slice(0,i)+form+"</form>"+jhSection()+h.slice(j+7)}catch(e){}return h}}
+/* open at the help section when asked */
+{const _t=typeof jpToForm==="function"?jpToForm:null;if(_t)jpToForm=function(){let to="";try{to=sessionStorage.getItem("jp_to")||""}catch(_){}if(Q.get("to")==="help")to="help";
+  if(to==="help"){try{sessionStorage.removeItem("jp_to")}catch(_){}setTimeout(()=>{const s=document.getElementById("jh");if(s){s.scrollIntoView({behavior:"smooth",block:"start"});const n=document.getElementById("pt_name")||document.getElementById("lm_name");if(n)setTimeout(()=>n.focus({preventScroll:true}),600)}},350);return}return _t.apply(this,arguments)}}
+/* 2) send: the same registration + the help request */
+function jhRead(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():""};const r=k=>(document.querySelector(`input[name=jh_${k}]:checked`)||{}).value||"";
+ const lm=!!document.getElementById("lm_frm");const num=v=>String(v||"").replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15);
+ const a=lm?{name:g("lm_name"),phone:num(g("lm_phone")),email:g("lm_email"),brand:g("lm_brand"),city:"",category:"",link:"",about:"",code:g("lm_code")}
+  :{name:g("pt_name"),phone:num(g("pt_phone")),email:"",brand:g("pt_brand"),category:g("pt_cat"),city:g("pt_city"),link:g("pt_link"),about:g("pt_about")};
+ return{lm,a:{type:"merchant",opp:"",biz:(S.cat&&S.cat.biz)||(typeof BZ!=="undefined"?BZ:"")||"",amount:"",lang:S.lang,...a,assist:{wa:num(g("jh_wa")),has_products:r("hp"),has_photos:r("hf"),need_photo:r("np"),need_entry:r("ne"),notes:g("jh_x")}}}}
+async function jhSend(btn,viaWa){const{lm,a}=jhRead();const msg=document.getElementById("jh_msg");const er=(t,id)=>{msg.innerHTML=`<div class="err">${t}</div>`;if(id){const e=document.getElementById(id);if(e){e.focus();e.scrollIntoView({block:"center",behavior:"smooth"})}}};
+ const P=lm?"lm_":"pt_";if(a.name.length<2)return er("اكتب اسمك في النموذج أعلاه أولًا.",P+"name");if(a.phone.replace(/\D/g,"").length<7)return er("اكتب رقم هاتف صحيحًا في النموذج أعلاه.",P+"phone");
+ if(a.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email))return er("البريد الإلكتروني غير صحيح — صحّحه أو اتركه فارغًا.","lm_email");
+ if(lm&&!(document.getElementById("lm_ok")||{}).checked)return er("ضع علامة على الموافقة على شروط المنصة أعلاه.","lm_ok");
+ btn.disabled=true;const t0=btn.textContent;btn.textContent="جارٍ إرسال طلبك…";msg.innerHTML="";let j=null;
+ try{j=await apiP({action:"apply",app:a})}catch(e){}
+ if(!j||!j.ok){btn.disabled=false;btn.textContent=t0;return er(j&&j.error==="rate"?"وصلنا طلبك سابقًا من هذا الرقم. سيتواصل معك فريقنا قريبًا، أو تابع طلبك برقمه.":j&&j.error==="off"?"خدمة المساعدة غير متاحة الآن — أرسل التسجيل العادي وسنتواصل معك.":"تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى.")}
+ try{store.set("me",{...(S.me||{}),name:a.name,phone:a.phone});if(j.assist)store.set("onb",{ref:j.assist,ph:a.phone.replace(/\D/g,"").slice(-8)})}catch(e){}
+ const card=document.querySelector("#jp .jp-card");const html=`<div class="jp-done"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>${j.dup?"طلبك موجود لدينا":"وصل طلبك — سنساعدك في إنشاء متجرك"}</h2><p>شكرًا ${esc(a.name)}. سجّلنا طلب انضمامك${j.ref?` (رقم <b dir="ltr" class="num">${esc(j.ref)}</b>)`:""} وطلب المساعدة برقم <b dir="ltr" class="num">${esc(j.assist||"")}</b>.</p>
+  <p>يتواصل معك فريق FamilySouq على <b dir="ltr">${esc(a.phone)}</b> لتحديد المنتجات والصور والأسعار والكميات. نجهّز متجرك باسمك، وتراجعه وتوافق عليه قبل نشره.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="jp-btn" data-a="obTrack">متابعة الطلب وإرسال الصور</button>${j.link?`<a class="jp-ghost" href="${esc(j.link)}">افتح بوابة متجرك</a>`:""}</div>${jhWaBox(a,j,viaWa)}</div>`;
+ if(card)card.innerHTML=html}
+/* WhatsApp (optional): only after the request is saved; the person sees and can edit the message, agrees, then WhatsApp opens */
+function jhWaText(a,j){return["مرحبًا FamilySouq، أريد مساعدتكم في إنشاء متجري وإدارته.","الاسم: "+a.name,"الهاتف: "+a.phone,a.brand?"اسم المتجر: "+a.brand:"",a.category?"نوع المنتجات: "+a.category:"",a.city?"المدينة: "+a.city:"",j.ref?"رقم طلب الانضمام: "+j.ref:"",j.assist?"رقم طلب المساعدة: "+j.assist:""].filter(Boolean).join("\n")}
+function jhWaBox(a,j,open){if(!obWa())return"";
+ return`<div class="jh-wbox">${open?"":`<button type="button" class="jp-ghost" data-a="jhWaShow">💬 أرسل طلبك عبر واتساب أيضًا</button>`}
+ <div id="jh_wsec" ${open?"":"hidden"}><label class="jp-f"><span>هذه الرسالة التي ستُرسل — يمكنك تعديلها</span><textarea id="jh_wt" rows="7">${esc(jhWaText(a,j))}</textarea></label>
+ <label class="jh-ok"><input type="checkbox" id="jh_wok"> <span>أوافق على إرسال هذه البيانات إلى واتساب FamilySouq.</span></label><div id="jh_wm" role="alert"></div>
+ <button type="button" class="jh-btn jh-wa" data-a="jhWaGo">فتح واتساب</button></div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="jhSend"],[data-a="jhSendWa"],[data-a="jhWaShow"],[data-a="jhWaGo"]');if(!b)return;e.preventDefault();const k=b.dataset.a;
+ if(k==="jhSend")return jhSend(b,false);if(k==="jhSendWa")return jhSend(b,true);
+ if(k==="jhWaShow"){const x=document.getElementById("jh_wsec");if(x){x.hidden=false;b.remove();const t=document.getElementById("jh_wt");t&&t.focus()}return}
+ if(k==="jhWaGo"){const ok=document.getElementById("jh_wok");if(!ok||!ok.checked){document.getElementById("jh_wm").innerHTML='<div class="err">ضع علامة على الموافقة أولًا.</div>';return}
+  window.open("https://wa.me/"+obWa()+"?text="+encodeURIComponent((document.getElementById("jh_wt")||{}).value||""),"_blank","noopener")}});
+document.head.insertAdjacentHTML("beforeend",`<style>
+.jh{margin-top:22px;border-radius:20px;padding:20px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand,#1e4b41) 10%,var(--card,#fff)),color-mix(in srgb,var(--brand,#1e4b41) 4%,var(--card,#fff)));border:1px solid color-mix(in srgb,var(--brand,#1e4b41) 25%,transparent);display:grid;gap:10px}
+.jh-ic{font-size:30px;line-height:1}.jh h3{margin:0;font-size:19px;line-height:1.4}.jh p{margin:0;line-height:1.75}
+.jh-btn{min-height:52px;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--brand,#1e4b41);color:var(--brand-ink,#fff);box-shadow:0 6px 18px color-mix(in srgb,var(--brand,#1e4b41) 30%,transparent)}
+.jh-btn:disabled{opacity:.6;cursor:progress}.jh-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--brand,#1e4b41) 50%,transparent);outline-offset:2px}
+.jh-small{font-size:13px;opacity:.85}.jh-more summary{cursor:pointer;font-weight:600;padding:6px 0}.jh-more[open]{display:grid;gap:8px}
+.jh-q{display:grid;gap:4px}.jh-q>span{font-weight:600;font-size:14px}.jh-yn{display:flex;gap:6px;flex-wrap:wrap}.jh-yn label{border:1px solid var(--line,#dfe3e1);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:4px}
+.jh-comm{margin:6px 0}
+.jh-wa{background:#1f7a4d;color:#fff;box-shadow:none}.jh-wbox{margin-top:16px;display:grid;gap:10px;text-align:start}.jh-wbox #jh_wsec{display:grid;gap:10px}.jh-wbox #jh_wsec[hidden]{display:none}.jh-ok{display:flex;gap:8px;align-items:flex-start;line-height:1.6}.jh-ok input{margin-top:5px;width:18px;height:18px}.jh-wbox textarea{width:100%;box-sizing:border-box}
+</style>`);
+}}
+
+/* ===== store 3.74 · dark mode: readable text, buttons and fields (the join page keeps its light design) ===== */
+(function(){try{const s=document.createElement("style");s.id="dg_css";s.textContent=":root.dg-dark:not(.jp-on){color-scheme:dark}\n:root.dg-dark option{background:#1b2420;color:#e6ece9}\n:root.dg-dark :is(button,a,select,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--brand,#5cae99);outline-offset:2px}\n#jp .jh-btn{background:#2f6f5e;color:#fff}\n#jp .jp-ms button{color:#2f6f5e}";document.head.appendChild(s)}catch(e){}})();
+/* ===== Dark-mode guard (admin 3.77 · store 3.74 · staff page) =====
+   In dark mode some screens kept colours made for the light mode (white panels, pale badges, light text on light buttons),
+   so words and buttons became hard to read. This guard checks what is on screen — text, buttons, fields and choices —
+   and, only where the contrast is too low, switches that one element to a readable colour (light text on dark, dark
+   text on light) and gives fields a visible edge. Nothing changes in the light mode, and nothing is changed in the data. */
+(function(){if(window.__dg)return;window.__dg=1;
+ const P=s=>{const m=/rgba?\(([^)]+)\)/.exec(s||"");if(!m)return null;const a=m[1].split(/[ ,/]+/).filter(Boolean).map(Number);return[a[0],a[1],a[2],a.length>3?a[3]:1]};
+ const L=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+ const R=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const B=(t,b)=>{const a=t[3];return[t[0]*a+b[0]*(1-a),t[1]*a+b[1]*(1-a),t[2]*a+b[2]*(1-a),1]};
+ const rootBg=()=>{let c=P(getComputedStyle(document.documentElement).backgroundColor);if(!c||c[3]===0)c=P(getComputedStyle(document.body).backgroundColor);return c&&c[3]>0?c:[255,255,255,1]};
+ let RB=[255,255,255,1];
+ const isDark=()=>{try{const cs=getComputedStyle(document.documentElement);if(/dark/.test(cs.colorScheme||"")&&!/light/.test(cs.colorScheme||""))return true;RB=rootBg();return L(RB)<.12}catch(e){return false}};
+ let cache=new WeakMap();
+ function bgOf(el){const st=[];let e=el,grad=false;while(e&&e.nodeType===1){if(cache.has(e)){const c=cache.get(e);let b=c.b;while(st.length)b=B(st.pop(),b);return{b,grad:grad||c.grad}}
+   const cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=="none"&&/gradient|url\(/.test(cs.backgroundImage))grad=true;const c=P(cs.backgroundColor);if(c&&c[3]>0){st.push(c);if(c[3]>=.99)break}e=e.parentElement}
+  let b=st.length&&st[st.length-1][3]>=.99?st.pop():RB;while(st.length)b=B(st.pop(),b);cache.set(el,{b,grad});return{b,grad}}
+ const LIGHT="#F1F5F3",DARK="#141816";
+ function fix(el){if(el.nodeType!==1||el.closest("svg,script,style,noscript,[data-dg-off]"))return;const tag=el.tagName;const ctl=/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(tag);
+  if(tag==="INPUT"&&/^(checkbox|radio|range|color|file|hidden|image)$/.test(el.type))return;
+  const own=ctl||[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());if(!own)return;
+  const r0=el.getBoundingClientRect();if(r0.width<2||r0.height<2)return;const cs=getComputedStyle(el);if(cs.visibility==="hidden"||cs.display==="none")return;
+  let fg=P(cs.color);if(!fg)return;const{b,grad}=bgOf(el);if(grad&&!ctl)return;if(fg[3]<1)fg=B(fg,b);
+  const fs=parseFloat(cs.fontSize)||14,bold=+cs.fontWeight>=600;const need=(fs>=24||(fs>=18.6&&bold))?3:4.5;
+  if(R(fg,b)<need){const c=L(b)<.3?LIGHT:DARK;el.style.setProperty("color",c,"important");el.dataset.dg="1"}
+  if(ctl&&tag!=="BUTTON"){const pb=bgOf(el.parentElement||document.body).b;const bc=P(cs.borderTopColor)||[0,0,0,0];const bw=parseFloat(cs.borderTopWidth)||0;
+   const edge=bw>0&&bc[3]>0?R(B(bc,pb),pb):1;if(edge<1.3&&R(b,pb)<1.15){el.style.setProperty("border",(bw>0?bw:1)+"px solid rgba(255,255,255,.28)","important");el.dataset.dg="1"}}}
+ let q=new Set(),t=0,all=false;
+ function run(){t=0;const dk=isDark();document.documentElement.classList.toggle("dg-dark",dk);if(!dk){q.clear();all=false;return}cache=new WeakMap();RB=rootBg();
+  const roots=all?[document.body]:[...q];q.clear();all=false;for(const r of roots){if(!r||!r.isConnected)continue;if(r.nodeType===1)fix(r);(r.querySelectorAll?r.querySelectorAll("*"):[]).forEach(fix)}}
+ const later=()=>{if(!t)t=setTimeout(()=>{(window.requestIdleCallback||setTimeout)(run,{timeout:400})},90)};
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>{if(n.nodeType===1)q.add(n)});else if(m.target&&m.target.nodeType===1&&!(m.attributeName==="style"&&m.target.dataset&&m.target.dataset.dg))q.add(m.target)}if(q.size>400){q.clear();all=true}later()})
+  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class","data-theme"]});
+ /* the mode itself changed: re-check everything (and undo our fixes in light mode) */
+ const reset=()=>{document.querySelectorAll("[data-dg]").forEach(e=>{e.style.removeProperty("color");e.style.removeProperty("border");delete e.dataset.dg});all=true;later()};
+ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",reset)}catch(e){}
+ new MutationObserver(reset).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+ window.DG={run:()=>{all=true;run()},reset};
+ if(document.readyState!=="loading")setTimeout(()=>{all=true;later()},300);else addEventListener("DOMContentLoaded",()=>{all=true;later()});})();
+
+/* ===== (3.75.0) FamilySouq product-card standard — ONE central place for the card layout =====
+   Every product card (grid, small, large and the boutique shelf) has the same 4 parts, top to bottom:
+     1) cover picture  2) name / description  3) price / availability  4) action row («أضف» or the − 1 + stepper, or «غير متوفر»)
+   • the action row always sits at the bottom of the card, so in a row of cards all buttons are at the same height,
+     whatever the length of the name or description, on every screen (phones, iPad portrait/landscape, laptops, desktops);
+   • «أضف», the stepper and «غير متوفر» have one fixed height (42px, easy to tap) and the card's full width;
+   • the photo count («📷 2») and «التفاصيل» no longer sit on top of each other in Arabic (they share a corner since an RTL slip),
+     and on the shelf «التفاصيل» stays a small label (it was anchored top and bottom, so it stretched into a tall dark bar);
+   • nothing else in the card or the boutique design changes. New card rules belong here, not scattered in other blocks. */
+{const st=document.createElement("style");st.id="fs-card-std";st.textContent=`
+:root{--fs-btn-h:42px}
+#app .grid:not(.list)>.card{display:flex;flex-direction:column}
+#app .grid:not(.list)>.card>.ph{flex:0 0 auto}
+#app .grid:not(.list)>.card>.cb{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+#app .grid:not(.list)>.card>.cb>.info{min-width:0;overflow-wrap:anywhere}
+#app .grid:not(.list)>.card>.cb>.act{margin-top:auto;display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}
+#app .grid:not(.list)>.card .act>.add,#app .grid:not(.list)>.card .act>.step,#app .grid:not(.list)>.card .act>.out{box-sizing:border-box;margin:0;width:100%;height:var(--fs-btn-h);min-height:var(--fs-btn-h)}
+#app .grid:not(.list)>.card .act>.add{display:flex;align-items:center;justify-content:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .grid:not(.list)>.card .act>.step{display:flex;align-items:stretch}
+#app .grid:not(.list)>.card .act>.step>button{height:auto;flex:0 0 auto;width:clamp(30px,28%,42px)}
+#app .grid:not(.list)>.card .act>.step>input{flex:1 1 auto;min-width:0;width:auto;text-align:center}
+#app .grid:not(.list)>.card .act>.out{display:flex;align-items:center;justify-content:center;padding:0 8px;line-height:1.2;text-align:center}
+html[dir=rtl] .ph>.gl-n{inset-inline-end:auto;right:auto;left:6px}
+.grid.shelf .ph>.pd-i{bottom:auto;height:auto;line-height:1.5}
+/* product window action bar (👍 👎 ♡ ↗ 💬 + the main button): one row, same heights; on the narrowest phones (<380px)
+   the main button gets its own full-width line instead of being cut off */
+#scrim .ux-bar [data-a=ixAdd],#scrim .ux-bar .rc-w,#scrim .ux-bar .ux-out{min-width:0;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:379px){#scrim .ux-bar{flex-wrap:wrap;row-gap:8px;justify-content:space-between}
+ #scrim .ux-bar [data-a=ixAdd],#scrim .ux-bar .rc-w,#scrim .ux-bar .ux-out{flex:1 0 100%;order:9;min-height:52px}}
+`;document.head.appendChild(st)}
+
+/* ===== (3.76.0) «رقم المنتج» — a compact product-number badge (text only, no barcode picture) =====
+   • Every product page, in every boutique (incl. «متجري الخاص»), shows «رقم المنتج FSQ-000125» under the name, small and quiet,
+     so it never competes with the name or the price. A tap copies it — a customer can send it on WhatsApp or say it on the phone.
+   • The number comes with the catalog (p.no). It is the platform's fixed code, so it never changes when the name, price,
+     picture or description change.
+   • Search: typing «FSQ-000125» (or «fsq125», «FSQ 125») in any search box and pressing Enter — or typing the full 6 digits —
+     opens that product directly.
+   Follows the FamilySouq UI standard: one central rule set, nothing else on the page moves. */
+const pnoN=v=>{const m=/^\s*fsq[\s\-_]*0*(\d{1,9})\s*$/i.exec(String(v||""));return m?"FSQ-"+String(m[1]).padStart(6,"0"):""};
+const pnoP=id=>{try{return((S.cat&&S.cat.products)||[]).find(p=>String(p.id)===String(id))||null}catch(e){return null}};
+const pnoById=no=>{try{return((S.cat&&S.cat.products)||[]).find(p=>p.no&&String(p.no).toUpperCase()===no)||null}catch(e){return null}};
+function pnoHTML(p){if(!p||!p.no)return"";const n=esc(String(p.no));
+ return`<button type="button" class="fs-no" data-a="pnoCopy" data-v="${n}" aria-label="${LL("رقم المنتج","Product No.")} ${n} — ${LL("اضغط للنسخ","tap to copy")}"><span>${LL("رقم المنتج","Product No.")}</span><b dir="ltr">${n}</b><i aria-hidden="true">⧉</i></button>`}
+function pnoMount(){const pd=document.querySelector("#scrim .sheet .pd");if(!pd)return;const h=pd.querySelector(":scope>h2");if(!h||(h.nextElementSibling&&h.nextElementSibling.classList.contains("fs-no")))return;
+ const src=pd.querySelector('[data-a="v38Ask"][data-id]')||pd.querySelector('.lk[data-t^="p_"]')||pd.querySelector('[data-a="inc"][data-k]');let id="";
+ if(src){id=src.dataset.id||(src.dataset.t||"").replace(/^p_/,"")||String(src.dataset.k||"").split("|")[0]}
+ const p=pnoP(id);const html=pnoHTML(p);if(html)h.insertAdjacentHTML("afterend",html)}
+new MutationObserver(()=>{if(document.querySelector("#scrim .sheet .pd>h2"))pnoMount()}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a="pnoCopy"]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.v;let ok=false;
+ try{await navigator.clipboard.writeText(v);ok=true}catch(_){try{const t=document.createElement("textarea");t.value=v;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(__){}}
+ b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1400);
+ try{uxTip(ok?LL("نُسخ رقم المنتج ","Copied ")+v:LL("رقم المنتج: ","Product No.: ")+v)}catch(_){}},true);
+/* search by the number: Enter, or the full six digits typed */
+function pnoGo(inp){const no=pnoN(inp.value);if(!no)return false;const p=pnoById(no);if(!p)return false;try{inp.blur()}catch(_){}try{pdOpen(p.id)}catch(_){return false}return true}
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=e.target;if(!t||t.tagName!=="INPUT"||!/^(search|text)$/.test(t.type||"text"))return;if(t.closest("#scrim .sheet form,#jp"))return;if(pnoGo(t)){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("input",e=>{const t=e.target;if(!t||t.tagName!=="INPUT"||!/^(search|text)$/.test(t.type||"text")||t.closest("#scrim .sheet form,#jp"))return;const m=/^\s*fsq[\s\-_]*(\d{6})\s*$/i.exec(t.value||"");if(m)pnoGo(t)},true);
+document.head.insertAdjacentHTML("beforeend",`<style>
+.pd>.fs-no{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:-2px 0 2px;padding:3px 10px;min-height:28px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--brand,#1e4b41) 20%,transparent);background:color-mix(in srgb,var(--brand,#1e4b41) 6%,transparent);color:var(--mut,#5f6f69);
+ font:inherit;font-size:12px;line-height:1.4;cursor:pointer;max-width:100%;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+.pd>.fs-no span{font-weight:500}.pd>.fs-no b{color:var(--ink,#1d2522);font-weight:700;letter-spacing:.4px;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pd>.fs-no i{font-style:normal;font-size:12px;opacity:.6}
+.pd>.fs-no:hover{background:color-mix(in srgb,var(--brand,#1e4b41) 11%,transparent)}.pd>.fs-no:focus-visible{outline:2px solid var(--brand,#1e4b41);outline-offset:2px}
+.pd>.fs-no.ok{border-color:var(--brand,#1e4b41);background:color-mix(in srgb,var(--brand,#1e4b41) 14%,transparent)}.pd>.fs-no.ok i::before{content:"✓ "}
+</style>`);
+
+/* ===== (3.77.0) «قاعدة 500 بيسة» — what the customer sees in the cart equals what the server charges =====
+   The total, the delivery fee and the coupon discount in 500-baisa steps (nearest 0.500, a half goes up), exactly as the
+   server computes the order (server 54). Item prices already come rounded in the catalog. A catalog published with the rule
+   turned off (r500:false) keeps exact baisa. */
+const r5S=n=>{const b=Math.round((+n||0)*1000);const s=b<0?-1:1;return s*Math.floor((Math.abs(b)+250)/500)*500/1000};
+const r5SOn=()=>!(S.cat&&S.cat.r500===false);
+{const _t=totals;totals=function(){const t=_t.apply(this,arguments);if(!r5SOn())return t;const fee=t.fee?r5S(t.fee):0;const raw=r3(t.sub+fee);const total=r5S(raw);return{...t,fee,total,rnd:r3(total-raw)}}}
+{const _d=cpDiscPreview;cpDiscPreview=function(){const d=_d.apply(this,arguments);if(!d||!r5SOn())return d;let sub=0;try{sub=totals().sub}catch(e){}return Math.min(r5S(d),sub||r5S(d))}}
+
+/* ===== (3.77.0) «معاينة الفاتورة» — the invoice shows at once after the order; the PDF only when asked =====
+   • Right after the order is confirmed, the invoice appears inside the success screen — the same design as the official
+     proforma, with every item, quantity, price, discount, delivery, rounding and total — drawn instantly (no file made).
+   • «🧾 معاينة الفاتورة» opens it full screen, clean and fitted to the phone / iPad / computer width, ready for a screenshot.
+   • «📥 تحميل الفاتورة PDF» makes the file only when pressed (the old way, on demand). «طلباتي» opens the same preview.
+   • The invoice now also lists the discount (coupon / points) and the «تقريب لأقرب 500 بيسة» line, so it always adds up. */
+const IVP_T={ar:{pv:"🧾 معاينة الفاتورة",pdf:"📥 تحميل الفاتورة PDF",shot:"📸 خذ لقطة شاشة لحفظها في هاتفك — أو حمّلها PDF",close:"إغلاق",disc:"الخصم",rnd:"تقريب لأقرب 500 بيسة",tap:"اضغط لعرضها بحجم كامل"},
+ en:{pv:"🧾 View invoice",pdf:"📥 Download invoice PDF",shot:"📸 Take a screenshot to keep it on your phone — or download the PDF",close:"Close",disc:"Discount",rnd:"Rounding to 500 baisa",tap:"Tap to view full size"}};
+const ivT=k=>(IVP_T[S.lang==="en"?"en":"ar"]||IVP_T.ar)[k];
+const ivRec=n=>(store.get("hist",[])||[]).find(x=>x.number===n)||null;
+/* the invoice lists the discount and the rounding line */
+{const _h=invHTML;invHTML=function(r){let h=_h.apply(this,arguments);try{const m=n=>(+n||0).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3});const row=(l,v)=>`<tr><td style="padding:6px 10px">${l}</td><td style="padding:6px 10px;direction:ltr;text-align:center">${v}</td></tr>`;
+ let add="";if(+r.disc>0)add+=row(ivT("disc"),"−"+m(r.disc));if(+r.rnd)add+=row(ivT("rnd"),(+r.rnd>0?"+":"−")+m(Math.abs(+r.rnd)));
+ if(add){const k='<tr style="background:#1e4b41;color:#fff;font-weight:700">';const i=h.lastIndexOf(k);if(i>0)h=h.slice(0,i)+add+h.slice(i)}}catch(e){}return h}}
+/* keep the discount and rounding of each new order with it on the device */
+{const _sd=send;send=async function(){const r=await _sd.apply(this,arguments);try{const j=S._ordRes||{};if(j&&j.ok&&j.number){const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===j.number);if(i>=0&&(+j.disc||+j.rnd)){h[i]={...h[i],disc:+j.disc||0,rnd:+j.rnd||0,coupon:j.coupon||""};store.set("hist",h)}}ivMount();ivRefresh()}catch(e){}return r}}
+function ivRefresh(){const x=document.querySelector("#scrim .ivp-in");if(!x)return;const r=ivRec(x.dataset.n);const f=x.querySelector(".ivp-fit");if(r&&f){f.innerHTML=invHTML(r);ivFit(f)}}
+/* fit the 794-px invoice to the available width (phone, iPad, computer) */
+function ivFit(box){const inner=box.firstElementChild;if(!inner)return;const W=box.clientWidth||Math.min(innerWidth-24,794);
+ /* narrow screens (phones): the same design flows at the screen width with readable text, instead of a shrunk A4 page */
+ if(W<600){inner.style.width="100%";inner.style.minHeight="0";inner.style.padding=W<380?"16px 12px":"20px 16px";inner.style.fontSize="13.5px";inner.style.transform="none";
+  inner.querySelectorAll("table").forEach(t=>{t.style.fontSize="13px";t.style.minWidth="0"});inner.querySelectorAll("th,td").forEach(c=>{c.style.padding="6px 5px"});
+  const hd=inner.firstElementChild;if(hd&&hd.style.display==="flex"){hd.style.flexWrap="wrap";hd.style.gap="8px"}box.style.height="auto";return}
+ const s=Math.min(1,W/794);inner.style.transform=`scale(${s})`;inner.style.transformOrigin=(getComputedStyle(inner).direction==="ltr"?"top left":"top right");box.style.height=Math.ceil(inner.offsetHeight*s)+"px"}
+function ivMount(){const sh=document.querySelector("#scrim .sheet");if(!sh)return;const b=sh.querySelector('button.btn[data-a="inv"]');if(!b||sh.querySelector(".ivp-in"))return;const r=ivRec(b.dataset.n);if(!r)return;
+ b.insertAdjacentHTML("beforebegin",`<div class="ivp-in" data-a="ivOpen" data-n="${esc(r.number)}" role="button" tabindex="0" aria-label="${ivT("pv")}"><div class="ivp-fit">${invHTML(r)}</div><span class="ivp-tap">${ivT("tap")}</span></div>
+  <div class="ivp-btns"><button class="btn primary" data-a="ivOpen" data-n="${esc(r.number)}">${ivT("pv")}</button><button class="btn sec" data-a="ivPdf" data-n="${esc(r.number)}">${ivT("pdf")}</button></div>`);
+ b.remove();requestAnimationFrame(()=>{const f=sh.querySelector(".ivp-in .ivp-fit");if(f)ivFit(f)})}
+new MutationObserver(()=>{if(document.querySelector('#scrim .sheet button.btn[data-a="inv"]'))ivMount();const L=document.querySelectorAll('#scrim .sheet button.hb[data-a="inv"]');L.forEach(x=>{if(!x.dataset.ivp){x.dataset.ivp=1;x.textContent="🧾"+(S.lang==="en"?" Invoice":" الفاتورة")}})}).observe(document.body,{childList:true,subtree:true});
+function ivOpen(n){const r=ivRec(n);if(!r)return;let o=document.getElementById("invpv");if(o)o.remove();
+ document.body.insertAdjacentHTML("beforeend",`<div id="invpv" role="dialog" aria-modal="true" aria-label="${ivT("pv")}"><div class="ivp-bar"><button class="btn sec" data-a="ivClose">✕ ${ivT("close")}</button><button class="btn primary" data-a="ivPdf" data-n="${esc(r.number)}">${ivT("pdf")}</button></div><div class="ivp-hint">${ivT("shot")}</div><div class="ivp-page"><div class="ivp-fit">${invHTML(r)}</div></div></div>`);
+ o=document.getElementById("invpv");S._ivScrim=document.getElementById("scrim");document.documentElement.classList.add("ivp-on");requestAnimationFrame(()=>{const f=o.querySelector(".ivp-fit");if(f)ivFit(f)});try{history.pushState({ivp:1},"")}catch(e){}}
+function ivClose(fromPop){const o=document.getElementById("invpv");if(!o)return;o.remove();document.documentElement.classList.remove("ivp-on");if(!fromPop)try{if(history.state&&history.state.ivp)history.replaceState({sh:1},"")}catch(e){}}
+/* the phone «back» while the preview is open closes only the preview: if the store's own «back» also closed the screen under it, the screen is put back */
+addEventListener("popstate",()=>{if(!document.getElementById("invpv"))return;ivClose(true);const sc=S._ivScrim;if(sc&&!sc.isConnected){document.body.appendChild(sc);const f=sc.querySelector(".ivp-in .ivp-fit");if(f)requestAnimationFrame(()=>ivFit(f))}S._ivScrim=null});
+addEventListener("resize",()=>{document.querySelectorAll("#invpv .ivp-fit,.ivp-in .ivp-fit").forEach(ivFit)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("invpv"))ivClose()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="inv"],[data-a="ivOpen"],[data-a="ivPdf"],[data-a="ivClose"]');if(!b)return;const a=b.dataset.a;
+ if(a==="ivClose"){e.preventDefault();e.stopPropagation();return ivClose()}
+ if(a==="inv"||a==="ivOpen"){e.preventDefault();e.stopPropagation();return ivOpen(b.dataset.n)}
+ if(a==="ivPdf"){e.preventDefault();e.stopPropagation();const r=ivRec(b.dataset.n);if(r)saveInv(r,b)}},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('.ivp-in[data-a="ivOpen"]')){e.preventDefault();ivOpen(e.target.dataset.n)}});
+document.head.insertAdjacentHTML("beforeend",`<style>
+.ivp-in{position:relative;display:block;margin:12px 0 8px;border:1px solid var(--line,#dfe3e1);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+.ivp-in .ivp-fit{max-height:300px;overflow:hidden}.ivp-in{padding-bottom:22px}.ivp-tap{position:absolute;inset-inline:0;bottom:0;padding:6px;text-align:center;font-size:12px;color:#1e4b41;background:linear-gradient(transparent,#fff 60%)}
+.ivp-btns{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:4px 0 8px}@media (max-width:379px){.ivp-btns{grid-template-columns:1fr}}
+.ivp-btns .btn{min-height:46px}
+#invpv{position:fixed;inset:0;z-index:2147483000;background:#eef1ef;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+#invpv .ivp-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:space-between;max-width:794px;margin:0 auto 6px;padding:6px 0;background:#eef1ef}
+#invpv .ivp-bar .btn{min-height:44px;flex:0 1 auto}#invpv .ivp-hint{max-width:794px;margin:0 auto 8px;font-size:12.5px;color:#5b6a63;text-align:center}
+#invpv .ivp-page{max-width:794px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 8px 30px -12px rgba(0,0,0,.3);overflow:hidden}
+#invpv .ivp-fit{overflow:hidden}
+html.ivp-on,html.ivp-on body{overflow:hidden}
+@media print{body>*:not(#invpv){display:none!important}#invpv{position:static;padding:0;background:#fff}#invpv .ivp-bar,#invpv .ivp-hint{display:none}#invpv .ivp-fit>div{transform:none!important}}
+</style>`);
+
+/* ===== (3.78.0) the invoice after an order: view only + «take a screenshot»; the PDF download appears only when the owner turns
+   it on in «إدارة أعمالي» (الإعدادات ← فاتورة الزبون في المتجر), which is sent with the catalog as cat.invPdf ===== */
+const ivPdfOn=()=>!!(S.cat&&S.cat.invPdf);
+for(const L of ["ar","en"])try{Object.defineProperty(IVP_T[L],"shot",{configurable:true,get:()=>ivPdfOn()?(L==="en"?"📸 Take a screenshot to keep it on your phone — or download the PDF":"📸 خذ لقطة شاشة لحفظها في هاتفك — أو حمّلها PDF"):(L==="en"?"📸 Take a screenshot of the invoice to keep it on your phone":"📸 خذ لقطة شاشة للفاتورة لحفظها في هاتفك")})}catch(e){}
+{const _si=saveInv;saveInv=async function(){if(!ivPdfOn())return;return _si.apply(this,arguments)}}
+function ivPdfSync(){document.documentElement.classList.toggle("iv-nopdf",!ivPdfOn());
+ document.querySelectorAll("#scrim .ivp-btns").forEach(b=>{let n=b.parentNode.querySelector(".ivp-shot");if(!n){b.insertAdjacentHTML("afterend",'<div class="ivp-shot" role="note"></div>');n=b.parentNode.querySelector(".ivp-shot")}const tx=ivT("shot");if(n.textContent!==tx)n.textContent=tx})}
+let ivpq=0;new MutationObserver(()=>{if(!ivpq)ivpq=requestAnimationFrame(()=>{ivpq=0;ivPdfSync()})}).observe(document.body,{childList:true,subtree:true});ivPdfSync();
+
+/* ===== (3.78.0) iPhone-style refresh indicator: 12 ticks appear as you pull, then turn in steps while the store refreshes ===== */
+document.head.insertAdjacentHTML("beforeend",`<style>
+.iv-nopdf [data-a="ivPdf"]{display:none!important}
+.ivp-shot{margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand,#1e4b41) 8%,transparent);color:var(--ink,#1d2b27);font-size:14px;font-weight:600;text-align:center;line-height:1.5}
+#ux-ptr i.ios-sp{position:relative;display:block;flex:none;width:30px!important;height:30px!important;border-radius:0;background:none!important;box-shadow:none;transform:none;color:#8e8e93;animation:none;filter:none;box-sizing:content-box;padding:8px;border-radius:50%!important;background:rgba(250,250,252,.92)!important;box-shadow:0 2px 10px rgba(0,0,0,.18)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#ux-ptr i.ios-sp b{position:absolute;left:calc(50% - 1.5px);top:8px;width:3px;height:8.5px;border-radius:2px;background:currentColor;transform-origin:1.5px 15px;transform:rotate(calc(var(--k)*-30deg));opacity:calc(clamp(0,var(--p,0)*12 - var(--k),1)*(1 - var(--k)*.065))}
+#ux-ptr.ready i.ios-sp b,#ux-ptr.spin i.ios-sp b{opacity:calc(1 - var(--k)*.065)}
+#ux-ptr.spin i.ios-sp{animation:iosSp 1s steps(12) infinite}@keyframes iosSp{to{transform:rotate(360deg)}}
+#ux-ptr>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-color-scheme:dark){#ux-ptr i.ios-sp{color:#c7c7cc;background:rgba(44,44,46,.92)!important}}html[data-theme=dark] #ux-ptr i.ios-sp,.dark #ux-ptr i.ios-sp{color:#c7c7cc;background:rgba(44,44,46,.92)!important}
+@media (prefers-reduced-motion:reduce){#ux-ptr.spin i.ios-sp{animation-duration:2s}}
+</style>`);
+
+/* ===== (3.79.0) sign-in with Face ID / Touch ID / fingerprint (passkeys) — customers and partners =====
+   • a big «🔐 الدخول بـ Face ID / البصمة» button above the phone + PIN form (customer) and the seller form;
+   • in «حسابي» and in the partner page: turn it on for this device (one touch), see the devices and remove any;
+   • the face / fingerprint never leaves the device; the server keeps a public key only (server 57 checks every signature);
+   • phones without it keep phone + PIN; inside WhatsApp / Instagram a note says to open the page in Safari or Chrome. */
+/* a clear icon instead of a long label: face (iPhone, iPad, Mac) or fingerprint (Android, Windows) */
+const PK_FACE='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V7a4 4 0 0 1 4-4h3M22 3h3a4 4 0 0 1 4 4v3M29 22v3a4 4 0 0 1-4 4h-3M10 29H7a4 4 0 0 1-4-4v-3"/><path d="M11 12v2M21 12v2M16 12v6h-1.5M12 21.5c2.3 2 5.7 2 8 0"/></svg>';
+const PK_FP='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5A10.5 10.5 0 0 1 26.5 16v2"/><path d="M5.5 13A10.5 10.5 0 0 1 7 10.5M5.5 19v-3"/><path d="M10 25c1-2 1.5-4.5 1.5-9a4.5 4.5 0 0 1 9 0v3"/><path d="M16 16c0 5-1 8.5-3 11.5M20.5 22c-.3 2-.9 3.7-1.8 5.2M24.7 24.5c.5-1.6.8-3.3.8-5"/></svg>';
+const PK_KEY='<svg class="pk-ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="5.5"/><path d="M16.5 16H29M24 16v4.5M28 16v3"/></svg>';
+const pkKind=()=>{const u=navigator.userAgent||"";const ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ if(/iPhone/.test(u)||ipad)return"apple";if(/Macintosh/.test(u))return"mac";if(/Windows/.test(u))return"win";if(/Android/.test(u))return"android";return"other"};
+const pkFace=()=>pkKind()==="apple";
+const pkIc=()=>{const k=pkKind();return k==="apple"||k==="win"?PK_FACE:k==="mac"||k==="android"?PK_FP:PK_KEY};
+const pkName=()=>({apple:"Face ID",mac:"Touch ID",win:"Windows Hello",android:LL("البصمة","Fingerprint"),other:LL("مفتاح المرور","Passkey")})[pkKind()];
+const pkB=s=>{s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const pkS=b=>{const u=new Uint8Array(b);let t="";for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+let PK_OK=false;const pkOk=async()=>{if(PK_OK)return true;try{PK_OK=!!(window.PublicKeyCredential&&navigator.credentials&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){PK_OK=false}return PK_OK};
+const pkInApp=()=>/Instagram|FBAN|FBAV|WhatsApp|Snapchat|Line\/|TikTok|musical_ly/i.test(navigator.userAgent||"");
+const pkDev=()=>{const u=navigator.userAgent||"";return /iPhone/.test(u)?"iPhone":/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(u)?"Android":/Macintosh/.test(u)?"Mac":/Windows/.test(u)?"Windows":LL("جهاز","Device")};
+const PKE={unknown:LL("هذا المفتاح غير مسجّل لهذا الحساب — ادخل بالرمز ثم فعّل Face ID من جديد.","This key isn't registered here — sign in with your PIN, then turn on Face ID again."),
+ origin:LL("هذا المفتاح لعنوان آخر — ادخل بالرمز ثم فعّل Face ID من جديد.","This key belongs to another address — sign in with your PIN and turn Face ID on again."),
+ verify:LL("لم يتم التحقق — حاول مرة أخرى.","Not verified — try again."),clone:LL("رُفض لأسباب أمنية — ادخل بالرمز.","Refused for security — sign in with your PIN."),
+ rate:LL("محاولات كثيرة، حاول بعد قليل.","Too many tries — wait a little."),session:LL("انتهت الجلسة — ادخل مرة أخرى.","Session ended — sign in again."),
+ old:LL("هذا المتصفح قديم ولا يدعم Face ID — حدّث النظام أو استخدم الرمز.","This browser is too old for Face ID — update it or use your PIN."),net:LL("تعذر الاتصال. تحقق من الإنترنت.","Connection failed.")};
+const pkErr=e=>{const n=e&&e.name;if(n==="NotAllowedError"||n==="AbortError")return LL("أُلغي — لم يتم شيء.","Cancelled.");if(n==="InvalidStateError")return LL("Face ID مفعّل على هذا الجهاز مسبقًا.","Already on for this device.");return PKE[e]||PKE[(e&&e.error)||""]||PKE.net};
+async function pkRegister(who,auth){const b=await acCall({action:"pkbeg",kind:"reg",who,...auth});if(!b.ok)throw b.error||"net";
+ const cred=await navigator.credentials.create({publicKey:{challenge:pkB(b.ch),rp:{name:(S.cat&&(S.cat.storeAr||S.cat.store||S.cat.name))||LL("المتجر","Store")},user:{id:pkB(b.uid),name:String(b.name),displayName:String(b.display||b.name)},
+  pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{residentKey:"required",requireResidentKey:true,userVerification:"required"},hints:["client-device"],timeout:60000,attestation:"none",
+  excludeCredentials:(store.get("pkx_"+who+"_"+(who==="m"?MT:((acGet()||{}).phone||"")),[])||[]).map(id=>({type:"public-key",id:pkB(id)}))}});
+ const r=cred.response;const pk=r.getPublicKey?r.getPublicKey():null;if(!pk||!r.getAuthenticatorData)throw "old";
+ const j=await acCall({action:"pkreg",who,...auth,ch:b.ch,id:pkS(cred.rawId),cdj:pkS(r.clientDataJSON),ad:pkS(r.getAuthenticatorData()),pk:pkS(pk),alg:r.getPublicKeyAlgorithm?r.getPublicKeyAlgorithm():-7,dev:pkDev()+" · "+pkName()});
+ if(!j.ok)throw j.error||"net";return pkS(cred.rawId)}
+/* (3.80.0) speed: the challenge is fetched when the sign-in window opens (one server trip less after the touch), the phone
+   suggests the passkey above the keyboard, and the customer's own account (kept on this device) shows right after Face ID
+   while the server confirms — nothing is ordered or paid before the server's session arrives. */
+const PKC={};
+/* (3.81.0) customers sign in through Supabase (Edge Function «passkey»): a fraction of a second; the Google server stays as a fallback */
+const pkEdge=()=>{if(+store.get("pkne",0)>Date.now())return "";const u=String((S.cat&&S.cat.pkEdge)||"");return /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/passkey$/.test(u)?u:""};
+async function pkEdgeCall(body){const u=pkEdge();if(!u)throw{net:1};const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
+ try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});clearTimeout(tm);if(r.status>=500)throw{net:1};return await r.json()}catch(e){clearTimeout(tm);throw e&&e.net?e:{net:1}}}
+const pkBeg=async who=>{if(who==="c"&&pkEdge()){try{const b=await pkEdgeCall({op:"beg",who});if(b&&b.ok)return b}catch(e){}}return acCall({action:"pkbeg",kind:"get",who})};
+async function pkPre(who,force){const c=PKC[who];if(!force&&c&&(c.p||Date.now()-c.at<230000))return c.p||c;const p=pkBeg(who).then(b=>{if(!b.ok)throw b.error||"net";PKC[who]={ch:b.ch,at:Date.now()};return PKC[who]});PKC[who]={p,at:Date.now()};try{return await p}catch(e){delete PKC[who];throw e}}
+async function pkTake(who){let c=PKC[who];if(c&&c.p)c=await c.p;if(!c||!c.ch||Date.now()-c.at>230000)c=await pkPre(who,true);delete PKC[who];return c.ch}
+const PKA={ctl:null,who:""};const pkStop=()=>{try{if(PKA.ctl)PKA.ctl.abort()}catch(e){}PKA.ctl=null};
+async function pkFinish(who,ch,cred){const r=cred.response;const id=pkS(cred.rawId);setTimeout(()=>pkPre(who).catch(()=>{}),300);
+ const body={who,ch,id,cdj:pkS(r.clientDataJSON),ad:pkS(r.authenticatorData),sig:pkS(r.signature)};let j=null;
+ if(who==="c"&&pkEdge()){try{j=await pkEdgeCall({op:"login",...body})}catch(e){j=null}
+  if(j&&!j.ok&&["verify","clone","origin"].includes(j.error))throw j.error; if(j&&!j.ok)j=null}
+ if(!j)j=await acCall({action:"pklogin",...body});if(!j.ok)throw j.error||"net";j._id=id;return j}
+async function pkSignIn(who,cred,ch){if(!cred&&PKA.ctl){pkStop();await new Promise(r=>setTimeout(r,60))}else pkStop();if(!cred){ch=await pkTake(who);cred=await navigator.credentials.get({publicKey:{challenge:pkB(ch),userVerification:"required",timeout:60000}})}
+ const id=pkS(cred.rawId);if(who==="c"){const cp=store.get("pkp_"+id,null);if(cp&&cp.phone){pkShowing=id;acHome({...cp,orders:cp.orders||[]});pkWait(true)}}
+ return pkFinish(who,ch,cred)}
+let pkShowing="";const pkWait=on=>{const sh=document.querySelector("#scrim .sheet");if(!sh)return;let w=sh.querySelector(".pk-wait");if(on&&!w)sh.insertAdjacentHTML("afterbegin",`<div class="pk-wait">${pkIc()}<span>${LL("جارٍ التأكيد…","Confirming…")}</span></div>`);if(!on&&w)w.remove()};
+const pkKeep=(id,j)=>{try{store.set("pkp_"+id,{name:j.name||"",phone:j.phone,email:j.email||"",addr:j.addr||[],fav:j.fav||[],pts:+j.pts||0,orders:(j.orders||[]).slice(0,10),since:j.since})}catch(e){}};
+/* the phone's own suggestion: passkeys listed above the keyboard of the number field */
+async function pkAuto(who,input){try{if(!(window.PublicKeyCredential&&PublicKeyCredential.isConditionalMediationAvailable&&await PublicKeyCredential.isConditionalMediationAvailable()))return;
+  const ac=String(input.getAttribute("autocomplete")||"username");if(!/webauthn/.test(ac))input.setAttribute("autocomplete",ac.replace(/\s*webauthn/,"")+" webauthn");
+  pkStop();const ch=await pkTake(who);pkPre(who).catch(()=>{});const ctl=new AbortController();PKA.ctl=ctl;PKA.who=who;const tm=setTimeout(()=>{if(PKA.ctl===ctl){pkStop();if(document.body.contains(input))pkAuto(who,input)}},225000);
+  let cred=null;try{cred=await navigator.credentials.get({mediation:"conditional",signal:ctl.signal,publicKey:{challenge:pkB(ch),userVerification:"required",timeout:240000}})}catch(e){clearTimeout(tm);return}
+  clearTimeout(tm);if(!cred||!document.body.contains(input))return;const btn=document.querySelector(`#scrim [data-a="pkIn"][data-w="${who}"]`)||input;await pkDone(who,btn,cred,ch)}catch(e){}}
+async function pkDone(who,b,cred,ch){if(b)b.disabled=true;try{const j=await pkSignIn(who,cred,ch);pkWait(false);if(who==="m"){store.set(pkFlag("m",j.m),j._id);return secGo(j.m)}
+  const full=j.name!==undefined||j.orders!==undefined;const prof=full?j:{...(store.get("pkp_"+j._id,null)||{}),phone:j.phone};prof.s=j.s;
+  store.set("acs",j.s);store.set("acp",prof);store.set(pkFlag("c",j.phone),j._id);if(full)pkKeep(j._id,j);pkShowing="";acFill(prof);acHome({...prof,orders:prof.orders||[]});acBadge();
+  if(!full)acRefresh().then(f=>{if(!f){if(!store.get("acs")){store.set("pkne",Date.now()+864e5);pkShowing="";acOpen()}return}pkKeep(j._id,f);if(document.querySelector('#scrim [data-a="acOut"]'))acHome(f);acFill(f)}).catch(()=>{})}
+ catch(x){if(b)b.disabled=false;pkWait(false);if(pkShowing){pkShowing="";store.set("acs","");acOpen()}pkMsg(document.querySelector("#scrim .pk-go")||b||document.body,pkErr(x))}}
+const pkFlag=(w,ref)=>"pk_"+w+"_"+ref;
+/* the sign-in forms: one big button on top */
+function pkLoginBox(who){const lbl=who==="m"?LL("دخول التاجر بـ ","Seller sign-in with ")+pkName():LL("الدخول بـ ","Sign in with ")+pkName();return`<div class="pk-box" data-w="${who}"><button class="pk-go" data-a="pkIn" data-w="${who}" aria-label="${esc(lbl)}" title="${esc(lbl)}">${pkIc()}<span>${pkName()}</span></button><div class="pk-or"><span>${LL("أو بالرقم والرمز","or number and PIN")}</span></div></div>`}
+function pkInAppNote(){return`<div class="pk-note">🔐 ${LL("للدخول بـ Face ID أو البصمة افتح هذه الصفحة في Safari أو Chrome.","To use Face ID or fingerprint, open this page in Safari or Chrome.")} <button class="lnk" data-a="pkCopy">${LL("نسخ الرابط","Copy link")}</button></div>`}
+/* the panel in «حسابي» and in the partner page */
+function pkPanel(who,ref){const on=!!store.get(pkFlag(who,ref),"");return`<section class="pk-panel" data-w="${who}" data-r="${esc(ref)}"><div class="pk-hd"><b class="pk-t">${pkIc()}${LL("أجهزة تسجيل الدخول الآمن","Secure sign-in devices")}</b></div>
+ <p class="note" style="margin:4px 0 8px">${LL("ادخل بـ ","Sign in with ")+pkName()+LL(" بدل الرمز. بصمتك أو وجهك لا يخرجان من جهازك. الرمز السري يبقى طريقة بديلة.",", not a PIN. Your face or fingerprint never leaves your device. Your PIN stays as a backup.")}</p>
+ <div class="pk-devs"><p class="note" style="margin:0">⏳</p></div>
+ <div class="pk-row">${on?`<span class="pk-on">✓ ${LL("هذا الجهاز مفعّل","This device is on")}</span>`:`<button class="btn primary pk-onb" data-a="pkOn">${pkIc()}${LL("إضافة هذا الجهاز","Add this device")}</button>`}${who==="c"?`<button class="lnk" data-a="pkAllOut">${LL("تسجيل الخروج من كل الأجهزة","Sign out on all devices")}</button>`:""}</div><div class="pk-msg"></div></section>`}
+async function pkDevs(pan){const w=pan.dataset.w;const me=store.get(pkFlag(w,pkRef(w)),"");const j=await acCall({action:"pklist",who:w,...pkAuth(w),me:me||undefined});const box=pan.querySelector(".pk-devs");if(!box)return;
+ if(!j.ok){box.innerHTML=`<p class="err" style="margin:0">${esc(pkErr(j.error))}</p>`;return}
+ if(me&&!j.l.some(d=>d.me)){store.set(pkFlag(w,pkRef(w)),"");const np=pkPanel(w,pkRef(w));pan.outerHTML=np;return}
+ store.set("pkx_"+w+"_"+pkRef(w),me?[me]:[]);
+ box.innerHTML=j.l.length?j.l.map(x=>`<div class="pk-dev${x.me?" me":""}"><span>${x.me?"📍 ":"📱 "}${esc(x.dev||LL("جهاز","Device"))}${x.me?` <em>${LL("هذا الجهاز","this device")}</em>`:""}</span><small>${LL("أُضيف","Added")} ${new Date(x.ts).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM")}${x.last?" · "+LL("آخر دخول","last")+" "+new Date(x.last).toLocaleDateString(S.lang==="en"?"en-GB":"ar-OM"):""}</small><button class="lnk" data-a="pkDel" data-k="${esc(x.k)}" data-me="${x.me?1:""}">${LL("إزالة","Remove")}</button></div>`).join(""):`<p class="note" style="margin:0">${LL("لا توجد أجهزة بعد.","No devices yet.")}</p>`}
+const pkAuth=w=>w==="m"?{m:MT}:{s:acS()};
+const pkRef=w=>w==="m"?MT:((acGet()||{}).phone||"");
+async function pkMount(){const sh=document.querySelector("#scrim .sheet");if(sh){
+  const cl=sh.querySelector('[data-a="acLogin"]'),ml=sh.querySelector('[data-a="secMLogin"]');const w=ml?"m":cl?"c":"";
+  if(w&&!sh.querySelector(".pk-box,.pk-note")){const ok=await pkOk();const tabs=sh.querySelector(".ac-tabs");if(tabs&&!sh.querySelector(".pk-box,.pk-note")){if(ok){tabs.insertAdjacentHTML("afterend",pkLoginBox(w));pkPre(w).catch(()=>{});const inp=sh.querySelector(w==="m"?"#ms_lg":"#ac_ph");if(inp)pkAuto(w,inp)}else if(pkInApp())tabs.insertAdjacentHTML("afterend",pkInAppNote())}}
+  const out=sh.querySelector('[data-a="acOut"]');if(out&&acS()&&!sh.querySelector(".pk-panel")&&await pkOk()&&!sh.querySelector(".pk-panel")){const msg=sh.querySelector("#ac_msg")||out;msg.insertAdjacentHTML("beforebegin",pkPanel("c",pkRef("c")));const pn=sh.querySelector(".pk-panel");if(pn)pkDevs(pn);
+   const ph=pkRef("c");if(!store.get(pkFlag("c",ph),"")&&Date.now()-(+store.get("pkask_"+ph,0)||0)>30*864e5&&!sh.querySelector(".pk-ask")){const hd=sh.querySelector(".ac-h");if(hd)hd.insertAdjacentHTML("afterend",`<div class="pk-ask">${pkIc()}<div><b>${LL("فعّل الدخول السريع والآمن","Turn on quick, secure sign-in")}</b><small>${LL("في المرة القادمة ادخل بـ ","Next time sign in with ")+pkName()+LL(" بدل الرمز.",", not a PIN.")}</small></div><button class="btn primary" data-a="pkOn" data-w="c">${LL("تفعيل","Turn on")}</button><button class="lnk" data-a="pkLater">${LL("لاحقًا","Later")}</button></div>`)}}}
+ const main=document.querySelector("main.pt");if(main&&MT&&!/^ss/.test(MT)&&!main.querySelector(".pk-panel")&&await pkOk()&&!main.querySelector(".pk-panel")){const at=main.querySelector(".pw-box");if(at){at.insertAdjacentHTML("afterend",pkPanel("m",MT));const pn=main.querySelector(".pk-panel");if(pn)pkDevs(pn)}}}
+let pkq=0;new MutationObserver(()=>{if(!pkq)pkq=requestAnimationFrame(()=>{pkq=0;pkMount()})}).observe(document.body,{childList:true,subtree:true});
+const pkMsg=(el,t,ok)=>{const box=el.closest(".pk-panel,.sheet,main");const m=box&&(box.querySelector(".pk-msg")||box.querySelector("#ms_msg")||box.querySelector("#ac_msg"));if(m)m.innerHTML=`<div class="${ok?"note":"err"}" style="margin-top:8px">${esc(t)}</div>`;else if(typeof uxTip==="function")uxTip(t)};
+document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest('#scrim [data-a="acOut"]');if(!o||o.dataset.ok)return;
+ if(!confirm(LL("تسجيل الخروج من حسابك على هذا الجهاز؟ ستحتاج Face ID أو الرمز للدخول مرة أخرى.","Sign out on this device? You'll need Face ID or your PIN to come back."))){e.preventDefault();e.stopImmediatePropagation();return}},true);
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest('[data-a^="pk"]');if(!b)return;const a=b.dataset.a;if(!/^pk(In|On|Off|Devs|Del|Copy|AllOut|Later)$/.test(a))return;e.preventDefault();e.stopPropagation();
+ let pan=b.closest(".pk-panel");const w=b.dataset.w||(pan&&pan.dataset.w)||"c";if(!pan)pan=document.querySelector(`.pk-panel[data-w="${w}"]`);
+ if(a==="pkCopy"){try{await navigator.clipboard.writeText(location.href);b.textContent=LL("✓ نُسخ — الصقه في Safari","✓ Copied — paste it in Safari")}catch(x){}return}
+ if(a==="pkIn"){await pkDone(w,b);return}
+ if(a==="pkOn"){b.disabled=true;try{const id=await pkRegister(w,pkAuth(w));store.set(pkFlag(w,pkRef(w)),id);if(w==="c"&&acGet())pkKeep(id,acGet());pan.outerHTML=pkPanel(w,pkRef(w));const np=document.querySelector(`.pk-panel[data-w="${w}"]`);if(np){pkDevs(np);pkMsg(np.querySelector(".pk-on")||np,"✅ "+LL("تم","Done"),true)}const ask=document.querySelector(".pk-ask");if(ask)ask.remove()}catch(x){b.disabled=false;pkMsg(b,pkErr(x))}return}
+ if(a==="pkOff"){const id=store.get(pkFlag(w,pkRef(w)),"");b.disabled=true;const j=await acCall({action:"pkdel",who:w,...pkAuth(w),id});if(!j.ok){b.disabled=false;return pkMsg(b,pkErr(j.error))}store.set(pkFlag(w,pkRef(w)),"");pan.outerHTML=pkPanel(w,pkRef(w));return}
+ if(a==="pkDel"){if(!confirm(LL("إزالة هذا الجهاز من الدخول الآمن؟","Remove this device from secure sign-in?")))return;b.disabled=true;const j=await acCall({action:"pkdel",who:w,...pkAuth(w),k:b.dataset.k});if(!j.ok){b.disabled=false;return pkMsg(b,pkErr(j.error))}
+  if(b.dataset.me)store.set(pkFlag(w,pkRef(w)),"");const np=pkPanel(w,pkRef(w));pan.outerHTML=np;const q=document.querySelector(`.pk-panel[data-w="${w}"]`);if(q)pkDevs(q);return}
+ if(a==="pkDevs"){pkDevs(pan);return}
+ if(a==="pkAllOut"){if(!confirm(LL("تسجيل الخروج من حسابك على كل الأجهزة (ومنها هذا الجهاز)؟ تستطيع الدخول مجددًا بـ ","Sign out on every device (this one too)? You can sign in again with ")+pkName()+LL(" أو الرمز."," or your PIN.")))return;
+  const j=await acCall({action:"acoutall",s:acS()});if(!j.ok)return pkMsg(b,pkErr(j.error));store.set("acs","");store.set("acp",null);closeS();acBadge();if(typeof uxTip==="function")uxTip(LL("خرجت من كل الأجهزة ✓","Signed out on every device ✓"));return}
+ if(a==="pkLater"){store.set("pkask_"+pkRef("c"),Date.now());const x=b.closest(".pk-ask");if(x)x.remove();return}
+},true);
+document.head.insertAdjacentHTML("beforeend",`<style>
+.pk-box{margin:12px 0 4px;display:flex;flex-direction:column;align-items:center}
+.pk-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:96px;height:96px;border-radius:26px;border:0;background:var(--brand,#1e4b41);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--brand,#1e4b41) 35%,transparent);transition:transform .12s}
+.pk-go:active{transform:scale(.95)}.pk-go:disabled{opacity:.6}.pk-go .pk-ic{width:44px;height:44px}.pk-or{align-self:stretch}
+.pk-t{display:inline-flex;align-items:center;gap:8px;font-size:15px}.pk-t .pk-ic{width:24px;height:24px;color:var(--brand,#1e4b41)}.pk-onb{display:inline-flex;align-items:center;gap:6px}.pk-onb .pk-ic{width:20px;height:20px}.pk-or{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--muted,#777);font-size:13px}.pk-or:before,.pk-or:after{content:"";flex:1;height:1px;background:var(--line,#e3e3e3)}
+.pk-note{margin:10px 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand,#1e4b41) 8%,transparent);font-size:13.5px}
+.pk-panel{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#e3e3e3);border-radius:14px}.pk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pk-on{color:#1a7f37;font-weight:700}
+.pk-hd{display:flex;align-items:center;justify-content:space-between}.pk-dev.me em{font-style:normal;font-size:12px;color:var(--brand,#1e4b41);font-weight:700}
+.pk-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--brand,#1e4b41) 9%,var(--card,#fff))}.pk-ask>.pk-ic{width:34px;height:34px;color:var(--brand,#1e4b41)}.pk-ask div{flex:1;min-width:150px}.pk-ask small{display:block;color:var(--muted,#666)}
+.pk-dev{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line,#eee);font-size:13.5px}.pk-dev small{color:var(--muted,#777)}.pk-dev .lnk{margin-inline-start:auto}
+main.pt .pk-panel{background:var(--card,#fff)}
+.pk-wait{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px 0 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand,#1e4b41) 10%,var(--card,#fff));color:var(--brand,#1e4b41);font-size:13.5px;font-weight:700}
+.pk-wait .pk-ic{width:20px;height:20px;animation:pkPulse 1s ease-in-out infinite}@keyframes pkPulse{50%{opacity:.35}}
+#scrim .sheet button.btn[data-a="acOut"]{background:none;border:0;box-shadow:none;color:var(--muted,#777);font-size:13.5px;font-weight:500;text-decoration:underline;min-height:40px;width:auto;margin:8px auto 0;display:block}
+</style>`);
+
+/* ===== (3.82.0) colour system «زمردي فاخر»: one set of tokens, WCAG AA, no flash, product photos untouched ===== */
+(function(){
+ /* the colours the page last used are kept on this device, so the next visit paints them at once (no white/black flash) */
+ const k="fs_thv_"+(new URLSearchParams(location.search).get("b")||"");
+ const keep=()=>{try{const st=document.getElementById("thv");const v=st?st.textContent:"";if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
+ if(typeof applyTh==="function"){const _t=applyTh;applyTh=function(){const r=_t.apply(this,arguments);keep();return r}}
+ /* partner page themes: the same AA check (text 4.5:1) — only colours that fail are nudged */
+ const h2r=h=>{h=String(h||"").replace("#","");const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+ const lu=h=>{const[r,g,b]=h2r(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+ const ra=(a,b)=>{const x=lu(a),y=lu(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const mx=(a,b,t)=>{const x=h2r(a),y=h2r(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+ const fit=(c,bg,need,dk)=>{for(let i=0;i<24&&ra(c,bg)<need;i++)c=mx(c,dk?"#ffffff":"#000000",.06);return c};
+ if(typeof PTH==="object"&&PTH){
+  PTH.emerald={...PTH.emerald,n:"زمردي فاخر",d:"الهوية الرسمية",bg:"#F6F3EC",card:"#FFFDF8",ink:"#1D2420",muted:"#5A625B",line:"#E0D9CB",brand:"#174A3D",brand2:"#2B6656",accent:"#946512",on:"#FFFDF8"};
+  PTH.night={...PTH.night,bg:"#111714",card:"#1A221E",ink:"#E8E4DA",muted:"#A7A397",line:"#313C36",brand:"#6CBAA4",brand2:"#4E9C87",accent:"#D9AD5C",on:"#0A1511"};
+  Object.values(PTH).forEach(T=>{const dk=!!T.dark;T.muted=fit(T.muted,T.card,4.5,dk);T.muted=fit(T.muted,T.bg,4.5,dk);T.accent=fit(T.accent,T.card,4.5,dk);if(ra(T.on,T.brand)<4.5)T.on=ra("#ffffff",T.brand)>=ra("#0b0b0b",T.brand)?"#ffffff":"#0b0b0b";T.fl=fit(mx(T.line,T.ink,.38),T.card,3,dk)});
+  if(typeof ptApply==="function"){const _p=ptApply;ptApply=function(){const r=_p.apply(this,arguments);try{const pr=ptPref();const T=PTH[pr.p]||PTH.emerald;const e=document.documentElement;e.style.setProperty("--fl",T.fl);e.style.setProperty("--ok",T.dark?"#67c18f":"#2a6f45");e.style.setProperty("--bad",T.dark?"#ee8478":"#a8372d")}catch(x){}return r}}
+ }
+ if(typeof TH_K!=="undefined"&&Array.isArray(TH_K)&&!TH_K.includes("fl"))TH_K.push("fl");
+})();
+
+/* ===== (3.82.0) smart connectivity indicator: a small icon in the top bar instead of the offline banner =====
+   grey/red = no internet · orange = comments waiting to be sent · green for a moment = back online and refreshed.
+   Honest about what is kept: the basket is on this device; an order is only sent with a connection. No polling. */
+(function(){
+ const IC={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.3a9.5 9.5 0 0 1 13 0"/><path d="M8.6 15.6a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/></svg>',
+  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 9.5-3.9M5.5 12.3a9.5 9.5 0 0 1 4.3-2.4M8.6 15.6a5 5 0 0 1 3.4-1.4"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>',
+  q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .6-8.6A6 6 0 0 0 6.3 11a3.8 3.8 0 0 0 .7 7.5z"/><path d="M12 15.5v-5M9.8 12.6 12 10.4l2.2 2.2"/></svg>',
+  done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.3a9.5 9.5 0 0 1 9.2-2.7"/><path d="M13.6 17.2l2.4 2.3 4.5-5"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/></svg>'};
+ const C={st:"",t:0,busy:0};window.__CI=C;
+ const fq=()=>{try{return(typeof fqGet==="function"?fqGet():[]).length}catch(e){return 0}};
+ const cartOk=()=>{try{const k=Object.keys(S.cart||{}).filter(x=>S.cart[x]>0);if(!k.length)return 0;const v=store.get("cart",null);return v&&k.every(x=>v[x]===S.cart[x])?k.length:-1}catch(e){return-1}};
+ const state=()=>!navigator.onLine?"off":C.st==="done"?"done":fq()?"q":"ok";
+ const label=s=>s==="off"?LL("لا يوجد اتصال بالإنترنت","You're offline"):s==="q"?LL("تعليقات تنتظر الإرسال","Comments waiting to send"):s==="done"?LL("تم تحديث البيانات","Up to date"):LL("متصل","Online");
+ function draw(){try{const h=document.querySelector("header.top .wrap");if(!h)return;let b=h.querySelector(".ci-b");const s=state();
+  /* the icon only appears when there is something to say (offline, waiting, just synced) — the bar stays clean otherwise */
+  if(s==="ok"){if(b)b.remove();return}
+  if(!b){const lg=h.querySelector("[data-a=lang]");(lg||h.lastElementChild).insertAdjacentHTML("beforebegin",`<button type="button" class="hb ci-b" data-ci="1"></button>`);b=h.querySelector(".ci-b")}
+  if(b.dataset.st===s&&b.dataset.n===String(fq()))return;const ch=!!b.dataset.st&&b.dataset.st!==s;b.dataset.st=s;b.dataset.n=String(fq());
+  b.className="hb ci-b ci-"+s+(ch||!b.dataset.seen?" ci-ch":"");b.dataset.seen=1;b.innerHTML=IC[s]+(s==="q"?`<em>${fq()}</em>`:"");b.setAttribute("aria-label",label(s));b.title=label(s);setTimeout(()=>b.classList.remove("ci-ch"),400)}catch(e){}}
+ function msg(html,kind,ms){const b=document.querySelector("header.top .ci-b");let m=document.getElementById("ci_msg");if(!m){m=document.createElement("div");m.id="ci_msg";m.setAttribute("role","status");m.setAttribute("aria-live","polite");document.body.appendChild(m)}
+  m.className="ci-msg ci-"+kind;m.innerHTML=html;const W=document.documentElement.clientWidth,w=Math.min(320,W-24);m.style.width=w+"px";
+  if(b){const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+"px";m.style.left=Math.round(Math.max(12,Math.min(W-w-12,r.left+r.width/2-w/2)))+"px"}else{m.style.top="calc(env(safe-area-inset-top,0px) + 64px)";m.style.left=Math.round((W-w)/2)+"px"}
+  clearTimeout(C.t);if(ms)C.t=setTimeout(()=>{const x=document.getElementById("ci_msg");if(x)x.remove()},ms)}
+ function tap(){if(document.getElementById("ci_msg")){document.getElementById("ci_msg").remove();return}const s=state();const c=cartOk();const n=fq();
+  if(s==="off")msg(`<b>${LL("لا يوجد اتصال بالإنترنت حاليًا.","You're offline right now.")}</b> ${LL("تُعرض آخر نسخة محفوظة من المتجر.","You're seeing the last saved copy of the store.")}${c>0?" "+LL("سلتك محفوظة على هذا الجهاز.","Your basket is saved on this device."):c<0?" "+LL("تعذّر حفظ السلة على هذا الجهاز — لا تغلق الصفحة.","Couldn't save the basket on this device — keep this page open."):""} ${LL("إرسال الطلب يحتاج اتصالًا، ولن يُرسل شيء قبل عودته.","Sending an order needs a connection; nothing is sent until it's back.")}${n?"<br>"+LL(`${n} تعليق سيُرسل تلقائيًا عند عودة الاتصال.`,`${n} comment(s) will send when you're back online.`):""}`,"off",0);
+  else if(s==="q")msg(`<b>${LL(`${n} تعليق ينتظر الإرسال.`,`${n} comment(s) waiting.`)}</b> ${LL("سيُرسل تلقائيًا.","They'll send automatically.")}`,"q",0);
+  else msg(`<b>${LL("متصل.","Online.")}</b>`,"ok",2000)}
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".ci-b")){e.preventDefault();e.stopPropagation();tap();return}const m=document.getElementById("ci_msg");if(m&&!e.target.closest("#ci_msg"))m.remove()},true);
+ /* the old banner becomes the icon */
+ if(typeof rfNet==="function")rfNet=function(off){const b=document.getElementById("ux-net");if(b)b.remove();if(off){C.st=""}draw()};
+ async function back(){if(C.busy)return;C.busy=1;C.st="";draw();msg(LL("عاد الاتصال بالإنترنت، جارٍ مزامنة البيانات","Back online — syncing"),"q",0);
+  let ok=false;try{ok=await(document.getElementById("scrim")?Promise.resolve(true):rfRun("",true))}catch(e){}
+  try{if(!ok&&typeof RF==="object"){for(let i=0;i<60&&RF.busy;i++)await new Promise(r=>setTimeout(r,200));ok=Date.now()-(RF.at||0)<15000}}catch(e){}
+  try{if(typeof fqFlush==="function")await fqFlush()}catch(e){}C.busy=0;if(!navigator.onLine){draw();return}
+  if(ok&&!fq()){C.st="done";draw();msg("✓ "+LL("تم تحديث البيانات بنجاح","Updated"),"done",2600);setTimeout(()=>{if(C.st==="done"){C.st="";draw()}},2800)}
+  else{draw();msg(fq()?LL(`عاد الاتصال — ${fq()} تعليق لم يُرسل بعد، وستُعاد المحاولة.`,"Back online — some comments are still waiting."):LL("عاد الاتصال، لكن تعذّر تحديث المتجر الآن — اسحب الصفحة للمحاولة.","Back online, but the store couldn't refresh — pull to try again."),"q",4500)}}
+ addEventListener("offline",()=>{const m=document.getElementById("ci_msg");if(m)m.remove();C.st="";draw()},true);
+ addEventListener("online",e=>{e.stopImmediatePropagation();back()},true);
+ document.head.insertAdjacentHTML("beforeend",`<style>#ux-net{display:none!important}
+ .ci-b{position:relative;display:inline-grid!important;place-items:center;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;padding:0!important}.ci-b svg{width:20px;height:20px}
+ .ci-b.ci-off{color:#ffb4a8}.ci-b.ci-q{color:#ffcf7a}.ci-b.ci-done{color:#9fe3bf}
+ .ci-b em{position:absolute;top:2px;inset-inline-end:1px;min-width:15px;height:15px;border-radius:8px;background:#8a5200;color:#fff;font:600 10px/15px var(--fb);font-style:normal;padding:0 3px}
+ .ci-b.ci-ch{animation:ciPop .35s ease-out}@keyframes ciPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+ .ci-msg{position:fixed;z-index:90;background:var(--card);color:var(--ink);border:1px solid var(--line);border-inline-start:3px solid var(--muted);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.55;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+ .ci-msg.ci-off{border-inline-start-color:var(--bad)}.ci-msg.ci-q{border-inline-start-color:var(--warn,#935f0b)}.ci-msg.ci-done,.ci-msg.ci-ok{border-inline-start-color:var(--ok)}.ci-msg b{font-weight:600}
+ @media (prefers-reduced-motion:reduce){.ci-b.ci-ch{animation:none}}</style>`);
+ window.__ciDraw=draw;
+})();
+{const _dci=draw;draw=function(){const r=_dci.apply(this,arguments);try{window.__ciDraw&&window.__ciDraw()}catch(e){}return r}}
+if(typeof qaSend==="function"){const _qs=qaSend;qaSend=async function(){const r=await _qs.apply(this,arguments);try{window.__ciDraw&&window.__ciDraw()}catch(e){}return r}}
+setTimeout(()=>{try{window.__ciDraw&&window.__ciDraw()}catch(e){}},1200);
+
 
 }
 </script>
@@ -5675,6 +6273,23 @@ window.SGM={mount(el,api,who){R=el;A=api;T=who||"owner";S.admin=null;S.items=nul
 (()=>{try{let last=0;const warm=()=>{const n=Date.now();if(n-last<180000)return;const p=window.__catPre;if(!p||!p.u)return;last=n;
  fetch(p.u.replace(/action=catalog/,"action=ping"),{mode:"no-cors",cache:"no-store"}).catch(()=>{})};
  setTimeout(warm,2500);document.addEventListener("pointerdown",warm,{passive:true,capture:true})}catch(e){}})();
+</script>
+
+<script>
+/* (3.96) متاجر خاصة إضافية داخل المنصة: مدخل في الصفحة الرئيسية + صندوق الشرح، بنفس نظام «متجري الخاص» */
+(()=>{try{
+ const ids=()=>((S.cat||{}).stores||[]).filter(s=>s&&String(s.id).indexOf(PV_ID+"-")===0);
+ const _pd=pvDecor;pvDecor=function(){const sid=String(S.st||"");if(sid.indexOf(PV_ID+"-")!==0)return _pd.apply(this,arguments);
+  try{const s=stOf(sid);const h=document.querySelector("#pfs .st-h");if(!s||!h||h.dataset.pv)return;h.dataset.pv=1;
+   if(s.cover)h.insertAdjacentHTML("beforebegin",`<div class="pv-cov"><img src="${esc(s.cover)}" alt="" decoding="async"></div>`);
+   h.insertAdjacentHTML("afterend",`<div class="pv-box"><b>ℹ️ ${LL("كيف يعمل هذا المتجر؟","How does this store work?")}</b>${LL("نجلب منتجاته من موردين معتمدين. اطلب كالمعتاد، ونؤكد التوفر والسعر قبل تأكيد طلبك. لا دفع قبل ذلك.","We source its products from approved suppliers. Order as usual — we confirm availability and price before confirming your order. No payment before that.")}${s.pol||s.ret?`<div class="pv-who" style="margin:6px 0 0">${esc(s.pol||s.ret)}</div>`:""}</div>`)}catch(e){}};
+ new MutationObserver(()=>{if(String(S.st||"").indexOf(PV_ID+"-")===0&&document.querySelector("#pfs .st-h:not([data-pv])"))pvDecor()}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
+ const _fh=fsHome;fsHome=function(){const h=_fh.apply(this,arguments);try{if(!h)return h;let add="";
+  ids().forEach(s=>{const P=((S.cat||{}).products||[]).filter(p=>p.m===s.id&&!p.out);if(!P.length)return;
+   const ent=`<button class="pv-entry${s.cover?" has-cov":""}" data-a="st" data-v="${esc(s.id)}"${s.cover?` style="background-image:url('${esc(s.cover)}')"`:""}><span class="st-l">${mLogo(s)}</span><span><b>${esc(S.lang==="en"&&s.nameEn?s.nameEn:s.name)}</b><small>${esc(String(s.about||LL("منتجات مختارة نوفرها لك","Hand-picked products we source for you")).slice(0,90))}</small></span><span class="pv-go">${LL("تسوّق ›","Shop ›")}</span></button>`;
+   add+=ent+`<section class="fs-sec pv-sec"><div class="fs-row">${P.slice(0,12).map(p=>card(p)).join("")}</div></section>`});
+  return add?h.replace('<div id="fs-home">','<div id="fs-home">'+add):h}catch(e){return h}};
+}catch(e){console.error(e)}})();
 </script>
 </body>
 </html>
