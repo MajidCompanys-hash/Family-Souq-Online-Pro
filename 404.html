@@ -23,7 +23,10 @@
    addEventListener("load",()=>setTimeout(()=>{fetch("site.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const nq=String((j&&j.q)||"");if(!/^(s|api)=/.test(nq)||nq===q)return;localStorage.setItem("fs_siteq",nq);const a=new URLSearchParams(q),b=new URLSearchParams(nq);if(a.get("s")!==b.get("s")||a.get("api")!==b.get("api")||a.get("b")!==b.get("b")){const c=new URLSearchParams(nq);new URLSearchParams(L.search).forEach((v,k)=>{if(!a.has(k)&&!c.has(k))c.set(k,v)});L.replace(L.pathname+"?"+c.toString()+L.hash)}}).catch(()=>{})},2500))}}
  const sid=Q.get("s")||"";const api=Q.get("api")||(sid?"https://script.google.com/macros/s/"+sid+"/exec":"");if(!api)return;
  const bz=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);const u=api+(api.includes("?")?"&":"?")+"action=catalog"+(bz?"&b="+bz:"");
- window.__catPre={u,p:fetch(u+"&t="+Date.now()).catch(()=>null)}}catch(e){}})();
+ window.__catPre={u,p:(async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const r=await fetch(U+"/rest/v1/catalog_live?select=biz,doc,published_at&biz=in.(%22%22"+(b?",%22"+b+"%22":"")+")",{headers:{apikey:K,Accept:"application/json"},cache:"no-cache",signal:ac.signal});clearTimeout(tm);
+  if(r.ok){const L=await r.json();const h=(b&&L.find(x=>x.biz===b))||L.find(x=>x.biz==="");
+   if(h&&h.doc&&h.doc.fast===true&&Array.isArray(h.doc.products)&&h.doc.products.length&&Date.now()-Date.parse(h.published_at)<9*60000)return new Response(JSON.stringify({ok:true,catalog:h.doc,src:"live"}),{status:200,headers:{"Content-Type":"application/json"}})}}catch(e){}return null})().then(x=>x||fetch(u+"&t="+Date.now())).catch(()=>null)}}catch(e){}})();
 </script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -4070,6 +4073,10 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 const SBP=(()=>{let c={"u":"https://lvupksocgkcshrssvnaf.supabase.co","k":"sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5"};try{const x=JSON.parse(localStorage.getItem("sbp")||"null");if(x&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(x.u)&&x.k)c=x}catch(e){}return c&&c.u&&c.k?c:null})();
 const SBC={src:"",at:0};
 {const _f=window.fetch.bind(window);window.fetch=async function(u,o){const s=String(u&&u.url||u||"");
+ if(SBP&&(!o||!o.method||/^get$/i.test(o.method))&&/[?&]action=catalog(&|$)/.test(s)&&!/[?&]nosb=1/.test(s)){{const lv=await (async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const r=await fetch(U+"/rest/v1/catalog_live?select=biz,doc,published_at&biz=in.(%22%22"+(b?",%22"+b+"%22":"")+")",{headers:{apikey:K,Accept:"application/json"},cache:"no-cache",signal:ac.signal});clearTimeout(tm);
+  if(r.ok){const L=await r.json();const h=(b&&L.find(x=>x.biz===b))||L.find(x=>x.biz==="");
+   if(h&&h.doc&&h.doc.fast===true&&Array.isArray(h.doc.products)&&h.doc.products.length&&Date.now()-Date.parse(h.published_at)<9*60000)return new Response(JSON.stringify({ok:true,catalog:h.doc,src:"live"}),{status:200,headers:{"Content-Type":"application/json"}})}}catch(e){}return null})();if(lv)return lv}}
  if(0&&SBP&&(!o||!o.method||/^get$/i.test(o.method))&&/[?&]action=catalog(&|$)/.test(s)&&!/[?&]nosb=1/.test(s)){
   try{const m=s.match(/[?&]b=([^&]*)/);const b=m?decodeURIComponent(m[1]):"";const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),3500);
    const q=`${SBP.u}/rest/v1/catalog_docs?select=biz,doc,published_at&biz=in.(${encodeURIComponent(JSON.stringify(b))},%22%22)`;
@@ -5661,6 +5668,13 @@ window.SGM={mount(el,api,who){R=el;A=api;T=who||"owner";S.admin=null;S.items=nul
  const under=()=>{if(!light)return;const b=document.querySelector("#scrim .gl-s:first-child, #scrim .pd-img");if(!b||b.dataset.u)return;b.dataset.u=1;b.style.background='center/contain no-repeat url("'+light.replace(/"/g,"%22")+'")'};
  new MutationObserver(()=>{prep();under()}).observe(document.body,{childList:true,subtree:true});prep();
 }catch(e){console.error(e)}})();
+</script>
+
+<script>
+/* (3.94) تسخين السيرفر: يوقظ Apps Script أثناء التصفح فلا يبدأ باردًا عند إرسال الطلب */
+(()=>{try{let last=0;const warm=()=>{const n=Date.now();if(n-last<180000)return;const p=window.__catPre;if(!p||!p.u)return;last=n;
+ fetch(p.u.replace(/action=catalog/,"action=ping"),{mode:"no-cors",cache:"no-store"}).catch(()=>{})};
+ setTimeout(warm,2500);document.addEventListener("pointerdown",warm,{passive:true,capture:true})}catch(e){}})();
 </script>
 </body>
 </html>
