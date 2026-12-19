@@ -2,6 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="robots" content="index,follow">
+<meta name="description" content="السوق العائلي — FamilySouq Online: متاجر الأسر المنتجة والمشاريع المنزلية في مكان واحد. كل العائلة.. سوق واحد.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FamilySouq Online">
+<meta property="og:locale" content="ar_OM">
+<meta property="og:title" content="السوق العائلي — FamilySouq Online">
+<meta property="og:description" content="كل العائلة.. سوق واحد. تسوّق من متاجر الأسر المنتجة والمشاريع المنزلية، أو اصنع متجرك وكن شريكًا معنا.">
+<meta property="og:image" content="https://lvupksocgkcshrssvnaf.supabase.co/storage/v1/object/public/product-public/brand/og-familysouq-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار السوق العائلي FamilySouq Online">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="السوق العائلي — FamilySouq Online">
+<meta name="twitter:image" content="https://lvupksocgkcshrssvnaf.supabase.co/storage/v1/object/public/product-public/brand/og-familysouq-v1.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,7 +45,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e4b41">
-<title>الكتالوج</title>
+<title>السوق العائلي — FamilySouq Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
 <style>
@@ -133,7 +147,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.97.0";
+ const v="3.98.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -1715,7 +1729,7 @@ function acOpen(view){const a=acGet();if(a&&acS()&&!view)return acHome(a);const 
  <div class="pg-tabs ac-tabs"><button class="${v==="login"?"on":""}" data-a="acV" data-v="login">${LL("تسجيل الدخول","Sign in")}</button><button class="${v==="reg"?"on":""}" data-a="acV" data-v="reg">${LL("حساب جديد","Create account")}</button></div>
  ${v==="forgot"?`<p class="note" style="margin:0">${LL("اكتب رقمك وسيرسل لك فريق المنصة رمز استعادة عبر واتساب.","Enter your number; the team will send you a recovery code on WhatsApp.")}</p><label class="pf"><span>${LL("رقم الهاتف","Phone")}</span><input id="ac_ph" inputmode="tel" dir="ltr" autocomplete="tel"></label><button class="btn primary" data-a="acForgot">${LL("اطلب رمز الاستعادة","Request a code")}</button>
    <hr><label class="pf"><span>${LL("رمز الاستعادة (6 أرقام)","Recovery code")}</span><input id="ac_code" inputmode="numeric" dir="ltr" autocomplete="one-time-code"></label><label class="pf"><span>${LL("رمز سري جديد (4–6 أرقام)","New PIN")}</span><input id="ac_pin" type="password" inputmode="numeric" dir="ltr"></label><button class="btn" data-a="acReset">${LL("تعيين الرمز والدخول","Set PIN & sign in")}</button>`
- :`${v==="reg"?`<label class="pf"><span>${LL("الاسم","Name")}</span><input id="ac_nm" autocomplete="name" value="${esc((S.me&&S.me.name)||"")}"></label>`:""}<label class="pf"><span>${LL("رقم الهاتف","Phone")}</span><input id="ac_ph" inputmode="tel" dir="ltr" autocomplete="tel" value="${esc((S.me&&S.me.phone)||"")}"></label><p class="note" style="margin:-4px 0 6px;font-size:12px">${LL("🔒 رقمك لتسجيل الدخول ولتحديث بياناتك عند الحاجة إليها فقط، ولا يظهر لأحد. بالتسجيل توافق على سياسة الخصوصية، والتسجيل لمن أتمّ 18 سنة.","🔒 Your number is only for signing in and updating your details when needed; no one else sees it. By signing up you accept the privacy policy; sign-up is for ages 18+.")}</p>
+ :`${v==="reg"?`<label class="pf"><span>${LL("الاسم","Name")}</span><input id="ac_nm" autocomplete="name" value="${esc((S.me&&S.me.name)||"")}"></label>`:""}<label class="pf"><span>${LL("رقم الهاتف","Phone")}</span><input id="ac_ph" inputmode="tel" dir="ltr" autocomplete="tel" value="${esc((S.me&&S.me.phone)||"")}"></label><p class="note" style="margin:-4px 0 6px;font-size:12px">${LL("🔒 رقمك لتسجيل الدخول ولتحديث بياناتك عند الحاجة إليها فقط، ولا يظهر لأحد. بالتسجيل توافق على <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">سياسة الخصوصية وشروط الاستخدام</a>، والتسجيل لمن أتمّ 18 سنة.","🔒 Your number is only for signing in and updating your details when needed; no one else sees it. By signing up you accept the <a href=\"privacy.html?lang=en\" target=\"_blank\" rel=\"noopener\">privacy policy and terms</a>; sign-up is for ages 18+.")}</p>
  <label class="pf"><span>${v==="reg"?LL("اختر رمزًا سريًا (4–6 أرقام)","Choose a PIN (4–6 digits)"):LL("الرمز السري","PIN")}</span><input id="ac_pin" type="password" inputmode="numeric" dir="ltr" autocomplete="${v==="reg"?"new-password":"current-password"}"></label>${v==="reg"?`<label class="pf"><span>${LL("الإيميل (اختياري — لاستعادة الرمز تلقائيًا)","E-mail (optional — to recover your PIN automatically)")}</span><input id="ac_em" type="email" inputmode="email" dir="ltr" autocomplete="email"></label>`:""}
  <button class="btn primary" data-a="${v==="reg"?"acReg":"acLogin"}">${v==="reg"?LL("إنشاء الحساب","Create account"):LL("دخول","Sign in")}</button>${v==="login"?`<button class="lnk" data-a="acV" data-v="forgot">${LL("نسيت الرمز؟","Forgot PIN?")}</button>`:""}`}
  <div id="ac_msg"></div><p class="note" style="margin:0;font-size:12px">${LL("الحساب اختياري — يمكنك الطلب بدونه.","An account is optional — you can order without one.")}</p>`)}
@@ -1955,7 +1969,7 @@ function aboutHTML(){const c=proCat()||{};const nm=c.store||"";const t=proTerm()
  <h3>🛍️ كيف تتسوّق؟</h3>${step(1,"ادخل رفًا","لكل فرد من العائلة رف خاص. ادخل الرف لترى منتجاته وتصنيفاته وحده، واخرج منه بزر «↩ كل الرفوف» أو من «الرفوف» في الشريط السفلي. ويمكنك البحث عن منتج باسمه.")}${step(2,"أضف إلى السلة","اختر المقاس واللون إن وُجد. يمكنك الشراء من أكثر من رف في سلة واحدة، وتظهر السلة مقسّمة حسب الرف مع مجموع كل رف.")}${step(3,"أرسل طلبك","ادفع إلكترونيًا أو عند الاستلام، وتصلك رسالة بتأكيد الطلب.")}${step(4,"استلم برمز","يصلك رمز تسليم من 4 أرقام تعطيه للمندوب عند الاستلام — حماية لك.")}
  <h3>🏡 كيف يبيع أفراد العائلة؟</h3>${step(1,"طلب انضمام","يقدّم فرد العائلة طلبه من القائمة، وتراجعه الإدارة.")}${step(2,"رف ومتجر خاص","بعد الموافقة وتوقيع الاتفاق يحصل على رف مرقّم وصفحة متجر ورابط خاص.")}${step(3,"يضيف منتجاته","بالصور والأسعار والعروض، وتظهر للزبائن فورًا.")}${step(4,"يستلم أرباحه","بكشف حساب واضح لكل طلب، ويطلب تحويل مستحقاته من صفحته.")}
  <h3>🔒 الثقة والأمان</h3><ul><li>كل ${esc(many)} في المنصة من العائلة ومعروفون.</li><li>إدارة المنصة منفصلة تمامًا عن صفحات الزبائن، وبيانات كل شخص محمية.</li><li>تقييمات حقيقية من المشترين فقط، وشكاوى برقم متابعة.</li></ul>
- <p class="ab-sig">بإدارة وتصميم: م. ماجد الرميمي — Managed &amp; Designed by: Eng. MAJID ALRAMIMI<br>© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved</p>
+ <p style="margin:10px 0"><a href="privacy.html" target="_blank" rel="noopener">📜 سياسة الخصوصية وشروط الاستخدام — Privacy &amp; Terms</a></p><p class="ab-sig">بإدارة وتصميم: م. ماجد الرميمي — Managed &amp; Designed by: Eng. MAJID ALRAMIMI<br>© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved</p>
  <button class="btn primary" data-a="close" style="width:100%">تم</button></div>`}
 {const st=document.createElement("style");st.textContent=`.ab h3{margin:18px 0 8px}.ab-s{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.ab-s p{margin:2px 0 0;font-size:14px;opacity:.85}.ab-n{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand,#1f4d45);color:var(--on,#fff);font-weight:700;font-size:13px}.ab-sig{margin:22px 0 14px;text-align:center;font-size:12px;opacity:.7;line-height:1.8}`;document.head.appendChild(st)}
 {const _m=jpMenu;jpMenu=function(){const r=_m.apply(this,arguments);try{const h=document.querySelector('#mn [data-a="howOpen"]');if(h&&!document.querySelector('#mn [data-a="aboutOpen"]'))h.insertAdjacentHTML("beforebegin",`<button class="mn-i" data-a="aboutOpen"><span>ℹ️</span>عن المنصة</button>`)}catch(e){}return r}}
@@ -4546,6 +4560,67 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
  else if(a==="spcDocs"){b.disabled=true;const j=await apiP({action:"spcdoc",s:acS()}).catch(()=>({ok:false}));b.disabled=false;if(j.ok){SPC.docs=j.orders||[];spcDocsView()}else msg(SPC_WHY.db)}
  else if(a==="spcDoc"){const o=(SPC.docs||[]).find(x=>x.id===b.dataset.v);if(!o)return;
   if(b.dataset.k==="ag"){const ag=(o.agreements||[])[+b.dataset.i];if(ag)spcPdf(spcAgHTML(o,ag),LL("اتفاقية-","Agreement-")+(o.ref||"")+".pdf",b)}else spcPdf(spcRecHTML(o),LL("كشف-دفعات-","Payments-")+(o.ref||"")+".pdf",b)}});
+/* ===== (3.98.0, server 66) «الدفع عند الراتب» phases 6–8 in «حسابي»: where the order is, the receipt code to give the driver,
+   «✅ استلمت طلبي», complaints with a reference number and the replies meant for the customer, refunds, an amount on hold.
+   Nothing here is shown to anyone but the signed-in customer, and only for their own orders. ===== */
+const SPX_DLV={pending:["لم يبدأ التجهيز","Not started"],preparing:["قيد التجهيز","Preparing"],ready_for_pickup:["جاهز للاستلام","Ready for pickup"],assigned_to_driver:["مع المندوب","With the driver"],
+ out_for_delivery:["في الطريق إليك","On its way"],delivered:["تم التسليم","Delivered"],delivery_failed:["تعذّر التسليم — سنعيد المحاولة","Delivery failed — we'll try again"],returned:["أُعيد","Returned"],cancelled:["أُلغي","Cancelled"]};
+const SPX_CK={not_received:["لم أستلم المنتجات","I didn't receive the products"],wrong_item:["استلمت منتجًا مختلفًا","I received a different product"],damaged:["تلف أو نقص في الكمية","Damaged or missing items"],
+ price:["اختلاف السعر","Price difference"],delivery_fee:["رسوم توصيل غير متفق عليها","Delivery fee I didn't agree to"],payment_not_recorded:["دفعت ولم تُسجَّل دفعتي","I paid but it isn't recorded"],
+ refund:["طلب استرداد","Refund request"],balance:["اختلاف الرصيد المتبقي","Balance is wrong"],due_date:["اختلاف تاريخ السداد","Due date is wrong"],late:["تأخر التاجر أو المندوب","Store or driver is late"],
+ agreement:["مشكلة في تنفيذ الاتفاقية","The agreement isn't being followed"],decision:["اعتراض على قرار إداري","I disagree with a decision"]};
+const SPX_CS={open:["مفتوحة","Open"],in_review:["قيد المراجعة","In review"],escalated:["مُحالة للإدارة","Escalated"],resolved:["حُسمت","Resolved"],rejected:["لم تُقبل","Not accepted"]};
+const SPX_EARLY=["eligibility_check","merchant_approval_pending","merchant_approved","merchant_rejected","admin_review_pending","admin_approved"];
+const SPX={o:null};
+const spxL=a=>LL(a[0],a[1]);
+const spxSay=t=>{try{toast(t)}catch(_){alert(t)}};
+async function spxLoad(){if(!acS())return;try{const j=await apiP({action:"spcx",s:acS()});if(j&&j.ok){SPX.o={};(j.orders||[]).forEach(o=>{SPX.o[o.id]=o})}}catch(e){}}
+function spxHTML(o){const x=(SPX.o||{})[o.id]||{};const v=x.delivery;let h="";
+ if(v){h+=`<div class="spx-d"><span>🚚 ${LL("التوصيل","Delivery")}</span><b>${esc(spxL(SPX_DLV[v.status]||[v.status,v.status]))}</b></div>`;
+  if(v.code)h+=`<div class="spx-code"><span>${LL("رمز الاستلام — أعطه للمندوب عند استلامك فقط","Receipt code — give it to the driver only when you receive the order")}</span><b dir="ltr">${esc(v.code)}</b></div>`;
+  if(v.fee_status==="due_on_delivery"&&+v.fee>0)h+=`<p class="note" style="margin:4px 0">${LL("رسوم التوصيل","Delivery fee")} ${spcB(v.fee)} ${LL("تُدفع عند الاستلام، منفصلة عن رصيدك.","is paid on receipt, separately from your balance.")}</p>`;
+  if(v.status==="out_for_delivery"||v.status==="delivery_failed")h+=`<button class="btn" data-a="spxGot" data-v="${esc(o.id)}" style="margin-top:6px">✅ ${LL("استلمت طلبي","I received my order")}</button>`}
+ if(x.hold)h+=`<p class="note" style="margin:6px 0">⏸️ ${LL("علّقنا تحصيل","We put on hold")} ${spcB(x.hold.amount)} ${LL("حتى","until")} <span dir="ltr">${esc(x.hold.until||"")}</span> ${LL("أثناء مراجعة شكواك. باقي الالتزام كما هو.","while your complaint is reviewed. The rest stays as agreed.")}</p>`;
+ (x.refunds||[]).forEach(r=>{h+=`<p class="note" style="margin:4px 0">↩️ ${LL("استرداد","Refund")} ${spcB(r.amount)} — ${esc(r.reason||"")}</p>`});
+ const C=x.complaints||[];if(C.length)h+=`<div class="spx-c"><b>📝 ${LL("شكاواي","My complaints")}</b>${C.map(c=>`<div class="spx-ci"><div class="row" style="justify-content:space-between"><b dir="ltr">${esc(c.ref)}</b><span>${esc(spxL(SPX_CS[c.status]||[c.status,c.status]))}</span></div>
+  <small class="note">${esc(spxL(SPX_CK[c.kind]||[c.kind,c.kind]))}</small>${(c.notes||[]).map(n=>`<p class="note" style="margin:4px 0">💬 ${esc(n.body)}</p>`).join("")}${c.decision?`<p style="margin:4px 0"><b>${LL("القرار","Decision")}:</b> ${esc(c.decision)}</p>`:""}</div>`).join("")}</div>`;
+ if(!SPX_EARLY.includes(o.status))h+=`<button class="lnk" data-a="spxCmp" data-v="${esc(o.id)}" style="margin-top:6px">📝 ${LL("تقديم شكوى على هذا الطلب","File a complaint about this order")}</button>`;
+ return h?`<div class="spx">${h}</div>`:""}
+function spxDecorate(){const L=SPC.list||[];document.querySelectorAll(".spc-o").forEach((el,i)=>{const o=L[i];if(!o||el.querySelector(".spx"))return;const h=spxHTML(o);if(h)el.insertAdjacentHTML("beforeend",h)})}
+{const _l=spcList;spcList=function(){const r=_l.apply(this,arguments);if(SPX.o)spxDecorate();spxLoad().then(()=>{document.querySelectorAll(".spc-o .spx").forEach(e=>e.remove());spxDecorate()});return r}}
+function spxCmpView(o){sheet(`<h2>📝 ${LL("شكوى على الطلب","Complaint about order")} <span dir="ltr">${esc(o.ref||"")}</span></h2>
+ <p class="note" style="margin:0 0 8px">${LL("تصل شكواك لخدمة العملاء في المنصة وحدها، ويصلك رقم متابعة ثم الرد في «حسابي». لا يقرر أحد من المخطئ قبل مراجعة الأدلة.","Your complaint goes to the platform's customer service only. You get a reference number, then the reply in «My account». No one decides who is at fault before the evidence is reviewed.")}</p>
+ <label class="pf"><span>${LL("نوع الشكوى","Type")}</span><select id="spx_k">${Object.entries(SPX_CK).map(([k,v])=>`<option value="${k}">${esc(spxL(v))}</option>`).join("")}</select></label>
+ <label class="pf"><span>${LL("التفاصيل","Details")}</span><textarea id="spx_t" rows="5" maxlength="2000" dir="auto" placeholder="${LL("اكتب ما حدث بالتفصيل…","Describe what happened…")}"></textarea></label>
+ <p class="note" style="margin:0 0 6px">${LL("لديك صور؟ أرسلها لنا على واتساب مع رقم الشكوى بعد إرسالها.","Have photos? Send them to us on WhatsApp with the complaint number after you submit.")}</p>
+ <div id="spx_msg"></div><button class="btn" data-a="spxSend" data-v="${esc(o.id)}">${LL("إرسال الشكوى","Send the complaint")}</button><button class="btn sec" data-a="spxBack">${LL("رجوع","Back")}</button>`)}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a=spxGot],[data-a=spxCmp],[data-a=spxSend],[data-a=spxBack]");if(!b)return;const a=b.dataset.a;
+ const msg=(x,ok)=>{const m=document.getElementById("spx_msg");if(m)m.innerHTML=x?`<div class="${ok?"ok":"err"}">${esc(x)}</div>`:""};
+ if(a==="spxBack"){const L=await spcLoad();if(L)spcList();return}
+ if(a==="spxCmp"){const o=(SPC.list||[]).find(x=>x.id===b.dataset.v);if(o)spxCmpView(o);return}
+ if(a==="spxGot"){if(!confirm(LL("هل استلمت طلبك فعلًا؟ لا تؤكد قبل أن يصلك.","Did you really receive your order? Don't confirm before it arrives.")))return;b.disabled=true;
+  const j=await apiP({action:"spccf",s:acS(),id:b.dataset.v}).catch(()=>({ok:false}));b.disabled=false;
+  if(j.ok){spxSay(LL("شكرًا لك — سُجّل استلامك ✓","Thank you — receipt recorded ✓"));const L=await spcLoad();if(L)spcList()}else spxSay(LL("تعذّر التسجيل — حاول مرة أخرى","Couldn't record it — try again"));return}
+ if(a==="spxSend"){const k=(document.getElementById("spx_k")||{}).value,t=String((document.getElementById("spx_t")||{}).value||"").trim();
+  if(t.length<5)return msg(LL("اكتب التفاصيل (5 أحرف على الأقل).","Write the details (at least 5 characters)."));b.disabled=true;
+  const j=await apiP({action:"spccm",s:acS(),id:b.dataset.v,kind:k,details:t}).catch(()=>({ok:false}));b.disabled=false;
+  if(j.ok){msg(LL("وصلت شكواك — رقم المتابعة: ","Received — reference: ")+j.ref,true);b.remove()}
+  else msg(j.error==="too_many"?LL("لديك 3 شكاوى مفتوحة على هذا الطلب — انتظر الرد عليها.","You have 3 open complaints on this order — please wait for the replies."):j.error==="too_early"?LL("يمكنك تقديم الشكوى بعد اعتماد الطلب.","You can complain once the order is approved."):LL("تعذّر الإرسال — حاول مرة أخرى.","Couldn't send — try again."))}});
+{const st=document.createElement("style");st.textContent=`.spx{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line,#ddd);display:grid;gap:4px}.spx-d{display:flex;justify-content:space-between;gap:8px}
+.spx-code{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(212,174,104,.15);border:1px solid rgba(212,174,104,.6)}.spx-code b{font-size:26px;letter-spacing:6px}
+.spx-c{display:grid;gap:6px;margin-top:4px}.spx-ci{padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:10px}`;document.head.appendChild(st)}
+/* ===== (3.98.0) the visit counter — daily totals only (home / a store / a product), nothing about the visitor: no IP, no device,
+   no phone, no cookie. While the owner keeps it off, the first call says so and the page stays silent for the rest of the visit. ===== */
+(()=>{const K="fs_vc_off";let off=false;try{off=sessionStorage.getItem(K)==="1"}catch(e){}const seen=new Set();
+ async function hit(kind,ref){try{if(off||typeof SBP==="undefined"||!SBP)return;ref=String(ref||"").replace(/[^\w-]/g,"").slice(0,80);const key=kind+":"+ref;if(seen.has(key))return;seen.add(key);
+  const r=await fetch(SBP.u+"/rest/v1/rpc/fs_hit",{method:"POST",headers:{apikey:SBP.k,"Content-Type":"application/json"},body:JSON.stringify({p:{kind,ref}}),keepalive:true});
+  const j=await r.json().catch(()=>null);if(j&&j.on===false){off=true;try{sessionStorage.setItem(K,"1")}catch(e){}}}catch(e){}}
+ window.fsHit=hit;
+ const first=()=>{try{const Q=new URLSearchParams(location.search);if(Q.get("m"))return;const st=(Q.get("st")||"").replace(/[^\w-]/g,"");if(st&&st!=="all")hit("store",st);else hit("home");
+  const pd=(Q.get("pd")||"").replace(/[^\w-]/g,"");if(pd)hit("product",pd)}catch(e){}};
+ if(document.readyState==="complete")setTimeout(first,1500);else addEventListener("load",()=>setTimeout(first,1500));
+ try{const _o=pdOpen;pdOpen=function(id){try{hit("product",id)}catch(e){}return _o.apply(this,arguments)}}catch(e){}
+})();
 
 load();
 /* ===== (3.58) هوية المنتج والباركود في صفحة الشريك — المرحلة 3 من «النظام الذكي لإدارة المنتجات ومنع التكرار والباركود».
