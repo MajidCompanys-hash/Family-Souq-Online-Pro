@@ -140,7 +140,17 @@ html body .ps-x{opacity:1;color:var(--muted)}
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(location.protocol==="http:"&&!/^(localhost|127\.|192\.168\.)/.test(location.hostname))location.replace("https:"+location.href.slice(5))</script>
-</head>
+<style id="jh_fix">/* (3.100.2) the help box keeps its own clear colours in light and dark mode */
+.jh{color-scheme:light!important;background:linear-gradient(135deg,#eaf3ee,#f6faf7)!important;border:1px solid #c5d8cc!important;color:#1c2723!important}
+.jh h3{color:#4a1e5f!important}.jh p,.jh .jh-small,.jh-comm{color:#2b3a34!important;opacity:1!important}
+.jh .jh-more summary,.jh .jh-q>span,.jh .jp-f>span,.jh label{color:#1c2723!important}
+.jh .jh-yn label{background:#fff!important;border:1.5px solid #b9cbbf!important;color:#1c2723!important}
+.jh .jh-yn label:has(input:checked){background:#e2f1e8!important;border-color:#2f6f5e!important;font-weight:700}
+.jh input[type=radio]{accent-color:#2f6f5e;width:18px;height:18px;margin:0}
+.jh input:not([type=radio]):not([type=checkbox]),.jh textarea{background:#fff!important;color:#1c2723!important;border:1.5px solid #b9cbbf!important}
+.jh input::placeholder,.jh textarea::placeholder{color:#7a8a83!important;opacity:1}
+.jh .jh-btn{background:#2f6f5e!important;color:#fff!important}.jh .jh-wa{background:#1f7a4d!important;color:#fff!important}
+</style></head>
 <body><script>/* ===== welcome screen while the store loads: a friendly message instead of a blank page ===== */
 (()=>{if(document.getElementById("sp-w"))return;const H=document.documentElement;const en=/^en/i.test(new URLSearchParams(location.search).get("lang")||"");
  let qk=null;try{qk=JSON.parse(sessionStorage.getItem("fs_nav")||"null");sessionStorage.removeItem("fs_nav");if(qk&&Date.now()-qk.t>15000)qk=null}catch(e){}
@@ -152,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.100.1";
+ const v="3.100.2";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
