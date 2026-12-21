@@ -35,11 +35,13 @@
 (()=>{try{const L=location;let Q=new URLSearchParams(L.search);
  if(!Q.get("s")&&!Q.get("api")){const q=localStorage.getItem("fs_siteq")||"";if(/^(s|api)=/.test(q)){const n=new URLSearchParams(q);Q.forEach((v,k)=>{if(!n.has(k))n.set(k,v)});history.replaceState(history.state,"",L.pathname+"?"+n.toString()+L.hash);Q=n;
    addEventListener("load",()=>setTimeout(()=>{fetch("site.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const nq=String((j&&j.q)||"");if(!/^(s|api)=/.test(nq)||nq===q)return;localStorage.setItem("fs_siteq",nq);const a=new URLSearchParams(q),b=new URLSearchParams(nq);if(a.get("s")!==b.get("s")||a.get("api")!==b.get("api")||a.get("b")!==b.get("b")){const c=new URLSearchParams(nq);new URLSearchParams(L.search).forEach((v,k)=>{if(!a.has(k)&&!c.has(k))c.set(k,v)});L.replace(L.pathname+"?"+c.toString()+L.hash)}}).catch(()=>{})},2500))}}
+ /* (3.99.1) the site always opens the family market */
+ if((Q.get("s")||Q.get("api"))&&!Q.get("b")&&!Q.get("m")&&!Q.get("d")&&!Q.get("i")&&!Q.has("acc")){Q.set("b","souq");history.replaceState(history.state,"",L.pathname+"?"+Q.toString()+L.hash)}
  const sid=Q.get("s")||"";const api=Q.get("api")||(sid?"https://script.google.com/macros/s/"+sid+"/exec":"");if(!api)return;
  const bz=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);const u=api+(api.includes("?")?"&":"?")+"action=catalog"+(bz?"&b="+bz:"");
  window.__catPre={u,p:(async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const r=await fetch(U+"/rest/v1/catalog_live?select=biz,doc,published_at&biz=in.(%22%22"+(b?",%22"+b+"%22":"")+")",{headers:{apikey:K,Accept:"application/json"},cache:"no-cache",signal:ac.signal});clearTimeout(tm);
-  if(r.ok){const L=await r.json();const h=(b&&L.find(x=>x.biz===b))||L.find(x=>x.biz==="");
+  if(r.ok){const L=await r.json();const h=b?L.find(x=>x.biz===b):L.find(x=>x.biz==="");/* (3.99.1) never another catalog in its place */
    if(h&&h.doc&&h.doc.fast===true&&Array.isArray(h.doc.products)&&h.doc.products.length&&Date.now()-Date.parse(h.published_at)<9*60000)return new Response(JSON.stringify({ok:true,catalog:h.doc,src:"live"}),{status:200,headers:{"Content-Type":"application/json"}})}}catch(e){}return null})().then(x=>x||fetch(u+"&t="+Date.now())).catch(()=>null)}}catch(e){}})();
 </script>
 
@@ -147,7 +149,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.99.0";
+ const v="3.99.1";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -183,7 +185,7 @@ function areaFee(sub){const a=(S.cat.areas||[]).find(x=>x.name===S.me.area);if(!
 function totals(){const l=lines();const sub=r3(l.reduce((a,x)=>a+x.qty*x.price,0));const fee=r3(areaFee(sub));return{l,sub,fee,total:r3(sub+fee),n:l.reduce((a,x)=>a+x.qty,0)}}
 function saveCart(){for(const k in S.cart)if(!(S.cart[k]>0))delete S.cart[k];store.set("cart",S.cart)}
 async function load(){if(!API){const bad=()=>{$("#app").innerHTML=`<div class="empty" style="padding-top:30vh">${t("bad")}</div>`};if(window._siteTry){$("#app").innerHTML=`<div class="empty" style="padding-top:30vh">…</div>`;window._siteTry.then(ok=>{if(!ok)bad()})}else bad();return}
- const cached=store.get("cat",null);const pre0=window.__catPre;if(pre0&&cached){const pj=await Promise.race([pre0.p.then(x=>x&&x.ok?x.clone().json().catch(()=>null):null),new Promise(z=>setTimeout(()=>z(null),150))]);if(pj&&pj.ok&&pj.catalog&&pj.catalog.products){window.__catPre=null;S.cat=pj.catalog;store.set("cat",S.cat);draw();return}}if(cached){S.cat=cached;draw()}
+ const cached=(c=>BZ==="souq"&&c&&c.kind!=="platform"?null:c)(store.get("cat",null));const pre0=window.__catPre;if(pre0&&cached){const pj=await Promise.race([pre0.p.then(x=>x&&x.ok?x.clone().json().catch(()=>null):null),new Promise(z=>setTimeout(()=>z(null),150))]);if(pj&&pj.ok&&pj.catalog&&pj.catalog.products){window.__catPre=null;S.cat=pj.catalog;store.set("cat",S.cat);draw();return}}if(cached){S.cat=cached;draw()}
  try{const cu=API+(API.includes("?")?"&":"?")+"action=catalog"+(BZ?"&b="+BZ:"");const pre=window.__catPre;window.__catPre=null;const fr=()=>fetch(cu+"&t="+Date.now());const r=await(pre&&pre.u===cu?pre.p.then(x=>x&&x.ok?x:fr(),fr):fr());const j=await r.json();if(j.ok&&j.catalog&&j.catalog.products){S.cat=j.catalog;store.set("cat",S.cat);draw()}else if(!cached)throw 0}
  catch(e){if(!S.cat)$("#app").innerHTML=`<div class="empty" style="padding-top:30vh">${t("loadErr")}<br><br><button class="btn" onclick="location.reload()">${t("retry")}</button></div>`}}
 function draw(){if(window.__stApp){const f=window.__stApp;window.__stApp=null;return f()}const c=S.cat;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="en"?"ltr":"rtl";document.title=sname()||"Catalog";
@@ -2752,7 +2754,7 @@ const stApply=o=>{if(!o||!o.ok||!S.cat)return;const c=S.cat;const P={};(c.produc
  (c.stores||[]).forEach(s=>{const x=(o.st||{})[s.id];if(x)Object.assign(s,x);const l=(o.lk||{})["s_"+s.id];if(l)s.lk=l});if(o.prate)c.prate=o.prate;if(o.closed)c.closed=o.closed;S._ovl=o};
 async function stLoad(_ld){if(/catalog\.html$/.test(location.pathname))return false;const MK="st_miss_"+ST_B();try{if(+localStorage.getItem(MK)>Date.now())return false}catch(e){}
  let ix;try{const r=await fetch(`data/${ST_B()}/index.json?m=${Math.floor(Date.now()/60000)}`,{cache:"no-cache"});if(!r.ok){try{localStorage.setItem(MK,String(Date.now()+3600e3))}catch(e){}return false}ix=await r.json()}catch(e){return false}try{localStorage.removeItem(MK)}catch(e){}if(!ix||!Array.isArray(ix.pc))return false;
- const cached=store.get("cat",null);const first=!S.cat;S.cat={...ix,products:cached&&cached.pubTs===ix.pubTs?cached.products:[]};S._stPart=!(cached&&cached.pubTs===ix.pubTs);if(first||!S._stPart)draw();
+ const cached=(c=>BZ==="souq"&&c&&c.kind!=="platform"?null:c)(store.get("cat",null));const first=!S.cat;S.cat={...ix,products:cached&&cached.pubTs===ix.pubTs?cached.products:[]};S._stPart=!(cached&&cached.pubTs===ix.pubTs);if(first||!S._stPart)draw();
  /* the pieces: the store being viewed first, then the rest, four at a time */
  const want=[...ix.pc].sort((a,b)=>(b.k===S.st)-(a.k===S.st));const got={};let t=0;const redraw=()=>{clearTimeout(t);t=setTimeout(()=>{try{draw()}catch(e){}},250)};
  if(S._stPart){let i=0;const one=async()=>{while(i<want.length){const pc=want[i++];try{const r=await fetch(`data/${ST_B()}/${pc.f}`);if(r.ok){got[pc.k]=await r.json();S.cat.products=want.flatMap(x=>got[x.k]||[]);redraw()}}catch(e){}}};await Promise.all([one(),one(),one(),one()]);S._stPart=false;S.cat.products=want.flatMap(x=>got[x.k]||[]);try{store.set("cat",S.cat)}catch(e){}draw()}
@@ -4134,7 +4136,7 @@ const SBC={src:"",at:0};
 {const _f=window.fetch.bind(window);window.fetch=async function(u,o){const s=String(u&&u.url||u||"");
  if(SBP&&(!o||!o.method||/^get$/i.test(o.method))&&/[?&]action=catalog(&|$)/.test(s)&&!/[?&]nosb=1/.test(s)){{const lv=await (async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const r=await fetch(U+"/rest/v1/catalog_live?select=biz,doc,published_at&biz=in.(%22%22"+(b?",%22"+b+"%22":"")+")",{headers:{apikey:K,Accept:"application/json"},cache:"no-cache",signal:ac.signal});clearTimeout(tm);
-  if(r.ok){const L=await r.json();const h=(b&&L.find(x=>x.biz===b))||L.find(x=>x.biz==="");
+  if(r.ok){const L=await r.json();const h=b?L.find(x=>x.biz===b):L.find(x=>x.biz==="");/* (3.99.1) never another catalog in its place */
    if(h&&h.doc&&h.doc.fast===true&&Array.isArray(h.doc.products)&&h.doc.products.length&&Date.now()-Date.parse(h.published_at)<9*60000)return new Response(JSON.stringify({ok:true,catalog:h.doc,src:"live"}),{status:200,headers:{"Content-Type":"application/json"}})}}catch(e){}return null})();if(lv)return lv}}
  if(0&&SBP&&(!o||!o.method||/^get$/i.test(o.method))&&/[?&]action=catalog(&|$)/.test(s)&&!/[?&]nosb=1/.test(s)){
   try{const m=s.match(/[?&]b=([^&]*)/);const b=m?decodeURIComponent(m[1]):"";const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),3500);
