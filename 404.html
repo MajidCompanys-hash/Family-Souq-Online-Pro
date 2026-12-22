@@ -39,7 +39,7 @@
  if((Q.get("s")||Q.get("api"))&&!Q.get("b")&&!Q.get("m")&&!Q.get("d")&&!Q.get("i")&&!Q.has("acc")){Q.set("b","souq");history.replaceState(history.state,"",L.pathname+"?"+Q.toString()+L.hash)}
  /* (3.100.1) a company catalog marked «toPf» (set in «إدارة أعمالي» ← «الكتالوج دائمًا للسوق العائلي») opens the family market instead —
     except portals, tracking, forms and the owner preview (own=1) */
- window.__pfGo=c=>{try{const P=new URLSearchParams(location.search);if(!c||c.toPf!==true||c.kind==="platform"||!P.get("b")||P.get("b")==="souq"||["m","d","i","acc","join","intake","rv","pay","ord","cx","cv","pq","lc","np","to","own"].some(k=>P.has(k)))return false;P.delete("st");P.delete("pd");P.set("b","souq");location.replace(location.pathname+"?"+P.toString()+location.hash);return true}catch(e){return false}};
+ window.__pfGo=c=>{try{const P=new URLSearchParams(location.search);if(!c||c.toPf!==true||c.kind==="platform"||P.get("b")==="souq"||["m","d","i","acc","join","intake","rv","pay","ord","cx","cv","pq","lc","np","to","own"].some(k=>P.has(k)))return false;P.delete("st");P.delete("pd");P.set("b","souq");location.replace(location.pathname+"?"+P.toString()+location.hash);return true}catch(e){return false}};
  const sid=Q.get("s")||"";const api=Q.get("api")||(sid?"https://script.google.com/macros/s/"+sid+"/exec":"");if(!api)return;
  const bz=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);const u=api+(api.includes("?")?"&":"?")+"action=catalog"+(bz?"&b="+bz:"");
  window.__catPre={u,p:(async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.101.0";
+ const v="3.101.1";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -1678,7 +1678,7 @@ function fsPost(){if(!fsOn())return;const c=S.cat;const main=document.querySelec
  if(!isStore&&!document.getElementById("fs-top")){const hd=document.querySelector("#app header.top");if(hd)hd.insertAdjacentHTML("afterend",fsTop(home))}
  if(!isStore&&!document.getElementById("fs-home")){const anchor=document.getElementById("pfs")||main;anchor.insertAdjacentHTML("beforebegin",home?fsHome():fsDeptHead())}
  const lb=document.querySelector("header.top [data-a=lang]");if(lb&&innerWidth<=430&&!lb.dataset.fs){lb.dataset.fs=1;lb.setAttribute("aria-label",lb.textContent.trim());lb.textContent=S.lang==="ar"?"EN":"ع"}
- const lg=document.querySelector("header.top .logo");if(lg&&!lg.querySelector("img")&&!lg.dataset.fs){lg.dataset.fs=1;lg.replaceChildren((window.__lgT||(window.__lgT=(()=>{const t=document.createElement("template");t.innerHTML=mlgBrand("pf");return t})())).content.cloneNode(true));lg.classList.add("fs-logo","mlg-hd")}
+ const lg=document.querySelector("header.top .logo");if(lg&&!lg.querySelector("img")&&!lg.dataset.fs&&S.cat&&S.cat.kind==="platform"){lg.dataset.fs=1;lg.innerHTML=`<img class="fs-blogo" src="icons/fs-logo.png" alt="${esc(S.cat.store||"السوق العائلي")}" width="44" height="44" decoding="async">`;lg.classList.add("fs-logo","fs-blogo-w")}if(lg&&!lg.querySelector("img")&&!lg.dataset.fs){lg.dataset.fs=1;lg.replaceChildren((window.__lgT||(window.__lgT=(()=>{const t=document.createElement("template");t.innerHTML=mlgBrand("pf");return t})())).content.cloneNode(true));lg.classList.add("fs-logo","mlg-hd")}
  const pfs=document.getElementById("pfs");if(pfs&&!isStore)pfs.style.display=S.dept?"none":"";
  document.querySelectorAll("#pfs .st-c[data-v]").forEach(t=>{const n=shelfNoOf(t.dataset.v);if(n&&!t.querySelector(".fs-sb"))t.insertAdjacentHTML("afterbegin",`<span class="fs-sb">${LL("رف","Shelf")} ${esc(n)}</span>`)});
  if(isStore){const h=document.querySelector("#pfs .st-i b");const n=shelfNoOf(Q.get("st"));if(h&&n&&!h.parentElement.querySelector(".fs-sb2")){const s=(c.shelves||[]).find(x=>x.mid===Q.get("st"));h.insertAdjacentHTML("afterend",`<span class="fs-sb2">${LL("رف","Shelf")} ${esc(n)}${s?" · "+esc(fsDN(s.dept)):""}</span>`)}}
@@ -6025,9 +6025,9 @@ function fsC128svg(t,o){o=o||{};const v=fsC128vals(t);if(!v)return"";const q=10;
  const W=x+q,H=(o.h||40)+(o.text===false?0:13);
  return`<svg class="c128" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${o.w||W*2}" ${o.fit?'preserveAspectRatio="none"':""} shape-rendering="crispEdges" role="img" aria-label="${esc(t)}"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${bars.join("")}</g>${o.text===false?"":`<text x="${W/2}" y="${H-2}" font-size="10" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#000">${esc(t)}</text>`}</svg>`}
 const fsNoInt=n=>{const m=/^\s*fsq[\s\-_]*0*(\d{1,9})\s*$/i.exec(String(n||""));return m?"FS-PRD-"+m[1].padStart(6,"0"):""};
-function fsNoBlock(p){const n=p&&p.no;const v=fsNoInt(n);if(!v)return"";return`<div class="fsno" title="${esc(n)}">${fsC128svg(v,{h:22,text:false,w:"100%",fit:true})}<span dir="ltr">${esc(n)}</span></div>`}
+function fsNoBlock(p){const n=p&&p.no;const v=fsNoInt(n);if(!v)return"";return`<div class="fsno" title="${esc(n)}"><span dir="ltr">${esc(n)}</span></div>`}
 {const _c3=card;card=function(p){const h=_c3.apply(this,arguments);try{const b=fsNoBlock(p);return b?h.replace('<div class="cb">',b+'<div class="cb">'):h}catch(e){return h}}}
-document.head.insertAdjacentHTML("beforeend",`<style>.fsno{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 8px 0;background:#fff}.fsno svg{display:block;width:100%;max-width:150px;height:22px}.fsno span{font:600 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#3b4a44;letter-spacing:.3px}</style>`);
+document.head.insertAdjacentHTML("beforeend",`<style>.fsno{display:flex;justify-content:center;padding:4px 8px 0}.fsno span{padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.05)}.fsno svg{display:block;width:100%;max-width:150px;height:22px}.fsno span{font:600 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#3b4a44;letter-spacing:.3px}</style>`);
 
 /* ===== (3.101.0) visit log — only when the owner turns on «سجل الزوار» in «إدارة أعمالي» (the catalog then carries vis:true).
    An anonymous id on the phone (no name, no phone, no IP); a reload keeps the same visit; time is counted only while the
