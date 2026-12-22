@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.100.3";
+ const v="3.101.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -6028,6 +6028,70 @@ const fsNoInt=n=>{const m=/^\s*fsq[\s\-_]*0*(\d{1,9})\s*$/i.exec(String(n||""));
 function fsNoBlock(p){const n=p&&p.no;const v=fsNoInt(n);if(!v)return"";return`<div class="fsno" title="${esc(n)}">${fsC128svg(v,{h:22,text:false,w:"100%",fit:true})}<span dir="ltr">${esc(n)}</span></div>`}
 {const _c3=card;card=function(p){const h=_c3.apply(this,arguments);try{const b=fsNoBlock(p);return b?h.replace('<div class="cb">',b+'<div class="cb">'):h}catch(e){return h}}}
 document.head.insertAdjacentHTML("beforeend",`<style>.fsno{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 8px 0;background:#fff}.fsno svg{display:block;width:100%;max-width:150px;height:22px}.fsno span{font:600 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#3b4a44;letter-spacing:.3px}</style>`);
+
+/* ===== (3.101.0) visit log — only when the owner turns on «سجل الزوار» in «إدارة أعمالي» (the catalog then carries vis:true).
+   An anonymous id on the phone (no name, no phone, no IP); a reload keeps the same visit; time is counted only while the
+   page is on screen; written straight to Supabase (vis_hit: it can add to its own visit and read nothing). ===== */
+const VS={on:false,sid:"",vid:"",first:false,t0:0,ev:[],pg:0,exit:"",tm:0,last:"",qT:0};
+const vsId=()=>{let a="";try{const b=new Uint8Array(12);crypto.getRandomValues(b);a=[...b].map(x=>x.toString(36).padStart(2,"0")).join("")}catch(e){a=Math.random().toString(36).slice(2)+Date.now().toString(36)}return a.replace(/[^a-z0-9]/g,"").slice(0,22).padEnd(10,"0")};
+function vsDevice(){const u=navigator.userAgent||"";const v=(re,i)=>{const m=re.exec(u);return m?String(m[i||1]).replace(/_/g,"."):""};
+ let dev="أخرى",os="",osv="",br="أخرى";
+ const iPad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ if(/iPhone/.test(u)){dev="iPhone";os="iOS";osv=v(/OS (\d+[_.]\d+)/)}
+ else if(iPad){dev="iPad";os="iPadOS";osv=v(/OS (\d+[_.]\d+)/)||v(/Version\/(\d+\.\d+)/)}
+ else if(/Android/.test(u)){os="Android";osv=v(/Android (\d+(?:\.\d+)?)/);dev=/SM-|Samsung/i.test(u)?"Samsung":/HUAWEI|HONOR|HarmonyOS|; (?:ELE|VOG|ANA|NOH|LIO|JAD|MNA|ALN|BRA)-/i.test(u)?"Huawei":/Redmi|Xiaomi|POCO|\bMi \d/i.test(u)?"Xiaomi":/OPPO|CPH\d{4}/i.test(u)?"Oppo":/vivo/i.test(u)?"vivo":/Pixel/.test(u)?"Pixel":"Android"}
+ else if(/Windows/.test(u)){dev="Windows";os="Windows";osv=/NT 10/.test(u)?"10/11":v(/NT (\d+\.\d+)/)}
+ else if(/Macintosh|Mac OS X/.test(u)){dev="Mac";os="macOS";osv=v(/Mac OS X (\d+[_.]\d+)/)}
+ else if(/CrOS/.test(u)){dev="Chromebook";os="ChromeOS"}else if(/Linux/.test(u)){dev="Linux";os="Linux"}
+ br=/Instagram/.test(u)?"Instagram":/FBAN|FBAV|FB_IAB/.test(u)?"Facebook":/TikTok|musical_ly|BytedanceWebview/i.test(u)?"TikTok":/SamsungBrowser/.test(u)?"Samsung Internet":/EdgA?\/|EdgiOS/.test(u)?"Edge":/OPR\/|Opera/.test(u)?"Opera":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"أخرى";
+ const coarse=matchMedia("(pointer:coarse)").matches;const dt=iPad?"tablet":coarse?(Math.min(screen.width,screen.height)<600?"phone":"tablet"):"desktop";
+ let pwa=false;try{pwa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
+ return{dev,os,os_ver:osv.slice(0,16),browser:br,dev_type:dt,pwa,screen:Math.round(screen.width)+"x"+Math.round(screen.height)}}
+function vsSource(){const P=new URLSearchParams(location.search);const clean=x=>{x=String(x||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,24);return x.length>=2?x:""};
+ const map={wa:"whatsapp",whatsapp:"whatsapp",ig:"instagram",insta:"instagram",instagram:"instagram",fb:"facebook",facebook:"facebook",tiktok:"tiktok",tt:"tiktok",google:"google",snap:"snapchat",snapchat:"snapchat",x:"x",twitter:"x",qr:"qr",share:"share"};
+ const s=clean(P.get("src")||P.get("utm_source"));if(s)return{src:map[s]||s,ref:""};
+ const u=navigator.userAgent||"";let h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+ if(h&&h===location.hostname)h="";
+ const R=[[/whatsapp|(^|\.)wa\.me$/,"whatsapp"],[/instagram\.com$/,"instagram"],[/facebook\.com$|(^|\.)fb\.(com|me)$|messenger\.com$/,"facebook"],[/tiktok\.com$/,"tiktok"],[/(^|\.)google\./,"google"],[/snapchat\.com$/,"snapchat"],[/(^|\.)t\.co$|twitter\.com$|(^|\.)x\.com$/,"x"]];
+ for(const[re,k]of R)if(re.test(h))return{src:k,ref:h};
+ if(/Instagram/.test(u)||(typeof igFrom!=="undefined"&&igFrom.now))return{src:"instagram",ref:h};
+ if(/FBAN|FBAV|FB_IAB/.test(u))return{src:"facebook",ref:h};
+ if(/TikTok|musical_ly|BytedanceWebview/i.test(u))return{src:"tiktok",ref:h};
+ if(P.get("c"))return{src:"share",ref:h};
+ return h?{src:"link",ref:h.slice(0,80)}:{src:"direct",ref:""}}
+function vsWho(){try{const m=S.me||{};const ph=String(m.phone||"").replace(/\D/g,"");if(!m.name||ph.length<7)return"";return String(m.name).slice(0,40)+" ••"+ph.slice(-3)}catch(e){return""}}
+function vsSend(p,keep){if(!SBP)return;try{fetch(SBP.u+"/rest/v1/rpc/vis_hit",{method:"POST",headers:{apikey:SBP.k,"Content-Type":"application/json"},body:JSON.stringify({p:{sid:VS.sid,vid:VS.vid,...p}}),keepalive:!!keep}).then(r=>r&&r.json?r.json():null).then(j=>{if(j&&j.ok===false&&j.error==="none"&&p.op==="beat"){vsNewSession();vsStartSend()}}).catch(()=>{})}catch(e){}}
+function vsNewSession(){VS.sid=vsId();VS.pg=0;try{sessionStorage.setItem("fs_vs",JSON.stringify({sid:VS.sid,at:Date.now()}))}catch(e){}}
+function vsStartSend(){const d=vsDevice(),s=vsSource();vsSend({op:"start",biz:(S.cat&&S.cat.biz)||BZ||"",first:VS.first,entry:VS.exit||"home",src:s.src,ref:s.ref,lang:S.lang==="en"?"en":"ar",who:vsWho(),...d});VS.first=false}
+function vsStart(){if(VS.on||!SBP||!S.cat||S.cat.vis!==true)return;VS.on=true;
+ try{VS.vid=localStorage.getItem("fs_vid")||"";if(!/^[a-z0-9]{8,40}$/.test(VS.vid)){VS.vid=vsId();VS.first=true;localStorage.setItem("fs_vid",VS.vid)}}catch(e){VS.vid=vsId();VS.first=true}
+ let o=null;try{o=JSON.parse(sessionStorage.getItem("fs_vs")||"null")}catch(e){}
+ if(o&&/^[a-z0-9]{8,40}$/.test(o.sid)&&Date.now()-o.at<30*60000)VS.sid=o.sid;else vsNewSession();
+ const P=new URLSearchParams(location.search);VS.exit=P.get("st")?"store":P.get("pd")?"product":P.has("join")?"join":"home";
+ vsStartSend();VS.t0=document.visibilityState==="visible"?Date.now():0;
+ setInterval(()=>{if(document.visibilityState==="visible")vsBeat(false)},30000)}
+function vsBeat(end,keep){if(!VS.on)return;const now=Date.now();const a=VS.t0?Math.round((now-VS.t0)/1000):0;VS.t0=end?0:(document.visibilityState==="visible"?now:0);
+ try{sessionStorage.setItem("fs_vs",JSON.stringify({sid:VS.sid,at:now}))}catch(e){}
+ const ev=VS.ev.splice(0,20);const pg=VS.pg;VS.pg=0;vsSend({op:"beat",a,pg,exit:VS.exit,who:vsWho()||undefined,ev,end:!!end},keep)}
+function vsEv(k,r,l,page){if(!VS.on)return;VS.ev.push({k,r:String(r||"").slice(0,60),l:String(l||"").slice(0,80)});if(page){VS.pg++;VS.exit=String(page).slice(0,80)}
+ clearTimeout(VS.tm);VS.tm=setTimeout(()=>{if(VS.ev.length&&document.visibilityState==="visible")vsBeat(false)},VS.ev.length>=8?300:8000)}
+document.addEventListener("visibilitychange",()=>{if(!VS.on)return;if(document.visibilityState==="hidden")vsBeat(false,true);
+ else{let o=null;try{o=JSON.parse(sessionStorage.getItem("fs_vs")||"null")}catch(e){}if(!o||Date.now()-o.at>30*60000){vsNewSession();vsStartSend()}VS.t0=Date.now()}});
+window.addEventListener("pagehide",()=>{if(VS.on)vsBeat(true,true)});
+{const _d=draw;draw=function(){const r=_d.apply(this,arguments);try{if(!VS.on&&S.cat&&S.cat.products)vsStart()}catch(e){}return r}}
+{const _p=pdOpen;pdOpen=function(id){const r=_p.apply(this,arguments);try{const p=((S.cat||{}).products||[]).find(x=>x.id===id);if(p)vsEv("product",id,p.name,"product:"+p.name)}catch(e){}return r}}
+document.addEventListener("click",e=>{if(!VS.on)return;const t=e.target;const b=t.closest&&t.closest("[data-a]");
+ const wa=t.closest&&t.closest('a[href*="wa.me"],a[href*="whatsapp.com"],a[href^="tel:"]');if(wa){vsEv("contact",wa.href.includes("tel:")?"tel":"whatsapp");return}
+ if(!b)return;const a=b.dataset.a,v=b.dataset.v||b.dataset.id||"";
+ if(["st","stGo","stOpen","scGo"].includes(a)&&v){let n="";try{n=(stOf(v)||{}).name||""}catch(x){}vsEv("store",v,n,"store:"+(n||v))}
+ else if(a==="inc"){const k=String(b.dataset.k||"").split(/[:|_~]/)[0];if(!(+S.cart[b.dataset.k]>0)){let n="";try{n=(((S.cat||{}).products||[]).find(x=>x.id===k)||{}).name||""}catch(x){}vsEv("cart",k,n)}}
+ else if(a==="cart")vsEv("page","cart","السلة","cart");
+ else if(a==="send")vsEv("buy","","");
+ else if(["fsFav","scL","scplike","rxUp","rxDown","prate"].includes(a)||/^rx/.test(a))vsEv("like",v,a);
+ else if(["ordWa","chStart","chStore","chInbox","jhSendWa","pdfWa","cxSend"].includes(a))vsEv("contact",v,a);
+ else if(["acOpen","accSheet","jnGo","obForm","howOpen","aboutOpen","wlOpen","nvMkt","nvMine","nvMem","nvHome"].includes(a))vsEv("page",a,"",a)},true);
+document.addEventListener("input",e=>{if(!VS.on||e.target.id!=="q")return;clearTimeout(VS.qT);const v=e.target.value.trim();if(v.length<2)return;VS.qT=setTimeout(()=>{if(v!==VS.last){VS.last=v;vsEv("search","",v.slice(0,40),"search")}},1500)});
+{const _f=window.fetch;window.fetch=function(u,o){const pr=_f.apply(this,arguments);try{if(VS.on&&o&&typeof o.body==="string"&&o.body.indexOf('"action":"order"')>=0)pr.then(r=>r.clone().json()).then(j=>{if(j&&j.ok){vsEv("order",j.number||j.id||"","");vsBeat(false)}}).catch(()=>{})}catch(e){}return pr}}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
