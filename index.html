@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.101.1";
+ const v="3.101.2";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -375,7 +375,7 @@ const stOf=id=>((S.cat&&S.cat.stores)||[]).find(x=>x.id===id);
 function pfStrip(){if(!S.cat||S.cat.kind!=="platform"||document.getElementById("pfs"))return;const ss=S.cat.stores||[];const t=document.querySelector("#app .tools");if(!t)return;const s=S.st&&stOf(S.st);
  const logo=x=>mLogo(x);
  t.insertAdjacentHTML("afterend",s?`<section id="pfs" class="wrap"><div class="st-h"><div class="st-l">${logo(s)}</div><div class="st-i"><b>${esc(s.name)}</b>${s.city?`<span>📍 ${esc(s.city)}</span>`:""}${s.about?`<p>${esc(s.about)}</p>`:""}${s.links?`<span dir="ltr" style="text-align:right">${esc(s.links)}</span>`:""}</div><button class="pb2" data-a="st" data-v="">${LL("كل المتاجر","All stores")}</button></div></section>`
-  :ss.length?`<section id="pfs" class="wrap"><div class="st-ttl">${LL("شركاؤنا","Our partners")}</div><div class="st-row">${pfOrder(ss).map(x=>{const pw=x.id===pfPow();return`<button class="st-c${pw?" st-pow":""}" data-a="st" data-v="${esc(x.id)}">${pw?`<i class="st-star">⭐ ${LL("شريك الأسبوع","Partner of the week")}</i>`:""}<div class="st-l">${logo(x)}</div><b>${esc(x.name)}</b><span>${x.n||0} ${LL("منتج","items")}</span>${pw&&x.about?`<small class="st-ab">${esc(String(x.about).slice(0,80))}</small>`:""}</button>`}).join("")}</div></section>`:"")}
+  :ss.length?`<section id="pfs" class="wrap"><div class="st-ttl">${LL("شركاؤنا","Our partners")}</div><div class="st-row">${pfOrder(ss).map(x=>{const pw=x.id===pfPow();return`<button class="st-c${pw?" st-pow":""}" data-a="st" data-v="${esc(x.id)}">${pw?`<i class="st-star">⭐ ${LL("شريك الأسبوع","Partner of the week")}</i>`:""}<div class="st-l">${logo(x)}</div><b>${esc(x.name)}</b><span>${x.n||0} ${LL("منتج","items")}</span>${pw&&x.about?`<small class="st-ab" title="${esc(String(x.about).slice(0,300))}">${esc(String(x.about).slice(0,240))}</small>`:""}</button>`}).join("")}</div></section>`:"")}
 /* (3.45) the owner's «partner of the week» leads the strip */
 function pfPow(){const f=(S.cat&&S.cat.fsq)||{};return f.pow&&f.pow!=="auto"?f.pow:((S.cat&&S.cat.stores||[]).find(s=>s.id===f.pow)||{}).id||""}
 function pfOrder(ss){const p=pfPow();if(!p)return ss;const i=ss.findIndex(x=>x.id===p);return i>0?[ss[i],...ss.slice(0,i),...ss.slice(i+1)]:ss}
@@ -6119,6 +6119,73 @@ document.addEventListener("click",e=>{if(!VS.on)return;const t=e.target;const b=
  else if(["acOpen","accSheet","jnGo","obForm","howOpen","aboutOpen","wlOpen","nvMkt","nvMine","nvMem","nvHome"].includes(a))vsEv("page",a,"",a)},true);
 document.addEventListener("input",e=>{if(!VS.on||e.target.id!=="q")return;clearTimeout(VS.qT);const v=e.target.value.trim();if(v.length<2)return;VS.qT=setTimeout(()=>{if(v!==VS.last){VS.last=v;vsEv("search","",v.slice(0,40),"search")}},1500)});
 {const _f=window.fetch;window.fetch=function(u,o){const pr=_f.apply(this,arguments);try{if(VS.on&&o&&typeof o.body==="string"&&o.body.indexOf('"action":"order"')>=0)pr.then(r=>r.clone().json()).then(j=>{if(j&&j.ok){vsEv("order",j.number||j.id||"","");vsBeat(false)}}).catch(()=>{})}catch(e){}return pr}}
+/* ===== (3.101.2) stores screen — one tidy layout: equal store cards (logo, name, count, short description in the same places),
+   one badge per card, long texts shortened with «المزيد» only when they are really cut, store page header aligned ===== */
+document.head.insertAdjacentHTML("beforeend",`<style id="st_tidy">
+#pfs .st-row{align-items:stretch}
+#pfs .st-c{justify-content:flex-start;text-align:center;padding-top:20px!important}
+#pfs .st-c .st-l{flex:none}
+#pfs .st-c>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;min-height:2.7em;text-align:center;overflow-wrap:anywhere}
+#pfs .st-c>span{flex:none}
+#pfs .st-c .st-ab{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:none;width:100%;text-align:center;line-height:1.45;font-size:11.5px}
+#pfs .st-c .sc-fx{position:absolute;top:-9px;inset-inline-start:8px;z-index:4;font-size:10.5px;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#pfs .st-c .sc-fx~.ft-b{display:none}
+#pfs .st-c .ft-b{top:-9px;inset-inline-end:8px;font-size:10.5px;padding:2px 8px}
+#pfs .st-c.st-pow .ft-b{display:none}
+#pfs.shf .st-h{align-items:flex-start}
+#pfs .st-h .st-l{margin-top:2px}
+#pfs .st-h .st-i{min-width:0;flex:1 1 220px}
+#pfs .shf-ab{line-height:1.6}
+.shf-more[hidden]{display:none!important}
+#pfs .sc-pro{position:relative;padding-top:22px}
+#pfs .sc-pro .sc-ft{position:absolute;top:-10px;inset-inline-start:12px}
+#pfs .sc-ac{justify-content:center}
+.fs-more-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fs-more-t.open{display:block;-webkit-line-clamp:unset}
+</style>`);
+function fsMoreFix(){
+ document.querySelectorAll(".shf-more").forEach(b=>{const p=b.previousElementSibling;if(!p||p.classList.contains("open"))return;b.hidden=p.scrollHeight<=p.clientHeight+2});
+ /* any other long text on the store page (policies, notes): 3 lines + «المزيد» */
+ document.querySelectorAll("#pfs .st-pol p, #pfs .st-pol div:not(:has(*))").forEach(p=>{if(p.dataset.fm||(p.textContent||"").trim().length<140)return;p.dataset.fm=1;p.classList.add("fs-more-t");
+  p.insertAdjacentHTML("afterend",`<button type="button" class="shf-more" data-a="shfMore">${LL("المزيد","More")}</button>`)})}
+{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{fsMoreFix()}catch(e){}})};
+ new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});addEventListener("resize",run);addEventListener("load",run)}
+/* (3.101.2) store page — the products and the order come first: a compact header (logo, name, city · count, a 2-line
+   description with «المزيد»), two buttons (✉️ راسل المتجر · ℹ️ عن المتجر); the rest (stats, likes, questions, policies,
+   share) is only folded away and shown again with «عن المتجر». Nothing is moved out of the header and no action changes. */
+let ST_INFO_OPEN=false;
+function stTidy(){const h=document.querySelector("#pfs .st-h[data-shf]");if(!h)return;const i=h.querySelector(".st-i");if(!i)return;const pfs=h.closest("#pfs");
+ pfs.classList.toggle("st-open",ST_INFO_OPEN);
+ let meta=i.querySelector(":scope>.st-meta");if(!meta){meta=document.createElement("div");meta.className="st-meta";const b=i.querySelector(":scope>b");if(b)b.after(meta);else i.prepend(meta)}
+ i.querySelectorAll(":scope>span").forEach(x=>meta.appendChild(x));
+ let act=i.querySelector(":scope>.st-act");if(!act){act=document.createElement("div");act.className="st-act";act.innerHTML=`<button type="button" class="st-infob" aria-expanded="${ST_INFO_OPEN}"><span aria-hidden="true">ℹ️</span> ${LL("عن المتجر","About the store")} <i aria-hidden="true">⌄</i></button>`;i.appendChild(act)}
+ const ch=i.querySelector(":scope>.ch-stb");if(ch)act.prepend(ch);
+ if(!h.classList.contains("st-td"))h.classList.add("st-td")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".st-infob");if(!b)return;ST_INFO_OPEN=!ST_INFO_OPEN;b.setAttribute("aria-expanded",ST_INFO_OPEN);
+ const pfs=document.getElementById("pfs");if(pfs)pfs.classList.toggle("st-open",ST_INFO_OPEN);setTimeout(()=>{try{fsMoreFix()}catch(x){}},30)});
+{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{stTidy()}catch(e){}})};new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true})}
+document.head.insertAdjacentHTML("beforeend",`<style id="st_tidy2">
+#pfs .st-h.st-td{flex-wrap:nowrap;align-items:flex-start;gap:12px;padding:14px 14px 12px}
+#pfs .st-td .st-l{width:60px;height:60px;flex:0 0 60px}
+#pfs .st-td .st-i{display:flex;flex-direction:column;align-items:stretch;text-align:start;gap:6px;flex:1 1 0;min-width:0}
+#pfs .st-td .st-i>*{margin-block:0}
+#pfs .st-td .st-i>b{font-size:18px;line-height:1.3;padding-inline-end:104px}
+#pfs .st-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;color:var(--muted)}
+#pfs .st-meta>span+span::before{content:"·";margin-inline-end:10px;opacity:.6}
+#pfs .st-td .shf-ab{font-size:13.5px;line-height:1.65;color:var(--ink)}
+#pfs .st-td .shf-more{margin-top:-4px}
+#pfs .st-act{order:5;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+#pfs .st-act{flex-wrap:nowrap;max-width:480px}#pfs .st-act>*{flex:1 1 0;min-width:0;white-space:nowrap;padding-inline:10px!important;min-height:42px;margin:0!important;width:auto!important;border-radius:12px!important;font-size:14px}
+#pfs .st-infob{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 14px}
+#pfs .st-infob i{font-style:normal;transition:transform .2s}#pfs .st-infob[aria-expanded="true"] i{transform:rotate(180deg)}
+#pfs .st-td .shf-x{position:absolute;top:12px;inset-inline-end:12px;margin:0}
+#pfs .st-td .st-i>.qa-sb,#pfs .st-td .st-i>.lk,#pfs .st-td .st-i>.v38-sa,#pfs .st-td .st-i>.st-pol{order:6}
+#pfs:not(.st-open) .st-td .st-i>.qa-sb,#pfs:not(.st-open) .st-td .st-i>.lk,#pfs:not(.st-open) .st-td .st-i>.v38-sa,#pfs:not(.st-open) .st-td .st-i>.st-pol,#pfs:not(.st-open) .st-h.st-td~.sc-pro{display:none!important}
+#pfs.st-open .st-td .st-i>.qa-sb,#pfs.st-open .st-td .st-i>.v38-sa{align-self:flex-start}
+#pfs.st-open .st-h.st-td~.sc-pro{animation:stIn .2s ease}@keyframes stIn{from{opacity:0;transform:translateY(-4px)}}
+@media (max-width:520px){#pfs .st-td .st-l{width:50px;height:50px;flex-basis:50px}#pfs .st-td .st-i>b{font-size:16.5px;padding-inline-end:96px}#pfs .st-td .shf-x{top:10px;inset-inline-end:10px;font-size:12px;padding:5px 10px}}
+@media (prefers-reduced-motion:reduce){#pfs .st-infob i{transition:none}#pfs.st-open .st-h.st-td~.sc-pro{animation:none}}
+</style>`);
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
