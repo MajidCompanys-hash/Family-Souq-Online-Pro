@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.101.2";
+ const v="3.101.3";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -1680,7 +1680,7 @@ function fsAdsFill(){const box=document.getElementById("fs-ads");if(!box||box.da
  const vis=()=>[...r.children].filter(x=>x.offsetParent!==null);let k=0,hold=0;
  const sync=()=>{const v=vis(),w=r.clientWidth||1;k=Math.round(Math.abs(r.scrollLeft)/w);const all=[...r.children];dots.forEach((d,i)=>d.classList.toggle("on",all[i]===v[k]))};
  r.addEventListener("scroll",()=>{clearTimeout(r._t);r._t=setTimeout(sync,80)},{passive:true});["pointerdown","touchstart","focusin"].forEach(e=>r.addEventListener(e,()=>{hold=Date.now()},{passive:true}));
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const t=setInterval(()=>{if(!document.body.contains(r))return clearInterval(t);if(document.hidden||Date.now()-hold<8000)return;const v=vis();if(v.length<2)return;k=(k+1)%v.length;v[k].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})},5000)}}
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const t=setInterval(()=>{if(!document.body.contains(r))return clearInterval(t);if(document.hidden||Date.now()-hold<8000)return;const rb=r.getBoundingClientRect();if(rb.bottom<=0||rb.top>=innerHeight)return;const v=vis();if(v.length<2)return;k=(k+1)%v.length;/* (3.101.3) move only the banner sideways — never the page (scrollIntoView pulled the page back up to the ad) */const d=v[k].getBoundingClientRect().left-rb.left;r.scrollBy({left:d,top:0,behavior:"smooth"})},5000)}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="fsAd"]');if(!b)return;e.preventDefault();e.stopPropagation();const a=fsAdsLive().find(x=>x.id===b.dataset.v);if(!a||!a.link)return;
  if(a.link==="offers"){S.dept="offers";S.c="";S.q="";draw();scrollTo({top:0})}else if(a.link==="join"){const u=new URL(location.href);u.searchParams.set("join","1");u.searchParams.delete("st");location.href=u.toString()}else if(/^https:\/\//.test(a.link))window.open(a.link,"_blank","noopener")},true);
 document.head.insertAdjacentHTML("beforeend",`<style>
