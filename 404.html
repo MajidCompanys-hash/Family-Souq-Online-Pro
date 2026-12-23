@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.101.6";
+ const v="3.102.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -6180,6 +6180,77 @@ document.head.insertAdjacentHTML("beforeend",`<style id="fs_now">
  border:1px solid color-mix(in srgb,#2e9e5b 35%,var(--line));background:color-mix(in srgb,#2e9e5b 9%,var(--card));color:var(--ink);font-size:13px;font-weight:700;line-height:1.3}
 #fs-now svg{flex:none;opacity:.85}#fs-now .d{flex:none;width:8px;height:8px;border-radius:50%;background:#2e9e5b;box-shadow:0 0 0 3px rgba(46,158,91,.2);animation:fsNowP 2s infinite}
 @keyframes fsNowP{50%{box-shadow:0 0 0 6px rgba(46,158,91,0)}}@media (prefers-reduced-motion:reduce){#fs-now .d{animation:none}}
+</style>`);
+/* ===== (3.102.0) order cancellation — phase 1 (server 71).
+   «طلباتي»: «✖ إلغاء» on each order → the server says what is possible now: cancel at once (before the order is accepted),
+   send a request (accepted / being prepared), or not (delivered → complaints & returns). A reason from the list, notes,
+   no fee, and a confirmation step before anything is sent. The request's status stays visible in «طلباتي».
+   Merchant portal, «الطلبات المباشرة»: «✓ قبول الطلب», the customers' cancellation requests with approve / reject (+ reason),
+   and a cancelled order can no longer be delivered. ===== */
+const CNS={},CN_L={pending:["⏳ طلب الإلغاء قيد المراجعة","⏳ Cancellation under review"],cancelled:["✖ أُلغي الطلب","✖ Order cancelled"],approved:["✖ أُلغي الطلب (بالموافقة)","✖ Order cancelled (approved)"],rejected:["↩︎ رُفض طلب الإلغاء","↩︎ Cancellation declined"]};
+const cnEl=r=>!!(r&&/^ORD-\d{6}-\d{2,6}$/.test(String(r.number||""))&&r.dcode&&!r.pv&&r.pay!=="salary"&&Date.now()-(+r.ts||0)<45*864e5);
+function cnHist(no){return(store.get("hist",[])||[]).find(x=>x.number===no)||null}
+function cnSaveRec(no,rec){const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===no);if(i>=0){h[i]={...h[i],cn:rec?rec.st:""};store.set("hist",h)}}
+async function cnAsk(no,op,extra){const r=cnHist(no)||{};try{return await apiP({action:"cn",op,no,dc:r.dcode||"",ph:r.phone||(S.me||{}).phone||"",...(extra||{})})}catch(e){return null}}
+const cnTm=a=>{try{return new Date(a).toLocaleString(S.lang==="en"?"en-GB":"ar-OM",{dateStyle:"medium",timeStyle:"short"})}catch(e){return""}};
+function cnStatusBox(j){const r=j.rec;if(!r)return"";const L=CN_L[r.st]||[r.st,r.st];
+ return`<div class="cn-box cn-${esc(r.st)}"><b>${LL(L[0],L[1])}</b><div class="note">${LL("السبب","Reason")}: ${esc(r.reason)} · ${cnTm(r.at)}</div>${r.st==="pending"?`<div class="note">${r.to==="merchant"&&!r.esc?LL(`ينتظر رد المتجر (خلال ${j.hrs||24} ساعة)، ثم إدارة المنصة.`,`Waiting for the store (within ${j.hrs||24} hours), then the platform.`):LL("تراجعه إدارة المنصة الآن.","The platform team is reviewing it.")}</div>`:""}${r.st==="rejected"&&r.dec&&r.dec.why?`<div class="note">${LL("السبب","Reason")}: ${esc(r.dec.why)}</div>`:""}${["cancelled","approved"].includes(r.st)?`<div class="note">${j.pay==="online"?LL("إن كنت دفعت إلكترونيًا يُعاد المبلغ كاملًا.","If you paid online, the full amount is refunded."):LL("لا رسوم إلغاء ولا مبلغ مستحق عليك.","No cancellation fee and nothing due.")}</div>`:""}</div>`}
+async function cnOpen(no){sheet(`<h2>${LL("إلغاء الطلب","Cancel order")} <span class="num">${esc(no)}</span></h2><p class="note">${LL("جارٍ التحقق…","Checking…")}</p>`);
+ const j=await cnAsk(no,"st");if(!j||!j.ok){sheet(`<h2>${LL("إلغاء الطلب","Cancel order")}</h2><div class="err">${j&&j.error==="auth"?LL("تعذّر التحقق من هذا الطلب على هذا الجهاز. تواصل مع المتجر.","This order could not be verified on this device. Please contact the store."):j&&j.error==="rate"?LL("محاولات كثيرة — حاول بعد قليل.","Too many tries — please wait a little."):LL("تعذّر الاتصال. حاول مرة أخرى.","Could not connect. Please try again.")}</div><button class="btn sec" data-a="close">${t("close")}</button>`);return}
+ CNS[no]=j;cnSaveRec(no,j.rec);
+ if(j.can!=="direct"&&j.can!=="req"){const why={delivered:LL("الطلب سُلِّم، فلا يمكن إلغاؤه. إن كانت هناك مشكلة في المنتج فاستخدم «الشكاوى» — الاستبدال أو الاسترداد خلال 7 أيام من الاستلام.","This order was delivered, so it can't be cancelled. For a problem with a product use «Complaints» — exchange or refund within 7 days."),off:LL("إلغاء الطلبات غير متاح لهذا المتجر حاليًا. تواصل مع المتجر مباشرة.","Cancelling isn't available for this store. Please contact the store."),kind:LL("لهذا النوع من الطلبات إلغاؤه الخاص من صفحة متابعته.","This kind of order is cancelled from its own tracking page."),cancelled:"",pending:"",rejected:LL("لا يمكن تقديم طلب إلغاء آخر لهذا الطلب.","Another cancellation request can't be sent for this order.")}[j.why]||"";
+  sheet(`<h2>${LL("إلغاء الطلب","Cancel order")} <span class="num">${esc(no)}</span></h2>${cnStatusBox(j)}${why?`<p class="note">${why}</p>`:""}${j.why==="delivered"?`<button class="btn" data-a="cxOpen">${LL("الشكاوى","Complaints")}</button>`:""}<button class="btn sec" data-a="close">${t("close")}</button>`);return}
+ const direct=j.can==="direct";
+ sheet(`<h2>${direct?LL("إلغاء الطلب","Cancel order"):LL("طلب إلغاء الطلب","Request cancellation")} <span class="num">${esc(no)}</span></h2>
+ <p class="note">${direct?LL("طلبك لم يُقبل بعد، فيمكنك إلغاؤه الآن مباشرة.","Your order hasn't been accepted yet, so you can cancel it now."):j.to==="merchant"?LL(`قُبل طلبك، فيُرسل طلب الإلغاء إلى المتجر ليرد خلال ${j.hrs} ساعة، ثم إلى إدارة المنصة إن لم يرد.`,`Your order was accepted, so the request goes to the store (reply within ${j.hrs} hours), then to the platform.`):LL("طلبك قيد التجهيز أو في الطريق، فيُرسل طلب الإلغاء إلى إدارة المنصة لتقرر.","Your order is being prepared or on its way, so the platform team decides.")}</p>
+ <div class="cn-rs" role="radiogroup">${(j.reasons||[]).map((x,i)=>`<label class="cn-r"><input type="radio" name="cn_r" value="${esc(x)}"${i===0?"":""}> <span>${esc(x)}</span></label>`).join("")}</div>
+ <label class="pf"><span>${LL("ملاحظات (اختياري)","Notes (optional)")}</span><textarea id="cn_note" rows="3" maxlength="300"></textarea></label>
+ <div class="cn-money"><b>${LL("الرسوم والمبلغ","Fees and amount")}</b><div>${LL("رسوم الإلغاء: 0.000 ر.ع","Cancellation fee: 0.000 OMR")}</div><div>${j.pay==="online"?LL(`إن كنت دفعت إلكترونيًا يُعاد المبلغ كاملًا (${money(j.tot)}).`,`If you paid online the full amount is refunded (${money(j.tot)}).`):LL("لم تدفع شيئًا مسبقًا، فلا مبلغ مسترد ولا مستحق.","You haven't paid in advance, so nothing is refunded or due.")}</div></div>
+ <div id="cn_msg"></div><div style="display:flex;gap:8px"><button class="btn sec" data-a="close" style="flex:1">${LL("رجوع","Back")}</button><button class="btn primary" data-a="cnNext" data-v="${esc(no)}" style="flex:2">${direct?LL("متابعة الإلغاء","Continue"):LL("متابعة","Continue")}</button></div>`)}
+function cnConfirm(no){const j=CNS[no];const r=(document.querySelector('input[name="cn_r"]:checked')||{}).value||"";const note=(document.getElementById("cn_note")||{}).value||"";
+ if(!r){document.getElementById("cn_msg").innerHTML=`<div class="err">${LL("اختر سبب الإلغاء.","Choose a reason.")}</div>`;return}
+ const direct=j.can==="direct";CNS[no]={...j,_r:r,_n:note};
+ sheet(`<h2>${LL("تأكيد","Confirm")}</h2><p>${direct?LL(`هل أنت متأكد من إلغاء الطلب <b class="num">${esc(no)}</b>؟ لا يمكن التراجع بعد الإلغاء.`,`Cancel order <b class="num">${esc(no)}</b>? This can't be undone.`):LL(`إرسال طلب إلغاء للطلب <b class="num">${esc(no)}</b>؟ يبقى طلبك كما هو حتى يُقبل الإلغاء.`,`Send a cancellation request for <b class="num">${esc(no)}</b>? Your order stays as it is until it's approved.`)}</p>
+ <div class="note">${LL("السبب","Reason")}: ${esc(r)}${note?`<br>📝 ${esc(note)}`:""}</div><div id="cn_msg"></div>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sec" data-a="cnBack" data-v="${esc(no)}" style="flex:1">${LL("رجوع","Back")}</button><button class="btn ${direct?"danger":"primary"}" data-a="cnSend" data-v="${esc(no)}" style="flex:2">${direct?LL("نعم، ألغِ الطلب","Yes, cancel the order"):LL("أرسل طلب الإلغاء","Send the request")}</button></div>`)}
+async function cnSend(no,btn){const j=CNS[no];btn.disabled=true;btn.textContent=LL("جارٍ الإرسال…","Sending…");
+ const res=await cnAsk(no,"req",{reason:j._r,note:j._n});
+ if(!res||!res.ok){btn.disabled=false;btn.textContent=LL("حاول مرة أخرى","Try again");const e=res&&res.error;document.getElementById("cn_msg").innerHTML=`<div class="err">${e==="dup"||e==="rejected"?LL("سبق تقديم طلب إلغاء لهذا الطلب.","A cancellation request was already sent for this order."):e==="changed"||e==="delivered"?LL("تغيّرت حالة الطلب للتو — افتحه من جديد.","The order's status just changed — open it again."):LL("لم يُرسَل. تحقق من الاتصال وحاول مرة أخرى.","Not sent. Check your connection and try again.")}</div>`;return}
+ cnSaveRec(no,res.rec);sheet(`<div class="ok-ico">${typeof I!=="undefined"&&I.ok?I.ok:"✓"}</div><h2 class="center">${res.rec.st==="cancelled"?LL("أُلغي طلبك","Your order was cancelled"):LL("أُرسل طلب الإلغاء","Request sent")}</h2>${cnStatusBox({rec:res.rec,hrs:j.hrs,pay:j.pay})}<p class="note center">${LL("تتابع حالته من «طلباتي».","Follow it from «My orders».")}</p><button class="btn sec" data-a="close">${t("close")}</button>`)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a=cnOpen],[data-a=cnNext],[data-a=cnBack],[data-a=cnSend]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const no=b.dataset.v,a=b.dataset.a;if(a==="cnOpen")cnOpen(no);else if(a==="cnNext")cnConfirm(no);else if(a==="cnBack")cnOpen(no);else cnSend(no,b)},true);
+/* «طلباتي»: the button (or the request's status) on each eligible order */
+{const _mo=myOrders;myOrders=function(){const r=_mo.apply(this,arguments);try{const h=store.get("hist",[])||[];document.querySelectorAll("#scrim .line").forEach(l=>{const no=(l.querySelector("b.num")||{}).textContent;const rec=h.find(x=>x.number===no);if(!cnEl(rec)||l.querySelector("[data-a=cnOpen]"))return;
+  const L=rec.cn&&CN_L[rec.cn];const lb=L?LL(L[0],L[1]):"✖ "+LL("إلغاء","Cancel");(l.querySelector("[data-a=inv]")||l.lastElementChild).insertAdjacentHTML("beforebegin",`<button class="hb cn-hb${L?" cn-"+esc(rec.cn):""}" data-a="cnOpen" data-v="${esc(no)}">${lb}</button>`)})}catch(e){}return r}}
+/* ---- merchant portal: accept, the requests, decide ---- */
+let PCN=null,PCN_at=0;
+async function pcnLoad(force){if(typeof MT==="undefined"||!MT)return;if(!force&&PCN&&Date.now()-PCN_at<45000)return;try{const j=await apiP({action:"mcn",op:"list",token:MT});if(j&&j.ok){PCN=j;PCN_at=Date.now();if(PT.tab==="dir")ptDraw()}}catch(e){}}
+if(typeof ptDir==="function"){const _pd=ptDir;ptDir=function(){let h=_pd.apply(this,arguments);try{if(!PCN)setTimeout(()=>pcnLoad(),0);const L=(PCN&&PCN.l)||[];const by={};L.forEach(r=>by[r.no]=r);
+  const wait=L.filter(r=>r.st==="pending"&&r.to==="merchant"&&!r.esc);
+  const top=wait.length?`<div class="pt-form cn-mw"><b>⚠️ ${wait.length===1?"طلب إلغاء ينتظر ردك":wait.length+" طلبات إلغاء تنتظر ردك"}</b><div class="note">ردّ خلال ${PCN.hrs||24} ساعة من وصول الطلب، وإلا ينتقل القرار إلى إدارة المنصة.</div></div>`:"";
+  (PT.m.dord||[]).forEach(o=>{const k=`<b class="num">${esc(o.no)}</b>`;const i=h.indexOf(k);if(i<0)return;const end=h.indexOf('<div class="dir-c">',i);if(end<0)return;let add="";
+   const r=by[o.no];
+   if(o.s==="cancelled")add+=`<div class="cn-box cn-cancelled"><b>✖ أُلغي الطلب</b>${o.cr?`<div class="note">السبب: ${esc(o.cr)}</div>`:""}<div class="note">لا تسلّمه. لا رسوم ولا مستحقات على هذا الطلب.</div></div>`;
+   else if(r&&r.st==="pending"){add+=`<div class="cn-box cn-pending"><b>⚠️ الزبون يطلب إلغاء هذا الطلب</b><div class="note">السبب: ${esc(r.reason)}${r.note?" — "+esc(r.note):""}</div>${r.to==="merchant"&&!r.esc?`<div class="note">ردّ قبل ${cnTm(r.due)}</div><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn sm primary" data-a="pcnDec" data-v="${esc(o.no)}" data-y="1">✓ أوافق على الإلغاء</button><button class="btn sm" data-a="pcnDec" data-v="${esc(o.no)}" data-y="0">✖ أرفض مع ذكر السبب</button></div><div id="pcn_${esc(o.no)}"></div>`:`<div class="note">انتقل القرار إلى إدارة المنصة.</div>`}</div>`}
+   else if(r&&r.st==="rejected")add+=`<div class="note">↩︎ رُفض طلب إلغاء سابق${r.dec&&r.dec.why?": "+esc(r.dec.why):""} — الطلب مستمر.</div>`;
+   if(o.s==="new"||!o.s)add+=`<div class="row" style="gap:8px;margin:6px 0"><button class="btn sm primary" data-a="pcnAcc" data-v="${esc(o.no)}">✓ قبول الطلب</button><span class="note" style="align-self:center">قبل القبول يستطيع الزبون إلغاءه بنفسه.</span></div>`;
+   if(add)h=h.slice(0,end)+add+h.slice(end)});
+  h=h.replace(/<span class="pill warn">بانتظار التسليم<\/span>/g,m=>m);
+  (PT.m.dord||[]).forEach(o=>{if(o.s==="cancelled"){h=h.split(`<b class="num">${esc(o.no)}</b><span class="pill warn">بانتظار التسليم</span>`).join(`<b class="num">${esc(o.no)}</b><span class="pill bad">ملغى</span>`);const cf=`<div class="dir-cf"><label class="pf"><span>رمز التسليم من الزبون (4 أرقام)</span><input inputmode="numeric" maxlength="4" dir="ltr" id="dc_${esc(o.no)}"`;const a=h.indexOf(cf);if(a>0){const z=h.indexOf(`<div id="dm_${esc(o.no)}"></div></div>`,a);if(z>0)h=h.slice(0,a)+h.slice(z+`<div id="dm_${esc(o.no)}"></div></div>`.length)}}
+   else if(o.s==="acc")h=h.split(`<b class="num">${esc(o.no)}</b><span class="pill warn">بانتظار التسليم</span>`).join(`<b class="num">${esc(o.no)}</b><span class="pill info">مقبول — بانتظار التسليم</span>`)});
+  h=h.replace('<div class="pt-list">',top+'<div class="pt-list">')}catch(e){}return h}}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a=pcnAcc],[data-a=pcnDec]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();const no=b.dataset.v;
+ if(b.dataset.a==="pcnAcc"){b.disabled=true;let j=null;try{j=await apiP({action:"mcn",op:"acc",token:MT,no})}catch(x){}if(j&&j.ok){const o=(PT.m.dord||[]).find(x=>x.no===no);if(o)o.s=j.s;ptDraw()}else{b.disabled=false;alert(j&&j.error==="cancelled"?"ألغى الزبون هذا الطلب.":"تعذّر الحفظ. حاول مرة أخرى.")}return}
+ const yes=b.dataset.y==="1";let why="";if(!yes){why=(prompt("سبب رفض الإلغاء (يظهر للزبون):")||"").trim();if(!why)return}else if(!confirm("الموافقة على إلغاء الطلب "+no+"؟ لن تسلّمه بعد الآن."))return;
+ b.disabled=true;let j=null;try{j=await apiP({action:"mcn",op:"dec",token:MT,no,ok:yes,why})}catch(x){}
+ if(!j||!j.ok){b.disabled=false;const m=document.getElementById("pcn_"+no);if(m)m.innerHTML=`<div class="err">${j&&j.error==="done"?"سبق اتخاذ القرار.":"تعذّر الحفظ. حاول مرة أخرى."}</div>`;return}
+ if(yes){const o=(PT.m.dord||[]).find(x=>x.no===no);if(o){o.s="cancelled";o.cr=j.rec&&j.rec.reason||""}}await pcnLoad(true);ptDraw()},true);
+document.head.insertAdjacentHTML("beforeend",`<style id="cn_site">
+.cn-rs{display:grid;gap:6px;margin:10px 0}.cn-r{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}.cn-r:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.cn-money{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13.5px;display:grid;gap:3px}
+.cn-box{border-radius:12px;padding:10px 12px;margin:8px 0;border:1px solid var(--line);background:var(--card)}.cn-box.cn-pending{border-color:#c98a1b;background:color-mix(in srgb,#c98a1b 10%,var(--card))}.cn-box.cn-cancelled,.cn-box.cn-approved{border-color:#c0392b;background:color-mix(in srgb,#c0392b 9%,var(--card))}.cn-box.cn-rejected{border-color:#2e9e5b;background:color-mix(in srgb,#2e9e5b 9%,var(--card))}
+.cn-hb{margin-inline-end:6px}.cn-hb.cn-cancelled,.cn-hb.cn-approved{color:#c0392b}.cn-hb.cn-pending{color:#a86f0c}
+.btn.danger{background:#b3261e;color:#fff;border-color:#b3261e}.cn-mw{border-color:#c98a1b!important;background:color-mix(in srgb,#c98a1b 10%,var(--card))}
 </style>`);
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
