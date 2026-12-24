@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.105.0";
+ const v="3.106.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -398,7 +398,7 @@ function ptDraw(){const m=PT.m,st=m.st||{};const signed=store.get("acc_"+MT,0);
  document.getElementById("app").innerHTML=`${ptHead(m)}<main class="wrap pt">${m.active===false?`<div class="err">حسابك موقوف حاليًا. تواصل مع إدارة المنصة.</div>`:""}
  <div class="pt-cards"><div class="pt-c hi"><span>قابل للصرف الآن</span><b>${pm(st.avail)}</b></div><div class="pt-c"><span>قيد فترة الضمان</span><b>${pm(st.hold)}</b><i>يُصرف بعد ${st.hd||0} يومًا من البيع</i></div><div class="pt-c"><span>تم تحويله لك</span><b>${pm(st.paid)}</b></div><div class="pt-c"><span>مبيعات هذا الشهر</span><b>${pm(st.mSales)}</b><i>${st.mUnits||0} قطعة</i></div></div>
  ${m.link?`<div class="pt-deal">🏬 صفحة متجرك في المنصة: <a href="${esc(m.link)}" target="_blank" rel="noopener">فتح</a> · <button class="lnk" data-a="ptCopy" data-v="${esc(m.link)}">نسخ الرابط</button></div>`:""}
- <div class="pt-tabs">${tab("items","منتجاتي")}${tab("add","＋ منتج")}${tab("chat","💬 الرسائل"+(CH.n?` <span class="pill warn">${CH.n}</span>`:""))}${tab("store","صفحة متجري")}${tab("recv","الاستلامات")}${tab("acc","الحساب")}${tab("help","الدعم والشكاوى")}</div>
+ <div class="pt-tabs">${tab("items","منتجاتي")}${tab("add","＋ إضافة منتج")}${tab("chat","💬 الرسائل"+(CH.n?` <span class="pill warn">${CH.n}</span>`:""))}${tab("store","صفحة متجري")}${tab("recv","الاستلامات")}${tab("acc","الحساب")}${tab("help","الدعم والشكاوى")}</div>
  ${PT.tab==="chat"?ptChat():PT.tab==="help"?ptHelp():PT.tab==="add"?ptForm():PT.tab==="store"?ptStore():PT.tab==="recv"?ptRecv():PT.tab==="acc"?ptAccT():
  `<div class="pt-list">${pend.map(p=>`<div class="pt-row"><div class="pt-n"><b>${esc(p.name||pk[p.kind]||"")}</b><span>${pk[p.kind||"prod"]}${p.price?" · "+pm(p.price):""}</span></div>${p.lv?`<span class="pill ok">ظاهر للزبائن</span>`:`<span class="pill warn">بانتظار الموافقة</span>`}</div>`).join("")}
   ${items.map(x=>{const s=stv[x.s]||stv.on;return`<div class="pt-row"><div class="pt-n"><b>${esc(x.n)}</b><span>${x.p?`سعر البيع ${pm(x.p)}`:""}${x.y?` · نصيبك ${pm(x.y)}`:""} · المتوفر ${x.k||0} · بيع ${x.d||0}</span>${x.r?`<span style="color:var(--bad)">${esc(x.r)}</span>`:""}
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.105.0";
+const CAT_VER="3.106.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -6426,6 +6426,104 @@ if(typeof MT!=="undefined"&&MT&&typeof ptDraw==="function"){const _d=ptDraw;ptDr
   else if(a==="ptfLowGo"){const v=Math.floor(ptfN3((document.getElementById("ptf_low")||{}).value));const msg=document.getElementById("ptf_msg");if(!(v>=0&&v<=999)){if(msg)msg.innerHTML=`<div class="err">اكتب رقمًا من 0 إلى 999.</div>`;return}
     b.disabled=true;try{const j=await apiP({action:"mlow",token:MT,low:v});if(!j||!j.ok)throw 0;PT.m.low=j.low;try{closeS()}catch(_){}const tb=document.getElementById("ptf_tb");if(tb)tb.remove();ptfApply();fsNote("✓ حُفظ — التنبيه عند "+j.low+" أو أقل")}
     catch(x){b.disabled=false;if(msg)msg.innerHTML=`<div class="err">تعذّر الحفظ — تحقق من الاتصال${x===0?" (قد يحتاج خادم المنصة تحديثًا)":""}.</div>`}}},true)}
+/* ===== (3.106.0) لوحة التاجر — المرحلة 3: ترتيب الواجهة =====
+   (1) لوحة رئيسية في «منتجاتي»: حالة المتجر بالأرقام (معروض، طلبات جديدة، قيد التجهيز، نفد، قارب النفاد، مبيعات الشهر)
+       + اختصارات + آخر ما أرسلته؛ وأموالك في سطر واحد يفتح التفاصيل.
+   (2) باقي التبويبات تبدأ بمحتواها مباشرة (بلا التحية والبطاقات المكررة)؛ بطاقة «أكمل صفحة متجرك» تظهر مرة واحدة.
+   (3) بطاقة المنتج: «✏️ تعديل» واضح، والباقي تحت «⋯ المزيد».
+   (4) نموذج التعديل فيه الكمية أيضًا؛ علامة * للخانات الإلزامية؛ ترتيب الصور واختيار الرئيسية.
+   (5) تنبيه قبل مغادرة الصفحة أو التبويب مع تعديلات غير محفوظة. */
+function pt6Css(){if(document.getElementById("pt6_css"))return;const st=document.createElement("style");st.id="pt6_css";st.textContent=`
+main.pt.pt6-sub>:is(.pt-hello,.pt-nx,.pt-cards,.pf-cm,.pt-deal,.tr-note,.ps-card,.fam-n){display:none!important}
+main.pt.pt6-home .pt-cards.pt6-fold{display:none}main.pt.pt6-home .pt-cards.pt6-fold.on{display:grid}
+main.pt.pt6-home.pt6-nxpf>.pf-cm{display:none!important}
+.pt6{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.pt6-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(min-width:700px){.pt6-k{grid-template-columns:repeat(6,1fr)}}
+.pt6-k button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-height:66px}
+.pt6-k button b{font-family:var(--fd);font-size:20px;line-height:1.1;color:var(--ink)}.pt6-k button span{font-size:12.5px;color:var(--muted);display:flex;gap:4px;align-items:center}
+.pt6-k button.mn b{font-size:17px;white-space:normal;max-width:100%}.pt6-k button.mn b bdi{white-space:nowrap}.pt6-k button{min-width:0;overflow:hidden}.pt6-k button b small.cu{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:3px;font-family:var(--fb)}.pt6-k button.w b{color:color-mix(in srgb,var(--warn) 62%,var(--ink))}.pt6-k button.bd b{color:color-mix(in srgb,var(--bad) 62%,var(--ink))}.pt6-k button.ok b{color:color-mix(in srgb,var(--ok) 62%,var(--ink))}.pt6-k button.hi{border-color:var(--brand);border-width:1.5px}
+.pt6-sc{display:flex;gap:8px;flex-wrap:wrap}
+.pt6-sc button{flex:none;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}.pt6-sc button.pr{background:var(--brand);color:var(--on)}
+.pt6-mn{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--ink);width:100%;text-align:start}.pt6-mn b{font-family:var(--fd)}.pt6-mn .sp{flex:1}.pt6-mn i{font-style:normal;color:var(--brand);font-weight:600;font-size:13px}
+.pt6-last{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:13.5px}.pt6-last h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:600}
+.pt6-last div{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px dashed var(--line)}.pt6-last div:first-of-type{border-top:0}.pt6-last div span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt6-last small{color:var(--muted);font-size:12px}
+.pt6-more{display:none;flex-direction:column;align-items:flex-end;gap:4px}.pt6-more.on{display:flex}
+.pt6-mb{font-size:13px}
+.rq6{color:color-mix(in srgb,var(--bad) 62%,var(--ink));font-weight:700;margin-inline-start:3px}
+.md-pi .pt6-pm,.qk-t .pt6-pm{position:absolute;bottom:2px;inset-inline-start:2px;display:flex;gap:2px}
+.md-pi .pt6-pm button,.qk-t .pt6-pm button{position:static!important;width:24px;height:24px;min-width:0;padding:0;border-radius:8px;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:12px;line-height:24px}
+.md-pi,.qk-t{position:relative}
+`;document.head.appendChild(st)}
+const pt6Rel=ts=>{const d=Math.max(0,Date.now()-(+ts||0));const m=Math.round(d/60000);return m<1?"الآن":m<60?`قبل ${m} د`:m<1440?`قبل ${Math.round(m/60)} س`:`قبل ${Math.round(m/1440)} يوم`};
+function pt6Home(main){const m=PT.m||{},st=m.st||{},it=(m.items||[]).filter(x=>x.id),dd=m.dord||[];
+ const on=it.filter(x=>x.s==="on").length,out=it.filter(x=>x.s==="out").length,low=typeof ptfIsLow==="function"?it.filter(ptfIsLow).length:0;
+ const nw=dd.filter(o=>o.s==="new").length,pr=dd.filter(o=>o.s==="acc"||o.s==="prep").length;
+ const hasDir=!!document.querySelector('[data-a="ptTab"][data-v="dir"]'),ordT=hasDir?"dir":(document.querySelector('[data-a="ptTab"][data-v="dlv"]')?"dlv":"");
+ const k=(cls,v,l,act,val,ic)=>`<button class="${cls}" data-a="pt6Go" data-v="${act}:${val||""}" data-x="${val||""}"><b>${v}</b><span>${ic||""} ${l}</span></button>`;
+ const last=(m.pend||[]).slice(-3).reverse();const pk={prod:"منتج جديد",edit:"تعديل",profile:"صفحة المتجر"};
+ const html=`<section class="pt6" id="pt6_home" aria-label="حالة متجري">
+  <div class="pt6-k">${k("ok",on,"معروض الآن","f","on","🟢")}${k(nw?"hi":"",nw,"طلبات جديدة","o",ordT+":new","🛎️")}${k("",pr,"قيد التجهيز","o",ordT+":prep","⏳")}${k(out?"bd":"",out,"نفد","f","out","📉")}${k(low?"w":"",low,"قارب النفاد","f","low","⚠️")}${k("mn",`<bdi>${(+st.mSales||0).toFixed(3)}</bdi><small class="cu">ر.ع</small>`,"مبيعات الشهر","s","","💰")}</div>
+  <div class="pt6-sc">${`<button class="pr" data-a="pt6Go" data-v="t:add" data-x="add">＋ إضافة منتج</button>`}<button data-a="pt6Go" data-v="q:">🔎 بحث</button><button data-a="pt6Go" data-v="r:">📊 تقرير منتجاتي</button><button data-a="pt6Go" data-v="t:store" data-x="store">🏬 صفحة متجري</button></div>
+  <button class="pt6-mn" data-a="pt6Go" data-v="m:" aria-expanded="false">💳 <span>قابل للصرف الآن <b>${pm(st.avail)}</b></span><span class="sp"></span><i>تفاصيل أموالي ▾</i></button>
+  ${last.length?`<div class="pt6-last"><h4>🕘 آخر ما أرسلته</h4>${last.map(p=>`<div><span>${esc(p.name||pk[p.kind]||"")} <small>· ${pk[p.kind||"prod"]||""}</small></span><small class="pill ${p.lv?"ok":"warn"}">${p.lv?"ظاهر للزبائن":"بانتظار الموافقة"}</small><small>${pt6Rel(p.ts)}</small></div>`).join("")}</div>`:""}
+ </section>`;
+ const hello=main.querySelector(":scope>.pt-hello");const nx=main.querySelector(":scope>.pt-nx");const anchor=nx||hello;
+ if(anchor)anchor.insertAdjacentHTML("afterend",html);else main.insertAdjacentHTML("afterbegin",html);
+ const cards=main.querySelector(":scope>.pt-cards");if(cards){cards.classList.add("pt6-fold");const h=document.getElementById("pt6_home");h.appendChild(cards)}}
+function pt6Rows(){document.querySelectorAll("main.pt .pt-list > .pt-row").forEach(r=>{if(r.querySelector(".pt6-more"))return;const ed=r.querySelector('[data-a="ptEdit"]');if(!ed)return;const col=ed.parentElement;
+  const rest=[...col.querySelectorAll('button[data-a]')].filter(b=>b!==ed&&b.dataset.a!=="pt6More");if(rest.length<2)return;
+  const box=document.createElement("div");box.className="pt6-more";rest.forEach(b=>box.appendChild(b));
+  const mb=document.createElement("button");mb.className="lnk pt6-mb";mb.dataset.a="pt6More";mb.dataset.v=ed.dataset.v||"";mb.setAttribute("aria-expanded","false");mb.textContent="⋯ المزيد";ed.insertAdjacentElement("afterend",mb);mb.insertAdjacentElement("afterend",box)})}
+function pt6Req(){const mark=(id)=>{const i=document.getElementById(id);if(!i)return;const sp=(i.closest("label")||{}).querySelector?i.closest("label").querySelector("span,i"):null;i.setAttribute("aria-required","true");if(sp&&!sp.querySelector(".rq6"))sp.insertAdjacentHTML("beforeend",`<b class="rq6" aria-hidden="true">*</b>`)};
+ ["pp_name","pp_price","qk_n"].forEach(mark)}
+function pt6Qty(){const ed=document.querySelector("main.pt .qk-ed");if(!ed||document.getElementById("qk_q"))return;const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(PT.edit))||{};
+ const nm=ed.querySelector("label.pf");const html=`<label class="pf"><span>الكمية المتوفرة</span><input id="qk_q" inputmode="numeric" dir="ltr" value="${it.k!==undefined?+it.k:""}" data-o="${it.k!==undefined?+it.k:""}" placeholder="مثال: 10"></label>`;
+ if(nm)nm.insertAdjacentHTML("afterend",html);else ed.insertAdjacentHTML("afterbegin",html)}
+function pt6Pics(){document.querySelectorAll("main.pt .md-ps .md-pi:not(.md-padd)").forEach((d,i,all)=>{if(d.querySelector(".pt6-pm"))return;
+  d.insertAdjacentHTML("beforeend",`<span class="pt6-pm"><button type="button" data-a="pt6Pic" data-k="pp" data-o="main" data-i="${i}" title="اجعلها الصورة الرئيسية" aria-label="اجعلها الصورة الرئيسية">⭐</button>${i>0?`<button type="button" data-a="pt6Pic" data-k="pp" data-o="up" data-i="${i}" aria-label="قدّمها">→</button>`:""}${i<all.length-1?`<button type="button" data-a="pt6Pic" data-k="pp" data-o="dn" data-i="${i}" aria-label="أخّرها">←</button>`:""}</span>`)});
+ document.querySelectorAll("main.pt .qk-ex .qk-t").forEach((d,i,all)=>{if(d.querySelector(".pt6-pm"))return;
+  d.insertAdjacentHTML("beforeend",`<span class="pt6-pm"><button type="button" data-a="pt6Pic" data-k="qk" data-o="main" data-i="${i}" title="اجعلها الصورة الرئيسية" aria-label="اجعلها الصورة الرئيسية">⭐</button>${i>0?`<button type="button" data-a="pt6Pic" data-k="qk" data-o="up" data-i="${i}" aria-label="قدّمها">→</button>`:""}${i<all.length-1?`<button type="button" data-a="pt6Pic" data-k="qk" data-o="dn" data-i="${i}" aria-label="أخّرها">←</button>`:""}</span>`)})}
+function pt6After(){try{const main=document.querySelector("main.wrap.pt");if(!main||!PT.m||!PT.m.acc)return;pt6Css();const home=PT.tab==="items";
+  main.classList.toggle("pt6-home",home);main.classList.toggle("pt6-sub",!home);
+  const nx=main.querySelector(":scope>.pt-nx");main.classList.toggle("pt6-nxpf",!!nx&&/صفحة متجرك/.test(nx.textContent||""));
+  if(home&&!document.getElementById("pt6_home"))pt6Home(main);
+  pt6Rows();pt6Req();pt6Qty();pt6Pics()}catch(e){}}
+/* what the merchant typed survives a redraw (photo order, main photo) — and the open «منتج واحد بالتفاصيل» stays open */
+const pt6Keep=()=>({v:Object.fromEntries([...document.querySelectorAll("main.pt input[id],main.pt textarea[id],main.pt select[id]")].filter(i=>i.type!=="file"&&i.type!=="checkbox"&&i.type!=="radio").map(i=>[i.id,i.value])),d:[...document.querySelectorAll("main.pt details")].map(d=>d.open),y:scrollY});
+const pt6Back=k=>{const go=()=>{Object.entries(k.v||{}).forEach(([id,v])=>{const i=document.getElementById(id);if(i&&i.value!==v)i.value=v});document.querySelectorAll("main.pt details").forEach((d,i)=>{if(k.d[i])d.open=true});scrollTo(0,k.y)};go();setTimeout(go,30);setTimeout(go,120)};
+/* unsaved changes */
+const PT6={dirty:false};
+const pt6Dirty=()=>PT6.dirty&&!!document.querySelector("main.pt .qk-ed, main.pt #pp_name, main.pt #sp_name");
+addEventListener("beforeunload",e=>{if(pt6Dirty()){e.preventDefault();e.returnValue="";return ""}});
+if(typeof MT!=="undefined"&&MT&&typeof ptDraw==="function"){const _d=ptDraw;ptDraw=function(){const r=_d.apply(this,arguments);setTimeout(pt6After,0);return r}
+ document.addEventListener("input",e=>{const t=e.target;if(t&&/^(pp_|pi_|qk_|ed_|sp_)/.test(t.id||"")&&t.closest&&t.closest("main.pt"))PT6.dirty=true},true);
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+  if((a==="ptTab"||a==="ptEdit"||a==="pt6Go"&&/^[to]:/.test(b.dataset.v||""))&&pt6Dirty()&&!(a==="ptTab"&&b.dataset.v===PT.tab)){if(!confirm("لديك تعديلات لم تُحفظ. هل تريد تركها؟")){e.stopImmediatePropagation();e.preventDefault();return}PT6.dirty=false}
+  else if(a==="ptTab"||a==="ptEdit")PT6.dirty=false},true);
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(!/^pt6/.test(a))return;e.preventDefault();
+  if(a==="pt6More"){const box=b.nextElementSibling;const on=!(box&&box.classList.contains("on"));if(box)box.classList.toggle("on",on);b.setAttribute("aria-expanded",on);b.textContent=on?"⋯ أقل":"⋯ المزيد"}
+  else if(a==="pt6Go"){const v=String(b.dataset.v||"").split(":")[0],x=b.dataset.x;
+   if(v==="o"){const[t]=String(x||"").split(":");if(t){PT.tab=t;PT.edit="";ptDraw();window.scrollTo({top:0,behavior:"smooth"})}return}
+   if(v==="t"&&x){PT.tab=x;PT.edit="";ptDraw();window.scrollTo({top:0,behavior:"smooth"})}
+   else if(v==="f"){if(typeof PTF!=="undefined"){PTF.f=x;PTF.n=30;const tb=document.getElementById("ptf_tb");if(tb)tb.remove();if(typeof ptfApply==="function")ptfApply();const t=document.getElementById("ptf_tb");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}}
+   else if(v==="q"){const q=document.getElementById("ptf_q");if(q){q.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>q.focus(),250)}}
+   else if(v==="r"){const r=document.getElementById("prp_btn");if(r)r.click()}
+   else if(v==="m"||v==="s"){const c=document.querySelector("main.pt .pt-cards.pt6-fold");const mn=document.querySelector(".pt6-mn");if(c){const on=!c.classList.contains("on");c.classList.toggle("on",on);if(mn){mn.setAttribute("aria-expanded",on);const i=mn.querySelector("i");if(i)i.textContent=on?"إخفاء ▴":"تفاصيل أموالي ▾"}}}}
+  else if(a==="pt6Pic"){const i=+b.dataset.i,o=b.dataset.o;
+   if(b.dataset.k==="pp"){const L=PT.imgs||[];if(!L[i])return;const keep=pt6Keep();
+    if(o==="main"){const cur=PT.img;PT.img=L[i];if(cur)L[i]=cur;else L.splice(i,1)}else{const j=o==="up"?i-1:i+1;if(L[j]){const t=L[i];L[i]=L[j];L[j]=t}}
+    ptDraw();pt6Back(keep);PT6.dirty=true}
+   else{const L=(typeof QK!=="undefined"&&QK.ex)||[];if(!L[i])return;const vals={};["qk_n","ed_p","ed_d","qk_q"].forEach(id=>{const el=document.getElementById(id);if(el)vals[id]=el.value});
+    if(o==="main"){const cur=QK.main;QK.main=L[i];if(cur)L[i]=cur;else L.splice(i,1)}else{const j=o==="up"?i-1:i+1;if(L[j]){const t=L[i];L[i]=L[j];L[j]=t}}
+    ptDraw();setTimeout(()=>{Object.keys(vals).forEach(id=>{const el=document.getElementById(id);if(el)el.value=vals[id]})},20);PT6.dirty=true}}},true)}
+/* the edit form carries the quantity too: after the edit is saved, a changed quantity goes as a restock */
+if(typeof ptSend==="function"){const _ps6=ptSend;ptSend=async function(prod){const q=document.getElementById("qk_q");const qv=q?String(q.value||"").trim():"",qo=q?String(q.dataset.o||""):"";
+ const r=await _ps6.apply(this,arguments);
+ try{if(r){PT6.dirty=false;if(prod&&prod.kind==="edit"&&!(prod.info&&prod.info.restock)&&q&&qv!==""&&/^\d+$/.test(qv.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)))&&qv!==qo){
+   const n=+qv.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));const j=await apiP({action:"msub",token:MT,prod:{kind:"edit",pid:prod.pid,name:prod.name||"",price:+prod.price||0,qty:n,info:{restock:1}}});
+   if(j&&j.ok){const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(prod.pid));if(it&&j.lv){it.k=n;if(it.s!=="off")it.s=n>0?"on":"out"}}}}}catch(e){}return r}}
+/* the same readable colours for the «قارب النفاد» line of «منتجاتي» (phase 2) */
+{const st=document.createElement("style");st.textContent=".ptf-lw{color:color-mix(in srgb,var(--warn) 62%,var(--ink))!important}";document.head.appendChild(st)}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
