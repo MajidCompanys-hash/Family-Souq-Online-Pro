@@ -1,13 +1,15 @@
-const C="site-3.108.0";
+const C="site-3.109.0";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icons/icon-192.png"])).catch(()=>{}))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n!=="push-cfg"&&n!=="img-v1").map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 /* (3.89) صور المنتجات: تُنزَّل مرة واحدة ثم تُعرض من الجهاز فورًا */
+/* (3.109) a picture that did not show is removed from this phone's memory, so the next try is fresh */
+self.addEventListener("message",e=>{const d=e.data||{};if(d&&d.purge)e.waitUntil(caches.open("img-v1").then(c=>Promise.all([].concat(d.purge).slice(0,20).map(u=>c.delete(String(u))))).catch(()=>{}))});
 const trim=async c=>{const k=await c.keys();if(k.length>400)await Promise.all(k.slice(0,k.length-350).map(x=>c.delete(x)))};
 self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET"||q.destination!=="image"||!/^https?:/.test(q.url))return;
  e.stopImmediatePropagation();
  e.respondWith((async()=>{let c=null;try{c=await caches.open("img-v1");const hit=await c.match(q.url);if(hit)return hit}catch(x){}
   try{const r=await fetch(q.url,{mode:"cors",credentials:"omit"});
-   if(r.ok){if(c){const cp=r.clone();e.waitUntil(c.put(q.url,cp).then(()=>trim(c)).catch(()=>{}))}return r}}catch(x){}
+   if(r.ok&&/^image\//.test(r.headers.get("content-type")||"image/")){if(c){const cp=r.clone();e.waitUntil(c.put(q.url,cp).then(()=>trim(c)).catch(()=>{}))}return r}}catch(x){}
   return fetch(q)})())});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
  e.respondWith(fetch(e.request).then(r=>{if(r.ok&&(e.request.mode==="navigate"||/icons\//.test(u.pathname))){const cp=r.clone();caches.open(C).then(c=>c.put(e.request.mode==="navigate"?"./":e.request,cp))}return r}).catch(()=>caches.match(e.request.mode==="navigate"?"./":e.request)))});

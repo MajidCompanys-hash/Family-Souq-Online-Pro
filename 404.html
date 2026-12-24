@@ -25,7 +25,7 @@
 <meta name="copyright" content="© Eng. MAJID ALRAMIMI — All rights reserved">
 <meta name="generator" content="Managed & Designed by Eng. MAJID ALRAMIMI">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com https://*.supabase.co; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co http://localhost:*; manifest-src 'self' data: blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com https://*.supabase.co; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co http://localhost:*; manifest-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <script>/* never inside someone else's frame (clickjacking) */if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script>
@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.108.0";
+ const v="3.109.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.108.0";
+const CAT_VER="3.109.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -6707,6 +6707,105 @@ if(typeof ptDir==="function"){const _pd8=ptDir;ptDir=function(){cn8Fix();let h=_
 {const _mo8=myOrders;myOrders=function(){const r=_mo8.apply(this,arguments);try{const h=store.get("hist",[])||[];document.querySelectorAll("#scrim [data-a=cnOpen]").forEach(b=>{const x=h.find(y=>y.number===b.dataset.v);if(!x||!x.cnp||!x.cn)return;
   b.className="hb cn-hb cn-pending";b.textContent=x.cn==="pending"?LL("⏳ إلغاء جزئي قيد المراجعة","⏳ Partial cancel pending"):["cancelled","approved"].includes(x.cn)?LL("✂️ أُلغي جزء","✂️ Partly cancelled"):LL("↩︎ رُفض الإلغاء الجزئي","↩︎ Partial cancel declined")})}catch(e){}return r}}
 
+/* ===== 🖼️ صور من أي جهاز: صور HEIC/HEIF (آيفون وبعض هواتف هواوي وسامسونج) تتحول إلى JPEG قبل أن يقرأها أي نموذج رفع ===== */
+(()=>{try{if(window.imgIn)return;
+ const isHeic=f=>!!f&&(/^image\/hei[cf](-sequence)?$/i.test(f.type||"")||/\.(heic|heif)$/i.test(f.name||""));
+ const canShow=f=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();const t=setTimeout(()=>{URL.revokeObjectURL(u);r(false)},6000);
+   im.onload=()=>{clearTimeout(t);URL.revokeObjectURL(u);r(im.naturalWidth>0)};im.onerror=()=>{clearTimeout(t);URL.revokeObjectURL(u);r(false)};im.src=u});
+ /* the converter is fetched only when such a photo is chosen (about 1 MB, once) */
+ let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const tryv=vs=>{if(window.heic2any)return ok(window.heic2any);if(!vs.length)return no(new Error("lib"));
+   const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/"+vs[0]+"/heic2any.min.js";s.async=true;
+   s.onload=()=>window.heic2any?ok(window.heic2any):tryv(vs.slice(1));s.onerror=()=>{s.remove();tryv(vs.slice(1))};document.head.appendChild(s)};tryv(["0.0.4","0.0.3"])}).catch(e=>{lib=null;throw e}));
+ /* first choice: a small worker file of this site (it follows its own rules, so the page keeps its strict security); then the converter library where the page allows it */
+ let W=null;const wk=()=>W||(W=new Worker("heic-worker.js"));
+ const viaWorker=f=>new Promise(async(ok,no)=>{let w;try{w=wk()}catch(e){return no(e)}const id=Math.random().toString(36).slice(2);let buf;try{buf=await f.arrayBuffer()}catch(e){return no(e)}
+   const t=setTimeout(()=>{w.removeEventListener("message",h);no(new Error("timeout"))},90000);
+   const fail=()=>{clearTimeout(t);W=null;no(new Error("worker"))};w.addEventListener("error",fail,{once:true});
+   const h=e=>{const d=e.data||{};if(d.id!==id)return;w.removeEventListener("message",h);w.removeEventListener("error",fail);clearTimeout(t);if(d.err)return no(new Error(d.err));if(d.blob)return ok(d.blob);
+     try{const c=document.createElement("canvas");c.width=d.w;c.height=d.h;c.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(d.data),d.w,d.h),0,0);c.toBlob(b=>b?ok(b):no(new Error("encode")),"image/jpeg",.9)}catch(x){no(x)}};
+   w.addEventListener("message",h);w.postMessage({id,buf},[buf])});
+ async function imgIn(f){if(!isHeic(f))return f;if(await canShow(f))return f;let out=null;
+  try{out=await viaWorker(f)}catch(e){out=null}
+  if(!out||!out.size){const h=await load();out=await h({blob:f,toType:"image/jpeg",quality:.9});if(Array.isArray(out))out=out[0]}
+  if(!out||!out.size)throw new Error("convert");return new File([out],String(f.name||"photo").replace(/\.(heic|heif)$/i,"")+".jpg",{type:"image/jpeg",lastModified:Date.now()})}
+ window.imgIn=imgIn;
+ const note=(t,ms)=>{try{let n=document.getElementById("imgin_note");if(!n){n=document.createElement("div");n.id="imgin_note";n.setAttribute("role","status");
+   n.style.cssText="position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;background:#1f2a26;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:88vw;text-align:center";document.body.appendChild(n)}
+   n.textContent=t;n.style.display="block";clearTimeout(n._t);if(ms)n._t=setTimeout(()=>{n.style.display="none"},ms)}catch(e){}};
+ /* before any upload form reads the chosen files: convert them, then hand the form the converted files */
+ addEventListener("change",async e=>{const i=e.target;if(!i||i.tagName!=="INPUT"||i.type!=="file"||i.__imgIn||!i.files||!i.files.length)return;
+  const fs=[...i.files];if(!fs.some(isHeic))return;e.stopImmediatePropagation();
+  const ar=(document.documentElement.lang||"ar").indexOf("en")===0?0:1;note(ar?"جارٍ تجهيز الصورة…":"Preparing the photo…");
+  const out=[];let bad=0;for(const f of fs){try{out.push(await imgIn(f))}catch(x){bad++;out.push(f)}}
+  note(bad?(ar?"تعذّر تحويل صورة HEIC على هذا الجهاز — اختر الصورة من «الصور» بصيغة JPEG أو التقطها مرة أخرى.":"This HEIC photo could not be converted on this device — pick it again as JPEG or retake it."):(ar?"✓ جُهّزت الصورة":"✓ Photo ready"),bad?6000:1200);
+  try{const dt=new DataTransfer();out.forEach(f=>dt.items.add(f));i.files=dt.files}catch(x){}
+  i.__imgIn=1;try{i.dispatchEvent(new Event("change",{bubbles:true}))}finally{i.__imgIn=0}},true);
+}catch(e){}})();
+
+/* ===== (3.109) 🖼️ الصور: النسخة المصغّرة مؤكدة من الخادم (بلا تخمين)، بديل فوري عند أي خطأ، إبلاغ تلقائي للإصلاح، وصور من أي جهاز ===== */
+/* The catalog marks every picture that has a small copy: «#t» (480 px) or «#tm» (+ a 1080 px copy). Cards show the small copy, the product page the large one.
+   A picture without the mark is shown as it is and reported, so the owner's program makes its copies in the background. */
+const IMB={full:{},m:{},th:{}},IMV=1;
+const IM_RE=/^(https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/product-public\/)((?:c|ps|brand)\/[A-Za-z0-9_.-]+)\.(jpg|jpeg|png|webp|gif)(#tm?)?$/;
+function imP(u){const m=IM_RE.exec(String(u||""));if(!m||/_(t|m)$/.test(m[2]))return null;return{full:m[1]+m[2]+"."+m[3],t:m[4]?m[1]+m[2]+"_t.jpg":"",m:m[4]==="#tm"?m[1]+m[2]+"_m.jpg":"",path:m[2]+"."+m[3]}}
+const imNarrow=()=>Math.min(screen.width||1e4,innerWidth||1e4)<=820;
+function imSmall(u){const x=imP(u);if(!x)return u;if(x.t){IMB.full[x.t]=x.full;IMB.th[x.full]=x.t;if(x.m){IMB.m[x.t]=x.m;IMB.th[x.m]=x.t}return x.t}imRep(x.path,"nothumb");return x.full}
+/* phones get the 1080 px copy; a picture that is not JPEG (WebP/PNG) is shown from its JPEG copy on every screen, so older phones show it too */
+function imLarge(u){const x=imP(u);if(!x)return u;if(x.t)IMB.th[x.full]=x.t;if(x.m&&(imNarrow()||!/\.jpe?g$/i.test(x.full))){IMB.full[x.m]=x.full;IMB.th[x.m]=x.t;return x.m}return x.full}
+/* a copy whose picture is known from the product's own list (private-store products and catalogs already prepared on this phone) */
+const imStrip=u=>String(u||"").split("#")[0];
+function imPair(th,big){th=imStrip(th);big=imStrip(big);if(th&&big&&th!==big&&/_(t|m)\.jpg$/.test(th)&&!IMB.full[th])IMB.full[th]=big}
+function imNorm(c){if(!c||typeof c!=="object"||!Array.isArray(c.products)||c.__imN===IMV)return c;
+ try{for(const p of c.products){if(!p||typeof p!=="object")continue;
+   const own=[p.img,...(p.gal||[])].filter(Boolean);
+   if(own.some(u=>/#tm?$/.test(u))){const big=(p.big&&p.big.length?p.big:own).map(imLarge);p.big=big;p.img=imSmall(p.img);if(p.gal)p.gal=p.gal.map(imSmall)}
+   else{if(p.img)p.img=imSmall(p.img);if(p.gal)p.gal=p.gal.map(imSmall);if(p.big)p.big=p.big.map(imLarge)}
+   if(p.big&&p.big.length){if(p.img)imPair(p.img,p.big[0]);(p.gal||[]).forEach((g,i)=>imPair(g,p.big[i+1]))}}
+  /* stores, banners, sections…: logos and icons take the small copy, covers and banners the large one */
+  const SM=/^(logo|icon|img|av|avatar|ph|photo|thumb|image)$/i;
+  const walk=(o,d)=>{if(!o||typeof o!=="object"||d>6)return;for(const k of Object.keys(o)){if(o===c&&k==="products")continue;const v=o[k];
+    if(typeof v==="string"){if(v.length<400&&v.indexOf("/product-public/")>0&&/#tm?$/.test(v))o[k]=SM.test(k)?imSmall(v):imLarge(v)}else if(v&&typeof v==="object")walk(v,d+1)}};
+  walk(c,0);
+  Object.defineProperty(c,"__imN",{value:IMV,enumerable:false,configurable:true})}catch(e){}
+ return c}
+/* every catalog that arrives (from the server, the fast copy or this phone's memory) is prepared once */
+{let _c=S.cat;Object.defineProperty(S,"cat",{configurable:true,enumerable:true,get(){return _c},set(v){_c=imNorm(v)}});if(_c)_c=imNorm(_c)}
+
+/* the device family, for the owner's report only */
+function imDev(){const u=navigator.userAgent||"";if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return"ipad";if(/iPhone|iPod/.test(u))return"iphone";
+ if(/HUAWEI|HONOR|HuaweiBrowser|HMSCore|; (ANE|ELE|VOG|LYA|NOH|JAD|MAR|POT|STK|JNY|CDY|BAH|AGS|DBY)-/i.test(u))return"huawei";if(/SM-|SAMSUNG|SamsungBrowser/i.test(u))return"samsung";
+ if(/Android/i.test(u))return"android";if(/Macintosh|Mac OS X/.test(u))return"mac";if(/Windows/.test(u))return"windows";return"other"}
+/* problems are sent quietly, a few at a time, each one once every 6 hours from this device */
+const IMQ=[];let imT=0;
+function imRep(path,kind){try{if(!path||!API)return;const k=path+"|"+kind;const L=store.get("imrep",{})||{};const now=Date.now();if(L[k]&&now-L[k]<216e5)return;L[k]=now;
+  const ks=Object.keys(L);if(ks.length>300)ks.sort((a,b)=>L[a]-L[b]).slice(0,ks.length-250).forEach(x=>delete L[x]);store.set("imrep",L);
+  IMQ.push({u:path,k:kind,d:imDev()});clearTimeout(imT);imT=setTimeout(imFlush,4000)}catch(e){}}
+function imFlush(){if(!IMQ.length)return;const l=IMQ.splice(0,20);let dv=store.get("imdv","");if(!dv){dv=Math.random().toString(36).slice(2,12);store.set("imdv",dv)}
+ try{fetch(API,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"imgerr",l,dv})}).catch(()=>{})}catch(e){}if(IMQ.length)imT=setTimeout(imFlush,4000)}
+addEventListener("pagehide",imFlush);
+const imPath=u=>{const m=/\/product-public\/((?:c|ps|brand)\/[A-Za-z0-9_.-]+)$/.exec(imStrip(u).split("?")[0]);return m?m[1]:""};
+const imSW=u=>{try{const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({purge:[u]})}catch(e){}};
+/* a picture that did not show: small copy → the picture itself; the picture → one fresh try (not from this phone's memory); then a clean placeholder */
+const IM_PH="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#eef1ef"/><g fill="none" stroke="#9aa6a0" stroke-width="5" stroke-linejoin="round"><rect x="27" y="33" width="66" height="54" rx="8"/><path d="M33 80l18-19 13 13 9-9 14 15"/></g><circle cx="74" cy="49" r="6" fill="#9aa6a0"/></svg>');
+window.__imgFix=function(i){try{const cur=imStrip(i.currentSrc||i.src||"");if(!cur||cur.indexOf("data:")===0)return"gone";const base=cur.split("?")[0];const st=i.__ifx||(i.__ifx={});
+  if(/\/product-public\/.+_(t|m)\.jpg$/.test(base)){imSW(base);const full=IMB.full[base]||"";const p=imPath(base);imRep(full?imPath(full):p.replace(/_(t|m)\.jpg$/,""),"thumb_err");
+   if(full&&!st[full]){st[full]=1;i.removeAttribute("srcset");i.src=full;return"retry"}return"gone"}
+  if(/\/product-public\//.test(base)){if(!st.fresh){st.fresh=1;imSW(base);i.removeAttribute("srcset");i.src=base+"?r="+Date.now().toString(36);return"retry"}imRep(imPath(base),"full_err");
+   /* last resort before the placeholder: its small copy */const th=IMB.th[base];if(th&&!st[th]){st[th]=1;i.src=th;return"retry"}return"gone"}
+  return"gone"}catch(e){return"gone"}};
+/* every other picture on the page (product page, stores, banners…); store cards keep their own letter placeholder */
+document.addEventListener("error",e=>{const i=e.target;if(!i||i.tagName!=="IMG"||(i.closest&&i.closest(".card .ph")))return;const s=i.currentSrc||i.src||"";if(s.indexOf("/product-public/")<0)return;
+ if(window.__imgFix(i)==="gone"){i.removeAttribute("srcset");i.src=IM_PH;i.classList.add("img-x")}},true);
+/* a picture that «loaded» but has nothing inside (a broken file) counts as an error */
+document.addEventListener("load",e=>{const i=e.target;if(!i||i.tagName!=="IMG"||i.naturalWidth)return;const s=i.currentSrc||i.src||"";if(s.indexOf("/product-public/")<0)return;const p=imPath(s);if(p)imRep(p.replace(/_(t|m)\.jpg$/,""),"decode");i.dispatchEvent(new Event("error"))},true);
+{const st=document.createElement("style");st.textContent=`.ph-pick>img,.pt-img>img{max-width:100%;height:auto}img.img-x{object-fit:contain!important;background:#eef1ef}html[data-theme="dark"] img.img-x{filter:invert(.86) hue-rotate(180deg)}`;document.head.appendChild(st)}
+
+/* a partner's new photo: its small copy is made on the phone and sent with it, so the store card has it at once */
+{const _ap9=apiP;apiP=async function(b){try{if(b&&b.action==="msub"&&b.prod&&/^(prod|edit)$/.test(b.prod.kind||"prod")&&typeof b.prod.img==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(b.prod.img)&&!b.prod.imgT){
+   const t=await imThumb(b.prod.img,480,.78);if(t&&t.length<540000)b.prod={...b.prod,imgT:t}}}catch(e){}return _ap9.apply(this,arguments)}}
+function imThumb(d,mx,q){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{if(!im.naturalWidth)return ok("");const k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",q))}catch(e){ok("")}};im.onerror=()=>ok("");im.src=d})}
+
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
    «اطلب خدمة تجهيز متجرك» box on the home page is removed; what it had (WhatsApp number, do you have products/photos,
@@ -7223,7 +7322,7 @@ setTimeout(()=>{try{window.__ciDraw&&window.__ciDraw()}catch(e){}},1200);
 /* (3.90) واجهة هادئة: خلفية بسيطة حتى تكتمل الصورة ثم تظهر بنعومة، وعند فتح المنتج تظهر الخفيفة فورًا إلى أن تكتمل الكبيرة */
 (()=>{try{
  const st=document.createElement("style");st.textContent='.card .ph{background:linear-gradient(135deg,rgba(128,140,135,.10),rgba(128,140,135,.20))}.card .ph img{transition:opacity .25s ease}.card .ph img.wait{opacity:0}';document.head.appendChild(st);
- const prep=()=>document.querySelectorAll(".card .ph img:not([data-w])").forEach(i=>{i.dataset.w=1;i.decoding="async";const full=i.getAttribute("src")||"";if(/\/product-public\/[^?#]+\.(jpe?g|png|webp)$/i.test(full)&&!/_t\.jpg$/.test(full)){i.src=full.replace(/\.[a-z]+$/i,"_t.jpg")}else if(i.complete)return;i.classList.add("wait");const done=()=>i.classList.remove("wait");i.addEventListener("load",done,{once:true});/* (3.101.5) one error handler: no small copy (_t) → the full photo; only if that fails too, the letter shows. Before, the same error removed the photo right after switching to the full one (products added from some phones had no photo on the card) */i.addEventListener("error",()=>{if(/_t\.jpg$/.test(i.src)&&!i.dataset.fb&&full&&i.src.indexOf(full)<0&&!/_t\.jpg$/.test(full)){i.dataset.fb=1;i.src=full;return}i.remove()})});
+ const prep=()=>document.querySelectorAll(".card .ph img:not([data-w])").forEach(i=>{i.dataset.w=1;i.decoding="async";const full=i.getAttribute("src")||"";/* (3.109) no guessing: the catalog already gives the small copy when it exists */if(i.complete&&i.naturalWidth)return;i.classList.add("wait");const done=()=>i.classList.remove("wait");i.addEventListener("load",done,{once:true});/* (3.101.5) one error handler: no small copy (_t) → the full photo; only if that fails too, the letter shows. Before, the same error removed the photo right after switching to the full one (products added from some phones had no photo on the card) */i.addEventListener("error",()=>{const r=window.__imgFix?window.__imgFix(i):"gone";if(r!=="retry")i.remove()})});
  let light="";document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".card");const i=c&&c.querySelector(".ph img");if(c)light=i&&i.complete?i.currentSrc||i.src:""},true);
  const under=()=>{if(!light)return;const b=document.querySelector("#scrim .gl-s:first-child, #scrim .pd-img");if(!b||b.dataset.u)return;b.dataset.u=1;b.style.background='center/contain no-repeat url("'+light.replace(/"/g,"%22")+'")'};
  new MutationObserver(()=>{prep();under()}).observe(document.body,{childList:true,subtree:true});prep();
