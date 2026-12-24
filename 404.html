@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.107.0";
+ const v="3.108.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.107.0";
+const CAT_VER="3.108.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -6616,6 +6616,96 @@ if(typeof MT!=="undefined"&&MT&&typeof ptDraw==="function"){const _d=ptDraw;ptDr
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(!/^pt7/.test(a))return;e.preventDefault();
   if(a==="pt7Hist")pt7Hist(b.dataset.v);else if(a==="pt7More")pt7Hist(PT7.pid,true);else if(a==="pt7Prev")pt7Prev(b.dataset.v);else if(a==="pt7Lab")pt7Label(b.dataset.v);else if(a==="pt7Print")pt7Print(b.dataset.v)},true);
  document.addEventListener("change",e=>{const t=e.target;if(t&&t.name==="pt7_sz"){const w=document.getElementById("pt7_lbw");const pb=document.querySelector("[data-a=pt7Print]");if(!w||!pb)return;const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(pb.dataset.v))||{};w.innerHTML=pt7LabHtml(it,pt7Code(it),t.value)}})}
+/* ===== (3.108.0) إلغاء الطلبات — المرحلة 2 (يحتاج الخادم 76) =====
+   الزبون: «إلغاء الطلب كله» أو «إلغاء بعض المنتجات» (يختار الكميات)، ويرى قبل التأكيد قيمة الملغى بعد نصيبها من الخصم،
+   وقيمة طلبه بعد الإلغاء، وما سيُعاد إليه إن كان دفع إلكترونيًا؛ «طلباتي» تعرض الجزء الملغى وحالة الاسترداد؛
+   سياسة الإلغاء تظهر قبل تأكيد الطلب. التاجر: يرى المنتجات المطلوب إلغاؤها، وما أُلغي من طلبه المباشر. ===== */
+const cn8M=v=>(+v||0).toFixed(3);
+function cn8Calc(j,sel){const it=j.items||[];const sub=it.reduce((a,i)=>a+i.q*i.p,0)||0;let cut=0;const L=[];it.forEach(i=>{const q=Math.min(i.q,+((sel||{})[i.k])||0);if(q>0){cut+=q*i.p;L.push({k:i.k,n:i.n,q,p:i.p,u:i.u,of:i.q})}});
+ const dcut=sub>0?(+j.disc||0)*cut/sub:0;const amt=Math.round((cut-dcut)*1000)/1000;const all=it.length&&it.every(i=>(+((sel||{})[i.k])||0)>=i.q);return{L,cut,dcut,amt,all,after:Math.max(0,Math.round(((+j.total||+j.tot||0)-amt)*1000)/1000)}}
+function cn8Money(no){const j=CNS[no];const el=document.getElementById("cn8_money");if(!j||!el)return;const part=j._mode==="part";const tot=+j.total||+j.tot||0;
+ const paid=j.paid===true||(j.paid===undefined&&j.pay==="online");const R=LL("ر.ع","OMR");
+ let h=`<b>${LL("المبلغ","Amount")}</b><div>${LL("رسوم الإلغاء: 0.000 ر.ع","Cancellation fee: 0.000 OMR")}</div>`;
+ if(part){const c=cn8Calc(j,j._sel);
+  if(!c.L.length)h+=`<div class="note">${LL("اختر المنتجات والكميات التي تريد إلغاءها.","Choose the products and quantities to cancel.")}</div>`;
+  else{h+=`<div>${LL("قيمة المنتجات الملغاة","Value cancelled")}: <b>${cn8M(c.amt)}</b> ${R}${c.dcut>0.0005?` <span class="note">(${LL("بعد نصيبها من الخصم","after its share of the discount")} ${cn8M(c.dcut)})</span>`:""}</div>`;
+   h+=`<div>${LL("قيمة طلبك بعد الإلغاء","Your order after cancelling")}: <b>${cn8M(c.after)}</b> ${R} — ${LL("التوصيل يبقى كما هو","delivery unchanged")}</div>`;
+   h+=paid?`<div>💳 ${LL("يُعاد إليك "+cn8M(c.amt)+" ر.ع لأنك دفعت إلكترونيًا.",cn8M(c.amt)+" OMR will be refunded (you paid online).")}</div>`:`<div>${LL("لم تدفع شيئًا مسبقًا، فلا مبلغ يُسترد.","You haven't paid in advance, so nothing is refunded.")}</div>`}}
+ else{h+=`<div>${LL("قيمة الطلب","Order value")}: <b>${cn8M(tot)}</b> ${R}</div>`;
+  h+=paid?`<div>💳 ${LL("يُعاد إليك المبلغ كاملًا ("+cn8M(tot)+" ر.ع) لأنك دفعت إلكترونيًا.","The full amount ("+cn8M(tot)+" OMR) will be refunded.")}</div>`:`<div>${LL("لم تدفع شيئًا مسبقًا، فلا مبلغ يُسترد ولا مستحق.","You haven't paid in advance, so nothing is refunded or due.")}</div>`}
+ el.innerHTML=h}
+function cn8Items(no){const j=CNS[no];const el=document.getElementById("cn8_items");if(!j||!el)return;el.style.display=j._mode==="part"?"":"none";
+ el.innerHTML=(j.items||[]).map(i=>{const v=+((j._sel||{})[i.k])||0;const st=Number.isInteger(i.q)?1:0.5;return`<div class="cn8-i"><div class="t"><b>${esc(i.n)}</b><span class="note">${cn8M(i.p)} ${LL("ر.ع","OMR")} · ${LL("طلبت","ordered")} <span class="num">${i.q}</span> ${esc(i.u||"")}</span></div>
+  <div class="cn8-st" role="group" aria-label="${esc(i.n)}"><button type="button" data-a="cn8Q" data-v="${esc(no)}" data-k="${i.k}" data-d="-${st}" aria-label="−"${v<=0?" disabled":""}>−</button><span class="num" aria-live="polite">${v}</span><button type="button" data-a="cn8Q" data-v="${esc(no)}" data-k="${i.k}" data-d="${st}" aria-label="+"${v>=i.q?" disabled":""}>+</button></div></div>`}).join("")}
+{const _co=cnOpen;cnOpen=async function(no){sheet(`<h2>${LL("إلغاء الطلب","Cancel order")} <span class="num">${esc(no)}</span></h2><p class="note">${LL("جارٍ التحقق…","Checking…")}</p>`);
+ const j=await cnAsk(no,"st");
+ if(j&&j.ok&&j.can==="none"&&j.why==="late"){CNS[no]=j;cnSaveRec(no,j.rec);sheet(`<h2>${LL("إلغاء الطلب","Cancel order")} <span class="num">${esc(no)}</span></h2><p class="note">${LL(`مضى على الطلب أكثر من ${j.win} ساعة، فلم يعد إلغاؤه متاحًا. تواصل مع المتجر إن احتجت.`,`More than ${j.win} hours have passed, so it can no longer be cancelled. Please contact the store.`)}</p><button class="btn sec" data-a="close">${t("close")}</button>`);return}
+ if(!j||!j.ok||(j.can!=="direct"&&j.can!=="req")||!j.part||!(j.items||[]).length||((j.items||[]).length===1&&(j.items[0].q||0)<=1))return _co.apply(this,arguments);
+ const direct=j.can==="direct";CNS[no]={...j,_mode:"all",_sel:{}};
+ sheet(`<h2>${direct?LL("إلغاء الطلب","Cancel order"):LL("طلب إلغاء","Request cancellation")} <span class="num">${esc(no)}</span></h2>
+ <p class="note">${direct?LL("طلبك لم يُقبل بعد، فيمكنك الإلغاء الآن مباشرة.","Your order hasn't been accepted yet, so you can cancel now."):j.to==="merchant"?LL(`قُبل طلبك، فيُرسل طلب الإلغاء إلى المتجر ليرد خلال ${j.hrs} ساعة، ثم إلى إدارة المنصة إن لم يرد.`,`Your order was accepted, so the request goes to the store (reply within ${j.hrs} hours), then to the platform.`):LL("طلبك قيد التجهيز أو في الطريق، فيُرسل طلب الإلغاء إلى إدارة المنصة لتقرر.","Your order is being prepared or on its way, so the platform team decides.")}</p>
+ <div class="cn8-m" role="radiogroup" aria-label="${LL("ماذا تريد أن تلغي؟","What to cancel?")}"><label class="cn-r"><input type="radio" name="cn8_m" value="all" checked> <span>${LL("إلغاء الطلب كله","Cancel the whole order")}</span></label><label class="cn-r"><input type="radio" name="cn8_m" value="part"> <span>${LL("إلغاء بعض المنتجات فقط","Cancel some products only")}</span></label></div>
+ <div id="cn8_items" class="cn8-items" style="display:none"></div>
+ <b style="font-size:14px">${LL("السبب","Reason")}</b><div class="cn-rs" role="radiogroup">${(j.reasons||[]).map(x=>`<label class="cn-r"><input type="radio" name="cn_r" value="${esc(x)}"> <span>${esc(x)}</span></label>`).join("")}</div>
+ <label class="pf"><span>${LL("ملاحظات (اختياري)","Notes (optional)")}</span><textarea id="cn_note" rows="3" maxlength="300"></textarea></label>
+ <div class="cn-money" id="cn8_money"></div><div id="cn_msg"></div>
+ <div style="display:flex;gap:8px"><button class="btn sec" data-a="close" style="flex:1">${LL("رجوع","Back")}</button><button class="btn primary" data-a="cn8Next" data-v="${esc(no)}" style="flex:2">${LL("متابعة","Continue")}</button></div>`);
+ cn8Items(no);cn8Money(no)}}
+function cn8Confirm(no){const j=CNS[no];const r=(document.querySelector('input[name="cn_r"]:checked')||{}).value||"";const note=(document.getElementById("cn_note")||{}).value||"";const msg=document.getElementById("cn_msg");
+ if(!r){msg.innerHTML=`<div class="err">${LL("اختر سبب الإلغاء.","Choose a reason.")}</div>`;return}
+ const part=j._mode==="part";const c=part?cn8Calc(j,j._sel):null;if(part&&!c.L.length){msg.innerHTML=`<div class="err">${LL("اختر منتجًا واحدًا على الأقل وكميته.","Choose at least one product and its quantity.")}</div>`;return}
+ const asAll=part&&c.all;const direct=j.can==="direct";CNS[no]={...j,_r:r,_n:note};
+ sheet(`<h2>${LL("تأكيد","Confirm")}</h2><p>${part&&!asAll?(direct?LL(`إلغاء هذه المنتجات من الطلب <b class="num">${esc(no)}</b>؟ لا يمكن التراجع.`,`Cancel these products from <b class="num">${esc(no)}</b>? This can't be undone.`):LL(`إرسال طلب إلغاء هذه المنتجات من <b class="num">${esc(no)}</b>؟ يبقى طلبك كما هو حتى يُقبل.`,`Send a request to cancel these products from <b class="num">${esc(no)}</b>?`)):(direct?LL(`هل أنت متأكد من إلغاء الطلب <b class="num">${esc(no)}</b> كله؟ لا يمكن التراجع بعد الإلغاء.`,`Cancel the whole order <b class="num">${esc(no)}</b>? This can't be undone.`):LL(`إرسال طلب إلغاء للطلب <b class="num">${esc(no)}</b> كله؟ يبقى طلبك كما هو حتى يُقبل الإلغاء.`,`Send a cancellation request for the whole order <b class="num">${esc(no)}</b>?`))}</p>
+ ${part&&!asAll?`<div class="cn8-sum">${c.L.map(i=>`<div><span>${esc(i.n)}</span><b class="num">× ${i.q}</b></div>`).join("")}<div class="tt"><span>${LL("قيمة الملغى","Value cancelled")}</span><b class="num">${cn8M(c.amt)} ${LL("ر.ع","OMR")}</b></div></div>`:""}
+ <div class="note">${LL("السبب","Reason")}: ${esc(r)}${note?`<br>📝 ${esc(note)}`:""}</div><div id="cn_msg"></div>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sec" data-a="cnBack" data-v="${esc(no)}" style="flex:1">${LL("رجوع","Back")}</button><button class="btn ${direct?"danger":"primary"}" data-a="cn8Send" data-v="${esc(no)}" style="flex:2">${direct?LL("نعم، ألغِ","Yes, cancel"):LL("أرسل طلب الإلغاء","Send the request")}</button></div>`);
+ CNS[no]._items=part&&!asAll?c.L.map(i=>({k:i.k,q:i.q})):null}
+async function cn8Send(no,btn){const j=CNS[no];btn.disabled=true;btn.textContent=LL("جارٍ الإرسال…","Sending…");
+ const res=await cnAsk(no,"req",{reason:j._r,note:j._n,...(j._items?{items:j._items}:{})});
+ if(!res||!res.ok){btn.disabled=false;btn.textContent=LL("حاول مرة أخرى","Try again");const e=res&&res.error;document.getElementById("cn_msg").innerHTML=`<div class="err">${e==="dup"||e==="rejected"?LL("سبق تقديم طلب إلغاء لهذا الطلب.","A cancellation request was already sent for this order."):e==="changed"||e==="delivered"||e==="late"?LL("تغيّرت حالة الطلب للتو — افتحه من جديد.","The order's status just changed — open it again."):LL("لم يُرسَل. تحقق من الاتصال وحاول مرة أخرى.","Not sent. Check your connection and try again.")}</div>`;return}
+ cnSaveRec(no,res.rec);const p=res.rec&&res.rec.part;
+ sheet(`<div class="ok-ico">${typeof I!=="undefined"&&I.ok?I.ok:"✓"}</div><h2 class="center">${res.rec.st==="cancelled"?(p?LL("أُلغيت المنتجات التي اخترتها","The products you chose were cancelled"):LL("أُلغي طلبك","Your order was cancelled")):LL("أُرسل طلب الإلغاء","Request sent")}</h2>${cnStatusBox({rec:res.rec,hrs:j.hrs,pay:j.pay})}<p class="note center">${LL("تتابع حالته من «طلباتي».","Follow it from «My orders».")}</p><button class="btn sec" data-a="close">${t("close")}</button>`)}
+/* the status box: the partial lines and the refund */
+{const _sb=cnStatusBox;cnStatusBox=function(j){let h=_sb.apply(this,arguments);try{const r=j&&j.rec;if(!r||!h)return h;let add="";
+  if(r.part){const L=CN_L[r.st]||[r.st,r.st];const T=r.st==="pending"?LL("⏳ طلب إلغاء جزء من الطلب قيد المراجعة","⏳ Partial cancellation under review"):["cancelled","approved"].includes(r.st)?LL("✂️ أُلغي جزء من طلبك","✂️ Part of your order was cancelled"):r.st==="rejected"?LL("↩︎ رُفض طلب إلغاء الجزء — طلبك كما هو","↩︎ Partial cancellation declined — your order is unchanged"):LL(L[0],L[1]);
+   h=h.replace(`<div class="cn-box cn-${esc(r.st)}"><b>${LL(L[0],L[1])}</b>`,`<div class="cn-box cn-${r.st==="rejected"?"rejected":"pending"} cn8-part"><b>${T}</b>`)
+    .replace(LL("إن كنت دفعت إلكترونيًا يُعاد المبلغ كاملًا.","If you paid online, the full amount is refunded."),LL("لا رسوم إلغاء.","No cancellation fee."))
+    .replace(LL("لا رسوم إلغاء ولا مبلغ مستحق عليك.","No cancellation fee and nothing due."),LL("لا رسوم إلغاء.","No cancellation fee."))}
+  if(r.part&&(r.items||[]).length)add+=`<div class="note">✂️ ${["cancelled","approved"].includes(r.st)?LL("أُلغي","Cancelled"):LL("المطلوب إلغاؤه","To cancel")}: ${(r.items||[]).map(i=>`${esc(i.n)} × <span class="num">${i.q}</span>`).join("، ")} · <b class="num">${cn8M(r.amt)}</b> ${LL("ر.ع","OMR")} — ${LL("وباقي طلبك مستمر","the rest of your order continues")}</div>`;
+  const f=r.refund;if(f&&["cancelled","approved"].includes(r.st))add+=f.st==="done"?`<div class="cn8-rf ok">💳 ${LL(`أُعيد إليك ${cn8M(f.paid||f.amt)} ر.ع`,`${cn8M(f.paid||f.amt)} OMR refunded`)} · ${cnTm(f.at)}</div>`:f.st==="due"?`<div class="cn8-rf">💳 ${LL(`سيُعاد إليك ${cn8M(f.amt)} ر.ع — قيد الاسترداد`,`${cn8M(f.amt)} OMR to be refunded — in progress`)}</div>`:f.st==="none"?`<div class="note">${LL("لا يلزم استرداد","No refund needed")}${f.why?" — "+esc(f.why):""}</div>`:"";
+  if(add){const k=h.lastIndexOf("</div>");h=h.slice(0,k)+add+h.slice(k)}}catch(e){}return h}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a=cn8Q],[data-a=cn8Next],[data-a=cn8Send]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();const no=b.dataset.v,a=b.dataset.a;
+ if(a==="cn8Q"){const j=CNS[no];if(!j)return;const it=(j.items||[]).find(x=>String(x.k)===b.dataset.k);if(!it)return;const v=Math.max(0,Math.min(it.q,(+j._sel[it.k]||0)+(+b.dataset.d)));j._sel[it.k]=Math.round(v*2)/2;cn8Items(no);cn8Money(no)}
+ else if(a==="cn8Next")cn8Confirm(no);else cn8Send(no,b)},true);
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.name==="cn8_m"){const b=document.querySelector("[data-a=cn8Next]");const no=b&&b.dataset.v;const j=no&&CNS[no];if(!j)return;j._mode=t.value;cn8Items(no);cn8Money(no)}});
+/* the cancellation policy, before the customer confirms the order */
+{const add=()=>{try{const btn=document.querySelector('#scrim [data-a="send"]');if(!btn||document.querySelector("#scrim .cn8-pol"))return;const p=S.cat&&S.cat.cnPol;if(!p)return;
+  btn.insertAdjacentHTML("beforebegin",`<details class="cn8-pol"><summary>↩︎ ${LL("سياسة الإلغاء","Cancellation policy")}</summary><div>${esc(p).replace(/\n/g,"<br>")}</div></details>`)}catch(e){}};
+ new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true})}
+/* the merchant: which products the customer wants to cancel, and what was cancelled from a direct order */
+/* an approved PARTIAL request never cancels the merchant's order: correct the local copy the older handler marked «cancelled» */
+function cn8Fix(){try{const L=(typeof PCN!=="undefined"&&PCN&&PCN.l)||[];L.forEach(r=>{if(!r.part||r.st!=="approved")return;const o=(PT.m.dord||[]).find(x=>x.no===r.no);if(!o||o.cut)return;
+  if(o.s==="cancelled")o.s="acc";(r.items||[]).forEach(i=>{const it=(o.items||[])[i.k];if(it)it.q=Math.max(0,Math.round(((+it.q||0)-i.q)*1000)/1000)});
+  o.items=(o.items||[]).filter(it=>+it.q>0);o.total=Math.max(0,Math.round(((+o.total||0)-(+r.amt||0))*1000)/1000);o.cut=(r.items||[]).map(i=>({n:i.n,q:i.q}));delete o.cr})}catch(e){}}
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a=pcnDec][data-y="1"]');if(!b)return;const r=((typeof PCN!=="undefined"&&PCN&&PCN.l)||[]).find(x=>x.no===b.dataset.v);if(!r||!r.part)return;
+  const _c=window.confirm;window.confirm=function(){window.confirm=_c;return _c.call(window,"الموافقة على إلغاء "+(r.items||[]).map(x=>x.n+" × "+x.q).join("، ")+" من الطلب "+r.no+"؟ ستسلّم الباقي فقط.")};setTimeout(()=>{window.confirm=_c},4000)},true);
+if(typeof ptDir==="function"){const _pd8=ptDir;ptDir=function(){cn8Fix();let h=_pd8.apply(this,arguments);try{const L=(typeof PCN!=="undefined"&&PCN&&PCN.l)||[];
+  L.forEach(r=>{if(!r.part||!(r.items||[]).length)return;const k=`<b class="num">${esc(r.no)}</b>`;const i=h.indexOf(k);if(i<0)return;const seg=h.slice(i,i+6000);
+   const lines=(r.items||[]).map(x=>`${esc(x.n)} × ${x.q}`).join("، ");
+   const s2=seg.replace("⚠️ الزبون يطلب إلغاء هذا الطلب",`⚠️ الزبون يطلب إلغاء جزء من الطلب: ${lines} (${cn8M(r.amt)} ر.ع)`).replace("<b>✖ أُلغي الطلب</b>",`<b>✂️ ألغى الزبون جزءًا من الطلب: ${lines}</b>`);h=h.slice(0,i)+s2+h.slice(i+6000)});
+  (PT.m.dord||[]).forEach(o=>{if(!o.cut||o.s==="cancelled")return;const k=`<b class="num">${esc(o.no)}</b>`;const i=h.indexOf(k);if(i<0)return;const end=h.indexOf('<div class="dir-c">',i);if(end<0)return;
+   h=h.slice(0,end)+`<div class="cn-box cn-pending"><b>✂️ ألغى الزبون جزءًا من هذا الطلب</b><div class="note">${(o.cut||[]).map(x=>`${esc(x.n)} × ${x.q}`).join("، ")} — سلّم الباقي فقط. القيمة الجديدة ${cn8M(o.total)} ر.ع.</div></div>`+h.slice(end)})}catch(e){}return h}}
+{const st=document.createElement("style");st.textContent=`.cn8-m{display:flex;flex-direction:column;gap:6px}.cn8-items{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:8px}
+.cn8-i{display:flex;align-items:center;gap:10px;justify-content:space-between}.cn8-i .t{display:flex;flex-direction:column;min-width:0}.cn8-i .t b{font-size:14px}
+.cn8-st{display:flex;align-items:center;border:1.5px solid var(--brand);border-radius:10px;overflow:hidden;flex:none}.cn8-st button{border:0;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);width:38px;height:36px;font-size:19px;font-weight:700}.cn8-st button:disabled{opacity:.35}.cn8-st span{min-width:34px;text-align:center;font-weight:700}
+.cn8-sum{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.cn8-sum div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.cn8-sum .tt{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.cn8-rf{margin-top:6px;font-size:13.5px;font-weight:600;color:color-mix(in srgb,var(--warn) 62%,var(--ink))}.cn8-rf.ok{color:color-mix(in srgb,var(--ok) 62%,var(--ink))}
+.cn8-pol{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;background:var(--card)}.cn8-pol summary{cursor:pointer;font-weight:600;color:var(--brand)}.cn8-pol div{margin-top:6px;color:var(--muted);line-height:1.7}`;document.head.appendChild(st)}
+
+/* «طلباتي»: a partly cancelled order is not labelled «cancelled» */
+{const _sr=cnSaveRec;cnSaveRec=function(no,rec){_sr.apply(this,arguments);try{const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===no);if(i>=0){h[i]={...h[i],cnp:rec&&rec.part?1:0};store.set("hist",h)}}catch(e){}}}
+{const _mo8=myOrders;myOrders=function(){const r=_mo8.apply(this,arguments);try{const h=store.get("hist",[])||[];document.querySelectorAll("#scrim [data-a=cnOpen]").forEach(b=>{const x=h.find(y=>y.number===b.dataset.v);if(!x||!x.cnp||!x.cn)return;
+  b.className="hb cn-hb cn-pending";b.textContent=x.cn==="pending"?LL("⏳ إلغاء جزئي قيد المراجعة","⏳ Partial cancel pending"):["cancelled","approved"].includes(x.cn)?LL("✂️ أُلغي جزء","✂️ Partly cancelled"):LL("↩︎ رُفض الإلغاء الجزئي","↩︎ Partial cancel declined")})}catch(e){}return r}}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
