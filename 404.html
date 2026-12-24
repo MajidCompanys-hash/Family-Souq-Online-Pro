@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.102.0";
+ const v="3.103.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -6252,6 +6252,38 @@ document.head.insertAdjacentHTML("beforeend",`<style id="cn_site">
 .cn-hb{margin-inline-end:6px}.cn-hb.cn-cancelled,.cn-hb.cn-approved{color:#c0392b}.cn-hb.cn-pending{color:#a86f0c}
 .btn.danger{background:#b3261e;color:#fff;border-color:#b3261e}.cn-mw{border-color:#c98a1b!important;background:color-mix(in srgb,#c98a1b 10%,var(--card))}
 </style>`);
+/* ===== (3.103.0) «🏪 التجار المتواجدون الآن» — the merchant's dashboard tells the platform (only the owner sees it) that it is open:
+   a beat every 30 s while visible (did he touch / type since the last one?), the page, and the TYPE of each operation
+   (add · edit · price · stock · orders · order_act · reports · store). Never what he typed, never prices or customers.
+   Proven by the SHA-256 of his link — the link itself is never sent. One session per open tab; the owner counts each merchant once. ===== */
+const SEL={sid:"",h:"",on:false,off:false,act:false,ev:[],last:0,t:0};
+const SEL_PG={items:"items",add:"add",dir:"orders",dlv:"delivery",sal:"sales",pdf:"catalog",qa:"questions",svc:"services",staff:"staff",store:"store",acc:"account",recv:"money",chat:"chat",help:"help"};
+const SEL_TAB_OP={dir:"orders",dlv:"orders",sal:"reports",pdf:"reports",recv:"reports",svc:"store",staff:"store",store:"store",acc:"store"};
+function selDev(){const u=navigator.userAgent||"";const m=/iPhone/.test(u)?"iPhone":/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(u)?(/Mobile/.test(u)?"Android":"Android tablet"):/Macintosh/.test(u)?"Mac":/Windows/.test(u)?"Windows":/Linux/.test(u)?"Linux":"";
+ const os=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"iOS":/Android/.test(u)?"Android":/Mac OS X/.test(u)?"macOS":/Windows/.test(u)?"Windows":"";
+ const br=/SamsungBrowser/.test(u)?"Samsung":/HuaweiBrowser/.test(u)?"Huawei":/EdgA?\//.test(u)?"Edge":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox/.test(u)?"Firefox":/Safari/.test(u)?"Safari":"";return{dev:m,os,br}}
+async function selHashOf(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(t)));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const selPage=()=>{try{return SEL_PG[PT.tab]||PT.tab||"home"}catch(e){return"home"}};
+function selSend(p,keep){if(!SEL.h||!SEL.sid)return Promise.resolve(null);
+ return fetch(SBP.u+"/rest/v1/rpc/sel_hit",{method:"POST",headers:{apikey:SBP.k,"Content-Type":"application/json"},body:JSON.stringify({p:{sid:SEL.sid,h:SEL.h,...p}}),keepalive:!!keep}).then(r=>r.ok?r.json():null).catch(()=>null)}
+const selNewSid=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return"s"+[...a].map(x=>x.toString(36).padStart(2,"0")).join("").slice(0,22)};
+async function selStart(){if(SEL.on||SEL.off||typeof MT==="undefined"||!MT||!window.crypto||!crypto.subtle||typeof SBP==="undefined")return;SEL.on=true;
+ try{SEL.h=SEL.h||await selHashOf(MT);SEL.sid=selNewSid();const j=await selSend({op:"start",page:selPage(),...selDev()});
+  if(!j||!j.ok){SEL.on=false;if(j&&j.error==="key")SEL.off=true;return}SEL.last=Date.now();SEL.act=false}catch(e){SEL.on=false}}
+async function selBeat(keep){if(!SEL.on)return;const ev=SEL.ev.splice(0,20);const act=SEL.act;SEL.act=false;const j=await selSend({op:"beat",act:act?"1":"0",page:selPage(),ev},keep);
+ if(j&&j.ok)SEL.last=Date.now();else if(j&&j.error==="none"){SEL.on=false;await selStart()}else SEL.ev.unshift(...ev)}
+function selOp(op){if(!SEL.on)return;const last=SEL.ev[SEL.ev.length-1];if(last&&last.op===op&&last.page===selPage())return;SEL.ev.push({op,page:selPage()});if(SEL.ev.length>40)SEL.ev.splice(0,SEL.ev.length-40);SEL.act=true}
+/* what happened: the requests the dashboard sends tell the type of operation (nothing of their content is kept) */
+if(typeof apiP==="function"){const _sa=apiP;apiP=function(body){try{if(body&&SEL.on){const a=body.action,k=body.prod&&body.prod.kind;
+  if(a==="msub")selOp(k==="prod"?"add":k==="edit"?(body.prod&&body.prod.only==="price"?"price":body.prod&&body.prod.only==="qty"?"stock":"edit"):"store");
+  else if(a==="mdisc"&&body.sub&&body.sub!=="list"&&body.sub!=="get")selOp("price");else if(a==="mdeliv"||(a==="mcn"&&body.op!=="list")||a==="psconf")selOp("order_act");
+  else if(a==="mpwset"||a==="mcset"||a==="mmode"||a==="mlink")selOp("store")}}catch(e){}return _sa.apply(this,arguments)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a=ptTab]");if(!b||!SEL.on)return;setTimeout(()=>{const op=SEL_TAB_OP[b.dataset.v];selOp(op||"page")},0)},true);
+["pointerdown","keydown","input","touchstart","wheel"].forEach(t=>document.addEventListener(t,()=>{SEL.act=true},{passive:true,capture:true}));
+SEL.t=setInterval(()=>{if(document.visibilityState==="visible"){if(!SEL.on)selStart();else selBeat()}},30000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){if(SEL.on)selBeat(true)}else if(SEL.on&&Date.now()-SEL.last>10*60000){selSend({op:"end"},true);SEL.on=false;selStart()}else if(!SEL.on)selStart()});
+addEventListener("pagehide",()=>{if(SEL.on){const ev=SEL.ev.splice(0,20);selSend({op:"end",page:selPage(),ev,act:SEL.act?"1":"0"},true);SEL.on=false}});
+setTimeout(()=>{if(typeof MT!=="undefined"&&MT)selStart()},2500);
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
