@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.106.0";
+ const v="3.107.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.106.0";
+const CAT_VER="3.107.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -6524,6 +6524,98 @@ if(typeof ptSend==="function"){const _ps6=ptSend;ptSend=async function(prod){con
    if(j&&j.ok){const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(prod.pid));if(it&&j.lv){it.k=n;if(it.s!=="off")it.s=n>0?"on":"out"}}}}}catch(e){}return r}}
 /* the same readable colours for the «قارب النفاد» line of «منتجاتي» (phase 2) */
 {const st=document.createElement("style");st.textContent=".ptf-lw{color:color-mix(in srgb,var(--warn) 62%,var(--ink))!important}";document.head.appendChild(st)}
+/* ===== (3.107.0) لوحة التاجر — المرحلة 4 =====
+   (1) «🕘 السجل» لكل منتج: ماذا تغيّر ومتى ومن (أنت، موظفك، المنصة) — من قاعدة البيانات 31 عبر الخادم 75.
+   (2) «👁️ معاينة»: المنتج كما يراه الزبون قبل الحفظ (نموذج الإضافة ونموذج التعديل).
+   (3) «🏷️ ملصق باركود»: ملصق بالباركود الداخلي (أو باركود الشركة) واسم المنتج وسعره، للطباعة بعدد النسخ والمقاس. */
+const C128=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+/* Code 128 (set B): every printable ASCII character; returns the bar widths (bar, space, bar, …) or null */
+function c128(txt){const t=String(txt||"");if(!t||t.length>40||/[^\x20-\x7e]/.test(t))return null;
+ /* digits at the end go two per symbol (set C): «FS-PRD-000123» is 25% shorter, so the bars stay wide enough on a small label */
+ const m=/(\d{4,})$/.exec(t);let tail=m?m[1]:"";if(tail.length%2)tail=tail.slice(1);const head=t.slice(0,t.length-tail.length);
+ const v=[];if(head){v.push(104);for(const ch of head)v.push(ch.charCodeAt(0)-32);if(tail)v.push(99)}else v.push(105);
+ for(let i=0;i<tail.length;i+=2)v.push(+tail.slice(i,i+2));
+ let sum=v[0];for(let i=1;i<v.length;i++)sum+=v[i]*i;v.push(sum%103);v.push(106);return v.map(x=>C128[x]).join("")}
+function c128Svg(txt,h){const w=c128(txt);if(!w)return"";let x=6,bars="";for(let i=0;i<w.length;i++){const n=+w[i];if(i%2===0)bars+=`<rect x="${x}" y="0" width="${n}" height="${h||50}"/>`;x+=n}
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x+6} ${h||50}" preserveAspectRatio="none" role="img" aria-label="${esc(txt)}" class="c128"><rect x="0" y="0" width="${x+6}" height="${h||50}" fill="#fff"/><g fill="#000">${bars}</g></svg>`}
+function pt7Css(){if(document.getElementById("pt7_css"))return;const st=document.createElement("style");st.id="pt7_css";st.textContent=`
+.pt7-h{display:flex;flex-direction:column;gap:0;max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.pt7-e{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--line)}.pt7-e:first-child{border-top:0}
+.pt7-e .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,var(--card));font-size:16px}
+.pt7-e .tx{flex:1;min-width:0;font-size:14px;color:var(--ink)}.pt7-e .tx b{font-weight:700}.pt7-e .tx small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pt7-e bdi{font-variant-numeric:tabular-nums}
+.pt7-pv{max-width:260px;margin:0 auto;width:100%}.pt7-pv .ph{display:grid;place-items:center}.pt7-pv .pt7-d{font-size:13px;color:var(--muted);white-space:pre-wrap;max-height:90px;overflow:hidden}
+.pt7-lb{background:#fff;color:#000;border:1px dashed #888;border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box;overflow:hidden}
+.pt7-lb .s{font-size:9px;opacity:.8;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt7-lb .n{font-size:11px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt7-lb .p{font-size:12px;font-weight:700}.pt7-lb .c{font-size:9px;letter-spacing:.5px;direction:ltr}.pt7-lb svg.c128{width:100%;height:38%;flex:none}
+.pt7-lb.sm{width:50mm;height:30mm}.pt7-lb.md{width:60mm;height:40mm}
+.pt7-lbw{display:flex;justify-content:center;padding:10px;background:color-mix(in srgb,var(--ink) 6%,var(--card));border-radius:14px}
+#pt7_print{display:none}
+@media print{body.pt7-printing>*:not(#pt7_print){display:none!important}body.pt7-printing #pt7_print{display:flex!important;flex-wrap:wrap;gap:2mm;padding:0;margin:0}
+ body.pt7-printing{background:#fff!important}#pt7_print .pt7-lb{border:1px dashed #bbb;break-inside:avoid;page-break-inside:avoid}@page{margin:6mm}}
+.pt7-op{display:flex;gap:8px;flex-wrap:wrap}.pt7-op label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.pt7-op input[type=radio]{accent-color:var(--brand)}
+`;document.head.appendChild(st)}
+const PT7={rows:[],pid:"",more:false};
+const pt7When=s=>{try{const d=new Date(s);return d.toLocaleString("ar-OM",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
+function pt7Line(e){const I={add:"🆕",price:"💲",qty:"📦",vis:"👁️",name:"✏️",img:"🖼️",desc:"📝",edit:"✏️",approve:"✅",reject:"✋"};const o=e.old||"",n=e.new||"";let t="";
+ if(e.kind==="price")t=`السعر: ${o?`<bdi>${esc(o)}</bdi> ← `:""}<b><bdi>${esc(n)}</bdi></b> ر.ع`;
+ else if(e.kind==="qty")t=`الكمية: ${o!==""?`<bdi>${esc(o)}</bdi> ← `:""}<b><bdi>${esc(n)}</bdi></b>${n==="0"?" (نفد)":""}`;
+ else if(e.kind==="vis")t=n==="off"?"<b>أُوقف العرض</b> للزبائن":"<b>أُعيد العرض</b> للزبائن";
+ else if(e.kind==="name")t=`الاسم: ${esc(o)} ← <b>${esc(n)}</b>`;
+ else if(e.kind==="img")t="<b>صورة جديدة</b>";
+ else if(e.kind==="desc")t=`<b>تعديل الوصف</b>: ${esc(n)}`;
+ else if(e.kind==="add")t=`<b>أُرسل كمنتج جديد</b>: ${esc(n)}`;
+ else if(e.kind==="approve")t=`<b>${esc(e.note||"أُضيف إلى منتجاتك")}</b>`;
+ else if(e.kind==="reject")t="<b>رُفض</b>";else t=`<b>تعديل</b> ${esc(n)}`;
+ const who=e.by==="staff"?`👤 الموظف ${esc(e.who||"")}`:e.by==="platform"?"🏛️ المنصة":"أنت";
+ const nt=e.kind==="approve"?"":e.note?` · ${esc(e.note)}`:"";
+ return`<div class="pt7-e"><span class="ic" aria-hidden="true">${I[e.kind]||"•"}</span><div class="tx">${t}<small>${pt7When(e.at)} · ${who}${nt}</small></div></div>`}
+async function pt7Hist(pid,more){const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(pid))||{};pt7Css();
+ if(!more){PT7.rows=[];PT7.pid=pid;sheet(`<h2 style="margin:0">🕘 سجل «${esc(it.n||"")}»</h2><p class="note" style="margin:0">كل تغيير على هذا المنتج: ماذا، ومتى، ومن قام به.</p><div id="pt7_h" class="pt7-h"><div class="pt7-e"><div class="tx">جارٍ التحميل…</div></div></div><div id="pt7_m"></div><button class="btn sec" data-a="close">إغلاق</button>`)}
+ const before=more&&PT7.rows.length?PT7.rows[PT7.rows.length-1].at:"";let j=null;
+ try{j=await apiP({action:"mhist",token:MT,pid,pids:it.lv?[it.lv]:[],before})}catch(e){}
+ const box=document.getElementById("pt7_h"),mb=document.getElementById("pt7_m");if(!box)return;
+ if(!j||!j.ok){box.innerHTML=`<div class="pt7-e"><div class="tx">${j&&j.error==="db"?"السجل غير متاح الآن — حاول بعد قليل.":"تعذّر التحميل — تحقق من الاتصال أو حدّث خادم المنصة."}</div></div>`;return}
+ PT7.rows=PT7.rows.concat(j.rows||[]);box.innerHTML=PT7.rows.length?PT7.rows.map(pt7Line).join(""):`<div class="pt7-e"><div class="tx">لا توجد تغييرات مسجّلة بعد. يبدأ السجل من الآن مع كل تعديل.</div></div>`;
+ if(mb)mb.innerHTML=(j.rows||[]).length>=60?`<button class="btn sec" data-a="pt7More" style="width:100%">عرض الأقدم</button>`:""}
+/* preview: the product as the customer will see it */
+function pt7Prev(src){pt7Css();const g=id=>((document.getElementById(id)||{}).value||"").trim();let d;
+ if(src==="edit"){const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(PT.edit))||{};const pr=+String(g("ed_p")).replace(",",".")||(PT.m&&PT.m.model==="price"?+it.y:+it.p)||0;
+  d={n:g("qk_n")||it.n||"",p:pr,u:it.u||"",img:(typeof QK!=="undefined"&&QK.main)||"",desc:g("ed_d"),c:it.c||""}}
+ else d={n:g("pp_name"),p:+String(g("pp_price")).replace(",",".")||0,u:g("pp_unit")||"حبة",img:PT.img||"",desc:g("pp_desc"),c:g("pp_cat")};
+ const miss=[!d.n?"اسم المنتج":"",!(d.p>0)?"السعر":"",!d.img&&src!=="edit"?"صورة":""].filter(Boolean);const st=(PT.m&&PT.m.store&&PT.m.store.brand)||(PT.m&&PT.m.brand)||"";
+ sheet(`<h2 style="margin:0">👁️ هكذا يراه الزبون</h2>${miss.length?`<div class="err">ينقصه: ${miss.join("، ")}</div>`:""}
+  <div class="pt7-pv"><div class="card"><div class="ph">${d.img?`<img src="${d.img}" alt="">`:esc((d.n||"؟").slice(0,1))}</div><div class="cb"><div class="pn">${esc(d.n||"— بلا اسم —")}</div><div class="pu">${esc(d.u||"")}${st?` · ${esc(st)}`:""}</div>
+  <div class="pr">${d.p>0?pm(d.p):"—"}</div>${d.desc?`<div class="pt7-d">${esc(d.desc)}</div>`:""}<button class="add" type="button" tabindex="-1" aria-hidden="true">أضف</button></div></div></div>
+  ${PT.m&&PT.m.model==="price"?`<p class="note" style="margin:0">هذا سعرك؛ سعر البيع للزبون تحدده المنصة.</p>`:""}<button class="btn sec" data-a="close">رجوع للتعديل</button>`)}
+/* barcode label */
+function pt7Code(it){const c=((PT.m&&PT.m.codes)||{})[it.id]||{};return c.i||c.b||c.s||""}
+function pt7LabHtml(it,code,sz){const st=(PT.m&&PT.m.store&&PT.m.store.brand)||(PT.m&&PT.m.brand)||"";const pr=PT.m&&PT.m.model==="price"?it.y:it.p;
+ return`<div class="pt7-lb ${sz}"><span class="s">${esc(st)}</span><span class="n">${esc(it.n||"")}</span>${c128Svg(code,sz==="md"?44:34)}<span class="c">${esc(code)}</span>${pr?`<span class="p">${pm(pr)}</span>`:""}</div>`}
+function pt7Label(pid){pt7Css();const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(pid))||{};const code=pt7Code(it);
+ if(!code||!c128(code)){sheet(`<h2 style="margin:0">🏷️ ملصق باركود</h2><p class="note">لا يوجد باركود لهذا المنتج بعد — يُنشأ الباركود الداخلي تلقائيًا عند اعتماد المنتج ونشره. جرّب بعد قليل.</p><button class="btn sec" data-a="close">إغلاق</button>`);return}
+ sheet(`<h2 style="margin:0">🏷️ ملصق «${esc(it.n||"")}»</h2><div class="pt7-lbw" id="pt7_lbw">${pt7LabHtml(it,code,"sm")}</div>
+  <div class="pt7-op" role="radiogroup" aria-label="المقاس"><label><input type="radio" name="pt7_sz" value="sm" checked> صغير 50×30 مم</label><label><input type="radio" name="pt7_sz" value="md"> متوسط 60×40 مم</label></div>
+  <label class="fld"><span>عدد النسخ</span><input id="pt7_n" inputmode="numeric" dir="ltr" value="1"></label><div id="pt7_msg"></div>
+  <button class="btn primary" data-a="pt7Print" data-v="${esc(pid)}">🖨️ طباعة</button><button class="btn sec" data-a="close">إغلاق</button>`)}
+function pt7Print(pid){if(PT7.pr&&Date.now()-PT7.pr<1500)return;PT7.pr=Date.now();const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(pid))||{};const code=pt7Code(it);const sz=(document.querySelector("input[name=pt7_sz]:checked")||{}).value||"sm";
+ const n=Math.floor(+String((document.getElementById("pt7_n")||{}).value||"1").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)));const msg=document.getElementById("pt7_msg");
+ if(!(n>=1&&n<=60)){if(msg)msg.innerHTML=`<div class="err">اكتب عدد النسخ من 1 إلى 60.</div>`;return}
+ let el=document.getElementById("pt7_print");if(!el){el=document.createElement("div");el.id="pt7_print";document.body.appendChild(el)}
+ el.innerHTML=Array.from({length:n},()=>pt7LabHtml(it,code,sz)).join("");document.body.classList.add("pt7-printing");
+ const done=()=>{document.body.classList.remove("pt7-printing");removeEventListener("afterprint",done)};addEventListener("afterprint",done);
+ setTimeout(()=>{try{print()}catch(e){}setTimeout(done,1500)},60)}
+function pt7After(){try{if(!PT.m||!PT.m.acc)return;pt7Css();
+  document.querySelectorAll('main.pt .pt-list > .pt-row [data-a="ptEdit"][data-v]').forEach(ed=>{const row=ed.closest(".pt-row");if(!row||row.querySelector("[data-a=pt7Hist]"))return;const pid=ed.dataset.v;
+   const box=row.querySelector(".pt6-more");const h=`<button class="lnk" data-a="pt7Hist" data-v="${esc(pid)}">🕘 السجل</button><button class="lnk" data-a="pt7Lab" data-v="${esc(pid)}">🏷️ ملصق باركود</button>`;
+   if(box)box.insertAdjacentHTML("beforeend",h);else ed.insertAdjacentHTML("afterend",h)});
+  const go=document.querySelector('main.pt [data-a="ptEditGo"]');if(go&&!document.querySelector("[data-a=pt7Prev][data-v=edit]"))go.insertAdjacentHTML("beforebegin",`<button type="button" class="btn sec" data-a="pt7Prev" data-v="edit" style="margin-top:6px;width:100%">👁️ معاينة كما يراها الزبون</button>`);
+  const nm=document.getElementById("pp_name");if(nm&&!document.querySelector("[data-a=pt7Prev][data-v=add]")){const f=nm.closest(".pt-form")||nm.closest("form")||nm.parentElement;const sb=f&&[...f.querySelectorAll("button.btn.primary")].pop();
+   const h=`<button type="button" class="btn sec" data-a="pt7Prev" data-v="add" style="width:100%;margin:6px 0">👁️ معاينة كما يراها الزبون</button>`;if(sb)sb.insertAdjacentHTML("beforebegin",h);else if(f)f.insertAdjacentHTML("beforeend",h)}}catch(e){}}
+if(typeof MT!=="undefined"&&MT&&typeof ptDraw==="function"){const _d=ptDraw;ptDraw=function(){const r=_d.apply(this,arguments);setTimeout(pt7After,15);return r}
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(!/^pt7/.test(a))return;e.preventDefault();
+  if(a==="pt7Hist")pt7Hist(b.dataset.v);else if(a==="pt7More")pt7Hist(PT7.pid,true);else if(a==="pt7Prev")pt7Prev(b.dataset.v);else if(a==="pt7Lab")pt7Label(b.dataset.v);else if(a==="pt7Print")pt7Print(b.dataset.v)},true);
+ document.addEventListener("change",e=>{const t=e.target;if(t&&t.name==="pt7_sz"){const w=document.getElementById("pt7_lbw");const pb=document.querySelector("[data-a=pt7Print]");if(!w||!pb)return;const it=((PT.m&&PT.m.items)||[]).find(x=>String(x.id)===String(pb.dataset.v))||{};w.innerHTML=pt7LabHtml(it,pt7Code(it),t.value)}})}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
