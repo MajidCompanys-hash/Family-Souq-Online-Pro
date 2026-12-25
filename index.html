@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.109.0";
+ const v="3.111.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.109.0";
+const CAT_VER="3.111.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -2449,12 +2449,12 @@ function phCompose(srcs,opt){opt=opt||{};const max=opt.max||5;let A=opt.aspect||
  function draw(){if(cur>=L.length)cur=Math.max(0,L.length-1);const it=L[cur];
   d.innerHTML=`<div class="phc-top"><button type="button" class="phc-x" data-p="cancel" aria-label="إلغاء">✕</button><b>${L.length?`الصور ${L.length} / ${max}`:"صور المنتج"}</b><button type="button" class="phc-ok" data-p="done"${L.length?"":" disabled"}>تم ✓</button></div>
   <div class="phc-stw"><div class="phc-st"></div></div>
-  ${L.length?`<div class="phc-tabs"><button type="button" class="${tool==="crop"?"on":""}" data-p="tool" data-v="crop">✂️ القص</button><button type="button" class="${tool==="filter"?"on":""}" data-p="tool" data-v="filter">🎨 الفلاتر</button><button type="button" class="${tool==="light"?"on":""}" data-p="tool" data-v="light">☀️ الإضاءة</button></div>
+  ${L.length?`<div class="phc-tabs"><button type="button" class="${tool==="crop"?"on":""}" data-p="tool" data-v="crop">✂️ القص</button><button type="button" class="${tool==="filter"?"on":""}" data-p="tool" data-v="filter">🎨 الفلاتر</button><button type="button" class="${tool==="light"?"on":""}" data-p="tool" data-v="light">☀️ الإضاءة</button><button type="button" data-p="rot" aria-label="تدوير الصورة 90 درجة">⟳ تدوير</button></div>
   <div class="phc-tool">${tool==="crop"?`<div class="phc-chips">${PHC_A.map(a=>`<button type="button" class="${A===a[0]?"on":""}" data-p="asp" data-v="${a[0]}">${a[1]}</button>`).join("")}</div><label class="phc-rg">🔍<input type="range" min="1" max="3" step=".01" value="${it.z}" data-p="zoom"></label><small class="phc-hint">اسحب الصورة لتحريكها، وقرّب بإصبعين أو بالشريط</small>`
    :tool==="filter"?`<div class="phc-fl">${PHC_F.map(f=>`<button type="button" class="${it.f===f[0]?"on":""}" data-p="flt" data-v="${f[0]}"><span style="background-image:url('${it.src}');filter:${f[2]||"none"}"></span>${f[1]}</button>`).join("")}</div>`
    :`<label class="phc-rg">☀️ الإضاءة<input type="range" min="-40" max="40" value="${it.b}" data-p="b"></label><label class="phc-rg">◐ التباين<input type="range" min="-40" max="40" value="${it.c}" data-p="c"></label>`}</div>`:""}
   <div class="phc-strip">${L.map((x,i)=>`<div class="phc-th${i===cur?" on":""}" data-i="${i}" draggable="true"><img src="${x.src}" alt="" style="filter:${filt(x)}">${i===0?`<em>الغلاف</em>`:""}<button type="button" data-p="del" data-i="${i}" aria-label="حذف">✕</button></div>`).join("")}${L.length<max?`<label class="phc-th phc-add"><input type="file" accept="image/*" multiple hidden class="phc-in"><span>＋</span></label>`:""}</div>
-  ${L.length>1?`<small class="phc-hint" style="text-align:center">اسحب الصور لترتيبها — الأولى تظهر على بطاقة المنتج</small>`:""}`;
+  ${L.length>1?`<small class="phc-hint" style="text-align:center">اسحب الصور لترتيبها — الأولى تظهر على بطاقة المنتج</small><button type="button" class="phc-dall" data-p="delall">🗑️ حذف كل الصور</button>`:""}`;
   requestAnimationFrame(paint)}
  const close=()=>{d.remove();document.documentElement.classList.remove("phc-on")};
  async function done(){const ok=d.querySelector(".phc-ok");if(ok){ok.disabled=true;ok.textContent="جارٍ التجهيز…"}const R=ar();const out=[];
@@ -2470,15 +2470,16 @@ function phCompose(srcs,opt){opt=opt||{};const max=opt.max||5;let A=opt.aspect||
  const up=e=>{delete pts[e.pointerId];if(!Object.keys(pts).length)p0=null};d.addEventListener("pointerup",up);d.addEventListener("pointercancel",up);
  d.addEventListener("wheel",e=>{if(!e.target.closest(".phc-st")||!L[cur])return;e.preventDefault();L[cur].z=Math.max(1,Math.min(3,L[cur].z*(e.deltaY<0?1.08:.93)));paint();syncZ()},{passive:false});
  const syncZ=()=>{const r=d.querySelector('[data-p="zoom"]');if(r)r.value=L[cur].z};
+ const rot=async()=>{const it=L[cur];if(!it||it._rb)return;it._rb=1;try{const c=document.createElement("canvas");c.width=it.im.naturalHeight||it.im.height;c.height=it.im.naturalWidth||it.im.width;const g=c.getContext("2d");g.translate(c.width/2,c.height/2);g.rotate(Math.PI/2);g.drawImage(it.im,-c.height/2,-c.width/2);const src=c.toDataURL("image/jpeg",.92);const im=await load(src);if(im){it.src=src;it.im=im;it.x=0;it.y=0}}catch(x){}finally{it._rb=0}draw()};
  d.addEventListener("input",e=>{const t=e.target,p=t.dataset.p;if(!L[cur])return;if(p==="zoom"){L[cur].z=+t.value;paint()}else if(p==="b"||p==="c"){L[cur][p]=+t.value;paint();const th=d.querySelector(`.phc-th[data-i="${cur}"] img`);if(th)th.style.filter=filt(L[cur])}});
  d.addEventListener("change",e=>{if(e.target.classList.contains("phc-in")&&e.target.files.length){const fs=[...e.target.files].filter(f=>/^image\//.test(f.type));if(L.length+fs.length>max)setTimeout(()=>alert(`الحد الأقصى ${max} صور — أُضيف أول ${max-L.length}`),50);cur=L.length;add(fs)}});
  d.addEventListener("click",e=>{const b=e.target.closest("[data-p]");const th=e.target.closest(".phc-th[data-i]");if(b){const p=b.dataset.p;
    if(p==="cancel"){if(!L.length||confirm("إلغاء تجهيز الصور؟"))close()}else if(p==="done")done();else if(p==="tool"){tool=b.dataset.v;draw()}else if(p==="asp"){A=b.dataset.v;L.forEach(x=>{x.x=0;x.y=0});draw()}
-   else if(p==="flt"){L[cur].f=b.dataset.v;draw()}else if(p==="del"){e.stopPropagation();L.splice(+b.dataset.i,1);draw()}return}
+   else if(p==="flt"){L[cur].f=b.dataset.v;draw()}else if(p==="del"){e.stopPropagation();L.splice(+b.dataset.i,1);draw()}else if(p==="rot"){rot()}else if(p==="delall"){if(confirm("حذف كل صور هذا المنتج من المحرر؟")){L.length=0;cur=0;draw()}}return}
   if(th&&!e.target.closest("button")){cur=+th.dataset.i;draw()}});
  /* drag a thumbnail to reorder (mouse and touch) */
- let dragI=-1;d.addEventListener("dragstart",e=>{const th=e.target.closest(".phc-th[data-i]");if(th)dragI=+th.dataset.i});d.addEventListener("dragover",e=>{if(dragI>=0&&e.target.closest(".phc-th[data-i]"))e.preventDefault()});
- d.addEventListener("drop",e=>{const th=e.target.closest(".phc-th[data-i]");if(dragI<0||!th)return;e.preventDefault();const to=+th.dataset.i;const [m]=L.splice(dragI,1);L.splice(to,0,m);cur=to;dragI=-1;draw()});
+ let dragI=-1;d.addEventListener("dragstart",e=>{const th=e.target.closest(".phc-th[data-i]");if(th)dragI=+th.dataset.i});d.addEventListener("dragover",e=>{if(dragI>=0&&e.target.closest(".phc-th[data-i]"))e.preventDefault();else if(dragI<0&&e.dataTransfer&&[...(e.dataTransfer.types||[])].includes("Files")){e.preventDefault();d.classList.add("p10-drop")}});d.addEventListener("dragleave",e=>{if(e.target===d)d.classList.remove("p10-drop")});
+ d.addEventListener("drop",async e=>{if(dragI<0&&e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();d.classList.remove("p10-drop");let fs=[...e.dataTransfer.files];if(window.imgIn){const o=[];for(const f of fs){try{o.push(await window.imgIn(f))}catch(x){}}fs=o}fs=fs.filter(f=>/^image\//.test(f.type));if(!fs.length)return;if(L.length+fs.length>max)setTimeout(()=>alert(`الحد الأقصى ${max} صور — أُضيف أول ${max-L.length}`),50);cur=L.length;add(fs);return}const th=e.target.closest(".phc-th[data-i]");if(dragI<0||!th)return;e.preventDefault();const to=+th.dataset.i;const [m]=L.splice(dragI,1);L.splice(to,0,m);cur=to;dragI=-1;draw()});
  let tp=null;d.addEventListener("touchstart",e=>{const th=e.target.closest(".phc-th[data-i]");if(!th||e.target.closest("button"))return;tp={i:+th.dataset.i,t:setTimeout(()=>{tp.on=true;th.classList.add("lift");try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}},350)}},{passive:true});
  d.addEventListener("touchmove",e=>{if(!tp)return;if(!tp.on){clearTimeout(tp.t);tp=null;return}e.preventDefault();const t=e.touches[0];const el=document.elementFromPoint(t.clientX,t.clientY);const th=el&&el.closest(".phc-th[data-i]");tp.to=th?+th.dataset.i:tp.to},{passive:false});
  d.addEventListener("touchend",()=>{if(!tp)return;clearTimeout(tp.t);if(tp.on&&tp.to!=null&&tp.to!==tp.i){const [m]=L.splice(tp.i,1);L.splice(tp.to,0,m);cur=tp.to;draw()}else d.querySelectorAll(".phc-th.lift").forEach(x=>x.classList.remove("lift"));tp=null});
@@ -6832,6 +6833,206 @@ document.addEventListener("load",e=>{const i=e.target;if(!i||i.tagName!=="IMG"||
    const t=await imThumb(b.prod.img,480,.78);if(t&&t.length<540000)b.prod={...b.prod,imgT:t}}}catch(e){}return _ap9.apply(this,arguments)}}
 function imThumb(d,mx,q){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{if(!im.naturalWidth)return ok("");const k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",q))}catch(e){ok("")}};im.onerror=()=>ok("");im.src=d})}
+
+/* ===== (3.110.0) لوحة التاجر — التطوير الشامل، المرحلة 1: المنتجات =====
+   🗑️ حذف المنتج (من «⋯ المزيد» أو دفعة واحدة) إلى «سلة المحذوفات» 30 يومًا مع ↩︎ استعادة · 🗂️ القسم والنوع والمقاسات والألوان في نموذج التعديل
+   · ⏰ جدولة النشر والإيقاف · ↩︎ التراجع عن تعديل السعر أو الكمية أو العرض من «🕘 السجل» · 📝 حفظ تلقائي لمسودة المنتج الجديد
+   · ☰ عرض جدولي (الصورة، السعر، المتوفر، الحالة، تاريخ الإضافة، آخر تحديث، المبيعات) أو ▦ بطاقات. يحتاج الخادم 78. */
+const P9={busy:false,view:store.get("p9view","cards")};
+const p9Now=()=>Date.now();
+const p9D=ms=>{try{return new Date(+ms).toLocaleDateString("ar-OM",{day:"numeric",month:"short",year:"numeric"})}catch(e){return""}};
+const p9DT=ms=>{try{return new Date(+ms).toLocaleString("ar-OM",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
+const p9Days=()=>+((PT.m&&PT.m.dzDays)||30);
+/* what this phone did but the server has not confirmed yet (shown at once, kept 2 days at most) */
+const p9Loc=k=>{const o=store.get(k+"_"+MT,{})||{};const n=p9Now();let ch=0;Object.keys(o).forEach(i=>{if(n-(+o[i]||0)>1728e5){delete o[i];ch=1}});if(ch)store.set(k+"_"+MT,o);return o};
+const p9LocSet=(k,id,on)=>{const o=p9Loc(k);if(on)o[id]=p9Now();else delete o[id];store.set(k+"_"+MT,o)};
+function p9Deleted(){const m=PT.m||{};const D={};const all=m._all||m.items||[];const dz=m.dz||{};const un=p9Loc("p9un");
+ Object.keys(dz).forEach(id=>{if(!un[id])D[id]={at:+dz[id].at||0,n:dz[id].n||""}});
+ all.forEach(x=>{if(x&&x.id&&x.del&&!un[x.id]&&!D[x.id])D[x.id]={at:+x.del>1?+x.del:p9Now(),n:x.n||""}});
+ /* the server's trash is updated with every request (and returned at once), so it is the truth; «p9un» only covers the program's short delay after a restore */
+ return D}
+function p9Prep(){const m=PT.m;if(!m||!Array.isArray(m.items))return;if(m.__p9!==m.items)m._all=m.items;const D=p9Deleted();m.items=(m._all||[]).filter(x=>!(x&&x.id&&D[x.id]));m.__p9=m.items}
+const p9Item=id=>((PT.m&&(PT.m._all||PT.m.items))||[]).find(x=>x&&String(x.id)===String(id))||{};
+/* photos for the table: the store's own catalog (small copies), fetched once when the table is first shown */
+const p9Img=id=>{try{const L=(P9.cat||((S.cat&&S.cat.products)||[]));const p=L.find(x=>String(x.id)===String(id));return p&&p.img&&!/^data:/.test(p.img)?String(p.img):""}catch(e){return""}};
+async function p9CatLoad(){if(P9.cat||P9.catBusy)return;P9.catBusy=1;try{const bz=(new URLSearchParams(location.search).get("b")||"souq").replace(/[^\w-]/g,"").slice(0,40);
+ const j=await(await fetch(apiU("action=catalog&b="+bz))).json();const c=j&&j.catalog;if(c&&Array.isArray(c.products)){P9.cat=c.products.map(p=>({id:p.id,img:typeof imSmall==="function"?imSmall(p.img):String(p.img||"").split("#")[0]}));if(P9.view==="table")p9Table()}}catch(e){}finally{P9.catBusy=0}}
+async function p9Api(list){const j=await apiP({action:"mpx",token:MT,list});if(j&&j.ok&&PT.m){if(j.dz)PT.m.dz=j.dz;if(j.sc)PT.m.sc=j.sc;if(j.days)PT.m.dzDays=j.days}return j}
+async function p9Reload(){try{const j=await(await fetch(apiU("action=mme&m="+MT))).json();if(j.ok&&j.m){PT.m=j.m;ptDraw()}}catch(e){}}
+const P9E={pid:"تعذّر العثور على المنتج",already:"المنتج محذوف مسبقًا",notdel:"المنتج ليس في السلة",gone:"مضت مدة الاستعادة (30 يومًا)",sched:"وقت الإيقاف يجب أن يكون بعد وقت النشر",past:"وقت الإيقاف مضى",far:"اختر موعدًا خلال سنة",nothing:"لا تغيير",rate:"عمليات كثيرة خلال ساعة — حاول بعد قليل",token:"انتهت صلاحية الرابط",busy:"الخادم مشغول — حاول بعد ثوانٍ",perm:"لا تملك صلاحية هذه العملية"};
+const p9Err=j=>{const e=(j&&j.res&&j.res.find(r=>!r.ok)||{}).error||(j&&j.error)||"";return P9E[e]||(e==="op"||e==="action"?"حدّث خادم المنصة (الإصدار 78)":"تعذّر الإرسال — تحقق من الاتصال وحاول مرة أخرى")};
+function p9Css(){if(document.getElementById("p9_css"))return;const st=document.createElement("style");st.id="p9_css";st.textContent=`
+.p9-badge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:color-mix(in srgb,var(--brand) 8%,var(--card))}
+.p9-badge.wait{border-color:color-mix(in srgb,var(--warn) 50%,var(--line));background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+.p9-del{color:color-mix(in srgb,var(--bad,#b3261e) 85%,var(--ink))!important}
+.p9-danger{background:#a3261e!important;border-color:#a3261e!important;color:#fff!important}.p9-danger:disabled{opacity:.6}
+.p9-trash{display:inline-flex;align-items:center;gap:6px}
+.p9-sh{display:flex;flex-direction:column;gap:10px}.p9-sh h2{margin:0}.p9-sh label.pf input,.p9-sh label.pf select{width:100%}
+.p9-tr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.p9-tr:last-child{border:0}.p9-tr .t{flex:1;min-width:0}.p9-tr .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p9-tr small{color:var(--muted)}
+.p9-tr .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.p9-cat{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin:8px 0}.p9-cat summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:32px}.p9-cat .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.p9-cat .row2{grid-template-columns:1fr}}
+.p9-dr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px dashed color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 6%,var(--card));border-radius:14px;padding:10px 12px;margin:0 0 12px;color:var(--ink)}
+.p9-dr .btns{display:flex;gap:8px}.p9-dr .btn{min-height:40px;padding:6px 14px}
+.p9-vw{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.p9-vw button{border:0;background:var(--card);color:var(--ink);padding:8px 12px;font-size:14px;min-height:38px}.p9-vw button.on{background:var(--brand);color:var(--on)}
+.p9-tbw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.p9-tb{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}.p9-tb th{position:sticky;top:0;background:color-mix(in srgb,var(--brand) 7%,var(--card));color:var(--ink);font-weight:700;text-align:start;padding:9px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.p9-tb td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}.p9-tb tr:last-child td{border-bottom:0}.p9-tb tr.on td{background:color-mix(in srgb,var(--brand) 10%,var(--card))}
+.p9-tb .im{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--bg);display:block}.p9-tb .im.l{display:grid;place-items:center;font-weight:700;color:var(--muted);border:1px solid var(--line)}
+.p9-tb .nm b{display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p9-tb .nm small{color:var(--muted)}.p9-tb .num{white-space:nowrap}
+.p9-tb .act{white-space:nowrap}.p9-tb .act button{min-height:36px;padding:4px 10px;border-radius:10px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);font-weight:600;font-size:13px}
+.p9-tb .act button+button{margin-inline-start:6px}.p9-tb input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
+.p9-pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.p9-pill.on{color:color-mix(in srgb,var(--ok,#1e7d4f) 85%,var(--ink));border-color:color-mix(in srgb,var(--ok,#1e7d4f) 45%,var(--line))}.p9-pill.out,.p9-pill.off{color:color-mix(in srgb,var(--warn) 80%,var(--ink));border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.p9-pill.rej{color:color-mix(in srgb,var(--bad,#b3261e) 80%,var(--ink))}
+.p9-un{min-height:32px;padding:2px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;margin-inline-start:6px}
+`;document.head.appendChild(st)}
+/* ---------- the list: deleted products leave it; badges for schedules ---------- */
+function p9Sched(id){const s=((PT.m&&PT.m.sc)||{})[id];const x=p9Item(id);const a=+(s&&s.a)||+x.sa||0,u=+(s&&s.u)||+x.su||0;return a||u?{a,u}:null}
+function p9SchedTxt(s){const n=p9Now();if(!s)return"";if(s.a&&s.a>n)return`⏰ يُنشر ${p9DT(s.a)}${s.u?` · يتوقف ${p9DT(s.u)}`:""}`;if(s.u&&s.u>n)return`⏳ يتوقف عرضه ${p9DT(s.u)}`;if(s.u&&s.u<=n)return"⏹️ انتهى وقت عرضه";return""}
+function p9Rows(){document.querySelectorAll("main.pt .pt-list > .pt-row").forEach(r=>{const ed=r.querySelector('[data-a="ptEdit"][data-v]');if(!ed)return;const id=ed.dataset.v;
+  const box=r.querySelector(".pt6-more")||ed.parentElement;
+  if(!r.querySelector('[data-a="p9Del"]')){box.insertAdjacentHTML("beforeend",`<button class="lnk" data-a="p9Sch" data-v="${esc(id)}">⏰ جدولة النشر</button><button class="lnk p9-del" data-a="p9Del" data-v="${esc(id)}">🗑️ حذف المنتج</button>`)}
+  const nb=r.querySelector(".pt-n");if(nb){nb.querySelectorAll(".p9-badge").forEach(e=>e.remove());const t=p9SchedTxt(p9Sched(id));if(t)nb.insertAdjacentHTML("beforeend",`<span class="p9-badge wait">${t}</span>`)}})}
+function p9Bar(){const tb=document.getElementById("ptf_tb");if(!tb)return;const D=p9Deleted();const n=Object.keys(D).filter(id=>p9Now()-D[id].at<=p9Days()*864e5).length;
+ const r=tb.querySelector(".ptf-r");if(!r)return;let w=document.getElementById("p9_tools");if(!w){r.insertAdjacentHTML("beforeend",`<span id="p9_tools" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"></span>`);w=document.getElementById("p9_tools")}
+ w.innerHTML=`<span class="p9-vw" role="group" aria-label="طريقة العرض"><button data-a="p9View" data-v="cards" class="${P9.view==="cards"?"on":""}" aria-pressed="${P9.view==="cards"}">▦ بطاقات</button><button data-a="p9View" data-v="table" class="${P9.view==="table"?"on":""}" aria-pressed="${P9.view==="table"}">☰ جدول</button></span>${n?`<button class="btn sec p9-trash" style="padding:8px 12px;font-size:14px" data-a="p9Trash">🗑️ المحذوفات <b class="num">${n}</b></button>`:""}`}
+/* the bulk bar gets «🗑️ حذف» */
+if(typeof ptfBarSel==="function"){const _bs9=ptfBarSel;ptfBarSel=function(){const r=_bs9.apply(this,arguments);try{const bar=document.getElementById("ptf_bar");const bt=bar&&bar.querySelector(".ptf-bt");
+ if(bt&&!bt.querySelector('[data-a="p9DelBulk"]')){const n=PTF.sel?PTF.sel.size:0;bt.insertAdjacentHTML("beforeend",`<button data-a="p9DelBulk" class="p9-del"${n?"":" disabled"}>🗑️ حذف</button>`)}}catch(e){}return r}}
+/* ---------- the table view ---------- */
+const P9S={on:"معروض",out:"نفد",off:"موقوف",rej:"مرفوض"};
+function p9Table(){const list=document.querySelector("main.pt .pt-list");const old=document.getElementById("p9_tbw");
+ if(P9.view!=="table"||PT.edit||PT.tab!=="items"||!list){if(old)old.remove();if(list)list.style.display="";return}
+ if(!P9.cat)p9CatLoad();
+ const rows=[...list.children].filter(r=>r.classList.contains("pt-row")&&r.style.display!=="none"&&r.dataset.pid);
+ const pm=v=>(+v||0).toFixed(3);const pr=x=>PT.m.model==="price"?+x.y||0:+x.p||0;const sel=PTF.sel;
+ const body=rows.map(r=>{const x=p9Item(r.dataset.pid);if(!x.id)return"";const im=p9Img(x.id);const st=x.s||"on";const sc=p9SchedTxt(p9Sched(x.id));
+  return`<tr data-pid="${esc(x.id)}"${sel&&sel.has(String(x.id))?' class="on"':""}>${sel?`<td><input type="checkbox" data-a="p9Ck" data-v="${esc(x.id)}" aria-label="تحديد ${esc(x.n)}"${sel.has(String(x.id))?" checked":""}></td>`:""}
+  <td>${im?`<img class="im" src="${esc(im)}" alt="" loading="lazy">`:`<span class="im l">${esc(String(x.n||"؟").slice(0,1))}</span>`}</td>
+  <td class="nm"><b>${esc(x.n||"")}</b><small>${esc(x.c||"")}${sc?` · ${esc(sc)}`:""}</small></td>
+  <td class="num"><bdi>${pm(pr(x))}</bdi> <small>ر.ع</small></td><td class="num">${+x.k||0}${ptfIsLow&&ptfIsLow(x)?" ⚠️":""}</td>
+  <td><span class="p9-pill ${esc(st)}">${P9S[st]||esc(st)}</span></td><td class="num">${x.t?p9D(x.t):"—"}</td><td class="num">${x.up?p9D(x.up):"—"}</td><td class="num">${+x.d||0}</td>
+  <td class="act"><button data-a="p9TEd" data-v="${esc(x.id)}">✏️ تعديل</button><button data-a="p9TMore" data-v="${esc(x.id)}" aria-label="المزيد لـ ${esc(x.n)}">⋯</button></td></tr>`}).join("");
+ const html=`<div class="p9-tbw" id="p9_tbw"><table class="p9-tb"><thead><tr>${sel?"<th></th>":""}<th>الصورة</th><th>المنتج</th><th>السعر</th><th>المتوفر</th><th>الحالة</th><th>أُضيف</th><th>آخر تحديث</th><th>بيع</th><th>إجراءات</th></tr></thead><tbody>${body||`<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">لا توجد منتجات مطابقة</td></tr>`}</tbody></table></div>`;
+ if(old)old.outerHTML=html;else list.insertAdjacentHTML("beforebegin",html);list.style.display="none"}
+if(typeof ptfApply==="function"){const _fa9=ptfApply;ptfApply=function(){const r=_fa9.apply(this,arguments);try{p9Css();p9Rows();p9Bar();p9Table()}catch(e){}return r}}
+/* ---------- the edit form: section, type, sizes, colours ---------- */
+function p9EditForm(){if(!PT.edit)return;const id=PT.edit;const go=document.querySelector(`[data-a="ptEditGo"][data-v="${CSS.escape(id)}"]`);if(!go||document.getElementById("p9_cat"))return;const x=p9Item(id);
+ const dp=x.dp||"";const T=(typeof RF_T==="object"&&RF_T[dp])||[];const cat=x.c||"";
+ const anchor=(document.getElementById("ed_p")||go).closest("label")||go;
+ anchor.insertAdjacentHTML("beforebegin",`<details class="p9-cat" id="p9_cat"><summary>🗂️ القسم والنوع والمقاسات والألوان</summary>
+  <div class="row2"><label class="pf"><span>القسم في المنصة</span><select id="p9_dept"><option value="">— بدون تغيير —</option>${(typeof rfDepts==="function"?rfDepts():[]).map(d=>`<option value="${d[0]}"${dp===d[0]?" selected":""}>${esc(d[1])}</option>`).join("")}</select></label>
+  <label class="pf"><span>نوع المنتج</span><input id="p9_type" list="p9_types" value="${esc(cat)}" placeholder="اكتب أو اختر النوع" autocomplete="off"><datalist id="p9_types">${T.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></label></div>
+  <div class="row2"><label class="pf"><span>المقاسات (افصل بفاصلة)</span><input id="p9_sz" value="${esc(x.sz||"")}" placeholder="S, M, L"></label><label class="pf"><span>الألوان (افصل بفاصلة)</span><input id="p9_cl" value="${esc(x.cl||"")}" placeholder="أسود، ذهبي"></label></div></details>`);
+ const ds=document.getElementById("p9_dept");if(ds)ds.addEventListener("change",()=>{const L=(typeof RF_T==="object"&&RF_T[ds.value])||[];const dl=document.getElementById("p9_types");if(dl)dl.innerHTML=L.map(t=>`<option value="${esc(t)}">`).join("")})}
+function p9CatDiff(id){const x=p9Item(id);const g=k=>((document.getElementById(k)||{}).value||"").trim();if(!document.getElementById("p9_cat"))return null;const o={pid:id};let n=0;
+ const d=g("p9_dept");if(d&&d!==(x.dp||"")){o.dept=d;n++}const t=g("p9_type");if(t&&t!==(x.c||"")){o.cat=t;n++}
+ const sz=g("p9_sz");if(sz!==String(x.sz||"")){o.sizes=sz;n++}const cl=g("p9_cl");if(cl!==String(x.cl||"")){o.colors=cl;n++}return n?o:null}
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="ptEditGo"]');if(!b)return;const o=p9CatDiff(b.dataset.v);if(!o)return;
+ setTimeout(async()=>{try{const j=await p9Api([o]);if(j&&j.ok&&j.res&&j.res[0]&&j.res[0].ok){ptToast("✓ حُفظ القسم والمقاسات والألوان");const x=p9Item(o.pid);if(o.dept)x.dp=o.dept;if(o.cat)x.c=o.cat;if("sizes" in o)x.sz=o.sizes;if("colors" in o)x.cl=o.colors}else ptToast("⚠️ "+p9Err(j))}catch(x){ptToast("⚠️ تعذّر حفظ القسم — حاول مرة أخرى")}},0)},true);
+/* ---------- delete, trash, restore ---------- */
+function p9DelSheet(ids){const L=ids.map(p9Item).filter(x=>x.id);if(!L.length)return;const n=L.length;
+ sheet(`<div class="p9-sh"><h2>🗑️ حذف ${n===1?`«${esc(L[0].n)}»`:`${n} منتجات`}</h2><p class="note" style="margin:0">يختفي فورًا من متجرك، وينتقل إلى «سلة المحذوفات» ${p9Days()} يومًا تستطيع خلالها استعادته. طلباتك السابقة لا تتأثر.</p>
+ ${n>1?`<div class="ptf-pv">${L.slice(0,40).map(x=>`<div><span>${esc(x.n)}</span></div>`).join("")}</div>`:""}<div id="p9_msg"></div>
+ <button class="btn primary p9-danger" data-a="p9DelGo" data-v="${esc(L.map(x=>x.id).join(","))}">🗑️ نعم، احذف ${n===1?"المنتج":`${n} منتجات`}</button><button class="btn sec" data-a="close">تراجع</button></div>`)}
+function p9TrashSheet(){const D=p9Deleted();const days=p9Days();const ids=Object.keys(D).filter(id=>p9Now()-D[id].at<=days*864e5).sort((a,b)=>D[b].at-D[a].at);
+ sheet(`<div class="p9-sh"><h2>🗑️ سلة المحذوفات</h2><p class="note" style="margin:0">تبقى المنتجات هنا ${days} يومًا ثم تُحذف نهائيًا من صفحتك. لا تظهر للزبائن.</p>
+ <div>${ids.length?ids.map(id=>{const left=Math.max(0,Math.ceil((D[id].at+days*864e5-p9Now())/864e5));const pending=false;
+  return`<div class="p9-tr"><div class="t"><b>${esc(D[id].n||p9Item(id).n||"منتج")}</b><small>حُذف ${p9D(D[id].at)} · ${pending?"جارٍ التأكيد…":`باقي ${left} ${left===1?"يوم":left===2?"يومان":"يومًا"}`}</small></div><button class="btn sec" data-a="p9Undel" data-v="${esc(id)}"${pending?" disabled":""}>↩︎ استعادة</button></div>`}).join(""):`<p class="note">السلة فارغة.</p>`}</div><div id="p9_msg"></div><button class="btn sec" data-a="close">إغلاق</button></div>`)}
+/* ---------- schedule ---------- */
+const p9Loc2=ms=>{if(!ms)return"";const d=new Date(+ms);const z=n=>String(n).padStart(2,"0");return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`};
+function p9SchSheet(id){const x=p9Item(id);const s=p9Sched(id)||{};
+ sheet(`<div class="p9-sh"><h2>⏰ جدولة «${esc(x.n||"")}»</h2><p class="note" style="margin:0">اختر متى يبدأ ظهور المنتج للزبائن ومتى يتوقف. اترك الخانة فارغة لتعني «الآن» أو «بلا نهاية».</p>
+ <label class="pf"><span>يبدأ العرض</span><input type="datetime-local" id="p9_sa" value="${p9Loc2(s.a&&s.a>p9Now()?s.a:0)}"></label>
+ <label class="pf"><span>يتوقف العرض</span><input type="datetime-local" id="p9_su" value="${p9Loc2(s.u)}"></label><div id="p9_msg"></div>
+ <button class="btn primary" data-a="p9SchGo" data-v="${esc(id)}">💾 حفظ الجدولة</button>${s.a||s.u?`<button class="btn sec" data-a="p9SchClr" data-v="${esc(id)}">إلغاء الجدولة</button>`:""}<button class="btn sec" data-a="close">تراجع</button></div>`)}
+const p9Msg=(t,ok)=>{const m=document.getElementById("p9_msg");if(m)m.innerHTML=`<div class="${ok?"ok-box":"err"}">${esc(t)}</div>`};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b||!String(b.dataset.a).startsWith("p9"))return;const a=b.dataset.a,v=b.dataset.v||"";e.preventDefault();
+ if(P9.busy&&/Go$|Undel|Clr|Undo/.test(a))return;
+ if(a==="p9View"){P9.view=v==="table"?"table":"cards";store.set("p9view",P9.view);ptfApply();return}
+ if(a==="p9Del"){p9DelSheet([v]);return}
+ if(a==="p9DelBulk"){const ids=PTF.sel?[...PTF.sel]:[];if(ids.length)p9DelSheet(ids);return}
+ if(a==="p9Trash"){p9TrashSheet();return}
+ if(a==="p9Sch"){p9SchSheet(v);return}
+ if(a==="p9TEd"){const ed=document.querySelector(`main.pt .pt-row [data-a="ptEdit"][data-v="${CSS.escape(v)}"]`);if(ed){P9.view="cards";ed.click();P9.view=store.get("p9view","cards")}return}
+ if(a==="p9TMore"){const row=document.querySelector(`main.pt .pt-row[data-pid="${CSS.escape(v)}"]`);const box=row&&row.querySelector(".pt6-more");const x=p9Item(v);
+  sheet(`<div class="p9-sh"><h2>⋯ «${esc(x.n||"")}»</h2><div style="display:flex;flex-direction:column;gap:8px">${box?[...box.querySelectorAll("button[data-a]")].map(bt=>`<button class="btn sec" data-a="${esc(bt.dataset.a)}" data-v="${esc(bt.dataset.v||"")}"${bt.dataset.n?` data-n="${esc(bt.dataset.n)}"`:""}>${esc(bt.textContent.trim())}</button>`).join(""):""}</div><button class="btn sec" data-a="close">إغلاق</button></div>`);return}
+ if(a==="p9Ck"){const ck=document.querySelector(`main.pt .pt-row[data-pid="${CSS.escape(v)}"] .ptf-ck input`);if(ck){ck.click()}return}
+ if(a==="p9DelGo"){const ids=v.split(",").filter(Boolean);P9.busy=true;b.disabled=true;b.textContent="جارٍ الحذف…";
+  try{const j=await p9Api(ids.map(pid=>({pid,del:1})));const okIds=(j&&j.res||[]).filter(r=>r.ok).map(r=>r.pid);
+   if(okIds.length){okIds.forEach(id=>p9LocSet("p9un",id,0));if(PTF.sel)okIds.forEach(id=>PTF.sel.delete(String(id)));document.getElementById("scrim")&&document.querySelector('#scrim [data-a="close"]')&&document.querySelector('#scrim [data-a="close"]').click();ptDraw();
+    ptToast(okIds.length===ids.length?`🗑️ نُقل ${okIds.length===1?"المنتج":okIds.length+" منتجات"} إلى سلة المحذوفات`:`🗑️ حُذف ${okIds.length} من ${ids.length} — ${p9Err(j)}`)}
+   else{p9Msg(p9Err(j));b.disabled=false;b.textContent="🗑️ حاول مرة أخرى"}}catch(x){p9Msg("تعذّر الحذف — تحقق من الاتصال");b.disabled=false;b.textContent="🗑️ حاول مرة أخرى"}finally{P9.busy=false}return}
+ if(a==="p9Undel"){P9.busy=true;b.disabled=true;b.textContent="جارٍ…";try{const j=await p9Api([{pid:v,undel:1}]);if(j&&j.ok&&j.res[0]&&j.res[0].ok){p9LocSet("p9un",v,1);ptDraw();p9TrashSheet();ptToast("↩︎ عاد المنتج إلى متجرك")}else{p9Msg(p9Err(j));b.disabled=false;b.textContent="↩︎ استعادة"}}catch(x){p9Msg("تعذّر — تحقق من الاتصال");b.disabled=false;b.textContent="↩︎ استعادة"}finally{P9.busy=false}return}
+ if(a==="p9SchGo"||a==="p9SchClr"){const g=k=>((document.getElementById(k)||{}).value||"");const sa=a==="p9SchClr"?0:(g("p9_sa")?new Date(g("p9_sa")).getTime():0),su=a==="p9SchClr"?0:(g("p9_su")?new Date(g("p9_su")).getTime():0);
+  if(a==="p9SchGo"&&!sa&&!su){p9Msg("اختر موعد البدء أو التوقف");return}if(sa&&su&&su<=sa){p9Msg(P9E.sched);return}if(su&&su<=p9Now()){p9Msg(P9E.past);return}
+  P9.busy=true;b.disabled=true;try{const j=await p9Api([{pid:v,sa,su}]);if(j&&j.ok&&j.res[0]&&j.res[0].ok){document.querySelector('#scrim [data-a="close"]')&&document.querySelector('#scrim [data-a="close"]').click();ptDraw();ptToast(a==="p9SchClr"?"✓ أُلغيت الجدولة":"⏰ حُفظت الجدولة")}else{p9Msg(p9Err(j));b.disabled=false}}catch(x){p9Msg("تعذّر — تحقق من الاتصال");b.disabled=false}finally{P9.busy=false}return}
+ if(a==="p9Undo"){const k=b.dataset.k,o=b.dataset.o;const pid=PT7&&PT7.pid;if(!pid)return;const lab=k==="price"?`السعر إلى ${o} ر.ع`:k==="qty"?`الكمية إلى ${o}`:o==="off"?"إيقاف العرض":"إعادة العرض";
+  if(!confirm(`التراجع: إعادة ${lab}؟`))return;P9.busy=true;b.disabled=true;
+  try{const it={pid};if(k==="price")it.price=+o;else if(k==="qty")it.qty=+o;else it.vis=o==="off"?"off":"on";const j=await apiP({action:"mbedit",token:MT,list:[it]});
+   if(j&&j.ok&&j.res&&j.res[0]&&j.res[0].ok){ptToast("↩︎ تم التراجع");try{pt7Hist(pid)}catch(x){}p9Reload()}else{ptToast("⚠️ "+p9Err(j));b.disabled=false}}catch(x){ptToast("⚠️ تعذّر — تحقق من الاتصال");b.disabled=false}finally{P9.busy=false}return}});
+/* ---------- undo from the history ---------- */
+if(typeof pt7Line==="function"){const _l9=pt7Line;pt7Line=function(e){let h=_l9.apply(this,arguments);try{if(e&&["price","qty","vis"].includes(e.kind)&&e.by!=="platform"&&String(e.old||"")!==""&&String(e.old)!==String(e.new)){
+  const o=e.kind==="vis"?(e.new==="off"?"on":"off"):String(e.old);h=h.replace(/<\/small><\/div><\/div>$/,`</small><button class="p9-un" data-a="p9Undo" data-k="${esc(e.kind)}" data-o="${esc(o)}">↩︎ تراجع</button></div></div>`)}}catch(x){}return h}}
+/* ---------- the draft of a new product, saved as you type ---------- */
+const P9F=["pp_name","pp_en","pp_price","pp_qty","pp_unit","pp_dept","pp_type","pp_typeo","pp_sizes","pp_colors","pp_bc","pp_brand","pp_model","pp_size","pp_sku","pp_desc","pi_short","pi_feats","pi_specs","pi_material","pi_origin","pi_warranty","pi_prep"];
+const p9DK=()=>"p9dr_"+MT;let p9T=0;
+function p9DraftSave(){clearTimeout(p9T);p9T=setTimeout(()=>{try{if(PT.tab!=="add")return;const v={};let any=0;P9F.forEach(k=>{const el=document.getElementById(k);if(el&&String(el.value||"").trim()){v[k]=el.value;any=1}});
+  const img=typeof PT.img==="string"&&PT.img.length<700000?PT.img:"";if(!any&&!img){store.set(p9DK(),null);return}store.set(p9DK(),{at:p9Now(),v,img})}catch(e){}},600)}
+document.addEventListener("input",e=>{if(e.target&&P9F.includes(e.target.id))p9DraftSave()},true);document.addEventListener("change",e=>{if(e.target&&P9F.includes(e.target.id))p9DraftSave()},true);
+function p9DraftOffer(){if(PT.tab!=="add"||document.getElementById("p9_dr"))return;const d=store.get(p9DK(),null);const nm=document.getElementById("pp_name");if(!d||!d.v||!nm||String(nm.value||"").trim())return;
+ if(p9Now()-(+d.at||0)>30*864e5){store.set(p9DK(),null);return}const form=nm.closest(".pt-form")||nm.closest("section")||nm.parentElement;
+ form.insertAdjacentHTML("afterbegin",`<div class="p9-dr" id="p9_dr" role="status"><span>📝 لديك مسودة منتج${d.v.pp_name?` «${esc(d.v.pp_name)}»`:""} محفوظة ${p9DT(d.at)}</span><span class="btns"><button class="btn primary" data-a="p9DrUse">استعادة</button><button class="btn sec" data-a="p9DrDrop">تجاهل</button></span></div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="p9DrUse"],[data-a="p9DrDrop"]');if(!b)return;e.preventDefault();const d=store.get(p9DK(),null);const bx=document.getElementById("p9_dr");
+ if(b.dataset.a==="p9DrDrop"){store.set(p9DK(),null);if(bx)bx.remove();return}
+ if(d&&d.v){const order=["pp_dept","pp_type"];[...order,...P9F.filter(k=>!order.includes(k))].forEach(k=>{const el=document.getElementById(k);if(el&&d.v[k]!==undefined){el.value=d.v[k];el.dispatchEvent(new Event("change",{bubbles:true}));el.dispatchEvent(new Event("input",{bubbles:true}))}});
+  if(d.img){PT.img=d.img;const pk=document.querySelector(".ph-pick");if(pk&&!pk.querySelector("img"))pk.insertAdjacentHTML("afterbegin",`<img src="${d.img}" alt="">`)}ptToast("📝 استُعيدت المسودة")}if(bx)bx.remove()},true);
+/* a product sent successfully: its draft is done */
+{const _ap10=apiP;apiP=async function(b){const r=await _ap10.apply(this,arguments);try{if(b&&b.action==="msub"&&b.prod&&(b.prod.kind||"prod")==="prod"&&r&&r.ok)store.set(p9DK(),null);if(b&&b.action==="mbulk"&&r&&r.ok)store.set(p9DK(),null)}catch(e){}return r}}
+/* ---------- wiring ---------- */
+{const _pd10=ptDraw;ptDraw=function(){try{p9Prep()}catch(e){}const r=_pd10.apply(this,arguments);try{p9Css();if(PT.tab==="items"){p9Rows();p9EditForm();p9Bar();p9Table()}if(PT.tab==="add")p9DraftOffer()}catch(e){}return r}}
+
+/* ===== (3.111.0) لوحة التاجر — المرحلة 2: الصور =====
+   ⬇️ سحب الصور من الكمبيوتر وإفلاتها (في محرر الصور، وعلى زر «أضف صور المنتج»، وفي «أضف عدة منتجات») · ⟳ تدوير الصورة · 🗑️ حذف كل الصور
+   · ⬆️ نسبة تقدّم رفع الصور · 📶 إعادة الإرسال تلقائيًا إذا انقطع الإنترنت (الخادم لا ينفّذ الطلب مرتين). يحتاج الخادم 79. */
+const P10A={msub:1,mbulk:1,mpx:1,mbedit:1};
+const p10Rid=()=>{try{const a=new Uint8Array(12);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,14)}};
+function p10Bar(t,pc){let d=document.getElementById("p10_up");if(t===null){if(d)d.remove();return}
+ if(!d){d=document.createElement("div");d.id="p10_up";d.setAttribute("role","status");d.setAttribute("aria-live","polite");document.body.appendChild(d)}
+ d.innerHTML=`<span>${esc(t)}</span>${pc>=0?`<span class="p10-pc num">${Math.round(pc)}%</span><span class="p10-tr"><i style="width:${Math.max(3,Math.min(100,pc))}%"></i></span>`:""}`}
+{const st=document.createElement("style");st.textContent=`#p10_up{position:fixed;z-index:2147482000;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,440px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#1f2a26;color:#fff;border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.28)}
+#p10_up .p10-pc{margin-inline-start:auto}#p10_up .p10-tr{flex:1 0 100%;height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}#p10_up .p10-tr i{display:block;height:100%;background:#d4ae68;border-radius:99px;transition:width .2s}
+.p10-drop{outline:3px dashed color-mix(in srgb,var(--brand) 70%,transparent)!important;outline-offset:3px;background:color-mix(in srgb,var(--brand) 8%,transparent)!important}
+.p10-hint{display:none;font-size:12.5px;color:var(--muted);margin-top:4px}@media(pointer:fine){.p10-hint{display:block}}
+#phc.p10-drop{outline-offset:-6px}.phc-dall{display:block;margin:6px auto 2px;border:1px solid color-mix(in srgb,#a3261e 45%,transparent);background:transparent;color:#c0453c;border-radius:10px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;min-height:36px}`;document.head.appendChild(st)}
+/* one place for every merchant request to the server: big ones show their upload progress; a dropped connection is retried by itself */
+function p10Xhr(u,o,onp){return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open("POST",u,true);x.setRequestHeader("Content-Type","text/plain;charset=utf-8");x.timeout=180000;
+ x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(e.loaded/e.total*100)};x.onload=()=>{const t=x.responseText||"";ok({ok:x.status>=200&&x.status<300,status:x.status,json:async()=>JSON.parse(t),text:async()=>t})};
+ x.onerror=()=>no(new TypeError("network"));x.ontimeout=()=>no(new TypeError("timeout"));x.send(o.body)})}
+const p10Wait=ms=>new Promise(r=>{let done=false;const go=()=>{if(done)return;done=true;removeEventListener("online",go);r()};addEventListener("online",go);setTimeout(go,ms)});
+{const _f10=window.fetch.bind(window);window.fetch=function(u,o){try{if(o&&o.method==="POST"&&typeof o.body==="string"&&typeof API==="string"&&String(u)===API){let b=null;try{b=JSON.parse(o.body)}catch(e){}
+  if(b&&P10A[b.action]){if(!b.rid){b.rid=p10Rid();o={...o,body:JSON.stringify(b)}}return p10Send(_f10,u,o)}}}catch(e){}return _f10(u,o)};}
+async function p10Send(_f,u,o){const big=o.body.length>40000;const wait=[3000,8000,20000];
+ for(let i=0;;i++){try{if(big)p10Bar(i?"⬆️ إعادة رفع الصور…":"⬆️ جارٍ رفع الصور…",0);
+   const r=big?await p10Xhr(u,o,pc=>p10Bar(i?"⬆️ إعادة رفع الصور…":"⬆️ جارٍ رفع الصور…",pc)):await _f(u,o);
+   if(big||i)p10Bar(null);return r}
+  catch(e){if(i>=wait.length){p10Bar(null);throw e}p10Bar(navigator.onLine===false?"📶 انقطع الإنترنت — سنعيد الإرسال تلقائيًا عند عودته":"📶 تعذّر الاتصال — إعادة المحاولة تلقائيًا…",-1);await p10Wait(wait[i])}}}
+/* drop photos from the computer: on the photo button (opens the editor with them), on the bulk area, and inside the editor */
+const p10Files=e=>{const dt=e.dataTransfer;return dt&&dt.files&&dt.files.length?[...dt.files]:[]};
+const p10HasFiles=e=>{const t=e.dataTransfer&&e.dataTransfer.types;return !!t&&[...t].includes("Files")};
+const p10Target=el=>el&&el.closest&&(el.closest('[data-a="phM"]')||el.closest(".ph-pick")||el.closest(".bk-box,.bk-pick,#bk_box")||(el.closest('[data-a="bkPick"]')&&el.closest('[data-a="bkPick"]').parentElement));
+function p10SetInput(inp,files){try{const dt=new DataTransfer();files.forEach(f=>dt.items.add(f));inp.files=dt.files;inp.dispatchEvent(new Event("change",{bubbles:true}));return true}catch(e){return false}}
+document.addEventListener("dragover",e=>{if(!p10HasFiles(e))return;const t=p10Target(e.target);if(t&&!document.getElementById("phc")){e.preventDefault();t.classList.add("p10-drop")}},true);
+document.addEventListener("dragleave",e=>{const t=p10Target(e.target);if(t)t.classList.remove("p10-drop")},true);
+document.addEventListener("drop",e=>{const fs=p10Files(e);if(!fs.length||document.getElementById("phc"))return;const t=p10Target(e.target);if(!t)return;e.preventDefault();e.stopPropagation();t.classList.remove("p10-drop");
+ const img=fs.filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name||""));if(!img.length){ptToast&&ptToast("اسحب صورًا فقط (JPG أو PNG أو HEIC)");return}
+ if(t.closest('[data-a="phM"]')||t.closest(".ph-pick")){const btn=t.closest('[data-a="phM"]')||t.querySelector('[data-a="phM"]')||document.querySelector('[data-a="phM"]');if(!btn)return;btn.click();
+  let n=0;const tm=setInterval(()=>{const inp=document.querySelector("#phc .phc-in");if(inp||++n>40){clearInterval(tm);if(inp)p10SetInput(inp,img)}},75);return}
+ const bk=document.getElementById("bk_imgs");if(bk)p10SetInput(bk,img)},true);
+/* a short hint where the photos are picked (computers only) */
+function p10Hints(){document.querySelectorAll('[data-a="phM"],[data-a="bkPick"]').forEach(b=>{const host=b.parentElement;if(!host||host.querySelector(":scope>.p10-hint"))return;b.insertAdjacentHTML("afterend",`<span class="p10-hint">أو اسحب الصور من جهازك وأفلتها هنا</span>`)})}
+{const _pd11=ptDraw;ptDraw=function(){const r=_pd11.apply(this,arguments);try{if(PT.tab==="add"||PT.edit)p10Hints()}catch(e){}return r}}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
