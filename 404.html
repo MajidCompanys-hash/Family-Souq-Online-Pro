@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.118.0";
+ const v="3.119.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.118.0";
+const CAT_VER="3.119.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -7693,6 +7693,32 @@ const MXS_CSS=`/* (3.116.0) واجهة التاجر الجديدة — uses the 
 .mx-bst{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mx-bx{position:absolute;top:6px;inset-inline-end:4px}.mx-prog{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.mx-prog i{display:block;height:100%;background:var(--g)}
 .mx-bbar{position:sticky;bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom));box-shadow:var(--sh2);z-index:4}@media(min-width:760px){.mx-bbar{bottom:14px}}
 .mx-bthm{width:40px;height:40px;border-radius:10px;overflow:hidden;background:var(--card2);flex:none}.mx-bthm img{width:100%;height:100%;object-fit:cover}
+/* (3.119.0) messages · questions · money · receipts */
+.mx-av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--g-tint);color:var(--g);font:700 17px var(--fd,inherit)}
+.mx-sk,.mx-skl{background:linear-gradient(90deg,var(--line2),var(--card2),var(--line2));background-size:200% 100%;animation:mxsk 1.2s linear infinite}.mx-skl{display:block;height:12px;border-radius:6px;margin:6px 0}
+@keyframes mxsk{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.mx-sk,.mx-skl{animation:none}}
+.mx-list{padding:0;overflow:hidden;display:grid}
+.mx-chr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line2);background:none;color:var(--ink);text-align:start;cursor:pointer;font:inherit;margin:0;border-radius:0;min-height:68px}
+.mx-chr:last-child{border-bottom:0}.mx-chr:hover{background:var(--card2)}.mx-chr.nw{background:var(--g-tint)}.mx-chr.nw b{font-weight:700}
+.mx-chm{display:grid;gap:3px;min-width:0}.mx-chm small{font-size:13px;color:var(--muted)}.mx-chr.nw .mx-chm small{color:var(--ink)}
+.mx-bdg2{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--g);color:var(--g-on,#fff);font-size:12px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.mx-qa{display:grid;gap:10px}.mx-qa.wait{border-inline-start:4px solid var(--warn-c,var(--warn))}
+.mx-qt{margin:4px 0 0;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.mx-qr{margin-inline-start:54px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:14px}.mx-qr.m{background:var(--g-tint)}.mx-qr.o{background:var(--info-s,var(--card2))}.mx-qr p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}.mx-qr b{display:inline-flex;gap:4px;align-items:center}
+@media(max-width:480px){.mx-qr{margin-inline-start:0}}
+.mx-tps{display:flex;flex-wrap:wrap;gap:6px}.mx-tps .mx-chip{border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;height:32px;font-weight:500}
+.mx-fmsg:empty{display:none}.mx-fmsg .err,.mx-fmsg .mx-err{color:var(--bad);font-size:13.5px;font-weight:600}
+.mx-tgl{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;min-height:44px;padding:0 14px 0 8px;font:600 14px var(--fb,inherit);cursor:pointer;margin:0;width:auto}
+.mx-tgl i{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none;transition:background .15s}.mx-tgl i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .15s}
+.mx-tgl.on i{background:var(--g)}.mx-tgl.on i::after{inset-inline-start:19px}
+.mx-money{display:grid;gap:10px}.mx-big{font:700 30px var(--fd,inherit);line-height:1.1}.mx-big small{font-size:15px;font-weight:600}
+.mx-mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.mx-mgrid>div{background:var(--card2);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.mx-mgrid small{color:var(--muted);font-size:12.5px}.mx-mgrid b{font-size:16px}
+.mx-lr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line2);min-height:60px}.mx-lr:last-child{border-bottom:0}.mx-lr .mx-grow small{display:block}
+.mx-sic.warn{background:var(--warn-s);color:var(--warn-c,var(--warn))}
+.mx-terms{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:14px;line-height:1.7}
+.mx-chs{flex:1 1 100%}@media(min-width:760px){.mx-chs{flex:1 1 260px}}
+.mx-lr>b{white-space:nowrap}
+.mx-shell .mx-row.wrap,#mxs_sheet .mx-row.wrap,#mxs_dlg .mx-row.wrap{max-width:none;margin-left:0;margin-right:0}.mx-shell .mx-row.wrap:not(.mx-pad),#mxs_sheet .mx-row.wrap:not(.mx-pad),#mxs_dlg .mx-row.wrap:not(.mx-pad){padding-left:0;padding-right:0}
 `;
 /* ===== (3.116.0) واجهة التاجر الجديدة — Merchant Hub =====
    A new shell for the whole merchant portal: phone (top bar + bottom tabs + «إضافة» in the middle), tablet (icon rail), computer (side menu + drawers).
@@ -7749,7 +7775,7 @@ const mxTabs=()=>{const L=[...document.querySelectorAll("#app .pt-tabs [data-a=p
 const MXNAV=[["home","الرئيسية","home"],["products","منتجاتي","box"],["orders","الطلبات","ord"],["stats","الإحصائيات","chart"],["store","متجري","store"]];
 const MXMORE=[["L:chat","الرسائل","msg"],["L:qa","أسئلة الزبائن","q"],["L:acc","أموالي والحساب","wallet"],["L:recv","الاستلامات","inbox"],["L:svc","الباقة والخدمات","crown"],["L:help","الدعم والشكاوى","help"]];
 const MXT={home:"الرئيسية",products:"منتجاتي",orders:"الطلبات",stats:"الإحصائيات",store:"متجري",more:"المزيد",add:"منتج جديد",edit:"تعديل المنتج",bulk:"إضافة عدة منتجات"};
-const MXLT={add:"إضافة منتج",items:"تعديل المنتج",store:"صفحة متجري",svc:"الباقة والخدمات",acc:"أموالي والحساب",help:"الدعم والشكاوى",qa:"أسئلة الزبائن",chat:"الرسائل",recv:"الاستلامات",dlv:"التوصيل",dir:"الطلبات المباشرة",staff:"الموظفون",sal:"المبيعات",pdf:"كتالوج PDF"};
+const MXLT={add:"إضافة منتج",items:"تعديل المنتج",store:"صفحة متجري",svc:"الباقة والخدمات",acc:"أموالي والحساب",help:"الدعم والشكاوى",qa:"أسئلة الزبائن",chat:"الرسائل",recv:"الاستلامات",dlv:"التوصيل",dir:"الطلبات المباشرة",staff:"الموظفون",sal:"الدفع عند الراتب",pdf:"كتالوج PDF"};
 function mxBadge(){const d=mxData();const c=(d.ord.c||{}).new||0;return{orders:Math.max(c,d.orders.filter(o=>o.s==="new"&&o.via==="pf").length)+d.orders.filter(o=>o.via==="dir"&&o.s==="new").length,"L:chat":(typeof CH==="object"&&CH.n)||0}}
 function mxNotes(){let L=[];try{L=typeof mdNotes==="function"?mdNotes():[]}catch(e){}
  const m=PT.m||{};try{if(document.querySelector("#app .pw-1:not(.ok)")&&!document.querySelector("#app .pw-1 .pw-sum"))L.unshift(["🔑","أنشئ رمز دخولك","برقمك ورمز سري — تدخل متجرك من أي جهاز","acc"])}catch(e){}
@@ -7780,12 +7806,14 @@ const mxSyncP=()=>{const e=document.getElementById("mxs_sync");if(e)e.outerHTML=
 addEventListener("online",mxSyncP);addEventListener("offline",mxSyncP);
 
 /* ---------- render ---------- */
-function mxRender(){if(!MXS.on)return;mxEnsure();const v=MXS.v;const isL=v.startsWith("L:");
+const mxNat=v=>!!(MXV[v]&&!MXS.leg);
+function mxRender(){if(!MXS.on)return;mxEnsure();const v=MXS.v;const isL=v.startsWith("L:")&&!mxNat(v);
  document.getElementById("mxs_v").hidden=isL;document.getElementById("mxs_l").hidden=!isL;
  if(!isL){const f=MXV[v]||MXV.home;document.getElementById("mxs_v").innerHTML=f()+mxBulkBar()}
  mxChrome();mxPaintSheet();if(!MXS.vl){MXS.vl=1;try{mdLoad()}catch(e){}setTimeout(mxRender,2500);setTimeout(mxRender,7000)}}
-function mxGo(v,push=true){if(v==="L:items"&&!MXS.edit)v="products";if(v==="L:add"&&typeof mxwOpen==="function"&&push)return mxwOpen("add");if(push&&MXS.v!==v)MXS.stack.push(MXS.v);MXS.v=v;MXS.sheet=null;MXS.sel.clear();MXS.selMode=false;
- if(v.startsWith("L:")){const t=v.slice(2);PT.tab=t;PT.edit=t==="items"?MXS.edit||"":"";_mxPd();mxRender();
+function mxGo(v,push=true){if(v==="L:items"&&!MXS.edit)v="products";if(v==="L:add"&&typeof mxwOpen==="function"&&push)return mxwOpen("add");if(push&&MXS.v!==v)MXS.stack.push(MXS.v);MXS.v=v;MXS.sheet=null;MXS.sel.clear();MXS.selMode=false;MXS.leg=0;
+ if(v.startsWith("L:")&&mxNat(v)){if(PT.tab!=="items"){PT.tab="items";PT.edit="";_mxPd()}mxRender()}
+ else if(v.startsWith("L:")){const t=v.slice(2);PT.tab=t;PT.edit=t==="items"?MXS.edit||"":"";_mxPd();mxRender();
   if(t==="items"&&MXS.edit)setTimeout(()=>{const e=document.querySelector("#app .qk-ed,#app [data-a=ptEditGo]");if(e)e.scrollIntoView({block:"start"});else{const x=document.querySelector(`#app [data-a="ptEdit"][data-v="${CSS.escape(MXS.edit)}"]`);if(x)x.click()}},150)}
  else mxRender();scrollTo({top:0})}
 function mxBack(){const v=MXS.stack.pop()||"home";MXS.edit="";mxGo(v,false)}
@@ -7885,7 +7913,7 @@ MXV.store=()=>{const d=mxData();const T=mxTabs();const it=(v,i,b,sm,ex="")=>`<bu
  <div class="mx-setl">${T.has("svc")?it("L:svc","phone","التواصل وطريقة البيع","زر واتساب للزبائن، من يوصّل الطلبات"):""}${T.has("dlv")?it("L:dlv","truck","التوصيل","الطلبات التي يستلمها المندوب منك"):""}${T.has("dir")?it("L:dir","truck","الطلبات المباشرة","رمز التسليم من الزبون"):""}</div>
  <div class="mx-setl">${T.has("svc")?it("L:svc","crown","الباقة والخدمات",mxEsc(d.plan.n)):""}${T.has("acc")?it("L:acc","lock","أموالي والدخول والأمان","المستحقات، طلب التحويل، رمز الدخول"):""}${T.has("staff")?it("L:staff","users","الموظفون","من يساعدك في إدارة المتجر"):""}</div></div>`};
 MXV.more=()=>{const T=mxTabs();const b=mxBadge();const it=([k,l,i])=>`<button data-mx="go" data-v="${k}"><span class="mx-sic">${mxI(i)}</span><span class="mx-grow"><b>${l}</b></span>${b[k]?`<span class="mx-chip c-bad mx-num">${b[k]}</span>`:""}<span class="mx-go">${mxI("chev","s")}</span></button>`;
- const extra=[["L:sal","المبيعات","wallet"],["L:pdf","كتالوج PDF","file"],["L:staff","الموظفون","users"]].filter(([k])=>T.has(k.slice(2)));
+ const extra=[["L:sal","الدفع عند الراتب","wallet"],["L:pdf","كتالوج PDF","file"],["L:staff","الموظفون","users"]].filter(([k])=>T.has(k.slice(2)));
  return`<div class="mx-stack" style="margin-top:6px"><div class="mx-setl">${MXMORE.filter(([k])=>T.has(k.slice(2))).map(it).join("")}</div>
  <div class="mx-setl">${it(["stats","الإحصائيات والتقارير","chart"])}${it(["store","إعدادات متجري","store"])}${extra.map(it).join("")}</div>
  <div class="mx-setl"><button data-mx="classic"><span class="mx-sic">${mxI("swap")}</span><span class="mx-grow"><b>الواجهة السابقة</b><small>تعود إليها على هذا الجهاز، ويمكنك الرجوع للجديدة متى شئت</small></span></button></div></div>`};
@@ -8013,8 +8041,8 @@ if(MT){const _pd16=ptDraw;_mxPd=()=>{const was=MXS.lock;MXS.lock=1;try{ptDraw()}
   if(ok&&!MXS.on){MXS.on=true;try{MXS.lay=localStorage.getItem("mx_lay")||"grid"}catch(_){}const t=PT.tab;MXS.v=["add","store","svc","acc","help","qa","chat","recv","dlv","dir","staff","sal","pdf"].includes(t)&&location.hash?"L:"+t:"home"}
   if(MXS.on){if(!MXS.lock&&!MXS.fac){const t=PT.tab;
     if(MXS.v==="L:items"&&MXS.edit&&!PT.edit){MXS.edit="";MXS.v="products"}
-    else if(MXS.v.startsWith("L:")&&MXS.v!=="L:items"&&t==="items"){MXS.v="products"}
-    else if(t&&!["items","home","ord","rep"].includes(t)&&MXS.v!=="L:"+t){MXS.stack.push(MXS.v);MXS.v="L:"+t}}
+    else if(MXS.v.startsWith("L:")&&MXS.v!=="L:items"&&t==="items"&&!mxNat(MXS.v)){MXS.v="products"}
+    else if(t&&!["items","home","ord","rep"].includes(t)&&MXS.v!=="L:"+t){MXS.stack.push(MXS.v);MXS.v="L:"+t;MXS.leg=0;if(mxNat(MXS.v)){PT.tab="items";PT.edit="";_mxPd()}}}
    mxRender()}}catch(e){}return r};
  /* the classic portal: a small way back to the new one */
  /* the classic portal: a clear way back to the new one — in the page header, always reachable */
@@ -8240,6 +8268,103 @@ document.addEventListener("change",async e=>{if(!MXS.on)return;const t=e.target;
 document.addEventListener("dragover",e=>{if(MXS.on&&e.target.closest&&e.target.closest("[data-bdrop]"))e.preventDefault()});
 document.addEventListener("drop",e=>{if(!MXS.on)return;const z=e.target.closest&&e.target.closest("[data-bdrop],.mx-bulk");if(!z||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();mxbImgs(e.dataTransfer.files)});
 try{window.MXB=MXB;Object.defineProperty(MXB,"list",{get:()=>mxbRows()})}catch(e){}
+
+/* ===== (3.119.0) الرسائل · أسئلة الزبائن · أموالي · الاستلامات — داخل واجهة التاجر الجديدة =====
+   الصفحات الأربع تُرسم بتصميم الواجهة الجديدة، والأزرار تستعمل نفس أوامر البوابة المجرّبة (data-a)،
+   فيبقى الإرسال والتحقق والصلاحيات والسجل كما هي تمامًا. الصفحة الكاملة القديمة متاحة من رابط في أسفل كل صفحة. */
+const MXM={cq:"",cf:"all",qq:"",chL:0};
+const mxmLegacyLink=(tab,t)=>`<div class="mx-setl" style="margin-top:14px"><button data-mx="legFull" data-v="${tab}"><span class="mx-sic">${mxI("layers")}</span><span class="mx-grow"><b>${t}</b><small>الصفحة الكاملة بكل أدواتها</small></span><span class="mx-go">${mxI("chev","s")}</span></button></div>`;
+const mxmAv=n=>`<span class="mx-av" aria-hidden="true">${mxEsc(String(n||"؟").trim().charAt(0)||"؟")}</span>`;
+const mxmEmpty=(ic,t,p,btn="")=>`<div class="mx-card mx-empty"><div class="mx-ill">${mxI(ic,"l")}</div><b>${t}</b><p>${p}</p>${btn}</div>`;
+
+/* ---------- الرسائل ---------- */
+function mxmChLoad(force){if(typeof CH!=="object"||typeof chApi!=="function")return;if(MXM.chL&&!force)return;MXM.chL=1;if(force)CH.list=null;
+ chApi("list").then(j=>{if(j&&j.ok){CH.list=j.l||[];CH.qr=j.qr||[];CH.n=CH.list.reduce((a,x)=>a+(+x.unread||0),0);try{chBadgePaint()}catch(_){}}else{CH.list=CH.list||[];CH.err=(j&&j.error)||"net"}MXM.chL=0;if(MXS.v==="L:chat")mxRender()})}
+MXV["L:chat"]=()=>{if(typeof CH!=="object")return mxmEmpty("msg","الرسائل غير متاحة","حدّث الصفحة وحاول مرة أخرى.");
+ if(!CH.list){mxmChLoad();return`<div class="mx-stack">${[1,2,3].map(()=>`<div class="mx-card mx-pad mx-row"><span class="mx-av mx-sk"></span><span class="mx-grow"><i class="mx-skl" style="width:40%"></i><i class="mx-skl" style="width:70%"></i></span></div>`).join("")}</div>`}
+ const L=CH.list,n=L.filter(x=>+x.unread).length,q=MXM.cq.trim().toLowerCase();
+ const show=L.filter(x=>(MXM.cf!=="new"||+x.unread)&&(!q||String(x.name||"").toLowerCase().includes(q)||String(x.prev||"").toLowerCase().includes(q)));
+ const row=x=>`<button type="button" class="mx-chr ${+x.unread?"nw":""}" data-a="chConv" data-v="${mxEsc(x.id)}" data-m="${mxEsc(x.store||"")}" data-n="${mxEsc(x.name||"")}">${mxmAv(x.name||"ز")}
+  <span class="mx-grow mx-chm"><span class="mx-row" style="gap:6px"><b class="mx-ell">${mxEsc(x.name||"زبون")}</b>${x.blocked?`<span class="mx-chip c-bad">محظور</span>`:""}<small class="mx-mut" style="margin-inline-start:auto;white-space:nowrap">${x.at?mxEsc(typeof chAgo==="function"?chAgo(x.at):mxAgo(x.at)):""}</small></span>
+  <span class="mx-row" style="gap:6px"><small class="mx-ell mx-grow">${x.from==="seller"?`<span class="mx-mut">أنت: </span>`:""}${mxEsc(x.prev||"")}</small>${+x.unread?`<span class="mx-bdg2 mx-num">${+x.unread}</span>`:""}</span></span></button>`;
+ return`<div class="mx-stack" style="gap:12px">
+  <div class="mx-row wrap" style="gap:8px"><div class="mx-search mx-chs">${mxI("search")}<input id="mxm_cq" class="mx-inp" type="search" value="${mxEsc(MXM.cq)}" placeholder="ابحث باسم الزبون أو نص الرسالة" aria-label="بحث في الرسائل"></div>
+   <div class="mx-seg" role="tablist"><button data-mx="mCf" data-v="all" class="${MXM.cf!=="new"?"on":""}" role="tab" aria-selected="${MXM.cf!=="new"}">الكل <b class="mx-num">${L.length}</b></button><button data-mx="mCf" data-v="new" class="${MXM.cf==="new"?"on":""}" role="tab" aria-selected="${MXM.cf==="new"}">غير مقروءة <b class="mx-num">${n}</b></button></div>
+   <button class="mx-ib" data-mx="mChRe" aria-label="تحديث">${mxI("hist")}</button></div>
+  ${CH.err&&!L.length?`<div class="mx-card mx-pad mx-rej" role="alert">${mxI("alert","s")} تعذّر تحميل الرسائل — تحقق من الاتصال ثم اضغط تحديث.</div>`:""}
+  ${show.length?`<div class="mx-card mx-list">${show.map(row).join("")}</div>`:mxmEmpty("msg",MXM.cf==="new"?"لا رسائل جديدة":q?"لا نتائج":"لا توجد رسائل بعد",MXM.cf==="new"?"قرأت كل الرسائل.":q?"جرّب كلمة أخرى.":"عندما يراسلك زبون من صفحة منتج أو من صفحة متجرك تظهر المحادثة هنا ويصلك إشعار.")}
+  <details class="mx-det mx-card mx-pad" data-wd="chqr"><summary>${mxI("edit","s")} الردود السريعة <small class="mx-mut">(${(CH.qr||[]).length})</small></summary>
+   <p class="mx-note" style="margin:0">سطر لكل رد (حتى 12). تظهر فوق خانة الكتابة في كل محادثة.</p><textarea id="ch_qr" class="mx-inp" rows="5" placeholder="مثال: أهلًا بك، المنتج متوفر ✓">${mxEsc((CH.qr||[]).join("\n"))}</textarea>
+   <button type="button" class="mx-btn s sm" data-a="chQRSave" style="justify-self:start">${mxI("check","s")} حفظ الردود</button></details>
+  <p class="mx-note">${mxI("lock","s")} لا يرى محادثات متجرك غيرك ومن تمنحه صلاحية «الرد على الأسئلة». لا تُقبل أرقام الهواتف والروابط في الرسائل.</p></div>`};
+
+/* ---------- أسئلة الزبائن ---------- */
+MXV["L:qa"]=()=>{const q=PT.qa;if(!q){if(typeof qaMLoad==="function"&&!MXM.qL){MXM.qL=1;qaMLoad().then(()=>{MXM.qL=0;if(MXS.v==="L:qa")mxRender()})}return`<div class="mx-stack">${[1,2].map(()=>`<div class="mx-card mx-pad"><i class="mx-skl" style="width:30%"></i><i class="mx-skl" style="width:80%"></i><i class="mx-skl" style="width:60%"></i></div>`).join("")}</div>`}
+ if(q.err)return`<div class="mx-card mx-pad mx-rej" role="alert">${mxI("alert","s")} تعذّر تحميل الأسئلة. <button class="mx-lnk" data-a="qaMRe">إعادة المحاولة</button></div>`;
+ const L=q.l||[];const wait=L.filter(x=>!(x.rep||[]).some(r=>r.by==="m"));const f=PT.qaf||"wait";const show=f==="wait"?wait:L;const tps=typeof qaTpls==="function"?qaTpls():[];
+ const card=x=>{const mine=(x.rep||[]).some(r=>r.by==="m");const pid=String(x.tg||"").startsWith("p_")?String(x.tg).slice(2):"";const poff=(q.poff||[]).includes(pid);
+  return`<div class="mx-card mx-pad mx-qa qa-mi2 ${mine?"":"wait"}" data-t="${mxEsc(x.tg)}" data-id="${mxEsc(x.id)}">
+  <div class="mx-row wrap" style="gap:8px"><span class="mx-chip">${mxEsc(typeof qaPName==="function"?qaPName(x.tg):"")}</span>${mine?`<span class="mx-chip c-ok">${mxI("check","s")} رددت</span>`:`<span class="mx-chip c-warn">بانتظار ردك</span>`}<small class="mx-mut" style="margin-inline-start:auto">${mxEsc(typeof qaAgo==="function"?qaAgo(x.ts):mxAgo(x.ts))}</small></div>
+  <div class="mx-row" style="gap:10px;align-items:flex-start">${mxmAv(x.n)}<div class="mx-grow"><b>${mxEsc(x.n)}</b>${x.buyer?` <span class="mx-chip c-ok">اشترى منك</span>`:""}<p class="mx-qt">${mxEsc(x.t)}</p></div></div>
+  ${(x.rep||[]).map(r=>`<div class="mx-qr ${r.by==="o"?"o":"m"}"><b>${r.by==="o"?`${mxI("lock","s")} إدارة المنصة`:`${mxI("store","s")} ردّك`}</b><small class="mx-mut"> · ${mxEsc(typeof qaAgo==="function"?qaAgo(r.ts):mxAgo(r.ts))}</small><p>${mxEsc(r.t)}</p></div>`).join("")}
+  ${tps.length?`<div class="mx-tps">${tps.map((t,i)=>`<button type="button" class="mx-chip" data-a="qaTpl" data-i="${i}">${mxEsc(t.trim().slice(0,26))}${t.trim().length>26?"…":""}</button>`).join("")}</div>`:""}
+  <label class="mx-fld"><span class="mx-sr">ردّك</span><textarea class="mx-inp qa-rin" rows="2" maxlength="600" placeholder="${mine?"أضف ردًا آخر…":"اكتب ردّك — يظهر للجميع تحت السؤال"}"></textarea></label><div class="qa-msg mx-fmsg" role="alert"></div>
+  <div class="mx-row wrap" style="gap:8px"><button type="button" class="mx-btn p sm" data-a="qaMRep">${mxI("check","s")} إرسال الرد</button><span class="mx-grow"></span>
+   ${x.hreq?`<small class="mx-mut">طلبت إخفاءه — بانتظار الإدارة</small>`:`<button type="button" class="mx-lnk" data-a="qaMHide">اطلب إخفاءه</button>`}
+   ${pid?`<button type="button" class="mx-lnk" data-a="qaMPOff" data-p="${mxEsc(pid)}">${poff?"تشغيل التعليقات على المنتج":"إيقاف التعليقات على المنتج"}</button>`:""}</div></div>`};
+ return`<div class="mx-stack" style="gap:12px">
+  <div class="mx-card mx-pad mx-row wrap" style="gap:12px;justify-self:stretch"><div class="mx-grow"><b>ردّك يظهر للجميع تحت السؤال</b><p class="mx-note" style="margin:2px 0 0">الرد السريع يرفع ثقة الزبائن ومبيعاتك.${q.rt?` متوسط ردك: <b class="mx-num">${q.rt<60?q.rt+" دقيقة":Math.round(q.rt/60)+" ساعة"}</b>.`:""}</p></div>
+   <button type="button" class="mx-tgl ${q.off?"":"on"}" data-a="qaMOff" role="switch" aria-checked="${!q.off}"><i></i><span>${q.off?"الأسئلة موقوفة":"الأسئلة مفعّلة"}</span></button></div>
+  <div class="mx-seg" role="tablist" style="justify-self:start"><button data-a="qaMF" data-v="wait" class="${f==="wait"?"on":""}" role="tab" aria-selected="${f==="wait"}">بانتظار ردك <b class="mx-num">${wait.length}</b></button><button data-a="qaMF" data-v="all" class="${f==="all"?"on":""}" role="tab" aria-selected="${f==="all"}">الكل <b class="mx-num">${L.length}</b></button></div>
+  ${show.length?show.map(card).join(""):mxmEmpty("q",f==="wait"?"رددت على كل الأسئلة":"لا أسئلة بعد",f==="wait"?"أحسنت — لا يوجد سؤال بانتظارك.":"تظهر هنا أسئلة الزبائن على منتجاتك ومتجرك.")}
+  <details class="mx-det mx-card mx-pad" data-wd="qatp"><summary>${mxI("edit","s")} ردودي الجاهزة <small class="mx-mut">(${tps.length})</small></summary><p class="mx-note" style="margin:0">سطر لكل رد (حتى 10). تضغط الرد فيُكتب في الخانة ثم تكمله.</p>
+   <textarea id="qa_tpls" class="mx-inp" rows="5">${mxEsc(tps.join("\n"))}</textarea><button type="button" class="mx-btn s sm" data-a="qaTplSave" style="justify-self:start">${mxI("check","s")} حفظ</button></details></div>`};
+
+/* ---------- أموالي ---------- */
+MXV["L:acc"]=()=>{const m=PT.m||{},st=m.st||{};const pm_=v=>`<span class="mx-num">${mxO(v)}</span> <small>ر.ع</small>`;const last=(m.payreq||[])[0];const pays=m.pays||[];const avail=+st.avail||0;
+ const pend=last&&last.s==="new";
+ return`<div class="mx-stack" style="gap:12px">
+  <div class="mx-card mx-pad mx-money"><span class="mx-mut">${mxI("wallet","s")} قابل للصرف الآن</span><b class="mx-big" style="color:var(--ok)">${pm_(avail)}</b>
+   <div class="mx-mgrid"><div><small>إجمالي مستحقاتك</small><b>${pm_(st.due)}</b></div><div><small>قيد فترة الضمان${st.hd?` (${st.hd} يومًا)`:""}</small><b>${pm_(st.hold)}</b></div>${+st.dep?`<div><small>التأمين المحتجز</small><b>${pm_(st.dep)}</b></div>`:""}</div>
+   <p class="mx-note" style="margin:0">${mxI("clock","s")} فترة الضمان تغطي المرتجعات، ثم يصبح المبلغ قابلًا للصرف.</p></div>
+  <div class="mx-card mx-pad mx-stack" style="gap:10px"><div class="mx-row"><b class="mx-grow">طلب تحويل الأرباح</b>${last&&last.s==="done"?`<span class="mx-chip c-ok">آخر طلب: تم التحويل</span>`:last&&last.s==="rej"?`<span class="mx-chip c-bad">آخر طلب لم يُقبل</span>`:""}</div>
+   ${pend?`<div class="mx-row" style="gap:8px"><span class="mx-chip c-warn">${mxI("clock","s")} قيد المراجعة</span><span>طلبك بمبلغ ${pm_(last.a)} وصل للإدارة.</span></div>`:avail>0?`<p class="mx-note" style="margin:0">يصل طلبك للإدارة وتحوّله لك، وتُسجَّل الدفعة في كشفك.</p>
+   <div class="mx-wgrid"><label class="mx-fld"><span>المبلغ (ر.ع)</span><input id="pr_amt" class="mx-inp mx-num" type="number" step="0.001" min="0" max="${avail.toFixed(3)}" inputmode="decimal" dir="ltr" value="${avail.toFixed(3)}"></label>
+   <label class="mx-fld"><span>ملاحظة (اختياري)</span><input id="pr_note" class="mx-inp" maxlength="300" placeholder="مثل رقم الحساب أو طريقة التحويل"></label></div>
+   <div id="pr_msg" role="status"></div><button class="mx-btn p" data-mx="mPay" style="justify-self:start">${mxI("check","s")} إرسال طلب التحويل</button>`:`<p class="mx-note" style="margin:0">لا يوجد مبلغ قابل للصرف الآن. عندما تنتهي فترة الضمان لطلباتك يظهر المبلغ هنا.</p>`}
+   ${last&&last.s==="rej"?`<small class="mx-mut">راسل الإدارة من «الدعم والشكاوى» لمعرفة السبب.</small>`:""}</div>
+  <div class="mx-sec"><h2>الدفعات المستلمة</h2>${pays.length?`<span class="mx-chip mx-num">${pays.length}</span>`:""}</div>
+  ${pays.length?`<div class="mx-card mx-list">${pays.map(p=>`<div class="mx-lr"><span class="mx-sic">${mxI("wallet","s")}</span><span class="mx-grow mx-num">${mxEsc(p.d)}</span><b>${pm_(p.a)}</b></div>`).join("")}</div>`:mxmEmpty("wallet","لا توجد دفعات بعد","تظهر هنا كل دفعة تحوّلها لك الإدارة.")}
+  ${(m.terms||[]).length?`<details class="mx-det mx-card mx-pad" data-wd="terms"><summary>${mxI("file","s")} بنود عقدك</summary><ol class="mx-terms">${m.terms.map(x=>`<li>${mxEsc(x)}</li>`).join("")}</ol>${m.accAt?`<small class="mx-mut">وقّعته باسم «${mxEsc(m.accBy||"")}» في ${mxEsc(m.accAt)}</small>`:""}</details>`:""}
+  ${mxmLegacyLink("acc","الدخول والأمان وكل تفاصيل الحساب")}</div>`};
+
+/* ---------- الاستلامات ---------- */
+MXV["L:recv"]=()=>{const l=(PT.m||{}).intakes||[];let cf={};try{cf=store.get("conf_"+MT,{})||{}}catch(_){}const todo=l.filter(x=>!(x.c||cf[x.id])).length;
+ return`<div class="mx-stack" style="gap:12px"><div class="mx-card mx-pad mx-row" style="gap:10px"><span class="mx-sic">${mxI("inbox")}</span><p class="mx-note mx-grow" style="margin:0">كل كمية تستلمها المنصة منك أو تعيدها لك تُسجَّل بسند. أكّد السند إذا كانت الكميات صحيحة، أو راسل الإدارة إذا وجدت اختلافًا.</p>${todo?`<span class="mx-chip c-warn mx-num">${todo} بانتظار تأكيدك</span>`:""}</div>
+ ${l.length?`<div class="mx-card mx-list">${l.map(x=>{const ok=x.c||cf[x.id];return`<div class="mx-lr"><span class="mx-sic ${x.k==="out"?"warn":""}">${mxI(x.k==="out"?"back":"inbox","s")}</span><span class="mx-grow"><b>${x.k==="out"?"إرجاع إليك":"استلام منك"} · <span class="mx-num" dir="ltr" style="white-space:nowrap">${mxEsc(x.no)}</span></b><small class="mx-mut">${mxEsc(x.d)}${x.s?" · "+mxEsc(x.s):""} · <span class="mx-num">${mxN(x.q)}</span> قطعة</small></span>
+  ${ok?`<span class="mx-chip c-ok">${mxI("check","s")} مؤكَّد</span>`:`<button class="mx-btn p sm" data-a="ptConf" data-v="${mxEsc(x.id)}" data-n="${mxEsc(x.no)}">تأكيد الكميات</button>`}</div>`}).join("")}</div>`:mxmEmpty("inbox","لا توجد سندات استلام بعد","عندما تسلّم المنصة بضاعة أو تستلمها منك يظهر السند هنا لتؤكده.")}
+ ${mxmLegacyLink("recv","الاستلامات في الصفحة الكاملة")}</div>`};
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{if(!MXS.on)return;const b=e.target.closest&&e.target.closest("[data-mx]");if(!b)return;const a=b.dataset.mx,v=b.dataset.v||"";
+ const A={mCf:()=>{MXM.cf=v;mxRender()},mChRe:()=>{MXM.chL=0;CH.err="";mxmChLoad(true);mxRender()},
+  legFull:()=>{MXS.leg=1;PT.tab=v;PT.edit="";MXS.stack.push(MXS.v);MXS.v="L:"+v;MXS.sheet=null;_mxPd();mxRender();scrollTo({top:0})},
+  mPay:async()=>{const inp=document.getElementById("pr_amt"),msg=document.getElementById("pr_msg");const avail=+((PT.m.st||{}).avail)||0;const amt=+String(inp.value).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632)||0;
+   if(!(amt>0)){msg.innerHTML=`<div class="mx-err">${mxI("alert","s")} اكتب المبلغ</div>`;inp.classList.add("bad");inp.focus();return}
+   if(amt>avail+1e-6){msg.innerHTML=`<div class="mx-err">${mxI("alert","s")} المبلغ أكبر من القابل للصرف (${mxO(avail)} ر.ع)</div>`;inp.classList.add("bad");inp.focus();return}
+   mxConfirm({t:`طلب تحويل ${mxO(amt)} ر.ع؟`,p:"يصل طلبك للإدارة لتراجعه وتحوّله لك.",ok:"إرسال الطلب",icon:"wallet"},async()=>{const h=document.querySelector("#mxs_v [data-mx=mPay]");if(h){h.disabled=true;h.innerHTML=`<span class="mx-spin"></span> يُرسل…`}
+    let j=null;try{j=await apiP({action:"msub",token:MT,prod:{kind:"payout",name:"طلب تحويل",price:amt,desc:(document.getElementById("pr_note").value||"").slice(0,300)}})}catch(_){}
+    if(j&&j.ok){PT.m.payreq=[{a:amt,s:"new",ts:Date.now()},...(PT.m.payreq||[])];mxRender();mxToast("وصل طلب التحويل للإدارة")}
+    else{mxRender();const m2=document.getElementById("pr_msg");if(m2)m2.innerHTML=`<div class="mx-err">${mxI("alert","s")} ${mxEsc(j&&j.error==="rate"?"طلبات كثيرة خلال ساعة — حاول لاحقًا":"تعذّر الإرسال — تحقق من الاتصال وحاول مرة أخرى")}</div>`}})}};
+ if(A[a]){e.preventDefault();e.stopImmediatePropagation();await A[a]()}},true);
+document.addEventListener("input",e=>{if(!MXS.on)return;const t=e.target;if(t.id==="mxm_cq"){MXM.cq=t.value;clearTimeout(MXM.qt);MXM.qt=setTimeout(()=>{const p=t.selectionStart;mxRender();const n=document.getElementById("mxm_cq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}},200)}
+ if(t.id==="pr_amt")t.classList.remove("bad")});
+/* a reply or a saved template re-draws the page: keep typed replies and open sections */
+{const _r=mxRender;mxRender=function(){const keep={};try{document.querySelectorAll("#mxs_v .qa-mi2").forEach(c=>{const t=c.querySelector(".qa-rin");if(t&&t.value&&document.activeElement!==null)keep[c.dataset.id]=t.value})}catch(_){}
+ const r=_r.apply(this,arguments);try{Object.keys(keep).forEach(id=>{const c=document.querySelector(`#mxs_v .qa-mi2[data-id="${CSS.escape(id)}"] .qa-rin`);if(c&&!c.value)c.value=keep[id]})}catch(_){}return r}}
+/* replies that went out clear their box */
+{const _ap=apiP;apiP=async function(b){const j=await _ap.apply(this,arguments);try{if(b&&b.action==="qrep"&&j&&j.ok&&MXS.on){const c=document.querySelector(`#mxs_v .qa-mi2[data-id="${CSS.escape(b.id)}"] .qa-rin`);if(c)c.value="";setTimeout(()=>mxToast("نُشر ردّك تحت السؤال"),50)}}catch(_){}return j}}
+try{window.MXM=MXM;Object.defineProperty(MXM,"tab",{get:()=>PT.tab})}catch(e){}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
