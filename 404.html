@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.112.0";
+ const v="3.113.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.112.0";
+const CAT_VER="3.113.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -6833,7 +6833,7 @@ async function p9CatLoad(){if(P9.cat||P9.catBusy)return;P9.catBusy=1;try{const b
 async function p9Api(list){const j=await apiP({action:"mpx",token:MT,list});if(j&&j.ok&&PT.m){if(j.dz)PT.m.dz=j.dz;if(j.sc)PT.m.sc=j.sc;if(j.days)PT.m.dzDays=j.days}return j}
 async function p9Reload(){try{const j=await(await fetch(apiU("action=mme&m="+MT))).json();if(j.ok&&j.m){PT.m=j.m;ptDraw()}}catch(e){}}
 const P9E={pid:"تعذّر العثور على المنتج",already:"المنتج محذوف مسبقًا",notdel:"المنتج ليس في السلة",gone:"مضت مدة الاستعادة (30 يومًا)",sched:"وقت الإيقاف يجب أن يكون بعد وقت النشر",past:"وقت الإيقاف مضى",far:"اختر موعدًا خلال سنة",nothing:"لا تغيير",rate:"عمليات كثيرة خلال ساعة — حاول بعد قليل",token:"انتهت صلاحية الرابط",busy:"الخادم مشغول — حاول بعد ثوانٍ",perm:"لا تملك صلاحية هذه العملية"};
-const p9Err=j=>{const e=(j&&j.res&&j.res.find(r=>!r.ok)||{}).error||(j&&j.error)||"";return P9E[e]||(e==="op"||e==="action"?"حدّث خادم المنصة (الإصدار 78)":"تعذّر الإرسال — تحقق من الاتصال وحاول مرة أخرى")};
+const p9Err=j=>{const e=(j&&j.res&&j.res.find(r=>!r.ok)||{}).error||(j&&j.error)||"";return P9E[e]||(e==="op"||e==="action"?"حدّث خادم المنصة (الإصدار 78)":(amQd()?AM_QTXT:"تعذّر الإرسال — تحقق من الاتصال وحاول مرة أخرى"))};
 function p9Css(){if(document.getElementById("p9_css"))return;const st=document.createElement("style");st.id="p9_css";st.textContent=`
 .p9-badge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:color-mix(in srgb,var(--brand) 8%,var(--card))}
 .p9-badge.wait{border-color:color-mix(in srgb,var(--warn) 50%,var(--line));background:color-mix(in srgb,var(--warn) 12%,var(--card))}
@@ -7022,7 +7022,7 @@ function p11Txt(s){const k=p11St(s),x=(s&&s.ss)||{};return k==="vac"?LL(`🏖️
 const P11E={offmax:"",offoff:"الخصومات غير متاحة حاليًا — أوقفتها الإدارة",offend:"اختر تاريخ انتهاء بعد اليوم",offfar:"أقصى مدة للخصم 3 أشهر",sched:"تاريخ البداية يجب أن يسبق النهاية",
  back:"اختر تاريخ العودة",past:"تاريخ العودة يجب أن يكون بعد اليوم",far:"أقصى مدة للإجازة 4 أشهر",from:"بداية الإجازة يجب أن تسبق يوم العودة",blocked:"أغلقت الإدارة متجرك مؤقتًا — تواصل معها",
  cvoff:"أوقفت الإدارة صورة الغلاف — تواصل معها",img:"الصورة غير صالحة أو كبيرة جدًا",rate:"محاولات كثيرة — انتظر قليلًا ثم حاول",token:"انتهت صلاحية الرابط",pid:"تعذّر العثور على المنتج"};
-const p11Err=j=>{const r=(j&&j.res&&j.res.find(x=>!x.ok))||j||{};const e=r.error||"";if(e==="offmax")return`الحد الأقصى للخصم ${r.max||(PT.m&&PT.m.offMax)||0}%`;return P11E[e]||(e==="action"||e==="op"?"حدّث خادم المنصة (الإصدار 80)":"تعذّر الحفظ — تحقق من الاتصال وحاول مرة أخرى")};
+const p11Err=j=>{const r=(j&&j.res&&j.res.find(x=>!x.ok))||j||{};const e=r.error||"";if(e==="offmax")return`الحد الأقصى للخصم ${r.max||(PT.m&&PT.m.offMax)||0}%`;return P11E[e]||(e==="action"||e==="op"?"حدّث خادم المنصة (الإصدار 80)":(amQd()?AM_QTXT:"تعذّر الحفظ — تحقق من الاتصال وحاول مرة أخرى"))};
 function p11Css(){if(document.getElementById("p11_css"))return;const st=document.createElement("style");st.id="p11_css";st.textContent=`
 .p11{display:grid;gap:14px;margin-top:14px}.p11-s h3{margin:0 0 4px;font-size:16px;color:var(--ink)}.p11-s .note{margin:6px 0 0}
 .p11-seg{display:flex;gap:8px;flex-wrap:wrap}.p11-seg button{flex:1 1 0;min-width:96px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:8px 10px}
@@ -7191,6 +7191,75 @@ function p11OffRows(){if(!PT.m||PT.tab!=="items")return;p11Css();document.queryS
  const nb=r.querySelector(".pt-n");if(!nb)return;nb.querySelectorAll(".p11-off").forEach(x=>x.remove());const f=p11OffOf(id);if(f)nb.insertAdjacentHTML("beforeend",`<span class="p11-off">🏷️ خصم ${f.pct}% ${+f.a>Date.now()?"يبدأ "+p11Day(f.a)+" · ":""}حتى ${p11Day(f.u)}</span>`)})}
 if(typeof ptfApply==="function"){const _fa11=ptfApply;ptfApply=function(){const r=_fa11.apply(this,arguments);try{p11OffRows()}catch(e){}return r}}
 {const _pd11=ptDraw;ptDraw=function(){const r=_pd11.apply(this,arguments);try{if(PT.tab==="items")p11OffRows()}catch(e){}return r}}
+
+/* ===== (3.113.0) «ضغطة واحدة» — مدير العمليات المركزي (Action Manager) =====
+   كل طلب كتابة يرسله الموقع للخادم يمر من هنا: يحمل معرّفًا فريدًا (rid) فلا يُنفَّذ مرتين، ويُعاد تلقائيًا عند انقطاع الاتصال
+   أو انشغال الخادم (عدد المحاولات وفتراتها من إعدادات الإدارة)، والزر الذي بدأه يُظهر حالته: ⏳ جارٍ · ↻ إعادة المحاولة · ✓ تم · ⚠️ تعذّر.
+   لا يُضغط الزر مرتين أثناء التنفيذ. الأخطاء التي تحتاج المستخدم (انتهاء الدخول، الصلاحية، بيانات ناقصة) لا تُعاد بلا فائدة.
+   العملية التي لم تصل بسبب انقطاع الإنترنت تُحفظ وتُرسل وحدها عند عودته (بنفس المعرّف، بلا تكرار). المحاولات والأخطاء تُسجَّل للإدارة. */
+const AM={btn:null,at:0,log:[],busy:new WeakMap(),seq:0};
+/* actions that are not the user's own work: no button state, no log, no retry of their own */
+const AM_QUIET={hb:1,imgerr:1,ordfail:1,aclog:1,vis:1,scseen:1,qseen:1,lkmine:1,scmine:1,favsync:1};
+/* actions with their own flow (the order has its own id «cid» and its own screens) */
+const AM_OWN={order:1};
+/* answers that need the person, not another try */
+const AM_USER={token:1,session:1,login:1,auth:1,perm:1,denied:1,rate:1,code:1,contact:1,items:1,min:1,area:1,stock:1,blocked:1,expired:1,pin:1,password:1,pass:1,owner:1,stclosed:1};
+const AM_TEMP={server:1,busy:1,timeout:1,lock:1};
+const amPol=()=>{const r=(typeof S!=="undefined"&&S.cat&&S.cat.rt)||{};const n=Math.max(0,Math.min(6,r.n===undefined?3:+r.n||0));const b=Math.max(1,Math.min(20,+r.d||2));return{n,w:i=>Math.round(b*1000*Math.pow(2.6,i)*(0.85+Math.random()*0.3))}};
+const amRid=()=>{try{const a=new Uint8Array(12);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,14)}};
+function amCss(){if(document.getElementById("am_css"))return;const st=document.createElement("style");st.id="am_css";st.textContent=`
+.am-busy{pointer-events:none!important;opacity:.78;position:relative}.am-busy::after{content:"";position:absolute;inset-inline-start:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2.5px solid currentColor;border-inline-end-color:transparent;animation:amSp .8s linear infinite}
+.am-retry{box-shadow:0 0 0 3px color-mix(in srgb,#b7791f 60%,transparent)!important}
+.am-ok{box-shadow:0 0 0 3px color-mix(in srgb,#1e7d4f 70%,transparent)!important;position:relative}.am-ok::before{content:"✓";position:absolute;inset-inline-start:6px;top:50%;transform:translateY(-50%);font-weight:900;font-size:15px;line-height:1;color:inherit}
+.am-err{box-shadow:0 0 0 3px color-mix(in srgb,#b3261e 70%,transparent)!important;animation:amSh .35s 1}
+@keyframes amSp{to{transform:rotate(360deg)}}@keyframes amSh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.am-busy::after{animation:none}.am-err{animation:none}}
+#am_bar{position:fixed;z-index:2147482100;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,460px);display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:14px;font-weight:600;font-size:14px;line-height:1.5;box-shadow:0 8px 26px rgba(0,0,0,.28);color:#fff;background:#1f2a26}
+#am_bar.w{background:#6b4a06}#am_bar.e{background:#8c1d18}#am_bar.ok{background:#17603a}#am_bar button{margin-inline-start:auto;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:5px 10px;font:inherit;font-size:13px;min-height:34px}`;document.head.appendChild(st)}
+function amBar(t,k,act){let d=document.getElementById("am_bar");if(t===null){if(d)d.remove();return}amCss();if(!d){d=document.createElement("div");d.id="am_bar";d.setAttribute("role","status");d.setAttribute("aria-live","polite");document.body.appendChild(d)}
+ d.className=k||"";d.innerHTML=`<span>${esc(t)}</span>${act?`<button type="button" data-am="${esc(act)}">${act==="out"?"أرسل الآن":"حسنًا"}</button>`:""}`;clearTimeout(d._t);if(k==="ok")d._t=setTimeout(()=>d.remove(),3500)}
+/* the button the person pressed (any clickable element) — the write that follows within a moment belongs to it */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('button,[data-a],[role=button],a.btn,input[type=submit]');if(!b)return;
+ if(b.classList.contains("am-busy")||AM.busy.get(b)){e.preventDefault();e.stopImmediatePropagation();return}AM.btn=b;AM.at=Date.now()},true);
+const amOwnBtn=()=>{const b=AM.btn;return b&&Date.now()-AM.at<1500&&document.contains(b)?b:null};
+function amState(b,s){if(!b)return;amCss();b.classList.remove("am-busy","am-retry","am-ok","am-err");clearTimeout(b._amT);
+ if(s==="busy"||s==="retry"){b.classList.add("am-busy");if(s==="retry")b.classList.add("am-retry");b.setAttribute("aria-busy","true");AM.busy.set(b,1)}
+ else{b.removeAttribute("aria-busy");AM.busy.delete(b);if(s){b.classList.add("am-"+s);b._amT=setTimeout(()=>b.classList.remove("am-"+s),s==="ok"?1400:2600)}}}
+/* the log the owner reads in his program (only what matters: retries and failures), sent in small batches */
+function amNote(e){AM.log.push(e);if(AM.log.length>40)AM.log.shift();clearTimeout(AM._lt);AM._lt=setTimeout(amFlush,4000)}
+let _amF=null;
+async function amFlush(){if(!AM.log.length||typeof API!=="string"||!_amF)return;const ev=AM.log.splice(0,20);try{await _amF(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"aclog",ev,role:(typeof MT!=="undefined"&&MT)?"seller":"customer",ua:String(navigator.userAgent||"").slice(0,120)})})}catch(e){AM.log.unshift(...ev.slice(0,10))}}
+/* operations kept for later when the internet dropped (same id → sent once) */
+const amOut={get(){try{return JSON.parse(localStorage.getItem("am_out")||"[]")}catch(e){return[]}},set(l){try{localStorage.setItem("am_out",JSON.stringify(l.slice(-20)))}catch(e){}}};
+const amNet=e=>e&&(e.name==="TypeError"||e.name==="AbortError"||/network|fetch|timeout|load/i.test(String(e.message||e)));
+async function amSend(_f,u,o,b,btn){const p=amPol();const t0=Date.now();let last=null;
+ for(let i=0;;i++){try{const r=await _f(u,o);let j=null;try{j=await r.clone().json()}catch(e){}
+   const err=j&&j.ok===false?String(j.error||""):"";const temp=!r.ok&&r.status>=500||AM_TEMP[err];
+   const cap=err==="server"?Math.min(p.n,1):p.n;
+   if(!temp){if(btn)amState(btn,j&&j.ok===false?(AM_USER[err]?"err":"err"):"ok");if(i)amNote({a:b.action,ok:!err,t:i+1,e:err,ms:Date.now()-t0});if(i){if(btn)amBar(null);if(P10A[b.action]&&typeof p10Bar==="function")p10Bar(null)}return r}
+   last=new Error(err||("http "+r.status));last.am="srv";if(i>=cap){if(btn)amState(btn,"err");amNote({a:b.action,ok:false,t:i+1,e:err||"http"+r.status,ms:Date.now()-t0});if(btn)amBar("⚠️ الخادم مشغول — لم تكتمل العملية بعد عدة محاولات. حاول بعد قليل.","e","x");return r}}
+  catch(e){last=e;if(i>=p.n||!amNet(e)){if(btn)amState(btn,"err");if(P10A[b.action]&&typeof p10Bar==="function")p10Bar(null);amNote({a:b.action,ok:false,t:i+1,e:amNet(e)?"net":String(e.message||e).slice(0,60),ms:Date.now()-t0});
+    if(btn&&amNet(e)&&!AM_OWN[b.action]&&!AM_QUIET[b.action]){const L=amOut.get();if(!L.some(x=>x.b.rid===b.rid))L.push({u:String(u),b,at:Date.now()});amOut.set(L);window.__amQ=Date.now();amBar("📶 تعذّر الاتصال — حفظنا العملية وسنرسلها وحدها عند عودة الإنترنت (مرة واحدة فقط).","w","out")}
+    throw e}}
+  if(btn)amState(btn,"retry");const netE=last&&last.am!=="srv";
+  if(netE&&P10A[b.action]&&typeof p10Bar==="function")p10Bar(navigator.onLine===false?"📶 انقطع الإنترنت — سنعيد الإرسال تلقائيًا عند عودته":"📶 تعذّر الاتصال — إعادة المحاولة تلقائيًا…",-1);
+  else if(btn)amBar(navigator.onLine===false?"📶 انقطع الإنترنت — نعيد المحاولة تلقائيًا عند عودته…":netE?`📶 تعذّر الاتصال — إعادة المحاولة تلقائيًا (${i+1} من ${p.n})…`:`↻ الخادم مشغول — إعادة المحاولة تلقائيًا (${i+1} من ${p.n})…`,"w");
+  await new Promise(r=>{let d=false;const go=()=>{if(d)return;d=true;removeEventListener("online",go);r()};addEventListener("online",go);setTimeout(go,p.w(i))})}}
+async function amOutRun(){const L=amOut.get();if(!L.length||!_amF||navigator.onLine===false)return;const keep=[];let n=0;
+ for(const x of L){if(Date.now()-x.at>2*864e5)continue;try{const r=await _amF(x.u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(x.b)});const j=await r.json().catch(()=>null);if(j&&(j.ok||!AM_TEMP[j.error]))n++;else keep.push(x)}catch(e){keep.push(x)}}
+ amOut.set(keep);if(n){amBar(`✓ أُرسلت ${n===1?"العملية المعلّقة":n+" عمليات معلّقة"} بعد عودة الإنترنت`,"ok");try{if(typeof MT!=="undefined"&&MT&&typeof p9Reload==="function")p9Reload();else if(typeof draw==="function")draw()}catch(e){}}}
+addEventListener("online",()=>setTimeout(amOutRun,1200));setTimeout(amOutRun,5000);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-am]");if(!b)return;e.preventDefault();if(b.dataset.am==="out")amOutRun();amBar(null)});
+/* one gate for every write to the server */
+{const _f13=window.fetch.bind(window);_amF=_f13;window.fetch=function(u,o){try{if(o&&String(o.method||"").toUpperCase()==="POST"&&typeof o.body==="string"&&typeof API==="string"&&String(u)===API){let b=null;try{b=JSON.parse(o.body)}catch(e){}
+  if(b&&b.action&&!AM_QUIET[b.action]){if(!b.rid&&!AM_OWN[b.action]){b.rid=amRid();o={...o,body:JSON.stringify(b)}}if(AM_OWN[b.action])return _f13(u,o);const btn=amOwnBtn();if(btn)amState(btn,"busy");
+   return amSend(_f13,u,o,b,btn)}}}catch(e){}return _f13(u,o)}}
+/* the photos path (3.111): one attempt with its progress bar — the retries are this manager's (same id, same policy) */
+if(typeof p10Send==="function"){p10Send=async function(_f,u,o){const big=o.body.length>40000;if(!big)return _f(u,o);try{p10Bar("⬆️ جارٍ رفع الصور…",0);const r=await p10Xhr(u,o,pc=>p10Bar("⬆️ جارٍ رفع الصور…",pc));return r}finally{p10Bar(null)}}}
+
+/* the page's own failure line agrees with the bar when the operation was kept for later */
+const amQd=()=>Date.now()-(window.__amQ||0)<4000;
+const AM_QTXT="📶 لا يوجد اتصال — حفظنا التعديل وسيُرسل وحده عند عودة الإنترنت";
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
