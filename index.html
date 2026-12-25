@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.116.0";
+ const v="3.117.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.116.0";
+const CAT_VER="3.117.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -7693,6 +7693,24 @@ const MXS_CSS=`/* (3.116.0) واجهة التاجر الجديدة — uses the 
 .mxs-on :focus-visible{outline:2.5px solid var(--au);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mxs-on *{animation:none!important;transition:none!important}}
 .mx-cxi{display:grid;gap:8px;margin:6px 0}.mx-cxp{display:flex;align-items:center;gap:10px}.mx-cxp img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+/* (3.117.0) the four-step product form */
+.mx-wiz{max-width:720px;margin:0 auto}.mx-steps{display:flex;gap:6px;margin:4px 0 12px}.mx-steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.mx-steps i.on{background:var(--g)}
+.mx-stp{font-size:13px;color:var(--muted);font-weight:600}.mx-wh{font:600 21px var(--fd);margin:2px 0 14px;color:var(--ink)}.mx-req{color:var(--bad);font-style:normal}
+.mx-inp.bad{border-color:var(--bad)}textarea.mx-inp{min-height:96px;resize:vertical;line-height:1.7}select.mx-inp{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%;background-size:16px;padding-inline-start:34px}
+.mx-det{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}.mx-det>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;color:var(--ink);list-style:none}.mx-det>summary::-webkit-details-marker{display:none}.mx-det[open]>summary{border-bottom:1px solid var(--line2);margin-bottom:12px}.mx-det[open]{padding-bottom:14px}
+.mx-wact{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}.mx-wact .mx-sp{flex:1}.mx-wact .mx-btn.p{min-width:160px}
+@media(max-width:520px){.mx-wact{display:grid;grid-template-columns:1fr 1fr}.mx-wact .mx-sp{display:none}.mx-wact .mx-btn.p{grid-column:1/-1;order:-1}.mx-g2{grid-template-columns:1fr}}
+.mx-imgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mx-im{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}.mx-im img{width:100%;height:100%;object-fit:cover}
+.mx-im.first{grid-column:span 2;grid-row:span 2}.mx-mainb{position:absolute;bottom:6px;inset-inline-start:6px;font-size:11.5px;padding:0 8px;height:22px;border-radius:11px;background:var(--g);color:var(--g-on);display:flex;align-items:center;font-weight:600}
+.mx-ctl{position:absolute;top:4px;inset-inline-end:4px;display:flex;gap:4px}.mx-ctl button{width:32px;height:32px;border-radius:9px;border:0;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.mx-add{border:1.5px dashed var(--g);background:var(--g-tint);color:var(--g);display:grid;place-items:center;align-content:center;gap:4px;font-size:12.5px;font-weight:600;aspect-ratio:1;border-radius:12px;cursor:pointer;text-align:center;padding:6px}.mx-add.wide{grid-column:1/-1;aspect-ratio:auto;padding:30px}
+.mx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}.mx-cmp{color:var(--ok);font-size:13px;font-weight:600}
+.mx-chips{display:flex;flex-wrap:wrap;gap:6px}.mx-chips span{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 6px 0 12px;border-radius:17px;background:var(--g-soft);color:var(--g);font-weight:600;font-size:13.5px}.mx-chips.sm span{height:28px;padding:0 10px}
+.mx-chips button{border:0;background:none;color:inherit;width:26px;height:26px;display:grid;place-items:center;padding:0;cursor:pointer}
+.mx-wgrid{display:grid;gap:14px}@media(min-width:760px){.mx-wgrid{grid-template-columns:320px 1fr;align-items:start}}
+.mx-pvc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);max-width:340px;width:100%;justify-self:center}.mx-pvi{aspect-ratio:1;background:var(--card2)}.mx-pvi img{width:100%;height:100%;object-fit:cover}.mx-pvb{padding:12px 14px 16px;display:grid;gap:6px;color:var(--ink)}
+.mx-drafts{margin-bottom:10px}
+.mx-fld>span.mx-err,.mx-err{color:var(--bad);font-size:13.5px;font-weight:600}.mx-fld>span.mx-err::before{content:"⚠ "}.mx-inp.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}
 `;
 /* ===== (3.116.0) واجهة التاجر الجديدة — Merchant Hub =====
    A new shell for the whole merchant portal: phone (top bar + bottom tabs + «إضافة» in the middle), tablet (icon rail), computer (side menu + drawers).
@@ -7746,7 +7764,7 @@ const mxTabs=()=>{const L=[...document.querySelectorAll("#app .pt-tabs [data-a=p
 /* ---------- shell ---------- */
 const MXNAV=[["home","الرئيسية","home"],["products","منتجاتي","box"],["orders","الطلبات","ord"],["stats","الإحصائيات","chart"],["store","متجري","store"]];
 const MXMORE=[["L:chat","الرسائل","msg"],["L:qa","أسئلة الزبائن","q"],["L:acc","أموالي والحساب","wallet"],["L:recv","الاستلامات","inbox"],["L:svc","الباقة والخدمات","crown"],["L:help","الدعم والشكاوى","help"]];
-const MXT={home:"الرئيسية",products:"منتجاتي",orders:"الطلبات",stats:"الإحصائيات",store:"متجري",more:"المزيد"};
+const MXT={home:"الرئيسية",products:"منتجاتي",orders:"الطلبات",stats:"الإحصائيات",store:"متجري",more:"المزيد",add:"منتج جديد",edit:"تعديل المنتج"};
 const MXLT={add:"إضافة منتج",items:"تعديل المنتج",store:"صفحة متجري",svc:"الباقة والخدمات",acc:"أموالي والحساب",help:"الدعم والشكاوى",qa:"أسئلة الزبائن",chat:"الرسائل",recv:"الاستلامات",dlv:"التوصيل",dir:"الطلبات المباشرة",staff:"الموظفون",sal:"المبيعات",pdf:"كتالوج PDF"};
 function mxBadge(){const d=mxData();const c=(d.ord.c||{}).new||0;return{orders:Math.max(c,d.orders.filter(o=>o.s==="new"&&o.via==="pf").length)+d.orders.filter(o=>o.via==="dir"&&o.s==="new").length,"L:chat":(typeof CH==="object"&&CH.n)||0}}
 function mxNotes(){let L=[];try{L=typeof mdNotes==="function"?mdNotes():[]}catch(e){}
@@ -7762,14 +7780,14 @@ function mxChrome(){const v=MXS.v,b=mxBadge(),d=mxData();const tabs=mxTabs();con
  const nv=(k,l,i,cur)=>`<button class="mx-nv ${cur?"on":""}" data-mx="go" data-v="${k}" ${cur?'aria-current="page"':""}>${mxI(i)}<span class="mx-lbl">${l}</span>${b[k]?`<span class="mx-bdg">${b[k]}</span>`:""}</button>`;
  document.getElementById("mxs_side").innerHTML=`<div class="mx-brand">${mxLogo(d)}<div class="mx-bt"><b>${mxEsc(d.store.name)}</b><small>لوحة التاجر</small></div></div>
   <button class="mx-btn p" data-mx="addMenu" style="margin:0 4px 10px">${mxI("plus")}<span class="mx-lbl">منتج جديد</span></button>
-  ${MXNAV.map(([k,l,i])=>nv(k,l,i,v===k||(k==="store"&&["L:store","L:dlv"].includes(v))||(k==="products"&&["L:items","L:add"].includes(v))||(k==="orders"&&v==="L:dir"))).join("")}
+  ${MXNAV.map(([k,l,i])=>nv(k,l,i,v===k||(k==="store"&&["L:store","L:dlv"].includes(v))||(k==="products"&&["L:items","L:add","add","edit"].includes(v))||(k==="orders"&&v==="L:dir"))).join("")}
   <div class="mx-grp">المزيد</div>${MXMORE.filter(([k])=>tabs.has(k.slice(2))).map(([k,l,i])=>nv(k,l,i,v===k)).join("")}
   ${d.plan.lim?`<button class="mx-plmini" data-mx="go" data-v="L:svc">${mxI("crown","s")} باقة <b>${mxEsc(d.plan.n)}</b><div class="mx-meter ${d.plan.used/d.plan.lim>.85?"hot":""}"><i style="width:${Math.min(100,d.plan.used/d.plan.lim*100)}%"></i></div><span class="mx-num">${d.plan.used}</span> من <span class="mx-num">${d.plan.lim}</span> منتجًا</button>`:""}`;
  const root=["home","products","orders","stats","store","more"].includes(v);const N=mxNotes();
  document.getElementById("mxs_top").innerHTML=`${root?"":`<button class="mx-ib" data-mx="back" aria-label="رجوع">${mxI("back")}</button>`}<h1>${mxEsc(isL?(MXLT[lt]||""):MXT[v]||"")}</h1>${mxSync()}
   ${v==="products"?`<button class="mx-ib" data-mx="selMode" aria-label="تحديد عدة منتجات" aria-pressed="${MXS.selMode}">${mxI("check")}</button>`:""}
   <button class="mx-ib" data-mx="notes" aria-label="التنبيهات">${mxI("bell")}${N.length?`<span class="mx-dot">${N.length}</span>`:""}</button>`;
- const tb=(k,l,i)=>`<button class="${v===k||(k==="more"&&!["home","products","orders"].includes(v)&&!["L:items","L:add","L:dir"].includes(v))||(k==="products"&&["L:items","L:add"].includes(v))||(k==="orders"&&v==="L:dir")?"on":""}" data-mx="go" data-v="${k}">${mxI(i)}<span>${l}</span>${b[k]?`<span class="mx-bdg">${b[k]}</span>`:""}</button>`;
+ const tb=(k,l,i)=>`<button class="${v===k||(k==="more"&&!["home","products","orders","add","edit"].includes(v)&&!["L:items","L:add","L:dir"].includes(v))||(k==="products"&&["L:items","L:add","add","edit"].includes(v))||(k==="orders"&&v==="L:dir")?"on":""}" data-mx="go" data-v="${k}">${mxI(i)}<span>${l}</span>${b[k]?`<span class="mx-bdg">${b[k]}</span>`:""}</button>`;
  document.getElementById("mxs_tab").innerHTML=tb("home","الرئيسية","home")+tb("products","منتجاتي","box")+`<button class="mx-add" data-mx="addMenu" aria-label="إضافة"><span class="mx-c">${mxI("plus")}</span><em>إضافة</em></button>`+tb("orders","الطلبات","ord")+tb("more","المزيد","more")}
 const mxLogo=d=>`<span class="mx-logo">${d.store.logo?`<img src="${mxEsc(d.store.logo)}" alt="">`:mxEsc((d.store.name||"م").trim().charAt(0))}</span>`;
 const mxSync=()=>{const q=(()=>{try{return(JSON.parse(localStorage.getItem("am_out")||"[]")||[]).length}catch(e){return 0}})();
@@ -7782,7 +7800,7 @@ function mxRender(){if(!MXS.on)return;mxEnsure();const v=MXS.v;const isL=v.start
  document.getElementById("mxs_v").hidden=isL;document.getElementById("mxs_l").hidden=!isL;
  if(!isL){const f=MXV[v]||MXV.home;document.getElementById("mxs_v").innerHTML=f()+mxBulkBar()}
  mxChrome();mxPaintSheet();if(!MXS.vl){MXS.vl=1;try{mdLoad()}catch(e){}setTimeout(mxRender,2500);setTimeout(mxRender,7000)}}
-function mxGo(v,push=true){if(v==="L:items"&&!MXS.edit)v="products";if(push&&MXS.v!==v)MXS.stack.push(MXS.v);MXS.v=v;MXS.sheet=null;MXS.sel.clear();MXS.selMode=false;
+function mxGo(v,push=true){if(v==="L:items"&&!MXS.edit)v="products";if(v==="L:add"&&typeof mxwOpen==="function"&&push)return mxwOpen("add");if(push&&MXS.v!==v)MXS.stack.push(MXS.v);MXS.v=v;MXS.sheet=null;MXS.sel.clear();MXS.selMode=false;
  if(v.startsWith("L:")){const t=v.slice(2);PT.tab=t;PT.edit=t==="items"?MXS.edit||"":"";_mxPd();mxRender();
   if(t==="items"&&MXS.edit)setTimeout(()=>{const e=document.querySelector("#app .qk-ed,#app [data-a=ptEditGo]");if(e)e.scrollIntoView({block:"start"});else{const x=document.querySelector(`#app [data-a="ptEdit"][data-v="${CSS.escape(MXS.edit)}"]`);if(x)x.click()}},150)}
  else mxRender();scrollTo({top:0})}
@@ -7825,6 +7843,7 @@ function mxPlist(d){let L=d.prods.slice();const f=MXS.pf;if(f==="low")L=L.filter
 MXV.products=()=>{const d=mxData();const A=d.prods;const cnt=k=>k==="all"?A.length:k==="low"?A.filter(p=>p.low).length:A.filter(p=>p.s===k).length;const L=mxPlist(d);
  const F=[["all","الكل"],["on","منشور"],["low","قارب النفاد"],["out","غير متوفر"],["off","موقوف"],["rej","يحتاج تعديل"]].filter(([k])=>k==="all"||cnt(k));const cats=[...new Set(A.map(p=>p.c).filter(Boolean))];
  return`${d.plan.lim?`<div class="mx-card mx-pad mx-pbar"><div class="mx-row"><span class="mx-grow">${mxI("crown","s")} باقة <b>${mxEsc(d.plan.n)}</b> · <span class="mx-num">${d.plan.used}</span> من <span class="mx-num">${d.plan.lim}</span></span>${d.plan.used>=d.plan.lim*.85?`<button class="mx-btn au sm" data-mx="go" data-v="L:svc">ترقية</button>`:""}</div><div class="mx-meter ${d.plan.used/d.plan.lim>.85?"hot":""}"><i style="width:${Math.min(100,d.plan.used/d.plan.lim*100)}%"></i></div></div>`:""}
+ ${(()=>{const D=typeof mxwDrafts==="function"?mxwDrafts():[];return D.length?`<div class="mx-card mx-drafts"><div class="mx-row mx-pad" style="padding-bottom:4px"><b class="mx-grow mx-fd">${mxI("file","s")} مسوداتي <span class="mx-num">${D.length}</span></b></div>${D.slice(0,6).map(x=>`<div class="mx-mini"><span class="mx-grow"><b>${mxEsc(x.f.n||"بدون اسم")}</b><small>${mxAgo(x.ts)}${x.f.p?` · <span class="mx-num">${mxO(x.f.p)}</span> ر.ع`:""}</small></span><button class="mx-btn s sm" data-mx="wDr" data-v="${x.id}">متابعة</button><button class="mx-ib" data-mx="wDrDel" data-v="${x.id}" aria-label="حذف المسودة">${mxI("trash","s")}</button></div>`).join("")}</div>`:""})()}
  ${d.pend.length?`<div class="mx-card mx-pad mx-row" style="margin-bottom:10px">${mxI("clock")}<span class="mx-grow"><b class="mx-num">${d.pend.length}</b> منتجات جديدة بانتظار مراجعة الإدارة</span></div>`:""}
  <div class="mx-ptool"><div class="mx-row"><div class="mx-search mx-grow">${mxI("search","s")}<input class="mx-inp" id="mxs_q" type="search" placeholder="ابحث بالاسم أو الباركود" value="${mxEsc(MXS.q)}" aria-label="بحث في المنتجات"></div>
   <button class="mx-btn s" data-mx="pSort" aria-label="الترتيب">${mxI("sort","s")}<span class="mx-hs">${{new:"الأحدث",pa:"السعر ↑",pd:"السعر ↓",name:"الاسم",sold:"الأكثر مبيعًا",qty:"الكمية"}[MXS.sort]}</span></button>
@@ -7990,7 +8009,7 @@ document.addEventListener("click",async e=>{if(!MXS.on)return;const b=e.target.c
   bulkGo:()=>mxBulkGo(v,b),
   qty:()=>mxQty(v,+b.dataset.d,b),pOpen:()=>{MXS.sheet={k:"prod",id:v};mxPaintSheet()},pOpenGo:()=>{mxGo("products");MXS.sheet={k:"prod",id:v};mxPaintSheet()},
   fq:()=>{const i=document.getElementById("mxs_pk");i.value=Math.max(0,(+i.value||0)+(+b.dataset.d))},pSave:()=>mxSaveProd(v,b),
-  pFull:()=>{MXS.edit=v;MXS.sheet=null;mxGo("L:items")},pOff:()=>{MXS.sheet=null;mxPaintSheet();p11OffSheet(v)},pSch:()=>{MXS.sheet=null;mxPaintSheet();p9SchSheet(v)},pHist:()=>{MXS.sheet=null;mxPaintSheet();pt7Hist(v)},
+  pFull:()=>{MXS.sheet=null;mxPaintSheet();mxwOpen("edit",v)},pOff:()=>{MXS.sheet=null;mxPaintSheet();p11OffSheet(v)},pSch:()=>{MXS.sheet=null;mxPaintSheet();p9SchSheet(v)},pHist:()=>{MXS.sheet=null;mxPaintSheet();pt7Hist(v)},
   pDel:()=>{MXS.sheet=null;mxPaintSheet();p9DelSheet([v])},
   pDup:()=>{MXS.sheet=null;PT.tab="items";PT.edit="";_mxPd();if(!mxClickLegacy(`[data-a="bkDup"][data-v="${CSS.escape(v)}"]`))mxToast("افتح «كل أدوات المنتجات» ثم «نسخ كمنتج جديد»");mxRender()},
   pLab:()=>{MXS.sheet=null;mxPaintSheet();PT.tab="items";PT.edit="";_mxPd();if(!mxClickLegacy(`[data-a="pt7Lab"][data-v="${CSS.escape(v)}"]`)){const r=document.querySelector(`#app .pt-row[data-pid="${CSS.escape(v)}"] [data-a=pt6More]`);if(r){r.click();mxClickLegacy(`[data-a="pt7Lab"][data-v="${CSS.escape(v)}"]`)}}mxRender()},
@@ -8008,7 +8027,7 @@ let _mxPd=()=>{};
 if(MT){const _pd16=ptDraw;_mxPd=()=>{const was=MXS.lock;MXS.lock=1;try{ptDraw()}finally{MXS.lock=was}};
  ptDraw=function(){const r=_pd16.apply(this,arguments);try{const m=PT.m||{};const ok=m.acc&&m.active!==false&&!m.susp&&!mxOff()&&!(m.mxf&&m.mxf.ui===0);
   if(ok&&!MXS.on){MXS.on=true;try{MXS.lay=localStorage.getItem("mx_lay")||"grid"}catch(_){}const t=PT.tab;MXS.v=["add","store","svc","acc","help","qa","chat","recv","dlv","dir","staff","sal","pdf"].includes(t)&&location.hash?"L:"+t:"home"}
-  if(MXS.on){if(!MXS.lock){const t=PT.tab;
+  if(MXS.on){if(!MXS.lock&&!MXS.fac){const t=PT.tab;
     if(MXS.v==="L:items"&&MXS.edit&&!PT.edit){MXS.edit="";MXS.v="products"}
     else if(MXS.v.startsWith("L:")&&MXS.v!=="L:items"&&t==="items"){MXS.v="products"}
     else if(t&&!["items","home","ord","rep"].includes(t)&&MXS.v!=="L:"+t){MXS.stack.push(MXS.v);MXS.v="L:"+t}}
@@ -8028,6 +8047,132 @@ function mxCxImg(){mxCss();const t=document.getElementById("cx_text");if(!t||doc
   const p=document.getElementById("mxs_cxp");if(p)p.innerHTML=MXS.cxImg?`<img src="${MXS.cxImg}" alt="الصورة المرفقة"><button type="button" class="lnk" id="mxs_cxx">إزالة</button>`:`<div class="err">تعذّر قراءة الصورة — اختر غيرها</div>`}}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="mxs_cxx"){MXS.cxImg="";const p=document.getElementById("mxs_cxp");if(p)p.innerHTML=""}});
 try{window.MXS=MXS;window.mxGo=mxGo;window.mxData=mxData}catch(e){}
+
+/* ===== (3.117.0) إضافة منتج وتعديله بالخطوات الأربع — داخل واجهة التاجر الجديدة =====
+   البيانات ← الصور ← المخزون ← المراجعة والنشر. كل خطوة تتحقق من حقولها قبل التالية، والمسودة تُحفظ على الجهاز أثناء الكتابة.
+   النشر والحفظ يمرّان بنموذج الإضافة والتعديل المجرّب نفسه (نفس الحقول ونفس الطلبات): ضغط الصور، القسم والنوع، المقاسات والألوان،
+   الباركود والتحقق من عدم التكرار، حد الباقة، موافقة الإدارة، والسجل — فلا يسقط حقل ولا يتكرر منتج. */
+const MXW={i:0,mode:"add",pid:"",f:null,err:{},busy:false,msg:"",did:"",op:{}};
+const MXW_STEPS=[["info","بيانات المنتج"],["img","الصور"],["stock","المخزون"],["pub","المراجعة والنشر"]];
+const mxwBlank=()=>({n:"",desc:"",d:"",t:"",p:"",en:"",brand:"",model:"",size:"",bc:"",sku:"",unit:"",k:"1",sz:[],cl:[],short:"",feats:"",specs:"",material:"",origin:"",warranty:"",prep:"",care:"",main:"",ex:[],note:""});
+const mxwDrafts=()=>{try{return JSON.parse(localStorage.getItem("mx_dr_"+MT)||"[]")||[]}catch(e){return[]}};
+function mxwSaveDrafts(L){try{localStorage.setItem("mx_dr_"+MT,JSON.stringify(L.slice(0,20)));return true}catch(e){try{localStorage.setItem("mx_dr_"+MT,JSON.stringify(L.slice(0,20).map(d=>({...d,f:{...d.f,main:"",ex:[]}}))));return"nophoto"}catch(_){return false}}}
+function mxwKeep(){if(MXW.mode!=="add"||!MXW.f||!MXW.f.n.trim())return;const L=mxwDrafts();const id=MXW.did||(MXW.did="d"+Date.now().toString(36));const i=L.findIndex(x=>x.id===id);const rec={id,ts:Date.now(),f:MXW.f};if(i>=0)L[i]=rec;else L.unshift(rec);return mxwSaveDrafts(L)}
+function mxwDropDraft(id){mxwSaveDrafts(mxwDrafts().filter(x=>x.id!==id))}
+const mxwDepts=()=>{try{return(typeof rfDepts==="function"?rfDepts():FSD.filter(d=>d[0]!=="offers")).map(d=>[d[0],d[1]])}catch(e){return[]}};
+const mxwTypes=d=>{try{return(RF_T[d]||[]).slice()}catch(e){return[]}};
+const mxwBc=v=>{try{return typeof pbN==="function"?pbN(v):String(v||"").replace(/\s/g,"")}catch(e){return v}};
+const mxwBcOk=v=>{v=mxwBc(v);if(!v)return true;try{return typeof pbG==="function"?pbG(v):true}catch(e){return true}};
+function mxwOpen(mode,pid,draft){MXW.mode=mode;MXW.pid=pid||"";MXW.i=0;MXW.err={};MXW.op={};MXW.cmp="";MXW.msg="";MXW.busy=false;MXW.did=draft?draft.id:"";
+ MXW.f=draft?{...mxwBlank(),...draft.f}:mxwBlank();
+ if(mode==="edit"){const x=((PT.m||{}).items||[]).find(y=>String(y.id)===String(pid))||{};MXW.f={...mxwBlank(),n:x.n||"",p:String(+(PT.m.model==="price"?x.y:x.p)||""),k:String(+x.k||0),main:typeof p9Img==="function"?p9Img(pid):""};
+  /* the proven editor knows the department, type, sizes and colours: read them once */
+  PT.tab="items";PT.edit=pid;MXS.fac=1;_mxPd();MXS.fac=0;const g=id=>{const e=document.getElementById(id);return e?String(e.value||"").trim():""};
+  MXW.f.d=g("p9_dept");MXW.f.t=g("p9_type");MXW.f.sz=g("p9_sz").split(/[,،]/).map(s=>s.trim()).filter(Boolean);MXW.f.cl=g("p9_cl").split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+  if(g("qk_n"))MXW.f.n=g("qk_n");if(g("ed_p"))MXW.f.p=g("ed_p");if(g("qk_q"))MXW.f.k=g("qk_q");MXW.orig=JSON.parse(JSON.stringify(MXW.f));MXW.newMain=null;MXW.newEx=[]}
+ mxGo(mode==="edit"?"edit":"add")}
+function mxwValid(step){const f=MXW.f,e={};const all=step==null;
+ if(all||step==="info"){if(f.n.trim().length<3)e.n="اكتب اسمًا واضحًا من 3 أحرف على الأقل";const pr=+String(f.p).replace(",",".");if(!(pr>0))e.p="اكتب السعر — رقم أكبر من صفر";
+  if(MXW.mode==="add"&&!f.d)e.d="اختر القسم في المنصة";if(!mxwBcOk(f.bc))e.bc="الباركود غير صحيح — راجع الأرقام (8 أو 12 أو 13 أو 14 رقمًا)";
+  if(MXW.mode==="add"){const nm=f.n.trim();const dup=((PT.m||{}).items||[]).find(x=>String(x.n||"").trim()===nm);if(dup&&!f.size.trim())e.n="لديك منتج بالاسم نفسه — عدّل الموجود، أو اكتب ما يميّزه في «الحجم أو العبوة»"}}
+ if(all||step==="stock"){const k=String(f.k).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));if(!/^\d+$/.test(k.trim()))e.k="الكمية رقم 0 أو أكثر"}
+ MXW.err=e;return!Object.keys(e).length}
+const mxwE=k=>MXW.err[k]?`<span class="mx-err" role="alert">${mxEsc(MXW.err[k])}</span>`:"";
+const mxwI=(k,l,o={})=>`<label class="mx-fld"><span>${l}${o.req?` <i class="mx-req">*</i>`:""}</span>${o.ta?`<textarea class="mx-inp ${MXW.err[k]?"bad":""}" data-w="${k}" rows="${o.rows||3}" placeholder="${mxEsc(o.ph||"")}">${mxEsc(MXW.f[k])}</textarea>`:`<input class="mx-inp ${o.num?"mx-num":""} ${MXW.err[k]?"bad":""}" data-w="${k}" value="${mxEsc(MXW.f[k])}" placeholder="${mxEsc(o.ph||"")}" ${o.im?`inputmode="${o.im}"`:""} ${o.ltr?'dir="ltr"':""} autocomplete="off" maxlength="${o.max||200}">`}${o.hint?`<small class="mx-mut">${o.hint}</small>`:""}${mxwE(k)}</label>`;
+MXV.add=()=>mxwPage();MXV.edit=()=>mxwPage();
+function mxwPage(){if(!MXW.f)MXW.f=mxwBlank();const f=MXW.f,st=MXW_STEPS[MXW.i][0];const ed=MXW.mode==="edit";const T=mxwTypes(f.d);
+ const steps=`<div class="mx-steps" aria-hidden="true">${MXW_STEPS.map((_,i)=>`<i class="${i<=MXW.i?"on":""}"></i>`).join("")}</div><div class="mx-stp">الخطوة ${MXW.i+1} من 4</div><h2 class="mx-wh">${MXW_STEPS[MXW.i][1]}</h2>`;
+ let body="";
+ if(st==="info")body=`<div class="mx-stack">${mxwI("n","اسم المنتج",{req:1,ph:"مثال: عطر العود الملكي 50 مل",max:100})}
+  ${ed?mxwI("note","ملاحظة للإدارة أو وصف جديد",{ph:"مثال: تحديث السعر حسب التكلفة",max:300}):mxwI("desc","الوصف",{ta:1,ph:"ما الذي يميّزه؟ الحجم، المكونات، الاستخدام…",hint:"وصف من 2–3 أسطر يرفع الطلبات.",max:600})}
+  <div class="mx-g2"><label class="mx-fld"><span>القسم في المنصة${ed?"":` <i class="mx-req">*</i>`}</span><select class="mx-inp ${MXW.err.d?"bad":""}" data-w="d"><option value="">${ed?"— بدون تغيير —":"— اختر القسم —"}</option>${mxwDepts().map(([k,l])=>`<option value="${k}" ${f.d===k?"selected":""}>${mxEsc(l)}</option>`).join("")}</select>${mxwE("d")}</label>
+   <label class="mx-fld"><span>نوع المنتج</span><input class="mx-inp" data-w="t" list="mxw_types" value="${mxEsc(f.t)}" placeholder="${f.d?"اختر أو اكتب النوع":"اختر القسم أولًا"}" autocomplete="off"><datalist id="mxw_types">${T.map(x=>`<option value="${mxEsc(x)}">`).join("")}</datalist></label></div>
+  <div class="mx-g2">${mxwI("p",PT.m.model==="price"?"السعر الذي تستلمه (ر.ع)":"سعر البيع (ر.ع)",{req:1,num:1,im:"decimal",ltr:1,ph:"0.000",max:12})}${ed?"":mxwI("unit","الوحدة",{ph:"حبة · علبة · كيلو",max:30})}</div>
+  <small class="mx-mut">${mxI("tag","s")} الخصم يُضاف بعد النشر من نافذة المنتج («خصم») بنسبة ومدة.</small>
+  ${ed?`<button class="mx-btn s" data-mx="wDesc">${mxI("file","s")} تعديل الوصف التفصيلي والمواصفات</button>`:`<details class="mx-det" data-wd="id" ${MXW.op.id||MXW.err.bc?"open":""}><summary>${mxI("barcode","s")} الباركود والهوية (اختياري)</summary><div class="mx-stack">${mxwI("bc","الباركود المطبوع على المنتج (EAN / UPC)",{num:1,im:"numeric",ltr:1,ph:"اتركه فارغًا إن لم يوجد",hint:"يحصل كل منتج على رمز داخلي للمنصة تلقائيًا.",max:20})}
+   <div class="mx-g2">${mxwI("brand","العلامة التجارية",{max:60})}${mxwI("model","الموديل",{max:60})}</div>${mxwI("size","الحجم أو الوزن أو العبوة",{ph:"مثل: 100 مل · 1 كغ · علبة 6",hint:"يميّز الأصناف المتشابهة ويمنع رفضها كمكرّرة.",max:60})}
+   <div class="mx-g2">${mxwI("en","الاسم بالإنجليزية",{ltr:1,max:100})}${mxwI("sku","رمز SKU الخاص بك",{ltr:1,max:40})}</div></div></details>
+  <details class="mx-det" data-wd="ex" ${MXW.op.ex?"open":""}><summary>${mxI("file","s")} تفاصيل إضافية للزبائن (اختياري)</summary><div class="mx-stack">${mxwI("short","وصف مختصر (سطر واحد)",{max:160})}${mxwI("feats","المميزات — كل ميزة في سطر",{ta:1,max:1200})}${mxwI("specs","المواصفات — كل سطر: الخاصية: القيمة",{ta:1,ph:"الحجم: 50 مل",max:1200})}
+   <div class="mx-g2">${mxwI("material","الخامة أو المكونات",{max:160})}${mxwI("origin","بلد المنشأ",{max:60})}</div><div class="mx-g2">${mxwI("warranty","الضمان",{ph:"استبدال خلال 7 أيام",max:160})}${mxwI("prep","مدة التجهيز (أيام)",{num:1,im:"numeric",max:4})}</div>${mxwI("care","طريقة الاستخدام والعناية",{ta:1,max:400})}</div></details>`}</div>`;
+ else if(st==="img"){const L=ed?[...(f.main?[f.main]:[]),...MXW.newEx.map(x=>x.u)]:[f.main,...f.ex].filter(Boolean);const room=ed?4-MXW.newEx.length:5-L.length;
+  body=`<div class="mx-stack"><div class="mx-imgs">${L.map((u,i)=>`<div class="mx-im ${i===0?"first":""}"><img src="${mxEsc(u)}" alt="صورة ${i+1}">${i===0?`<span class="mx-mainb">الرئيسية</span>`:""}<span class="mx-ctl">${!ed&&i>0?`<button data-mx="wMain" data-v="${i}" aria-label="اجعلها الرئيسية">${mxI("star","s")}</button><button data-mx="wUp" data-v="${i}" aria-label="تقديم الصورة">${mxI("chev","s")}</button>`:""}${ed&&i===0?"":`<button data-mx="wDel" data-v="${i}" aria-label="حذف الصورة">${mxI("trash","s")}</button>`}</span></div>`).join("")}
+   ${room>0||ed?`<label class="mx-add ${L.length?"":"wide"}">${mxI("cam","l")}<span>${ed?(L.length?"تغيير الصورة الرئيسية":"أضف صورة رئيسية"):(L.length?"أضف صورة":"أضف صور المنتج — حتى 5")}</span><input type="file" accept="image/*" ${ed?"":"multiple"} class="mx-sr" data-wf="${ed?"main":"add"}"></label>`:""}
+   ${ed&&MXW.newEx.length<4?`<label class="mx-add">${mxI("plus","l")}<span>صور إضافية</span><input type="file" accept="image/*" multiple class="mx-sr" data-wf="ex"></label>`:""}</div>
+   <small class="mx-mut">${mxI("lock","s")} تُصغَّر الصور وتُضغط على جهازك قبل الرفع بجودة عالية، وتُرفع مرة واحدة فقط.${ed?"":" الأولى هي الرئيسية — اضغط ★ لتغييرها."}</small>${MXW.cmp?`<div class="mx-cmp">${mxEsc(MXW.cmp)}</div>`:""}
+   ${L.length?"":`<div class="mx-card mx-pad mx-row">${mxI("alert")}<span class="mx-grow">المنتج بدون صورة يُطلب أقل بكثير — صوّره على خلفية فاتحة وإضاءة جيدة.</span></div>`}</div>`}
+ else if(st==="stock")body=`<div class="mx-stack"><div class="mx-g2"><div class="mx-fld"><span>الكمية المتوفرة <i class="mx-req">*</i></span><span class="mx-stepper big"><button data-mx="wQ" data-d="-1" aria-label="إنقاص">−</button><input class="mx-num" data-w="k" inputmode="numeric" value="${mxEsc(f.k)}" aria-label="الكمية"><button data-mx="wQ" data-d="1" aria-label="زيادة">+</button></span>${mxwE("k")}</div>
+  <div class="mx-fld"><span>تنبيه النفاد</span><small class="mx-mut">ينبّهك عند وصول الكمية إلى <b class="mx-num">${+((PT.m||{}).low||3)}</b> أو أقل — تغيّره من «كل أدوات المنتجات».</small></div></div>
+  ${["sz","cl"].map(k=>`<div class="mx-fld"><span>${k==="sz"?"المقاسات أو الأحجام":"الألوان"} (اختياري)</span><div class="mx-chips">${f[k].map((x,i)=>`<span>${mxEsc(x)}<button data-mx="wOptDel" data-k="${k}" data-v="${i}" aria-label="حذف ${mxEsc(x)}">${mxI("x","s")}</button></span>`).join("")}</div><div class="mx-row"><input class="mx-inp mx-grow" id="mxw_o_${k}" placeholder="${k==="sz"?"مثل: M أو 50 مل":"مثل: أسود"}" maxlength="30"><button class="mx-btn s" data-mx="wOptAdd" data-k="${k}">إضافة</button></div></div>`).join("")}
+  <div class="mx-card mx-pad mx-row">${mxI(+f.k>0?"check":"alert")}<span class="mx-grow">${+f.k>0?"متوفر — يظهر للزبائن":`<b style="color:var(--bad)">غير متوفر</b> — يظهر مع «نفدت الكمية» حتى تضيف كمية`}</span></div></div>`;
+ else{const pr=+String(f.p).replace(",",".")||0;const L=ed?[...(f.main?[f.main]:[]),...MXW.newEx.map(x=>x.u)]:[f.main,...f.ex].filter(Boolean);const dn=(mxwDepts().find(x=>x[0]===f.d)||[])[1]||"";
+  body=`<div class="mx-wgrid"><div class="mx-pvc"><div class="mx-pvi">${L[0]?`<img src="${mxEsc(L[0])}" alt="">`:`<span class="mx-art">${mxI("image","l")}</span>`}</div><div class="mx-pvb"><small class="mx-mut">${mxEsc(mxData().store.name)}</small><b>${mxEsc(f.n||"اسم المنتج")}</b><div><b class="mx-num" style="color:var(--g);font-size:19px">${mxO(pr)}</b> ر.ع</div>
+   ${f.sz.length?`<div class="mx-chips sm">${f.sz.map(x=>`<span>${mxEsc(x)}</span>`).join("")}</div>`:""}${f.desc?`<small>${mxEsc(f.desc)}</small>`:""}<span class="mx-btn p sm" aria-hidden="true" style="opacity:.6">أضف إلى السلة</span></div></div>
+   <div class="mx-card mx-pad mx-stack" style="gap:8px">${[["الاسم",f.n],["القسم",dn||(ed?"بدون تغيير":"")],["النوع",f.t],["السعر",mxO(pr)+" ر.ع"],["الكمية",f.k],["المقاسات",f.sz.join("، ")],["الألوان",f.cl.join("، ")],["الصور",L.length+" صور"],["الباركود",f.bc]].filter(r=>r[1]!==""&&r[1]!=null).map(([a,b])=>`<div class="mx-row"><span class="mx-grow mx-mut">${a}</span><b>${mxEsc(b)}</b></div>`).join("")}
+   <small class="mx-mut">${PT.m.auto?"يُنشر في متجرك فورًا بعد التحقق من عدم التكرار.":"يصل للإدارة للمراجعة، ثم يظهر للزبائن."}</small></div></div>`}
+ return`<div class="mx-wiz">${steps}${body}${MXW.msg?`<div class="mx-card mx-pad mx-rej" role="alert">${MXW.msg}</div>`:""}
+ <div class="mx-wact">${MXW.i?`<button class="mx-btn s" data-mx="wB">${mxI("back","s")} السابق</button>`:ed?`<button class="mx-btn s" data-mx="back">إلغاء</button>`:`<button class="mx-btn s" data-mx="wDraft">حفظ كمسودة</button>`}<span class="mx-sp"></span>
+  ${MXW.i<3?`<button class="mx-btn p" data-mx="wN">التالي ${mxI("chev","s")}</button>`:`${ed?"":`<button class="mx-btn s" data-mx="wDraft">حفظ كمسودة</button>`}<button class="mx-btn p" data-mx="wGo" ${MXW.busy?"disabled":""}>${MXW.busy?`<span class="mx-spin"></span> ${ed?"يحفظ…":"ينشر…"}`:`${mxI("check","s")} ${ed?"حفظ التعديلات":"نشر المنتج"}`}</button>`}</div>
+ ${ed?"":`<p class="mx-note" style="text-align:center">${mxI("lock","s")} ما تكتبه يُحفظ على جهازك كمسودة أثناء الكتابة.</p>`}</div>`}
+
+/* photos: the same high-quality compression the portal uses */
+async function mxwFiles(files,kind){files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;const f=MXW.f;let from=0,to=0;
+ const sh=async x=>{from+=x.size;const u=await (typeof ptShrinkHi==="function"?ptShrinkHi(x):ptShrink(x,1600));to+=Math.round(u.length*.75);return u};
+ try{if(kind==="add"){const room=5-[f.main,...f.ex].filter(Boolean).length;for(const x of files.slice(0,room)){const u=await sh(x);if(!f.main)f.main=u;else f.ex.push(u)}if(files.length>room)mxToast(`حتى 5 صور — أُضيفت ${Math.max(0,room)} من ${files.length}`)}
+  else if(kind==="main"){const u=await sh(files[0]);f.main=u;MXW.newMain=files[0]}
+  else{const room=4-MXW.newEx.length;for(const x of files.slice(0,room)){MXW.newEx.push({file:x,u:await sh(x)})}}}catch(e){mxToast("تعذّر قراءة صورة — اختر غيرها",1)}
+ const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB";if(from)MXW.cmp=`ضُغطت الصور: ${kb(from)} ← ${kb(to)}`;mxwKeep();mxRender()}
+
+/* publishing: fill the proven form and press its own button */
+const mxwSet=(id,v)=>{const e=document.getElementById(id);if(!e)return false;e.value=v==null?"":v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));return true};
+function mxwWait(okFn,ms=40000){return new Promise(res=>{const t0=Date.now();const tick=()=>{const r=okFn();if(r)return res(r);if(Date.now()-t0>ms)return res("timeout");setTimeout(tick,200)};setTimeout(tick,300)})}
+async function mxwPublish(){if(!mxwValid()){MXW.i=MXW.err.n||MXW.err.p||MXW.err.d||MXW.err.bc?0:MXW.err.k?2:MXW.i;mxRender();return}
+ const f=MXW.f;MXW.busy=true;MXW.msg="";mxRender();MXS.fac=1;
+ try{if(MXW.mode==="add"){PT.img=f.main||"";PT.imgs=f.ex.slice(0,4);PT.vid=PT.vid||"";PT.tab="add";PT.edit="";_mxPd();await new Promise(r=>setTimeout(r,120));
+   document.querySelectorAll("#app details.qk-one").forEach(d=>d.open=true);
+   mxwSet("pp_name",f.n.trim());mxwSet("pp_en",f.en.trim());mxwSet("pp_price",String(f.p).replace(",","."));mxwSet("pp_qty",String(f.k).trim());mxwSet("pp_unit",f.unit.trim());mxwSet("pp_desc",f.desc.trim());
+   mxwSet("pp_bc",mxwBc(f.bc));mxwSet("pp_brand",f.brand.trim());mxwSet("pp_model",f.model.trim());mxwSet("pp_size",f.size.trim());mxwSet("pp_sku",f.sku.trim());
+   mxwSet("pp_dept",f.d);const ty=document.getElementById("pp_type");if(ty){const has=[...ty.options].some(o=>o.value===f.t||o.textContent===f.t);if(f.t&&!has){ty.value="__o";ty.dispatchEvent(new Event("change",{bubbles:true}));mxwSet("pp_typeo",f.t)}else if(f.t){ty.value=f.t;ty.dispatchEvent(new Event("change",{bubbles:true}))}}
+   try{if(typeof rfSync==="function")rfSync()}catch(e){}
+   mxwSet("pp_sizes",f.sz.join(", "));mxwSet("pp_colors",f.cl.join(", "));
+   [["pi_short","short"],["pi_feats","feats"],["pi_specs","specs"],["pi_material","material"],["pi_origin","origin"],["pi_warranty","warranty"],["pi_prep","prep"],["pi_care","care"]].forEach(([id,k])=>mxwSet(id,f[k]));
+   const btn=document.querySelector("#app [data-a=ptAdd]");if(!btn)throw"form";const msg=document.getElementById("pp_msg");if(msg)msg.innerHTML="";btn.click();
+   const r=await mxwWait(()=>PT.tab==="items"?"ok":(()=>{const m=document.getElementById("pp_msg");const b=document.querySelector("#app [data-a=ptAdd]");return m&&m.textContent.trim()&&b&&!b.disabled&&!/جارٍ/.test(b.textContent)?"err":""})());
+   if(r==="ok"){if(MXW.did)mxwDropDraft(MXW.did);MXW.f=null;MXW.did="";MXS.fac=0;MXS.pf="all";MXW.busy=false;mxGo("products");mxToast(PT.lastLv?"نُشر المنتج في متجرك":"وصل المنتج — يظهر للزبائن بعد موافقة الإدارة");return}
+   const m=document.getElementById("pp_msg");MXW.msg=r==="err"&&m?mxEsc(m.textContent.trim()).replace(/فتح «منتجاتي»$/,""):"تعذّر الإرسال — تحقق من الاتصال ثم أعد المحاولة. المنتج لم يُرسل مرتين.";mxwKeep()}
+  else{PT.tab="items";PT.edit=MXW.pid;_mxPd();await new Promise(r=>setTimeout(r,120));const o=MXW.orig||{};
+   mxwSet("qk_n",f.n.trim());mxwSet("qk_q",String(f.k).trim());mxwSet("ed_p",String(f.p).replace(",","."));mxwSet("ed_d",f.note.trim());
+   if(f.d!==o.d)mxwSet("p9_dept",f.d);if(f.t!==o.t)mxwSet("p9_type",f.t);mxwSet("p9_sz",f.sz.join(", "));mxwSet("p9_cl",f.cl.join(", "));
+   const put=async(id,files)=>{const inp=document.getElementById(id);if(!inp||!files.length)return;const dt=new DataTransfer();files.forEach(x=>dt.items.add(x));inp.files=dt.files;inp.dispatchEvent(new Event("change",{bubbles:true}));await new Promise(r=>setTimeout(r,900))};
+   if(MXW.newMain)await put("qk_mf",[MXW.newMain]);if(MXW.newEx.length)await put("qk_xf",MXW.newEx.map(x=>x.file));
+   if(f.n.trim()!==o.n){mxwSet("qk_n",f.n.trim())}mxwSet("qk_q",String(f.k).trim());mxwSet("ed_p",String(f.p).replace(",","."));
+   const btn=document.querySelector(`#app [data-a=ptEditGo][data-v="${CSS.escape(MXW.pid)}"]`);if(!btn)throw"form";btn.click();
+   const r=await mxwWait(()=>!PT.edit?"ok":(()=>{const b=document.querySelector(`#app [data-a=ptEditGo]`);const m=b&&b.parentElement.querySelector(".err");return m&&b&&!b.disabled?"err":""})());
+   if(r==="ok"){MXW.f=null;MXS.fac=0;MXW.busy=false;MXS.edit="";mxGo("products");mxToast(PT.lastLv?"حُفظ — يظهر للزبائن الآن":"وصل التعديل — يظهر بعد موافقة الإدارة");return}
+   const b=document.querySelector(`#app [data-a=ptEditGo]`);const m=b&&b.parentElement.querySelector(".err");MXW.msg=m?mxEsc(m.textContent.trim()):"تعذّر الحفظ — تحقق من الاتصال ثم أعد المحاولة."}}
+ catch(e){MXW.msg="تعذّر فتح النموذج — حدّث الصفحة ثم أعد المحاولة."}
+ MXS.fac=0;MXW.busy=false;mxRender();scrollTo({top:document.body.scrollHeight})}
+
+/* wizard events */
+document.addEventListener("click",async e=>{if(!MXS.on)return;const b=e.target.closest&&e.target.closest("[data-mx]");if(!b)return;const a=b.dataset.mx;if(!/^w[A-Z]/.test(a))return;e.preventDefault();e.stopImmediatePropagation();const f=MXW.f;const v=b.dataset.v;
+ const A={wN:()=>{if(!mxwValid(MXW_STEPS[MXW.i][0])){mxRender();setTimeout(()=>document.querySelector(".mx-wiz .mx-inp.bad")?.focus(),40);return}MXW.i=Math.min(3,MXW.i+1);mxwKeep();mxRender();scrollTo({top:0})},
+  wB:()=>{MXW.i=Math.max(0,MXW.i-1);MXW.err={};mxRender();scrollTo({top:0})},
+  wDraft:()=>{if(f.n.trim().length<1){MXW.err={n:"اكتب اسمًا على الأقل لحفظ المسودة"};MXW.i=0;mxRender();return}const r=mxwKeep();MXW.f=null;MXW.did="";mxGo("products");mxToast(r==="nophoto"?"حُفظت المسودة بدون الصور (مساحة الجهاز ممتلئة)":"حُفظت المسودة — تجدها أعلى «منتجاتي»",r==="nophoto")},
+  wGo:()=>mxwPublish(),wQ:()=>{f.k=String(Math.max(0,(+f.k||0)+(+b.dataset.d)));mxRender()},
+  wOptAdd:()=>{const k=b.dataset.k;const i=document.getElementById("mxw_o_"+k);const x=(i.value||"").trim();if(!x)return;if(!f[k].includes(x))f[k].push(x);mxwKeep();mxRender();setTimeout(()=>document.getElementById("mxw_o_"+k)?.focus(),30)},
+  wOptDel:()=>{f[b.dataset.k].splice(+v,1);mxRender()},
+  wMain:()=>{const L=[f.main,...f.ex];const [x]=L.splice(+v,1);L.unshift(x);f.main=L[0];f.ex=L.slice(1);mxRender()},
+  wUp:()=>{const L=[f.main,...f.ex];const i=+v;[L[i-1],L[i]]=[L[i],L[i-1]];f.main=L[0];f.ex=L.slice(1);mxRender()},
+  wDel:()=>mxConfirm({t:"حذف الصورة؟",p:"تُحذف من هذا المنتج قبل الإرسال.",ok:"حذف",danger:true,icon:"trash"},()=>{if(MXW.mode==="edit"){MXW.newEx.splice(+v-1,1)}else{const L=[f.main,...f.ex];L.splice(+v,1);f.main=L[0]||"";f.ex=L.slice(1)}mxwKeep();mxRender()}),
+  wDesc:()=>{PT.tab="items";PT.edit="";MXS.fac=1;_mxPd();MXS.fac=0;const x=document.querySelector(`#app [data-a="ptDesc"][data-v="${CSS.escape(MXW.pid)}"]`);if(x)x.click();else{const r=document.querySelector(`#app .pt-row[data-pid="${CSS.escape(MXW.pid)}"] [data-a=pt6More]`);if(r){r.click();document.querySelector(`#app [data-a="ptDesc"][data-v="${CSS.escape(MXW.pid)}"]`)?.click()}}},
+  wDr:()=>{const d=mxwDrafts().find(x=>x.id===v);if(d)mxwOpen("add","",d)},
+  wDrDel:()=>mxConfirm({t:"حذف المسودة؟",p:"تُحذف من هذا الجهاز فقط.",ok:"حذف",danger:true,icon:"trash"},()=>{mxwDropDraft(v);mxRender()})};
+ if(A[a])await A[a]()},true);
+document.addEventListener("input",e=>{if(!MXS.on||!MXW.f)return;const t=e.target;if(!t.dataset||!t.dataset.w)return;MXW.f[t.dataset.w]=t.value;if(MXW.err[t.dataset.w]){delete MXW.err[t.dataset.w];t.classList.remove("bad");const er=t.parentElement.querySelector(".mx-err");if(er)er.remove()}
+ clearTimeout(MXW.kt);MXW.kt=setTimeout(mxwKeep,600)});
+document.addEventListener("change",e=>{if(!MXS.on||!MXW.f)return;const t=e.target;if(t.dataset&&t.dataset.wf){mxwFiles(t.files,t.dataset.wf);t.value="";return}if(t.dataset&&t.dataset.w==="d"){MXW.f.d=t.value;MXW.f.t="";mxRender()}});
+try{window.MXW=MXW;window.mxwOpen=mxwOpen;window.mxwDrafts=mxwDrafts}catch(e){}
+
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.wd)MXW.op[d.dataset.wd]=d.open},true);
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate

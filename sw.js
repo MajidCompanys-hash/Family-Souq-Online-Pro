@@ -1,4 +1,4 @@
-const C="site-3.116.0";
+const C="site-3.117.0";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icons/icon-192.png"])).catch(()=>{}))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n!=="push-cfg"&&n!=="img-v1").map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 /* (3.89) صور المنتجات: تُنزَّل مرة واحدة ثم تُعرض من الجهاز فورًا */
