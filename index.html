@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.117.0";
+ const v="3.118.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.117.0";
+const CAT_VER="3.118.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -7689,7 +7689,8 @@ const MXS_CSS=`/* (3.116.0) واجهة التاجر الجديدة — uses the 
 /* stats */
 .mx-chart{width:100%;height:auto;display:block;margin-top:6px}.mx-chart .gl{stroke:var(--line2)}.mx-chart .ln{stroke:var(--g);stroke-width:2.5;fill:none}
 .mx-chart text{fill:var(--muted);font:11px var(--fd)}.mx-chart .dt{fill:var(--card);stroke:var(--g);stroke-width:2}
-.mx-backnew{position:fixed;z-index:50;inset-inline-end:12px;bottom:calc(84px + env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--brand,#174a3d);color:var(--on,#fff);font:600 14px var(--fb,inherit);box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer}
+.mx-backnew{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #e8c27c;background:linear-gradient(180deg,#e3c07a,#c99a3e);color:#231703;font:700 14px var(--fb,inherit);box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap;position:fixed;z-index:90;top:calc(10px + env(safe-area-inset-top));left:12px;min-height:40px;padding:0 14px;font-size:13.5px}
+
 .mxs-on :focus-visible{outline:2.5px solid var(--au);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mxs-on *{animation:none!important;transition:none!important}}
 .mx-cxi{display:grid;gap:8px;margin:6px 0}.mx-cxp{display:flex;align-items:center;gap:10px}.mx-cxp img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
@@ -7711,6 +7712,14 @@ const MXS_CSS=`/* (3.116.0) واجهة التاجر الجديدة — uses the 
 .mx-pvc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);max-width:340px;width:100%;justify-self:center}.mx-pvi{aspect-ratio:1;background:var(--card2)}.mx-pvi img{width:100%;height:100%;object-fit:cover}.mx-pvb{padding:12px 14px 16px;display:grid;gap:6px;color:var(--ink)}
 .mx-drafts{margin-bottom:10px}
 .mx-fld>span.mx-err,.mx-err{color:var(--bad);font-size:13.5px;font-weight:600}.mx-fld>span.mx-err::before{content:"⚠ "}.mx-inp.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}
+/* (3.118.0) bulk add */
+.mx-bulk{max-width:860px;margin:0 auto;display:grid;gap:12px}.mx-drop{border:2px dashed color-mix(in srgb,var(--g) 50%,var(--line));border-radius:20px;background:var(--g-tint);padding:26px 16px;text-align:center;display:grid;gap:10px;justify-items:center;color:var(--ink)}.mx-drop b{font:600 17px var(--fd)}.mx-drop p{margin:0;color:var(--muted);font-size:13.5px}
+.mx-brow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;padding-inline-end:46px;border:1px solid var(--line);border-radius:16px;background:var(--card);position:relative}.mx-brow.bad{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.mx-bth{width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--card2);display:grid;place-items:center;cursor:pointer;position:relative;color:var(--g)}.mx-bth img{width:100%;height:100%;object-fit:cover}
+.mx-bf{display:grid;gap:8px;min-width:0}.mx-bf .mx-inp{min-height:44px;padding:8px 12px;font-size:16px}.mx-b3{display:grid;grid-template-columns:1fr 84px 1fr;gap:8px}@media(max-width:480px){.mx-b3{grid-template-columns:1fr 78px}.mx-b3 [data-k=cat],.mx-b3 #mxb_ac{grid-column:1/-1}}
+.mx-bst{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mx-bx{position:absolute;top:6px;inset-inline-end:4px}.mx-prog{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.mx-prog i{display:block;height:100%;background:var(--g)}
+.mx-bbar{position:sticky;bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom));box-shadow:var(--sh2);z-index:4}@media(min-width:760px){.mx-bbar{bottom:14px}}
+.mx-bthm{width:40px;height:40px;border-radius:10px;overflow:hidden;background:var(--card2);flex:none}.mx-bthm img{width:100%;height:100%;object-fit:cover}
 `;
 /* ===== (3.116.0) واجهة التاجر الجديدة — Merchant Hub =====
    A new shell for the whole merchant portal: phone (top bar + bottom tabs + «إضافة» in the middle), tablet (icon rail), computer (side menu + drawers).
@@ -7720,6 +7729,8 @@ const MXS_CSS=`/* (3.116.0) واجهة التاجر الجديدة — uses the 
    bulk add, full edit, store page, contact, plan, account, support, Q&A, chat, receipts) are the proven ones, opened inside the new shell.
    «الواجهة السابقة» stays available from «المزيد» (saved on this device). */
 const MXS={on:false,v:"home",stack:[],q:"",pf:"all",pc:"",sort:"new",lay:"grid",sel:new Set(),selMode:false,of:"all",rp:30,sheet:null,dlg:null,busy:0,L:"",Lt:""};
+/* «&mx=1» in the link always brings the new interface back; «&mx=0» opens the classic one */
+try{const _q=new URLSearchParams(location.search).get("mx");if(_q==="1")localStorage.removeItem("fsq_mx_off");else if(_q==="0")localStorage.setItem("fsq_mx_off","1")}catch(e){}
 const mxOff=()=>{try{return localStorage.getItem("fsq_mx_off")==="1"}catch(e){return false}};
 const mxEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mxO=n=>(+n||0).toFixed(3),mxN=n=>(+n||0).toLocaleString("en-US");
@@ -7764,7 +7775,7 @@ const mxTabs=()=>{const L=[...document.querySelectorAll("#app .pt-tabs [data-a=p
 /* ---------- shell ---------- */
 const MXNAV=[["home","الرئيسية","home"],["products","منتجاتي","box"],["orders","الطلبات","ord"],["stats","الإحصائيات","chart"],["store","متجري","store"]];
 const MXMORE=[["L:chat","الرسائل","msg"],["L:qa","أسئلة الزبائن","q"],["L:acc","أموالي والحساب","wallet"],["L:recv","الاستلامات","inbox"],["L:svc","الباقة والخدمات","crown"],["L:help","الدعم والشكاوى","help"]];
-const MXT={home:"الرئيسية",products:"منتجاتي",orders:"الطلبات",stats:"الإحصائيات",store:"متجري",more:"المزيد",add:"منتج جديد",edit:"تعديل المنتج"};
+const MXT={home:"الرئيسية",products:"منتجاتي",orders:"الطلبات",stats:"الإحصائيات",store:"متجري",more:"المزيد",add:"منتج جديد",edit:"تعديل المنتج",bulk:"إضافة عدة منتجات"};
 const MXLT={add:"إضافة منتج",items:"تعديل المنتج",store:"صفحة متجري",svc:"الباقة والخدمات",acc:"أموالي والحساب",help:"الدعم والشكاوى",qa:"أسئلة الزبائن",chat:"الرسائل",recv:"الاستلامات",dlv:"التوصيل",dir:"الطلبات المباشرة",staff:"الموظفون",sal:"المبيعات",pdf:"كتالوج PDF"};
 function mxBadge(){const d=mxData();const c=(d.ord.c||{}).new||0;return{orders:Math.max(c,d.orders.filter(o=>o.s==="new"&&o.via==="pf").length)+d.orders.filter(o=>o.via==="dir"&&o.s==="new").length,"L:chat":(typeof CH==="object"&&CH.n)||0}}
 function mxNotes(){let L=[];try{L=typeof mdNotes==="function"?mdNotes():[]}catch(e){}
@@ -7780,14 +7791,14 @@ function mxChrome(){const v=MXS.v,b=mxBadge(),d=mxData();const tabs=mxTabs();con
  const nv=(k,l,i,cur)=>`<button class="mx-nv ${cur?"on":""}" data-mx="go" data-v="${k}" ${cur?'aria-current="page"':""}>${mxI(i)}<span class="mx-lbl">${l}</span>${b[k]?`<span class="mx-bdg">${b[k]}</span>`:""}</button>`;
  document.getElementById("mxs_side").innerHTML=`<div class="mx-brand">${mxLogo(d)}<div class="mx-bt"><b>${mxEsc(d.store.name)}</b><small>لوحة التاجر</small></div></div>
   <button class="mx-btn p" data-mx="addMenu" style="margin:0 4px 10px">${mxI("plus")}<span class="mx-lbl">منتج جديد</span></button>
-  ${MXNAV.map(([k,l,i])=>nv(k,l,i,v===k||(k==="store"&&["L:store","L:dlv"].includes(v))||(k==="products"&&["L:items","L:add","add","edit"].includes(v))||(k==="orders"&&v==="L:dir"))).join("")}
+  ${MXNAV.map(([k,l,i])=>nv(k,l,i,v===k||(k==="store"&&["L:store","L:dlv"].includes(v))||(k==="products"&&["L:items","L:add","add","edit","bulk"].includes(v))||(k==="orders"&&v==="L:dir"))).join("")}
   <div class="mx-grp">المزيد</div>${MXMORE.filter(([k])=>tabs.has(k.slice(2))).map(([k,l,i])=>nv(k,l,i,v===k)).join("")}
   ${d.plan.lim?`<button class="mx-plmini" data-mx="go" data-v="L:svc">${mxI("crown","s")} باقة <b>${mxEsc(d.plan.n)}</b><div class="mx-meter ${d.plan.used/d.plan.lim>.85?"hot":""}"><i style="width:${Math.min(100,d.plan.used/d.plan.lim*100)}%"></i></div><span class="mx-num">${d.plan.used}</span> من <span class="mx-num">${d.plan.lim}</span> منتجًا</button>`:""}`;
  const root=["home","products","orders","stats","store","more"].includes(v);const N=mxNotes();
  document.getElementById("mxs_top").innerHTML=`${root?"":`<button class="mx-ib" data-mx="back" aria-label="رجوع">${mxI("back")}</button>`}<h1>${mxEsc(isL?(MXLT[lt]||""):MXT[v]||"")}</h1>${mxSync()}
   ${v==="products"?`<button class="mx-ib" data-mx="selMode" aria-label="تحديد عدة منتجات" aria-pressed="${MXS.selMode}">${mxI("check")}</button>`:""}
   <button class="mx-ib" data-mx="notes" aria-label="التنبيهات">${mxI("bell")}${N.length?`<span class="mx-dot">${N.length}</span>`:""}</button>`;
- const tb=(k,l,i)=>`<button class="${v===k||(k==="more"&&!["home","products","orders","add","edit"].includes(v)&&!["L:items","L:add","L:dir"].includes(v))||(k==="products"&&["L:items","L:add","add","edit"].includes(v))||(k==="orders"&&v==="L:dir")?"on":""}" data-mx="go" data-v="${k}">${mxI(i)}<span>${l}</span>${b[k]?`<span class="mx-bdg">${b[k]}</span>`:""}</button>`;
+ const tb=(k,l,i)=>`<button class="${v===k||(k==="more"&&!["home","products","orders","add","edit","bulk"].includes(v)&&!["L:items","L:add","L:dir"].includes(v))||(k==="products"&&["L:items","L:add","add","edit","bulk"].includes(v))||(k==="orders"&&v==="L:dir")?"on":""}" data-mx="go" data-v="${k}">${mxI(i)}<span>${l}</span>${b[k]?`<span class="mx-bdg">${b[k]}</span>`:""}</button>`;
  document.getElementById("mxs_tab").innerHTML=tb("home","الرئيسية","home")+tb("products","منتجاتي","box")+`<button class="mx-add" data-mx="addMenu" aria-label="إضافة"><span class="mx-c">${mxI("plus")}</span><em>إضافة</em></button>`+tb("orders","الطلبات","ord")+tb("more","المزيد","more")}
 const mxLogo=d=>`<span class="mx-logo">${d.store.logo?`<img src="${mxEsc(d.store.logo)}" alt="">`:mxEsc((d.store.name||"م").trim().charAt(0))}</span>`;
 const mxSync=()=>{const q=(()=>{try{return(JSON.parse(localStorage.getItem("am_out")||"[]")||[]).length}catch(e){return 0}})();
@@ -7998,7 +8009,7 @@ document.addEventListener("click",async e=>{if(!MXS.on)return;const b=e.target.c
    if(v==="items"){const t=b.textContent;MXS.pf=/قارب/.test(t)?"low":/نفد/.test(t)?"out":/مرفوض|تعديل/.test(t)?"rej":"all"}mxGo(map[v]||v)},
   closeSheet:()=>{MXS.sheet=null;mxPaintSheet()},scrim:()=>{MXS.sheet=null;mxPaintSheet()},
   share:async()=>{const l=PT.m.link;if(!l)return;try{if(navigator.share){await navigator.share({title:mxData().store.name,url:l});return}}catch(_){return}try{await navigator.clipboard.writeText(l);mxToast("نُسخ رابط متجرك — ألصقه في واتساب أو إنستغرام")}catch(_){mxToast("رابط متجرك: "+l)}},
-  bulk:()=>mxLegacy("add",()=>{const k=document.querySelector("#app [data-a=bkPick],#app .bk-box,#app #bk_box");if(k)k.scrollIntoView({block:"start"})}),
+  bulk:()=>{MXS.sheet=null;mxGo("bulk")},
   scan:()=>{MXS.sheet=null;mxLegacy("items",()=>mxClickLegacy("[data-a=scpOpen]"))},xl:()=>{MXS.sheet=null;mxLegacy("add",()=>mxClickLegacy("[data-a=bkXl]"))},
   pf:()=>{MXS.pf=v;mxRender()},pc:()=>{MXS.pc=v;mxRender()},pLay:()=>{MXS.lay=MXS.lay==="grid"?"list":"grid";try{localStorage.setItem("mx_lay",MXS.lay)}catch(_){}mxRender()},
   pSort:()=>{MXS.sheet={k:"sort"};mxPaintSheet()},sortPick:()=>{MXS.sort=v;MXS.sheet=null;mxRender()},pClear:()=>{MXS.q="";MXS.pf="all";MXS.pc="";mxRender()},
@@ -8033,7 +8044,9 @@ if(MT){const _pd16=ptDraw;_mxPd=()=>{const was=MXS.lock;MXS.lock=1;try{ptDraw()}
     else if(t&&!["items","home","ord","rep"].includes(t)&&MXS.v!=="L:"+t){MXS.stack.push(MXS.v);MXS.v="L:"+t}}
    mxRender()}}catch(e){}return r};
  /* the classic portal: a small way back to the new one */
- if(mxOff())document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{if(document.getElementById("mxs_back"))return;document.body.insertAdjacentHTML("beforeend",`<button id="mxs_back" type="button" class="mx-backnew">✨ الواجهة الجديدة</button>`);document.getElementById("mxs_back").onclick=()=>{try{localStorage.removeItem("fsq_mx_off")}catch(_){}location.reload()}},1500));
+ /* the classic portal: a clear way back to the new one — in the page header, always reachable */
+ if(mxOff()){const _pd18=ptDraw;ptDraw=function(){const r=_pd18.apply(this,arguments);try{const m=PT.m||{};if(m.acc&&!(m.mxf&&m.mxf.ui===0)&&!document.getElementById("mxs_back")){mxCss();document.body.insertAdjacentHTML("beforeend",`<button id="mxs_back" type="button" class="mx-backnew" aria-label="الرجوع إلى الواجهة الجديدة">✨ الواجهة الجديدة</button>`)}}catch(e){}return r};
+  document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#mxs_back")){e.preventDefault();try{localStorage.removeItem("fsq_mx_off")}catch(_){}location.reload()}})}
 }
 function mxCss(){if(document.getElementById("mxs_css"))return;const st=document.createElement("style");st.id="mxs_css";st.textContent=MXS_CSS;document.head.appendChild(st)}
 try{window.MXS=MXS;window.mxGo=mxGo;window.mxData=mxData}catch(e){}
@@ -8173,6 +8186,87 @@ document.addEventListener("change",e=>{if(!MXS.on||!MXW.f)return;const t=e.targe
 try{window.MXW=MXW;window.mxwOpen=mxwOpen;window.mxwDrafts=mxwDrafts}catch(e){}
 
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.wd)MXW.op[d.dataset.wd]=d.open},true);
+
+/* ===== (3.118.0) إضافة عدة منتجات — جلسة واحدة داخل واجهة التاجر الجديدة =====
+   اختر صورًا كثيرة → كل صورة بطاقة: الاسم والسعر والكمية والقسم → «تطبيق على الكل» → مراجعة → إرسال.
+   لكل منتج حالته (جاهز · ينقصه · يُرفع · أُرسل · تعذّر)، والذي تعذّر يُعاد وحده. الدفعة محفوظة على الجهاز (نفس دفعة «الإضافة الجماعية»)
+   وتُرسل بنفس الطلب (mbulk، 10 منتجات في الطلب) مع التحقق من التكرار وحد الباقة وحد الساعة في الخادم. */
+const MXB={st:{},done:[],busy:false,msg:"",stop:""};
+const mxbRows=()=>(typeof BK==="object"&&BK.list)||[];
+const mxbReady=x=>String(x.name||"").trim().length>=2&&+bkN(x.price)>0;
+const mxbCats=()=>{const s=new Set();((PT.m||{}).items||[]).forEach(x=>{if(x.c)s.add(x.c)});mxbRows().forEach(x=>{if(x.cat)s.add(x.cat)});try{BK_CAT.forEach(c=>s.add(c[1]))}catch(e){}return[...s].slice(0,40)};
+MXV.bulk=()=>{const R=mxbRows();const okN=MXB.done.length;const bad=R.filter(x=>(MXB.st[x.id]||{}).s==="bad").length;const up=MXB.busy;const ready=R.filter(x=>mxbReady(x)&&(MXB.st[x.id]||{}).s!=="dup").length;const pr=PT.m&&PT.m.model==="price";
+ const lim=+(PT.m||{}).lim||0,used=typeof pkUsed==="function"?pkUsed():0,room=lim?Math.max(0,lim-used):0;
+ const card=(x,i)=>{const st=MXB.st[x.id]||{};const lock=st.s==="up";const miss=[String(x.name||"").trim().length<2?"الاسم":"",+bkN(x.price)>0?"":"السعر"].filter(Boolean);
+  const chip=st.s==="up"?`<span class="mx-chip c-info"><span class="mx-spin" style="width:14px;height:14px;border-width:2px"></span> يُرفع…</span>`:st.s==="bad"?`<span class="mx-chip c-bad">${mxI("alert","s")} ${mxEsc(st.why||"تعذّر")}</span><button class="mx-btn s sm" data-mx="bRetry" data-v="${x.id}">إعادة هذا فقط</button>`:st.s==="dup"?`<span class="mx-chip c-warn">${mxI("alert","s")} ${mxEsc(st.why||"موجود مسبقًا في متجرك")}</span><button class="mx-btn s sm" data-mx="bForce" data-v="${x.id}">إرسال رغم ذلك</button>`:miss.length?`<span class="mx-chip c-warn">ينقصه ${miss.join(" و")}</span>`:`<span class="mx-chip c-ok">جاهز</span>`;
+  return`<div class="mx-brow ${st.s==="bad"||(MXB.tried&&miss.length)?"bad":""}" data-id="${x.id}"><label class="mx-bth" aria-label="صورة المنتج">${x.img?`<img src="${x.img}" alt="">`:`<span class="mx-art">${mxI("cam","l")}</span>`}<input type="file" accept="image/*" class="mx-sr" data-bimg="${x.id}" ${lock?"disabled":""}></label>
+   <div class="mx-bf"><input class="mx-inp ${MXB.tried&&String(x.name||"").trim().length<2?"bad":""}" data-b="${x.id}" data-k="name" value="${mxEsc(x.name)}" placeholder="اسم المنتج" ${lock?"disabled":""} aria-label="اسم المنتج ${i+1}" maxlength="100">
+    <div class="mx-b3"><input class="mx-inp mx-num ${MXB.tried&&!(+bkN(x.price)>0)?"bad":""}" data-b="${x.id}" data-k="price" value="${mxEsc(x.price)}" inputmode="decimal" dir="ltr" placeholder="${pr?"تستلم ر.ع":"السعر ر.ع"}" ${lock?"disabled":""} aria-label="السعر">
+     <input class="mx-inp mx-num" data-b="${x.id}" data-k="qty" value="${mxEsc(x.qty)}" inputmode="numeric" dir="ltr" placeholder="الكمية" ${lock?"disabled":""} aria-label="الكمية">
+     <input class="mx-inp" data-b="${x.id}" data-k="cat" value="${mxEsc(x.cat)}" list="mxb_cats" placeholder="القسم" ${lock?"disabled":""} aria-label="القسم" maxlength="60"></div>
+    <div class="mx-bst">${chip}</div></div>${lock?"":`<button class="mx-ib mx-bx" data-mx="bDel" data-v="${x.id}" aria-label="إزالة">${mxI("x","s")}</button>`}</div>`};
+ return`<div class="mx-bulk"><datalist id="mxb_cats">${mxbCats().map(c=>`<option value="${mxEsc(c)}">`).join("")}</datalist>
+ ${R.length||okN?"":`<div class="mx-drop" data-bdrop="1"><div class="mx-ill">${mxI("cam","l")}</div><b>اختر صور منتجاتك دفعة واحدة</b><p>كل صورة تصبح منتجًا. بعدها تكتب الاسم والسعر والكمية لكل منتج، وتراجع قبل الإرسال.</p>
+  <label class="mx-btn p">${mxI("image")} اختيار الصور<input type="file" accept="image/*" multiple class="mx-sr" data-bimgs="1"></label>
+  <div class="mx-row wrap" style="justify-content:center"><button class="mx-btn s sm" data-mx="bBlank">${mxI("plus","s")} بطاقة بدون صورة</button><button class="mx-btn s sm" data-mx="xl">${mxI("file","s")} من ملف Excel</button></div>
+  ${lim?`<small class="mx-mut">متبقٍ في باقتك <b class="mx-num">${room}</b> منتجًا · حتى 60 منتجًا في الدفعة</small>`:`<small class="mx-mut">حتى 60 منتجًا في الدفعة</small>`}</div>`}
+ ${R.length||okN?`<div class="mx-card mx-pad mx-stack" style="gap:8px"><div class="mx-row wrap"><span class="mx-grow"><b class="mx-num">${R.length}</b> في الدفعة${okN?` · <span style="color:var(--ok)"><b class="mx-num">${okN}</b> أُرسل</span>`:""}${bad?` · <span style="color:var(--bad)"><b class="mx-num">${bad}</b> تعذّر</span>`:""}</span>
+   ${R.length<60&&!up?`<label class="mx-btn s sm">${mxI("plus","s")} صور أخرى<input type="file" accept="image/*" multiple class="mx-sr" data-bimgs="1"></label><button class="mx-btn s sm" data-mx="bBlank">${mxI("plus","s")} بطاقة</button>`:""}</div>
+   ${okN+R.length?`<div class="mx-prog"><i style="width:${okN/(okN+R.length)*100}%"></i></div>`:""}
+   ${R.length>1&&!up?`<details class="mx-det" data-wd="ball"><summary>${mxI("layers","s")} تطبيق على الكل</summary><div class="mx-b3"><input class="mx-inp mx-num" id="mxb_ap" inputmode="decimal" dir="ltr" placeholder="السعر"><input class="mx-inp mx-num" id="mxb_aq" inputmode="numeric" dir="ltr" placeholder="الكمية"><input class="mx-inp" id="mxb_ac" list="mxb_cats" placeholder="القسم"></div><small class="mx-mut">يُطبَّق على البطاقات الفارغة فقط — لا يغيّر ما كتبته.</small><button class="mx-btn s sm" data-mx="bAll" style="justify-self:start">تطبيق</button></details>`:""}</div>`:""}
+ ${MXB.msg?`<div class="mx-card mx-pad ${MXB.stop?"mx-rej":""}" role="status">${MXB.msg}</div>`:""}
+ <div class="mx-stack">${R.map(card).join("")}</div>
+ ${MXB.done.length?`<details class="mx-det"><summary>${mxI("check","s")} أُرسلت (${MXB.done.length})</summary><div class="mx-stack">${MXB.done.map(x=>`<div class="mx-row"><span class="mx-bthm">${x.img?`<img src="${x.img}" alt="">`:""}</span><span class="mx-grow"><b>${mxEsc(x.name)}</b><small class="mx-mut"> · <span class="mx-num">${mxO(bkN(x.price))}</span> ر.ع</small></span><span class="mx-chip c-ok">${x.lv?"نُشر":"وصل للإدارة"}</span></div>`).join("")}</div></details>`:""}
+ ${R.length?`<div class="mx-card mx-pad mx-row wrap mx-bbar"><span class="mx-grow"><b class="mx-num">${ready}</b> جاهز للإرسال من <span class="mx-num">${R.length}</span></span>
+  ${bad?`<button class="mx-btn s" data-mx="bRetryAll" ${up?"disabled":""}>إعادة ما تعذّر (${bad})</button>`:""}<button class="mx-btn p" data-mx="bSend" ${ready&&!up?"":"disabled"}>${up?`<span class="mx-spin"></span> يُرسل…`:`${mxI("check","s")} مراجعة وإرسال`}</button></div>`:okN?`<div class="mx-row" style="justify-content:center;gap:10px;margin-top:10px"><button class="mx-btn p" data-mx="go" data-v="products">عرض «منتجاتي»</button><button class="mx-btn s" data-mx="bNew">دفعة جديدة</button></div>`:""}
+ <p class="mx-note" style="text-align:center">${mxI("lock","s")} الدفعة محفوظة على جهازك حتى تُرسل. إذا انقطع الاتصال يُعاد الإرسال تلقائيًا دون تكرار، والمنتج الموجود مسبقًا باسمه يُنبَّه عليه قبل الإرسال.</p></div>`};
+async function mxbImgs(files){files=[...files].filter(f=>/^image\//.test(f.type)).slice(0,60-mxbRows().length);if(!files.length)return;MXB.msg=`جارٍ تجهيز ${files.length} صورة…`;mxRender();let k=0;
+ for(const f of files){try{const u=await ptShrink(f,900);if(bkAdd({img:u,name:typeof bkNameFromFile==="function"?bkNameFromFile(f.name):""}))k++}catch(e){}}
+ bkSave();MXB.msg=k?`أُضيفت ${k} بطاقة — اكتب الاسم والسعر لكل منتج، أو استخدم «تطبيق على الكل».`:"تعذّر فتح الصور — اختر غيرها.";mxRender();setTimeout(()=>{const e=[...document.querySelectorAll(".mx-bulk [data-k=name]")].find(i=>!i.value);if(e)e.focus({preventScroll:false})},60)}
+const mxbNm=v=>String(v||"").trim().replace(/\s+/g," ").toLowerCase();
+/* a product already in the store, or one this batch already sent: kept back unless the merchant asks to send it anyway */
+const mxbHas=x=>{if(x.force)return"";const n=mxbNm(x.name);if(!n)return"";const it=((PT.m||{}).items||[]).find(y=>mxbNm(y.n)===n);if(it)return it.n;const pd=((PT.m||{}).pend||[]).find(y=>(y.kind||"prod")==="prod"&&mxbNm(y.name)===n);if(pd)return pd.name;
+ const o=mxbRows().find(y=>y!==x&&mxbNm(y.name)===n&&mxbRows().indexOf(y)<mxbRows().indexOf(x));return o?o.name:""};
+async function mxbSend(only){if(MXB.busy)return;const R=mxbRows();MXB.tried=1;
+ const L=only?R.filter(x=>only.includes(x.id)):R.filter(x=>mxbReady(x)&&!["dup"].includes((MXB.st[x.id]||{}).s));if(!L.length){mxRender();return}
+ const L0=L.length;for(let i=L.length-1;i>=0;i--){const d=mxbHas(L[i]);if(d){MXB.st[L[i].id]={s:"dup",why:`موجود مسبقًا: «${d}»`};L.splice(i,1)}}
+ if(!L.length){MXB.msg=L0===1?"هذا المنتج موجود مسبقًا — غيّر الاسم أو اضغط «إرسال رغم ذلك».":"كل البطاقات موجودة مسبقًا في متجرك — غيّر أسماءها أو اضغط «إرسال رغم ذلك».";mxRender();return}
+ MXB.busy=true;MXB.msg="";MXB.stop="";L.forEach(x=>MXB.st[x.id]={s:"up"});mxRender();MXS.busy++;mxSyncP();
+ const one1=x=>({kind:"prod",name:String(x.name).trim(),price:+bkN(x.price),qty:bkN(x.qty).replace(/\D/g,""),unit:x.unit||"",category:x.cat||"",desc:x.desc||"",sku:x.sku||"",img:x.img||""});
+ const ok=x=>{BK.list=BK.list.filter(y=>y!==x);MXB.done.push({name:x.name,price:x.price,img:x.img,lv:0});delete MXB.st[x.id];PT.m.pend=(PT.m.pend||[]).concat([{ts:Date.now(),kind:"prod",name:x.name,price:+bkN(x.price),lv:0}])};
+ const Q=[...L];let sent=0,lv=0;
+ while(Q.length&&!MXB.stop){const part=Q.splice(0,10);let j=null;try{j=await apiP({action:"mbulk",token:MT,list:part.map((x,i)=>({...one1(x),k:String(i)}))})}catch(e){j={ok:false,error:"net"}}
+  if(j&&j.ok&&Array.isArray(j.res)){part.forEach((x,i)=>{const r=j.res[i]||{};
+    if(r.ok){ok(x);if(r.lv){MXB.done[MXB.done.length-1].lv=1;lv++}sent++}
+    else if(r.error==="dup"&&x.tried){ok(x);sent++}
+    else if(r.error==="dup")MXB.st[x.id]={s:"dup",why:"موجود مسبقًا في متجرك"+(r.name?`: «${r.name}»`:"")};
+    else if(r.error==="img")MXB.st[x.id]={s:"bad",why:"الصورة كبيرة جدًا — اختر غيرها"};
+    else if(r.error==="rate"||r.error==="limit"){MXB.stop=r.error;MXB.st[x.id]={}}
+    else{MXB.st[x.id]={s:"bad",why:"تعذّر الإرسال"};x.tried=1}});bkSave();mxRender();continue}
+  if(j&&(j.error==="rate"||j.error==="limit")){MXB.stop=j.error;part.forEach(x=>MXB.st[x.id]={});Q.unshift(...part);break}
+  part.forEach(x=>{MXB.st[x.id]={s:"bad",why:"انقطع الاتصال"};x.tried=1});bkSave();mxRender()}
+ Q.forEach(x=>MXB.st[x.id]={});MXB.busy=false;MXS.busy--;mxSyncP();bkSave();
+ const left=mxbRows().length,bad=mxbRows().filter(x=>(MXB.st[x.id]||{}).s==="bad").length;
+ MXB.msg=(sent?(lv>=sent?`أُرسل ${sent} ونُشر في متجرك. `:`أُرسل ${sent} — ${lv?`نُشر ${lv}، و`:""}يظهر الباقي بعد موافقة الإدارة. `):"")+(MXB.stop==="rate"?"وصلت حد الإرسال في الساعة — المتبقي محفوظ هنا، أرسله بعد ساعة.":MXB.stop==="limit"?"وصلت حد منتجات باقتك — اطلب الترقية من «الباقة والخدمات» لإضافة المزيد.":bad?`تعذّر ${bad} — اضغط «إعادة هذا فقط».`:left?"راجع البطاقات المتبقية.":"");
+ mxRender();if(sent)mxToast(`أُرسل ${sent} منتج`+(bad?` · تعذّر ${bad}`:""),!!bad)}
+document.addEventListener("click",async e=>{if(!MXS.on)return;const b=e.target.closest&&e.target.closest("[data-mx]");if(!b)return;const a=b.dataset.mx;if(!/^b[A-Z]/.test(a))return;e.preventDefault();e.stopImmediatePropagation();const v=b.dataset.v;
+ const A={bBlank:()=>{if(bkAdd({}))bkSave();mxRender();setTimeout(()=>{const L=document.querySelectorAll(".mx-bulk [data-k=name]");L[L.length-1]?.focus()},50)},
+  bDel:()=>{const x=mxbRows().find(y=>y.id===v);const go=()=>{BK.list=BK.list.filter(y=>y.id!==v);delete MXB.st[v];bkSave();mxRender()};if(x&&(x.name||x.img))mxConfirm({t:"إزالة هذه البطاقة؟",p:"تُحذف من الدفعة فقط — لم تُرسل بعد.",ok:"إزالة",danger:true,icon:"trash"},go);else go()},
+  bAll:()=>{const p=bkN(document.getElementById("mxb_ap").value).replace(/[^\d.]/g,""),q=bkN(document.getElementById("mxb_aq").value).replace(/\D/g,""),c=document.getElementById("mxb_ac").value.trim();let n=0;
+   mxbRows().forEach(x=>{if((MXB.st[x.id]||{}).s==="up")return;let ch=0;if(p&&!x.price){x.price=p;ch=1}if(q&&!x.qty){x.qty=q;ch=1}if(c&&!x.cat){x.cat=c;ch=1}if(ch)n++});bkSave();MXB.msg=n?`طُبّق على ${n} بطاقة.`:"كل البطاقات مكتملة — لم يتغيّر شيء.";mxRender()},
+  bSend:()=>{const R=mxbRows();const miss=R.filter(x=>!mxbReady(x)).length;const ready=R.length-miss;MXB.tried=1;
+   mxConfirm({t:`إرسال ${ready} منتج؟`,p:(miss?`${miss} بطاقة ينقصها الاسم أو السعر تبقى هنا حتى تكملها. `:"")+(PT.m.auto?"تُنشر في متجرك بعد التحقق من عدم التكرار.":"تصل للإدارة للمراجعة، ثم تظهر للزبائن."),ok:`إرسال ${ready}`,icon:"check"},()=>mxbSend())},
+  bRetry:()=>mxbSend([v]),bForce:()=>{const x=mxbRows().find(y=>y.id===v);if(!x)return;mxConfirm({t:"إرسال منتج بنفس الاسم؟",p:`في متجرك منتج باسم «${x.name}». أرسله فقط إن كان منتجًا مختلفًا (حجم أو لون آخر) — وإلا عدّل الكمية في المنتج الموجود.`,ok:"إرسال",icon:"alert"},()=>{x.force=1;delete MXB.st[x.id];mxbSend([v])})},bRetryAll:()=>mxbSend(mxbRows().filter(x=>(MXB.st[x.id]||{}).s==="bad").map(x=>x.id)),
+  bNew:()=>{MXB.done=[];MXB.msg="";MXB.tried=0;mxRender()}};
+ if(A[a])await A[a]()},true);
+document.addEventListener("input",e=>{if(!MXS.on)return;const t=e.target;if(!t.dataset||!t.dataset.b)return;const x=mxbRows().find(y=>y.id===t.dataset.b);if(!x)return;x[t.dataset.k]=t.value;if(t.dataset.k==="name"){x.force=0;if((MXB.st[x.id]||{}).s==="dup")delete MXB.st[x.id]}if(t.dataset.k==="name"&&!x.cat&&typeof bkGuessCat==="function"){const g=bkGuessCat(t.value);if(g)x.cat=g}
+ clearTimeout(MXB.kt);MXB.kt=setTimeout(()=>{bkSave();if(!MXB.busy){mxbRows().forEach(y=>{const row=document.querySelector(`.mx-brow[data-id="${y.id}"]`);const st=MXB.st[y.id]||{};if(!row||st.s)return;const nOk=String(y.name||"").trim().length>=2,pOk=+bkN(y.price)>0;const miss=[nOk?"":"الاسم",pOk?"":"السعر"].filter(Boolean);const c=row.querySelector(".mx-bst");if(c)c.innerHTML=miss.length?`<span class="mx-chip c-warn">ينقصه ${miss.join(" و")}</span>`:`<span class="mx-chip c-ok">جاهز</span>`;
+  if(MXB.tried){row.querySelector("[data-k=name]")?.classList.toggle("bad",!nOk);row.querySelector("[data-k=price]")?.classList.toggle("bad",!pOk);row.classList.toggle("bad",!!miss.length)}});const bar=document.querySelector(".mx-bbar b");if(bar)bar.textContent=mxbRows().filter(y=>mxbReady(y)).length;const sb=document.querySelector("[data-mx=bSend]");if(sb)sb.disabled=!mxbRows().some(mxbReady)}},350)});
+document.addEventListener("change",async e=>{if(!MXS.on)return;const t=e.target;if(t.dataset&&t.dataset.bimgs){await mxbImgs(t.files);t.value="";return}
+ if(t.dataset&&t.dataset.bimg){const x=mxbRows().find(y=>y.id===t.dataset.bimg);const f=t.files&&t.files[0];t.value="";if(!x||!f)return;try{x.img=await ptShrink(f,900);if((MXB.st[x.id]||{}).why&&/الصورة/.test(MXB.st[x.id].why))delete MXB.st[x.id];bkSave();mxRender()}catch(_){mxToast("تعذّر فتح الصورة",1)}}});
+document.addEventListener("dragover",e=>{if(MXS.on&&e.target.closest&&e.target.closest("[data-bdrop]"))e.preventDefault()});
+document.addEventListener("drop",e=>{if(!MXS.on)return;const z=e.target.closest&&e.target.closest("[data-bdrop],.mx-bulk");if(!z||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();mxbImgs(e.dataTransfer.files)});
+try{window.MXB=MXB;Object.defineProperty(MXB,"list",{get:()=>mxbRows()})}catch(e){}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
