@@ -150,7 +150,13 @@ html body .ps-x{opacity:1;color:var(--muted)}
 .jh input:not([type=radio]):not([type=checkbox]),.jh textarea{background:#fff!important;color:#1c2723!important;border:1.5px solid #b9cbbf!important}
 .jh input::placeholder,.jh textarea::placeholder{color:#7a8a83!important;opacity:1}
 .jh .jh-btn{background:#2f6f5e!important;color:#fff!important}.jh .jh-wa{background:#1f7a4d!important;color:#fff!important}
-</style></head>
+</style><style id="cx123">/* (3.123.0) checkout: the next/send button stays in reach at the bottom of the sheet; delivery-note choices wrap instead of being cut */
+#scrim .sheet .wz-p.on>.wz-nav,#scrim .sheet .wz-p.on>button.btn:not(.ghost){position:sticky;bottom:-22px;z-index:3;box-shadow:0 -10px 14px -10px rgba(0,0,0,.18)}
+#scrim .sheet .wz-p.on>.wz-nav{background:var(--card,#fff);padding:10px 0 12px;margin-bottom:-12px}
+#scrim .sheet .wz-p.on>button.btn:not(.ghost)~.wz-nav{position:static;box-shadow:none}
+#scrim .wz-p .qr{flex-wrap:wrap;overflow:visible}
+</style>
+</head>
 <body><script>/* ===== welcome screen while the store loads: a friendly message instead of a blank page ===== */
 (()=>{if(document.getElementById("sp-w"))return;const H=document.documentElement;const en=/^en/i.test(new URLSearchParams(location.search).get("lang")||"");
  let qk=null;try{qk=JSON.parse(sessionStorage.getItem("fs_nav")||"null");sessionStorage.removeItem("fs_nav");if(qk&&Date.now()-qk.t>15000)qk=null}catch(e){}
@@ -162,7 +168,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.122.0";
+ const v="3.123.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +606,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.122.0";
+const CAT_VER="3.123.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -7752,6 +7758,13 @@ a.mx-btn,a.mx-btn:hover{text-decoration:none}
 #mxs_l .mx-segw{position:sticky;top:var(--top,60px);z-index:5;background:var(--bg);padding:6px 0 10px;margin:0 0 6px}
 #mxs_l .mx-segs{display:flex;overflow-x:auto;scrollbar-width:none;max-width:100%;justify-self:start}#mxs_l .mx-segs::-webkit-scrollbar{display:none}#mxs_l .mx-segs button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px}
 #mxs_l .mx-sum{margin:0 0 10px}.mx-slogo{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:var(--card2);display:grid;place-items:center;color:var(--g)}
+#mxs_l .row:has(>[data-a=pdfAll]){display:flex;flex-wrap:wrap;gap:8px;align-items:center}#mxs_l .row>[data-a=pdfAll]{position:static;flex:none;width:auto;min-height:38px;padding:0 14px;margin:0}
+@media(max-width:420px){#mxs_l .mx-segs button{padding:0 10px;gap:4px;font-size:13.5px}}
+.mx-rst .mx-lr{gap:10px}.mx-rst .mx-btn.sm{min-width:48px;min-height:40px;font-variant-numeric:tabular-nums}
+.mxsh{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.mxsh-b{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+@media(min-width:760px){.mxsh{align-items:center}.mxsh-b{border-radius:20px}}
+.mxsh-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}.mxsh-r>.mx-row{grid-column:1/-1}.mxsh-r>.mx-row .mx-btn{flex:1;min-height:44px}.mxsh-r small{display:block}.mxsh-r code{display:block;font-size:12px;color:var(--muted);margin-top:2px;max-width:100%}
 `;
 /* ===== (3.116.0) واجهة التاجر الجديدة — Merchant Hub =====
    A new shell for the whole merchant portal: phone (top bar + bottom tabs + «إضافة» in the middle), tablet (icon rail), computer (side menu + drawers).
@@ -7761,9 +7774,10 @@ a.mx-btn,a.mx-btn:hover{text-decoration:none}
    bulk add, full edit, store page, contact, plan, account, support, Q&A, chat, receipts) are the proven ones, opened inside the new shell.
    «الواجهة السابقة» stays available from «المزيد» (saved on this device). */
 const MXS={on:false,v:"home",stack:[],q:"",pf:"all",pc:"",sort:"new",lay:"grid",sel:new Set(),selMode:false,of:"all",rp:30,sheet:null,dlg:null,busy:0,L:"",Lt:""};
-/* «&mx=1» in the link always brings the new interface back; «&mx=0» opens the classic one */
-try{const _q=new URLSearchParams(location.search).get("mx");if(_q==="1")localStorage.removeItem("fsq_mx_off");else if(_q==="0")localStorage.setItem("fsq_mx_off","1")}catch(e){}
-const mxOff=()=>{try{return localStorage.getItem("fsq_mx_off")==="1"}catch(e){return false}};
+/* (3.123.0) one interface for partners: the new one. The classic switch is gone (button, link and the «&mx=0» parameter);
+   a device that had chosen the classic interface is brought back to the new one. Only the automated tests can still open the classic pages. */
+try{localStorage.removeItem("fsq_mx_off")}catch(e){}
+const mxOff=()=>{try{return localStorage.getItem("fsq_qa_classic")==="1"}catch(e){return false}};
 const mxEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mxO=n=>(+n||0).toFixed(3),mxN=n=>(+n||0).toLocaleString("en-US");
 const MXI={home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',box:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
@@ -7876,8 +7890,7 @@ MXV.home=()=>{const d=mxData();const N=mxNotes();const C=d.ord.c||{};const nw=(C
   <div>${d.plan.lim||d.plan.n?`<div class="mx-sec"><h2>الباقة</h2><button class="mx-lnk" data-mx="go" data-v="L:svc">التفاصيل</button></div>
   <div class="mx-card mx-plan"><span class="mx-pic">${mxI("crown")}</span><div class="mx-grow"><b class="mx-fd">${mxEsc(d.plan.n)}</b>${d.plan.next?` <small class="mx-mut">· ${d.plan.late?"رسوم مستحقة":"تتجدد "+mxDay(d.plan.next)}</small>`:""}
    ${d.plan.lim?`<div class="mx-meter ${d.plan.used/d.plan.lim>.85?"hot":""}"><i style="width:${Math.min(100,d.plan.used/d.plan.lim*100)}%"></i></div><small class="mx-mut"><span class="mx-num">${d.plan.used}</span> من <span class="mx-num">${d.plan.lim}</span> منتجًا · متبقٍ <span class="mx-num">${Math.max(0,d.plan.lim-d.plan.used)}</span></small>`:`<small class="mx-mut">منتجات بلا حد</small>`}</div></div>`:""}
-  ${best.length?`<div class="mx-sec"><h2>الأكثر مبيعًا</h2></div><div class="mx-card mx-pad mx-bars">${best.map(p=>`<div><span>${mxEsc(p.n)}</span><b class="mx-num">${p.d} قطعة</b><div class="mx-meter"><i style="width:${p.d/best[0].d*100}%"></i></div></div>`).join("")}</div>`:""}</div></div>
- <div class="mx-foot"><button class="mx-lnk" data-mx="classic">الانتقال إلى الواجهة السابقة</button></div>`};
+  ${best.length?`<div class="mx-sec"><h2>الأكثر مبيعًا</h2></div><div class="mx-card mx-pad mx-bars">${best.map(p=>`<div><span>${mxEsc(p.n)}</span><b class="mx-num">${p.d} قطعة</b><div class="mx-meter"><i style="width:${p.d/best[0].d*100}%"></i></div></div>`).join("")}</div>`:""}</div></div>`};
 const mxAttn=n=>`<button data-mx="noteGo" data-v="${n[3]}"><span class="mx-aic">${n[0]}</span><span class="mx-grow"><b>${mxEsc(n[1])}</b>${n[2]?`<small>${mxEsc(n[2])}</small>`:""}</span><span class="mx-go">${mxI("chev","s")}</span></button>`;
 const mxMiniO=o=>`<button class="mx-mini" data-mx="order" data-v="${mxEsc(o.no)}"><span class="mx-grow"><span class="mx-no">#${mxEsc(o.no)}</span> <span class="mx-chip c-${(MXOS[o.s]||MXOS.new)[1]}">${(MXOS[o.s]||MXOS.new)[0]}</span><small>${mxAgo(o.ts)} · <span class="mx-num">${o.n}</span> قطع${o.via==="dir"?" · استلام مباشر منك":""}</small></span><span class="mx-amt mx-num">${mxO(o.t)}</span></button>`;
 
@@ -7948,8 +7961,7 @@ MXV.store=()=>{const d=mxData();const T=mxTabs();const it=(v,i,b,sm,ex="")=>`<bu
 MXV.more=()=>{const T=mxTabs();const b=mxBadge();const it=([k,l,i])=>`<button data-mx="go" data-v="${k}"><span class="mx-sic">${mxI(i)}</span><span class="mx-grow"><b>${l}</b></span>${b[k]?`<span class="mx-chip c-bad mx-num">${b[k]}</span>`:""}<span class="mx-go">${mxI("chev","s")}</span></button>`;
  const extra=[["L:sal","الدفع عند الراتب","wallet"],["L:pdf","كتالوج PDF","file"],["L:staff","الموظفون","users"]].filter(([k])=>T.has(k.slice(2)));
  return`<div class="mx-stack" style="margin-top:6px"><div class="mx-setl">${MXMORE.filter(([k])=>T.has(k.slice(2))).map(it).join("")}</div>
- <div class="mx-setl">${it(["stats","الإحصائيات والتقارير","chart"])}${it(["store","إعدادات متجري","store"])}${extra.map(it).join("")}</div>
- <div class="mx-setl"><button data-mx="classic"><span class="mx-sic">${mxI("swap")}</span><span class="mx-grow"><b>الواجهة السابقة</b><small>تعود إليها على هذا الجهاز، ويمكنك الرجوع للجديدة متى شئت</small></span></button></div></div>`};
+ <div class="mx-setl">${it(["stats","الإحصائيات والتقارير","chart"])}${it(["store","إعدادات متجري","store"])}${extra.map(it).join("")}</div></div>`};
 
 /* ---------- sheets & dialogs ---------- */
 function mxPaintSheet(){document.getElementById("mxs_sheet")?.remove();const sh=MXS.sheet;if(!sh)return;let h="";const X=`<button class="mx-ib" data-mx="closeSheet" aria-label="إغلاق">${mxI("x")}</button>`;
@@ -8061,8 +8073,7 @@ document.addEventListener("click",async e=>{if(!MXS.on)return;const b=e.target.c
   oSt:()=>mxOst(v,b.dataset.s,b),oRej:()=>mxConfirm({t:"طلب رفض الطلب؟",p:"يصل طلبك للإدارة لتقرره، وتبقى حالة الطلب كما هي حتى ذلك الحين.",ok:"إرسال طلب الرفض",danger:true},()=>{const bb=document.querySelector(`#mxs_sheet [data-mx=oRej]`);if(bb)mxOst(v,"cancelled",bb)}),
   of:()=>{MXS.of=v;mxRender()},order:()=>{MXS.sheet={k:"order",no:v};mxPaintSheet()},dDeliv:()=>mxDeliv(v,b),
   rp:()=>{MXS.rp=+v;mxRender()},csv:()=>{try{mdCsv()}catch(_){mxToast("تعذّر تجهيز الملف",1)}},
-  dlgOk:()=>{const f=MXS.dlg;MXS.dlg=null;document.getElementById("mxs_dlg")?.remove();f&&f()},dlgNo:()=>{MXS.dlg=null;document.getElementById("mxs_dlg")?.remove()},
-  classic:()=>mxConfirm({t:"الانتقال إلى الواجهة السابقة؟",p:"تعود للواجهة السابقة على هذا الجهاز. تستطيع الرجوع للواجهة الجديدة من زر في أعلى الصفحة.",ok:"الانتقال",icon:"swap"},()=>{try{localStorage.setItem("fsq_mx_off","1")}catch(_){}location.reload()})};
+  dlgOk:()=>{const f=MXS.dlg;MXS.dlg=null;document.getElementById("mxs_dlg")?.remove();f&&f()},dlgNo:()=>{MXS.dlg=null;document.getElementById("mxs_dlg")?.remove()},};
  if(A[a])await A[a]()});
 document.addEventListener("input",e=>{if(!MXS.on)return;const t=e.target;if(t.id==="mxs_q"){MXS.q=t.value;clearTimeout(MXS.qt);MXS.qt=setTimeout(()=>{const pos=t.selectionStart;mxRender();const n=document.getElementById("mxs_q");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},200)}});
 document.addEventListener("keydown",e=>{if(!MXS.on||e.key!=="Escape")return;if(document.getElementById("mxs_dlg")){MXS.dlg=null;document.getElementById("mxs_dlg").remove()}else if(MXS.sheet){MXS.sheet=null;mxPaintSheet()}});
@@ -8070,17 +8081,14 @@ document.addEventListener("keydown",e=>{if(!MXS.on||e.key!=="Escape")return;if(d
 /* ---------- hook into the portal ---------- */
 let _mxPd=()=>{};
 if(MT){const _pd16=ptDraw;_mxPd=()=>{const was=MXS.lock;MXS.lock=1;try{ptDraw()}finally{MXS.lock=was}};
- ptDraw=function(){const r=_pd16.apply(this,arguments);try{const m=PT.m||{};const ok=m.acc&&m.active!==false&&!m.susp&&!mxOff()&&!(m.mxf&&m.mxf.ui===0);
+ ptDraw=function(){const r=_pd16.apply(this,arguments);try{const m=PT.m||{};const ok=m.acc&&m.active!==false&&!m.susp&&!mxOff();
   if(ok&&!MXS.on){MXS.on=true;try{MXS.lay=localStorage.getItem("mx_lay")||"grid"}catch(_){}const t=PT.tab;MXS.v=["add","store","svc","acc","help","qa","chat","recv","dlv","dir","staff","sal","pdf"].includes(t)&&location.hash?"L:"+t:"home"}
   if(MXS.on){if(!MXS.lock&&!MXS.fac){const t=PT.tab;
     if(MXS.v==="L:items"&&MXS.edit&&!PT.edit){MXS.edit="";MXS.v="products"}
     else if(MXS.v.startsWith("L:")&&MXS.v!=="L:items"&&t==="items"&&!mxNat(MXS.v)){MXS.v="products"}
     else if(t&&!["items","home","ord","rep"].includes(t)&&MXS.v!=="L:"+t){MXS.stack.push(MXS.v);MXS.v="L:"+t;MXS.leg=0;if(mxNat(MXS.v)){PT.tab="items";PT.edit="";_mxPd()}}}
    mxRender()}}catch(e){}return r};
- /* the classic portal: a small way back to the new one */
- /* the classic portal: a clear way back to the new one — in the page header, always reachable */
- if(mxOff()){const _pd18=ptDraw;ptDraw=function(){const r=_pd18.apply(this,arguments);try{const m=PT.m||{};if(m.acc&&!(m.mxf&&m.mxf.ui===0)&&!document.getElementById("mxs_back")){mxCss();document.body.insertAdjacentHTML("beforeend",`<button id="mxs_back" type="button" class="mx-backnew" aria-label="الرجوع إلى الواجهة الجديدة">✨ الواجهة الجديدة</button>`)}}catch(e){}return r};
-  document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#mxs_back")){e.preventDefault();try{localStorage.removeItem("fsq_mx_off")}catch(_){}location.reload()}})}
+
 }
 function mxCss(){if(document.getElementById("mxs_css"))return;const st=document.createElement("style");st.id="mxs_css";st.textContent=MXS_CSS;document.head.appendChild(st)}
 try{window.MXS=MXS;window.mxGo=mxGo;window.mxData=mxData}catch(e){}
@@ -8456,9 +8464,9 @@ const MXE_G={
   {k:"dl",t:"التوصيل المباشر",ic:"truck",m:e=>e.matches("#p11_dl")},
   {k:"soc",t:"المتابعون",ic:"msg",m:e=>e.matches(".sc-pt,.doc-up")}],
  svc:[{k:"me",t:"باقتي",ic:"star",m:e=>e.matches(".pk-card,.ct-w2")},
-  {k:"mm",t:"طريقة البيع",ic:"truck",m:e=>e.matches(".mm-w")},
+  {k:"mm",t:"البيع",ic:"truck",m:e=>e.matches(".mm-w")},
   {k:"fl",t:"خدماتي",ic:"layers",m:e=>e.matches(".pk-fl")},
-  {k:"up",t:"الباقات والترقية",ic:"chart",m:e=>e.matches(".pk-ps2,.up-w,.up-how")}],
+  {k:"up",t:"الترقية",ic:"chart",m:e=>e.matches(".pk-ps2,.up-w,.up-how")}],
  help:[{k:"new",t:"شكوى أو استفسار",ic:"edit",m:e=>e.matches(".pt-form")},
   {k:"my",t:"شكاواي",ic:"list",m:e=>e.matches(".pt-list")}]
 };
@@ -8478,7 +8486,7 @@ function mxeApply(){const tab=mxeTab();const main=document.querySelector("#mxs_l
  let sel=MXE.sel[tab];if(!has.some(g=>g.k===sel))sel=has[0].k;MXE.sel[tab]=sel;
  items.forEach((e,i)=>{const hide=grp[i]!==sel&&!(e.classList.contains("note")&&i===items.length-1);e.classList.toggle("mx-gh",hide)});
  const sec=main.querySelector(":scope>.pt-sec");
- const badge=k=>tab==="help"&&k==="my"?((PT.m||{}).cx||[]).filter(x=>!/done|closed|resolved|حُل|تم/.test(String(x.s||""))).length:0;
+ const badge=k=>tab==="help"&&k==="my"?((PT.m||{}).cx||[]).length:0;
  const segH=`<div class="mx-seg mx-segs" role="tablist" aria-label="أقسام الصفحة">${has.map(g=>{const n=badge(g.k);return`<button type="button" role="tab" data-mxe="${g.k}" aria-selected="${g.k===sel}" class="${g.k===sel?"on":""}">${mxI(g.ic,"s")} ${g.t}${n?` <b class="mx-num">${n}</b>`:""}</button>`}).join("")}</div>`;
  let w=main.querySelector(":scope>.mx-segw");if(has.length<2){if(w)w.remove()}else{if(!w){w=document.createElement("div");w.className="mx-segw";sec.after(w)}if(w.innerHTML!==segH)w.innerHTML=segH}
  /* summary card */
@@ -8502,6 +8510,31 @@ function mxeWatch(){const main=document.querySelector("#mxs_l #app main.pt");if(
  MXE.obs.observe(main,{childList:true});const b1=main.querySelector(".p11,.pk-me");if(b1)MXE.obs.observe(b1,{childList:true})}
 {const _r=mxRender;mxRender=function(){const r=_r.apply(this,arguments);try{mxeApply()}catch(e){}return r}}
 try{window.MXE=MXE}catch(e){}
+/* (3.123.0) home: products that need stock — add 5 or 10 in one tap (same update as the ± buttons in «منتجاتي») */
+{const _h=MXV.home;MXV.home=()=>{let h=_h();try{const d=mxData();const L=d.prods.filter(p=>p.s==="out"||(p.s==="on"&&p.low)).sort((a,b)=>a.k-b.k||b.d-a.d);if(!L.length)return h;
+ const card=`<div class="mx-sec"><h2>منتجات تحتاج كمية</h2><span class="mx-chip c-warn mx-num">${L.length}</span></div><div class="mx-card mx-list mx-rst">${L.slice(0,5).map(p=>`<div class="mx-lr" data-id="${mxEsc(p.id)}"><span class="mx-bthm">${p.img?`<img src="${mxEsc(p.img)}" alt="">`:""}</span><span class="mx-grow" style="min-width:0"><b class="mx-ell" style="display:block">${mxEsc(p.n)}</b><small class="mx-qty ${p.k===0?"zero":"low"}">${mxI("box","s")} ${p.k===0?"نفد":`بقي <span class="mx-num">${p.k}</span>`}</small></span>
+  <span class="mx-row" style="gap:6px"><button class="mx-btn s sm" data-mx="qty" data-v="${mxEsc(p.id)}" data-d="5" aria-label="أضف 5 إلى ${mxEsc(p.n)}"><bdi dir="ltr">+5</bdi></button><button class="mx-btn s sm" data-mx="qty" data-v="${mxEsc(p.id)}" data-d="10" aria-label="أضف 10 إلى ${mxEsc(p.n)}"><bdi dir="ltr">+10</bdi></button></span></div>`).join("")}
+  ${L.length>5?`<button class="mx-lnk" data-mx="go" data-v="products" style="justify-self:center;padding:10px">كل المنتجات (${L.length})</button>`:""}</div>`;
+ const k=h.indexOf('<div class="mx-sec"><h2>آخر 30 يومًا</h2>');return k<0?h+card:h.slice(0,k)+card+h.slice(k)}catch(e){return h}}}
+/* (3.123.0) the store's link is the PUBLIC page in the family market — never the management link.
+   Any link that carries a sign-in (m= / acc / i= or this store's code) is cleaned before it is shown, opened, copied or shared. */
+function mxPub(l){if(!l)return"";try{const u=new URL(l,location.href);["m","acc","i","api","v","tok","token"].forEach(k=>u.searchParams.delete(k));const h=u.toString();if(MT&&h.indexOf(MT)>=0)return"";return h}catch(e){return""}}
+function mxHome(){try{const u=new URL(mxPub((PT.m||{}).link)||location.href);["st","pd","m","acc","i","api","v"].forEach(k=>u.searchParams.delete(k));if(MT&&u.toString().indexOf(MT)>=0)return"";return u.toString()}catch(e){return""}}
+if(MT){const _pd23=ptDraw;ptDraw=function(){try{if(PT.m&&PT.m.link){const c=mxPub(PT.m.link);if(c!==PT.m.link)PT.m.link=c}}catch(e){}return _pd23.apply(this,arguments)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mx=share],[data-a=mdShare]");if(!b||!MT)return;e.preventDefault();e.stopImmediatePropagation();mxShareSheet()},true);
+function mxShareSheet(){const st=mxPub((PT.m||{}).link),home=mxHome();const nm=((PT.m||{}).store||{}).brand||"";document.getElementById("mxsh")?.remove();
+ const row=(u,t,d,ic)=>u?`<div class="mxsh-r"><span class="mx-sic">${mxI(ic)}</span><div class="mx-grow" style="min-width:0"><b>${t}</b><small class="mx-mut">${d}</small><code dir="ltr" class="mx-ell">${mxEsc(u.replace(/^https?:\/\//,""))}</code></div>
+  <div class="mx-row" style="gap:6px"><button class="mx-btn p sm" data-shu="${mxEsc(u)}" data-sht="${mxEsc(t)}">${mxI("share","s")} مشاركة</button><button class="mx-btn s sm" data-shc="${mxEsc(u)}">${mxI("copy","s")} نسخ</button></div></div>`:"";
+ const h=`<div id="mxsh" class="mxsh" role="dialog" aria-modal="true" aria-label="مشاركة رابط"><div class="mxsh-b"><div class="mx-row"><b class="mx-grow" style="font-size:17px">شارك متجرك مع زبائنك</b><button class="mx-ib" data-shx="1" aria-label="إغلاق">${mxI("x")}</button></div>
+  ${row(st,"صفحة متجري في السوق العائلي","يفتح السوق العائلي على منتجاتك مباشرة","store")}${row(home,"السوق العائلي","الصفحة الرئيسية للسوق — كل المتاجر","home")}
+  ${!st&&!home?`<p class="mx-note">رابط متجرك العام يظهر هنا بعد اعتماد متجرك من الإدارة.</p>`:""}
+  <p class="mx-note" style="margin:0">${mxI("lock","s")} هذه روابط عامة للزبائن. رابط إدارة متجرك لا يُشارك من هنا أبدًا — ولا ترسله لأحد.</p></div></div>`;
+ document.body.insertAdjacentHTML("beforeend",h);setTimeout(()=>document.querySelector("#mxsh [data-shu]")?.focus(),30)}
+document.addEventListener("click",async e=>{const z=document.getElementById("mxsh");if(!z)return;const t=e.target;
+ if(t===z||t.closest("[data-shx]")){z.remove();return}const s=t.closest("[data-shu]"),c=t.closest("[data-shc]");
+ if(s){const u=mxPub(s.dataset.shu);if(!u)return;try{if(navigator.share){await navigator.share({title:s.dataset.sht,url:u});return}}catch(_){return}try{await navigator.clipboard.writeText(u);mxToast("نُسخ الرابط — ألصقه في واتساب أو إنستغرام")}catch(_){}}
+ if(c){const u=mxPub(c.dataset.shc);if(!u)return;try{await navigator.clipboard.writeText(u);mxToast("نُسخ الرابط")}catch(_){prompt("انسخ الرابط:",u)}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("mxsh")?.remove()});
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
