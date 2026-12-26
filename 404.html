@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.120.0";
+ const v="3.121.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.120.0";
+const CAT_VER="3.121.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -7734,6 +7734,19 @@ const MXS_CSS=`/* (3.116.0) واجهة التاجر الجديدة — uses the 
 #mxs_l:not([data-t=acc]) #app main.pt>.pw-1{display:none}#mxs_l:not([data-t=svc]) #app main.pt>.pt-fee{display:none}
 a.mx-btn,a.mx-btn:hover{text-decoration:none}
 @media(min-width:760px){.mx-code{grid-template-columns:minmax(0,280px) auto;justify-content:start}}
+/* (3.121.0) the remaining classic pages inside the new shell: same width, cards and controls as the new pages */
+#mxs_l #app main.pt{max-width:880px;margin-inline:auto}
+#mxs_l .pt-sec{display:flex;align-items:center;gap:10px;padding:0;margin:0 0 12px;background:none;border:0;box-shadow:none}
+#mxs_l .pt-sec .pt-sec-ic,#mxs_l .pt-sec h2{display:none}#mxs_l .pt-sec .pt-sec-t{flex:1;min-width:0}#mxs_l .pt-sec .pt-sec-t p{margin:0;color:var(--muted);font-size:14px}
+#mxs_l .pt-sec .pt-sec-i{flex:none;min-height:36px;border-radius:18px}
+#mxs_l .pt-form,#mxs_l .st-post,#mxs_l .ps-card{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:none}
+#mxs_l .pf>span,#mxs_l label.pf>span{font-weight:600;color:var(--ink)}
+#mxs_l input:not([type=checkbox]):not([type=radio]):not([type=file]),#mxs_l select,#mxs_l textarea{min-height:46px;border-radius:12px;font-size:16px}
+#mxs_l textarea{min-height:96px}
+#mxs_l .st-ph{display:flex;gap:10px;align-items:flex-start}#mxs_l .st-ph>span{flex:none;font-size:22px;line-height:1.2}#mxs_l .st-ph>div{min-width:0}
+#mxs_l .cx-chips,#mxs_l .qk-chips,#mxs_l .sg-chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
+.mx-shell .qr,#mxs_l .qr,#mxs_v .qr{flex-wrap:wrap;overflow:visible}
+#mxs_l .mm-o,.mx-mm .mm-o{display:flex;gap:10px;align-items:flex-start}#mxs_l .mm-o .mm-i,.mx-mm .mm-o .mm-i{position:static;flex:none;font-size:22px;line-height:1.2;margin:0}#mxs_l .mm-o>div,.mx-mm .mm-o>div{flex:1;min-width:0}
 `;
 /* ===== (3.116.0) واجهة التاجر الجديدة — Merchant Hub =====
    A new shell for the whole merchant portal: phone (top bar + bottom tabs + «إضافة» in the middle), tablet (icon rail), computer (side menu + drawers).
