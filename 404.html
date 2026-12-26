@@ -150,7 +150,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 .jh input:not([type=radio]):not([type=checkbox]),.jh textarea{background:#fff!important;color:#1c2723!important;border:1.5px solid #b9cbbf!important}
 .jh input::placeholder,.jh textarea::placeholder{color:#7a8a83!important;opacity:1}
 .jh .jh-btn{background:#2f6f5e!important;color:#fff!important}.jh .jh-wa{background:#1f7a4d!important;color:#fff!important}
-</style><style id="cx123">/* (3.123.0) checkout: the next/send button stays in reach at the bottom of the sheet; delivery-note choices wrap instead of being cut */
+</style><style id="cx124">/* (3.123.0) checkout: the next/send button stays in reach at the bottom of the sheet; delivery-note choices wrap instead of being cut */
 #scrim .sheet .wz-p.on>.wz-nav,#scrim .sheet .wz-p.on>button.btn:not(.ghost){position:sticky;bottom:-22px;z-index:3;box-shadow:0 -10px 14px -10px rgba(0,0,0,.18)}
 #scrim .sheet .wz-p.on>.wz-nav{background:var(--card,#fff);padding:10px 0 12px;margin-bottom:-12px}
 #scrim .sheet .wz-p.on>button.btn:not(.ghost)~.wz-nav{position:static;box-shadow:none}
@@ -168,7 +168,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.123.0";
+ const v="3.124.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -606,7 +606,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.123.0";
+const CAT_VER="3.124.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -7843,7 +7843,7 @@ function mxChrome(){const v=MXS.v,b=mxBadge(),d=mxData();const tabs=mxTabs();con
  const root=["home","products","orders","stats","store","more"].includes(v);const N=mxNotes();
  document.getElementById("mxs_top").innerHTML=`${root?"":`<button class="mx-ib" data-mx="back" aria-label="رجوع">${mxI("back")}</button>`}<h1>${mxEsc(isL?(MXLT[lt]||""):MXT[v]||"")}</h1>${mxSync()}
   ${v==="products"?`<button class="mx-ib" data-mx="selMode" aria-label="تحديد عدة منتجات" aria-pressed="${MXS.selMode}">${mxI("check")}</button>`:""}
-  <button class="mx-ib" data-mx="notes" aria-label="التنبيهات">${mxI("bell")}${N.length?`<span class="mx-dot">${N.length}</span>`:""}</button>`;
+  <button class="rf-b" data-rf="mx" aria-label="تحديث الصفحة" title="تحديث الصفحة">${typeof RFX_I==="string"?RFX_I:""}</button><button class="mx-ib" data-mx="notes" aria-label="التنبيهات">${mxI("bell")}${N.length?`<span class="mx-dot">${N.length}</span>`:""}</button>`;
  const tb=(k,l,i)=>`<button class="${v===k||(k==="more"&&!["home","products","orders","add","edit","bulk"].includes(v)&&!["L:items","L:add","L:dir"].includes(v))||(k==="products"&&["L:items","L:add","add","edit","bulk"].includes(v))||(k==="orders"&&v==="L:dir")?"on":""}" data-mx="go" data-v="${k}">${mxI(i)}<span>${l}</span>${b[k]?`<span class="mx-bdg">${b[k]}</span>`:""}</button>`;
  document.getElementById("mxs_tab").innerHTML=tb("home","الرئيسية","home")+tb("products","منتجاتي","box")+`<button class="mx-add" data-mx="addMenu" aria-label="إضافة"><span class="mx-c">${mxI("plus")}</span><em>إضافة</em></button>`+tb("orders","الطلبات","ord")+tb("more","المزيد","more")}
 const mxLogo=d=>`<span class="mx-logo">${d.store.logo?`<img src="${mxEsc(d.store.logo)}" alt="">`:mxEsc((d.store.name||"م").trim().charAt(0))}</span>`;
@@ -8535,6 +8535,43 @@ document.addEventListener("click",async e=>{const z=document.getElementById("mxs
  if(s){const u=mxPub(s.dataset.shu);if(!u)return;try{if(navigator.share){await navigator.share({title:s.dataset.sht,url:u});return}}catch(_){return}try{await navigator.clipboard.writeText(u);mxToast("نُسخ الرابط — ألصقه في واتساب أو إنستغرام")}catch(_){}}
  if(c){const u=mxPub(c.dataset.shc);if(!u)return;try{await navigator.clipboard.writeText(u);mxToast("نُسخ الرابط")}catch(_){prompt("انسخ الرابط:",u)}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("mxsh")?.remove()});
+
+/* ===== (3.124.0) زر «تحديث الصفحة» في أعلى الشاشة — للسوق ولبوابة التاجر — وعدد زوار السوق الآن في الشريط العلوي =====
+   التاجر: تحديث هادئ في مكانه (تُعاد قراءة بيانات المتجر والرسائل والأسئلة دون مغادرة الصفحة الحالية).
+   السوق: تُعاد قراءة الصفحة كاملة، والسلة والمفضلة محفوظة على الجهاز كما هي.
+   الزوار: نفس الرقم العام الذي يفعّله المالك («يتصفحون الآن») — صار في الشريط العلوي الظاهر دائمًا بدل وسط الصفحة. */
+const RFX_I='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
+const RFX={busy:false};
+async function rfMx(b){if(RFX.busy)return;RFX.busy=true;b&&b.classList.add("on");const t0=Date.now();let ok=false;
+ try{const j=await(await fetch(apiU("action=mme&m="+MT)+"&t="+Date.now())).json();if(j&&j.ok&&j.m){const keep={logo:PT.logo};PT.m=j.m;if(keep.logo)PT.logo=keep.logo;
+   try{if(typeof CH==="object"&&CH){CH.list=null;CH.err=""}}catch(_){}try{PT.qa=null}catch(_){}try{if(typeof MXD==="object"){MXD.plAt=0;MXD.mlAt=0}}catch(_){}try{if(typeof MXM==="object")MXM.chL=0}catch(_){}
+   ptDraw();ok=true}}catch(e){}
+ const w=Math.max(0,650-(Date.now()-t0));setTimeout(()=>{RFX.busy=false;document.querySelectorAll("[data-rf]").forEach(x=>x.classList.remove("on"));try{mxToast(ok?"تم تحديث الصفحة":"تعذّر التحديث — تحقق من الاتصال",!ok)}catch(_){}},w)}
+function rfMk(){if(MT||document.getElementById("rf-hx"))return;const w=document.querySelector("header.top .wrap");if(!w)return;
+ const d=document.createElement("div");d.id="rf-hx";d.className="rf-hx";d.innerHTML=`<span id="rf-now" class="rf-now" role="status" hidden></span><button class="rf-b" data-rf="pg" aria-label="${LL("تحديث الصفحة","Refresh page")}" title="${LL("تحديث الصفحة","Refresh page")}">${RFX_I}</button>`;
+ const lg=w.querySelector(":scope>.logo");const ti=lg&&lg.nextElementSibling&&!lg.nextElementSibling.matches(".sp,button")?lg.nextElementSibling:null;
+ if(ti)ti.after(d);else{const sp=w.querySelector(":scope>.sp");sp?sp.before(d):w.appendChild(d)}rfNow()}
+function rfNow(){const el=document.getElementById("rf-now");if(!el)return;let on=false,n=0;try{on=fsNowOn()&&FSNOW.n>=1;n=+FSNOW.n||0}catch(e){}
+ if(!on){el.hidden=true;return}el.hidden=false;const h=`<span class="d" aria-hidden="true"></span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.2c2.4.2 4.1 1.8 4.7 4.8"/></svg><b class="rf-n">${n}</b><span class="rf-t">${LL("يتصفحون الآن","browsing now")}</span>`;
+ el.setAttribute("aria-label",LL(n===1?"شخص واحد يتصفح السوق الآن":`${n} يتصفحون السوق الآن`,`${n} browsing now`));if(el.innerHTML!==h)el.innerHTML=h}
+/* the in-page pill moves to the top bar */
+try{if(typeof fsNowPaint==="function"){fsNowPaint=function(){try{document.getElementById("fs-now")?.remove()}catch(_){}rfMk();rfNow()}}}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rf]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ if(b.dataset.rf==="mx"&&MT){rfMx(b);return}b.classList.add("on");setTimeout(()=>location.reload(),180)},true);
+if(!MT){let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{rfMk();rfNow()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})}
+document.head.insertAdjacentHTML("beforeend",`<style id="rf_css">
+.rf-b{width:38px;height:38px;flex:none;display:inline-grid;place-items:center;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:color-mix(in srgb,currentColor 7%,transparent);color:inherit;cursor:pointer;padding:0;margin:0;transition:background .15s,transform .15s}
+.rf-b:hover{background:color-mix(in srgb,currentColor 14%,transparent)}.rf-b:active{transform:scale(.92)}.rf-b:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.rf-b.on svg{animation:rfSpin .7s linear infinite}@keyframes rfSpin{to{transform:rotate(-360deg)}}@media (prefers-reduced-motion:reduce){.rf-b.on svg{animation:none;opacity:.5}}
+.rf-hx{display:flex;align-items:center;gap:8px;flex:none;margin-inline-start:6px}
+.rf-now{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;background:#e9f7ef;color:#14532d;border:1px solid #9ed8b4;font-size:13px;font-weight:700;white-space:nowrap;line-height:1}
+.rf-now[hidden]{display:none}.rf-now .d{width:8px;height:8px;border-radius:50%;background:#22a35a;box-shadow:0 0 0 3px rgba(34,163,90,.22);animation:rfP 2s infinite;flex:none}.rf-now .rf-n{font-size:15px;font-variant-numeric:tabular-nums}
+@keyframes rfP{50%{box-shadow:0 0 0 6px rgba(34,163,90,0)}}@media (prefers-reduced-motion:reduce){.rf-now .d{animation:none}}
+@media (prefers-color-scheme:dark){.rf-now{background:#123222;color:#c9f2da;border-color:#2c6b47}}
+html[data-theme=dark] .rf-now,body.dark .rf-now{background:#123222;color:#c9f2da;border-color:#2c6b47}
+@media (max-width:760px){header.top .rf-hx{order:2}}@media (max-width:480px){.rf-now .rf-t{display:none}.rf-now{padding:0 10px}.rf-b{width:36px;height:36px}}
+.mx-top .rf-b{color:var(--ink);width:38px;height:38px}
+</style>`);
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
