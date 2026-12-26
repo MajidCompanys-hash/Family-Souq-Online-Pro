@@ -162,7 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.121.0";
+ const v="3.122.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -600,7 +600,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.121.0";
+const CAT_VER="3.122.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -7747,6 +7747,11 @@ a.mx-btn,a.mx-btn:hover{text-decoration:none}
 #mxs_l .cx-chips,#mxs_l .qk-chips,#mxs_l .sg-chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
 .mx-shell .qr,#mxs_l .qr,#mxs_v .qr{flex-wrap:wrap;overflow:visible}
 #mxs_l .mm-o,.mx-mm .mm-o{display:flex;gap:10px;align-items:flex-start}#mxs_l .mm-o .mm-i,.mx-mm .mm-o .mm-i{position:static;flex:none;font-size:22px;line-height:1.2;margin:0}#mxs_l .mm-o>div,.mx-mm .mm-o>div{flex:1;min-width:0}
+/* (3.122.0) section tabs for the classic-built pages */
+#mxs_l .mx-gh{display:none!important}
+#mxs_l .mx-segw{position:sticky;top:var(--top,60px);z-index:5;background:var(--bg);padding:6px 0 10px;margin:0 0 6px}
+#mxs_l .mx-segs{display:flex;overflow-x:auto;scrollbar-width:none;max-width:100%;justify-self:start}#mxs_l .mx-segs::-webkit-scrollbar{display:none}#mxs_l .mx-segs button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px}
+#mxs_l .mx-sum{margin:0 0 10px}.mx-slogo{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:var(--card2);display:grid;place-items:center;color:var(--g)}
 `;
 /* ===== (3.116.0) واجهة التاجر الجديدة — Merchant Hub =====
    A new shell for the whole merchant portal: phone (top bar + bottom tabs + «إضافة» in the middle), tablet (icon rail), computer (side menu + drawers).
@@ -8414,7 +8419,7 @@ MXV["L:dir"]=()=>{const L=(PT.m||{}).dord||[];if(typeof pcnLoad==="function"&&!M
   <details class="mx-det"><summary>${mxI("list","s")} المنتجات (${(o.items||[]).length})</summary><div class="mx-dli">${(o.items||[]).map(i=>`<div class="mx-row"><span class="mx-grow">${mxEsc(i.n)} <span class="mx-mut">× <span class="mx-num">${mxN(i.q)}</span> ${mxEsc(i.u||"")}</span></span>${pm(i.q*i.p)}</div>`).join("")}${+o.fee?`<div class="mx-row"><span class="mx-grow">التوصيل</span>${pm(o.fee)}</div>`:""}<div class="mx-row" style="font-weight:700"><span class="mx-grow">الإجمالي</span>${pm(o.total)}</div></div></details>
   <small class="mx-mut">${mxI("wallet","s")} ${mxEsc((typeof DPAY==="object"&&DPAY[o.pay])||o.pay||"")}</small>${o.notes?`<small class="mx-mut" style="display:block">${mxI("edit","s")} ${mxEsc(o.notes)}</small>`:""}
   ${live&&(o.s==="new"||!o.s)?`<div class="mx-row wrap" style="gap:8px"><button class="mx-btn p" data-a="pcnAcc" data-v="${n}">${mxI("check","s")} قبول الطلب</button><small class="mx-mut">قبل القبول يستطيع الزبون إلغاءه بنفسه.</small></div>`:""}
-  ${live?`${typeof dfBox==="function"?dfBox(o,"pdf_"):""}<div class="mx-code"><label class="mx-fld"><span>رمز التسليم من الزبون (4 أرقام)</span><input class="mx-inp mx-num" inputmode="numeric" maxlength="4" dir="ltr" id="dc_${n}" autocomplete="one-time-code"></label><button class="mx-btn p" data-a="ptDeliv" data-v="${n}">${mxI("check","s")} تأكيد التسليم</button><div id="dm_${n}" class="mx-fmsg" role="alert"></div></div>`
+  ${live&&(o.s==="new"||!o.s)?`<details class="mx-det"><summary>${mxI("check","s")} سلّمته مباشرة بدون قبول؟</summary>${typeof dfBox==="function"?dfBox(o,"pdf_"):""}<div class="mx-code"><label class="mx-fld"><span>رمز التسليم من الزبون (4 أرقام)</span><input class="mx-inp mx-num" inputmode="numeric" maxlength="4" dir="ltr" id="dc_${n}" autocomplete="one-time-code"></label><button class="mx-btn p" data-a="ptDeliv" data-v="${n}">${mxI("check","s")} تأكيد التسليم</button><div id="dm_${n}" class="mx-fmsg" role="alert"></div></div></details>`:live?`${typeof dfBox==="function"?dfBox(o,"pdf_"):""}<div class="mx-code"><label class="mx-fld"><span>رمز التسليم من الزبون (4 أرقام)</span><input class="mx-inp mx-num" inputmode="numeric" maxlength="4" dir="ltr" id="dc_${n}" autocomplete="one-time-code"></label><button class="mx-btn p" data-a="ptDeliv" data-v="${n}">${mxI("check","s")} تأكيد التسليم</button><div id="dm_${n}" class="mx-fmsg" role="alert"></div></div>`
    :o.s==="done"?`<small class="mx-mut">${mxI("check","s")} سُلِّم ${o.at?mxEsc(new Date(o.at).toLocaleString("ar-OM",{dateStyle:"medium",timeStyle:"short"})):""}</small>`:""}</div>`};
  return`<div class="mx-stack" style="gap:12px">
   ${wait.length?`<div class="mx-card mx-pad mx-rej" role="alert"><b>${mxI("alert","s")} ${wait.length===1?"طلب إلغاء ينتظر ردك":wait.length+" طلبات إلغاء تنتظر ردك"}</b><p class="mx-note" style="margin:2px 0 0">ردّ خلال ${(PCN&&PCN.hrs)||24} ساعة من وصول الطلب، وإلا ينتقل القرار إلى إدارة المنصة.</p></div>`:""}
@@ -8438,6 +8443,65 @@ document.addEventListener("click",e=>{if(!MXS.on)return;const b=e.target.closest
 /* the proven handlers set PT.tab to "dir"/"dlv" and redraw: keep the native page in front */
 if(MT){const _pd20=ptDraw;ptDraw=function(){const r=_pd20.apply(this,arguments);try{if(MXS.on&&!MXS.lock&&mxNat(MXS.v)&&PT.tab===MXS.v.slice(2)){PT.tab="items";PT.edit="";_mxPd();mxRender()}}catch(e){}return r}}
 try{window.MXD=MXD}catch(e){}
+
+/* ===== (3.122.0) صفحة متجري · الباقة والخدمات · الدعم والشكاوى · كتالوج PDF · الموظفون · الدفع عند الراتب =====
+   كل صفحة تُقسَّم إلى أقسام بشريط أعلاها (قسم واحد ظاهر في كل مرة) مع بطاقة ملخّص في البداية.
+   العناصر نفسها — النماذج والأزرار وأوامرها — تبقى كما هي في مكانها من الصفحة، فقط تُجمَّع وتُعرض قسمًا قسمًا. */
+const MXE={sel:{},obs:null};
+const mxeQ=(r,s)=>r?[...r.querySelectorAll(s)]:[];
+const MXE_G={
+ store:[{k:"id",t:"الهوية",ic:"store",m:e=>e.matches(".pt-form:not(.sc-pt):not(.p11-s)")&&!!e.querySelector("#sp_name")},
+  {k:"st",t:"الحالة والإعلان",ic:"bell",m:e=>e.matches(".st-post,#p11_st")},
+  {k:"look",t:"الشكل والترتيب",ic:"image",m:e=>e.matches("#p11_cv,#p11_tpl,#p11_pin")},
+  {k:"dl",t:"التوصيل المباشر",ic:"truck",m:e=>e.matches("#p11_dl")},
+  {k:"soc",t:"المتابعون",ic:"msg",m:e=>e.matches(".sc-pt,.doc-up")}],
+ svc:[{k:"me",t:"باقتي",ic:"star",m:e=>e.matches(".pk-card,.ct-w2")},
+  {k:"mm",t:"طريقة البيع",ic:"truck",m:e=>e.matches(".mm-w")},
+  {k:"fl",t:"خدماتي",ic:"layers",m:e=>e.matches(".pk-fl")},
+  {k:"up",t:"الباقات والترقية",ic:"chart",m:e=>e.matches(".pk-ps2,.up-w,.up-how")}],
+ help:[{k:"new",t:"شكوى أو استفسار",ic:"edit",m:e=>e.matches(".pt-form")},
+  {k:"my",t:"شكاواي",ic:"list",m:e=>e.matches(".pt-list")}]
+};
+/* the containers whose children are sorted into the sections */
+const MXE_BOX={store:".p11",svc:".pk-me"};
+function mxeTab(){const v=MXS.v||"";return v.startsWith("L:")&&!mxNat(v)?v.slice(2):""}
+function mxeItems(main,tab){const sec=main.querySelector(":scope>.pt-sec");if(!sec)return[];const L=[];let on=false;
+ [...main.children].forEach(e=>{if(e===sec){on=true;return}if(!on||e.classList.contains("mx-segw")||e.classList.contains("mx-sum")||/^(SCRIPT|STYLE|INPUT)$/.test(e.tagName))return;
+  const box=MXE_BOX[tab]&&e.matches(MXE_BOX[tab]);if(box)[...e.children].forEach(c=>{if(!/^(SCRIPT|STYLE|INPUT)$/.test(c.tagName))L.push(c)});else L.push(e)});return L}
+function mxeApply(){const tab=mxeTab();const main=document.querySelector("#mxs_l #app main.pt");if(!main)return;
+ if(!MXE_G[tab]){main.querySelectorAll(".mx-gh").forEach(e=>e.classList.remove("mx-gh"));main.querySelectorAll(":scope>.mx-segw,:scope>.mx-sum").forEach(e=>e.remove());return}
+ const G=MXE_G[tab],items=mxeItems(main,tab);const cnt={};let last=G[0].k;
+ /* a heading belongs to the item after it; a closing note to the item before it */
+ const grp=items.map((e,i)=>{let g=G.find(x=>{try{return x.m(e)}catch(_){return false}});if(!g&&/^H[23]$/.test(e.tagName)){for(let j=i+1;j<items.length;j++){const n=G.find(x=>{try{return x.m(items[j])}catch(_){return false}});if(n){g=n;break}}}return g?g.k:null});
+ grp.forEach((k,i)=>{if(k)last=k;else grp[i]=last});
+ grp.forEach(k=>cnt[k]=(cnt[k]||0)+1);const has=G.filter(g=>cnt[g.k]);if(!has.length)return;
+ let sel=MXE.sel[tab];if(!has.some(g=>g.k===sel))sel=has[0].k;MXE.sel[tab]=sel;
+ items.forEach((e,i)=>{const hide=grp[i]!==sel&&!(e.classList.contains("note")&&i===items.length-1);e.classList.toggle("mx-gh",hide)});
+ const sec=main.querySelector(":scope>.pt-sec");
+ const badge=k=>tab==="help"&&k==="my"?((PT.m||{}).cx||[]).filter(x=>!/done|closed|resolved|حُل|تم/.test(String(x.s||""))).length:0;
+ const segH=`<div class="mx-seg mx-segs" role="tablist" aria-label="أقسام الصفحة">${has.map(g=>{const n=badge(g.k);return`<button type="button" role="tab" data-mxe="${g.k}" aria-selected="${g.k===sel}" class="${g.k===sel?"on":""}">${mxI(g.ic,"s")} ${g.t}${n?` <b class="mx-num">${n}</b>`:""}</button>`}).join("")}</div>`;
+ let w=main.querySelector(":scope>.mx-segw");if(has.length<2){if(w)w.remove()}else{if(!w){w=document.createElement("div");w.className="mx-segw";sec.after(w)}if(w.innerHTML!==segH)w.innerHTML=segH}
+ /* summary card */
+ const sumH=mxeSum(tab);let s=main.querySelector(":scope>.mx-sum");if(sumH){if(!s){s=document.createElement("div");s.className="mx-sum";sec.after(s)}if(s.innerHTML!==sumH)s.innerHTML=sumH}else if(s)s.remove()}
+function mxeSum(tab){const m=PT.m||{};
+ if(tab==="store"){const s=m.store||{};const logo=PT.logo||s.logo;const done=typeof pfDone==="function"?pfDone():null;
+  return`<div class="mx-card mx-pad mx-row" style="gap:12px">${logo?`<img class="mx-slogo" src="${mxEsc(logo)}" alt="">`:`<span class="mx-slogo mx-art">${mxI("store")}</span>`}<div class="mx-grow" style="min-width:0"><b class="mx-ell" style="display:block;font-size:17px">${mxEsc(s.brand||m.name||"متجري")}</b><small class="mx-mut mx-ell" style="display:block">${mxEsc([s.city,String(s.about||"").slice(0,70)].filter(Boolean).join(" · ")||"أضف نبذة ومدينة ليعرفك الزبائن")}</small>
+   ${done!=null&&done<100?`<div class="mx-prog" style="margin-top:8px" title="اكتمال صفحة متجرك"><i style="width:${done}%"></i></div><small class="mx-mut">صفحتك مكتملة <b class="mx-num">${done}%</b></small>`:""}</div></div>`}
+ if(tab==="help"){const L=m.cx||[];if(!L.length)return"";const open=L.filter(x=>!/done|closed|resolved/.test(String(x.s||""))).length;
+  return`<div class="mx-card mx-pad mx-row" style="gap:10px"><span class="mx-sic">${mxI("help","s")}</span><span class="mx-grow">لديك <b class="mx-num">${L.length}</b> ${L.length===1?"شكوى":"شكاوى"}${open?` · <b class="mx-num" style="color:var(--warn-c,var(--warn))">${open}</b> قيد المتابعة`:""}</span></div>`}
+ return""}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mxe]");if(!b||!MXS.on)return;e.preventDefault();const tab=mxeTab();MXE.sel[tab]=b.dataset.mxe;mxeApply();
+ const w=document.querySelector("#mxs_l .mx-segw");if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({block:"start"})},true);
+/* after every redraw, and when a section arrives later (data loaded) */
+/* sending the store page used to jump to «منتجاتي»: stay on the page and confirm */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a=ptStoreGo]");if(b&&MXS.on&&MXS.v==="L:store"){MXE.keep={v:"L:store",t:Date.now()}}},true);
+if(MT){const _pd22=ptDraw;ptDraw=function(){if(MXE.keep&&PT.tab==="items"&&MXS.v===MXE.keep.v&&Date.now()-MXE.keep.t<60000){PT.tab=MXE.keep.v.slice(2);MXE.keep=null;setTimeout(()=>mxToast("أُرسلت التعديلات للإدارة — تظهر في صفحتك بعد الموافقة"),60)}
+ const r=_pd22.apply(this,arguments);try{if(MXS.on)mxeApply();mxeWatch()}catch(e){}return r}}
+function mxeWatch(){const main=document.querySelector("#mxs_l #app main.pt");if(!main||(MXE.obs&&MXE.obsEl===main))return;try{MXE.obs&&MXE.obs.disconnect()}catch(_){}
+ MXE.obsEl=main;MXE.obs=new MutationObserver(ms=>{if(ms.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains("mx-segw")&&!n.classList.contains("mx-sum")))){clearTimeout(MXE.t);MXE.t=setTimeout(()=>{try{mxeApply()}catch(_){}},30)}});
+ MXE.obs.observe(main,{childList:true});const b1=main.querySelector(".p11,.pk-me");if(b1)MXE.obs.observe(b1,{childList:true})}
+{const _r=mxRender;mxRender=function(){const r=_r.apply(this,arguments);try{mxeApply()}catch(e){}return r}}
+try{window.MXE=MXE}catch(e){}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
