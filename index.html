@@ -162,6 +162,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
  let qk=null;try{qk=JSON.parse(sessionStorage.getItem("fs_nav")||"null");sessionStorage.removeItem("fs_nav");if(qk&&Date.now()-qk.t>15000)qk=null}catch(e){}
  const m=qk?[en?"One moment…":"لحظة…",(en?"Opening ":"جارٍ فتح ")+(qk.l||(en?"the page":"الصفحة")),""]:en?["One moment…","We're bringing the joy of family shopping to your hands","Opening the store usually takes a few seconds."]:["لحظات من فضلك…","نجهّز لك متعة التسوق العائلي بين يديك","فتح المتجر يستغرق عادةً بضع ثوانٍ — هذا طبيعي."];
  const st=document.createElement("style");st.textContent=`#sp-w{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 24px calc(24px + env(safe-area-inset-bottom));text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#2a5e55 0%,#1f4d45 45%,#163a34 100%);color:#F5EFE5;transition:opacity .5s ease,visibility .5s}
+#sp-w .sp-mk{background:none!important;overflow:hidden}#sp-w .sp-mk img{width:100%;height:100%;display:block}
 #sp-w.out{opacity:0;visibility:hidden;pointer-events:none}#sp-w .sp-l{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font-size:40px;line-height:1;background:linear-gradient(135deg,#D4AE68,#B58B43);box-shadow:0 14px 40px rgba(0,0,0,.35);animation:spB 1.8s ease-in-out infinite}
 #sp-w h1{margin:6px 0 0;font-size:22px;font-weight:800}#sp-w p{margin:0;max-width:340px;font-size:16px;line-height:1.7;opacity:.95}#sp-w small{opacity:.75;font-size:13px}
 #sp-w .sp-d{display:flex;gap:7px;margin-top:4px}#sp-w .sp-d i{width:8px;height:8px;border-radius:50%;background:#D4AE68;animation:spD 1.2s ease-in-out infinite}#sp-w .sp-d i:nth-child(2){animation-delay:.18s}#sp-w .sp-d i:nth-child(3){animation-delay:.36s}
@@ -169,7 +170,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
  const v="3.125.0";
- (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l">🛍️</div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
+ (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l sp-mk"><img src="icons/fs-mark.png" alt="" width="84" height="84"></div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
  const chk=()=>{if(done)return;if(ready()){setTimeout(hide,Math.max(0,(qk?150:700)-(Date.now()-t0)));return}
@@ -8605,6 +8606,15 @@ try{const t=document.createElement("template");t.innerHTML='<img class="fs-mk" s
 try{const st=document.createElement("style");st.id="ic125";st.textContent='header.top .logo:has(.fs-mk){background:none!important;padding:0!important;box-shadow:none!important;overflow:visible}header.top .logo .fs-mk{width:100%;height:100%;display:block;border-radius:24%;object-fit:cover;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3))}.wl-lg{font-size:0!important;background:url(icons/fs-mark.png) center/cover no-repeat!important;box-shadow:0 6px 16px rgba(0,0,0,.28)}';document.head.appendChild(st)}catch(e){}
 /* header mark: the platform's own pages (not a partner's store page) use the new mark, unless the owner set a custom logo in settings */
 try{if(typeof draw==="function"){const _d125=draw;draw=function(){const r=_d125.apply(this,arguments);try{const c=S.cat;if(c&&c.kind==="platform"&&!S.st&&!c.logo){const lg=document.querySelector("#app header.top .logo");if(lg&&!lg.querySelector(".fs-mk")){lg.replaceChildren(window.__lgT.content.cloneNode(true));lg.classList.add("fs-logo","mlg-hd");lg.dataset.fs=1}}}catch(e){}return r}}}catch(e){}
+/* (3.125.0b) the platform mark everywhere the market shows its own brand: pause page, join page, family notes, menu */
+{const MK=(c)=>`<img class="${c}" src="icons/fs-mark.png" alt="السوق العائلي" decoding="async">`;
+ try{const st=document.createElement("style");st.textContent='.v38-cl-logo:has(.fs-mkb){background:none!important;border:0!important;box-shadow:0 14px 40px rgba(0,0,0,.35)}.fs-mkb{width:100%;height:100%;display:block;object-fit:cover}.jp-mlg>.fs-mkb{border-radius:24%}.fs-mki{width:1.2em;height:1.2em;display:inline-block;vertical-align:middle;border-radius:24%;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.25)}';document.head.appendChild(st)}catch(e){}
+ const own=()=>{try{const c=S.cat;return !!c&&!c.logo&&(c.kind==="platform"||c.biz==="souq")}catch(e){return false}};
+ const fix=()=>{if(!own())return;
+  const cl=document.querySelector(".v38-cl-logo");if(cl&&!cl.querySelector("img"))cl.innerHTML=MK("fs-mkb");
+  const jm=document.querySelector("#jp .jp-mlg");if(jm&&!jm.querySelector("img"))jm.innerHTML=MK("fs-mkb");
+  document.querySelectorAll(".fam-i,.bq-i,.ji-i,#mn .mn-i[data-a=wlOpen]>span").forEach(e=>{if(!e.querySelector("img")&&e.textContent.trim()==="🏡")e.innerHTML=MK("fs-mki")})};
+ let q=0;try{new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{fix()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}}
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
