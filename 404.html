@@ -169,7 +169,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.125.0";
+ const v="3.127.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l sp-mk"><img src="icons/fs-mark.png" alt="" width="84" height="84"></div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -607,7 +607,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.125.0";
+const CAT_VER="3.127.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -8584,10 +8584,240 @@ try{if(typeof draw==="function"){const _d125=draw;draw=function(){const r=_d125.
  try{const st=document.createElement("style");st.textContent='.v38-cl-logo:has(.fs-mkb){background:none!important;border:0!important;box-shadow:0 14px 40px rgba(0,0,0,.35)}.fs-mkb{width:100%;height:100%;display:block;object-fit:cover}.jp-mlg>.fs-mkb{border-radius:24%}.fs-mki{width:1.2em;height:1.2em;display:inline-block;vertical-align:middle;border-radius:24%;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.25)}';document.head.appendChild(st)}catch(e){}
  const own=()=>{try{const c=S.cat;return !!c&&!c.logo&&(c.kind==="platform"||c.biz==="souq")}catch(e){return false}};
  const fix=()=>{if(!own())return;
+  /* the header mark on every platform page (all products, sections, search…), never on a partner's store page */
+  try{const lg=document.querySelector("#app header.top .logo");if(lg&&!S.st&&!lg.querySelector(".fs-mk,img")&&window.__lgT){lg.replaceChildren(window.__lgT.content.cloneNode(true));lg.classList.add("fs-logo","mlg-hd");lg.dataset.fs=1}}catch(e){}
   const cl=document.querySelector(".v38-cl-logo");if(cl&&!cl.querySelector("img"))cl.innerHTML=MK("fs-mkb");
   const jm=document.querySelector("#jp .jp-mlg");if(jm&&!jm.querySelector("img"))jm.innerHTML=MK("fs-mkb");
   document.querySelectorAll(".fam-i,.bq-i,.ji-i,#mn .mn-i[data-a=wlOpen]>span").forEach(e=>{if(!e.querySelector("img")&&e.textContent.trim()==="🏡")e.innerHTML=MK("fs-mki")})};
  let q=0;try{new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{fix()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}}
+
+/* ===== (3.126.0) 🪶 نسخ مصغّرة أخف: 360 بكسل بدل 480 (نحو 18 ك.ب بدل 60) — نفس الشكل في البطاقات وربع التحميل ===== */
+/* a partner's new photo: its small copy is made at 360 px */
+{const _it=imThumb;imThumb=function(d,mx,q){if(mx===480){mx=360;q=.72}return _it.call(this,d,mx,q)}}
+/* when the catalog says «ts: 2» every small copy is the new light one: it is asked for by a new address (?s=2),
+   so no phone or CDN keeps showing the old heavy copy it remembered under the old address */
+let IM_TS=0;
+{const _n=imNorm;imNorm=function(c){try{if(c&&typeof c==="object"&&Array.isArray(c.products)&&c.__imN!==IMV)IM_TS=c.ts===2?1:0}catch(e){}return _n.apply(this,arguments)}}
+{const _p=imP;imP=function(u){const x=_p.apply(this,arguments);if(x&&x.t&&IM_TS)x.t+="?s=2";return x}}
+/* a copy that did not show still falls back to its picture (the fallback map is kept by the plain address too) */
+{const _f=window.__imgFix;window.__imgFix=function(i){try{const b=imStrip(i.currentSrc||i.src||"");if(b.indexOf("_t.jpg?")>0){const k=b.split("?")[0];const f=IMB.full[k+"?s=2"];if(f&&!IMB.full[k])IMB.full[k]=f}}catch(e){}return _f.apply(this,arguments)}}
+
+/* ===== (3.127.0) 🎬 محرّك الحركات والتأثيرات البصرية — مكوّن مركزي واحد =====
+   Motion and effects for «السوق العائلي», ported to plain JavaScript from React Bits (https://reactbits.dev, github.com/DavidHDev/react-bits).
+   React Bits — Copyright (c) 2026 David Haz — MIT + Commons Clause: used here as part of this website only; the components are not sold or redistributed on their own.
+   Every effect is switched on/off, timed and scoped from «إدارة أعمالي» (catalog «fx»). Nothing here changes data, prices, orders or a button's action:
+   effects are drawn on top, after the action has already run. Reduced-motion turns everything off; weak devices never run the heavy backgrounds. */
+const FX_DEF={
+ page:{g:"open",n:"فتح الصفحات والانتقال",rb:"Animated Content",on:1},
+ cards:{g:"show",n:"ظهور المنتجات بالتتابع",rb:"Fade Content",on:1},
+ stores:{g:"show",n:"ظهور المتاجر والأقسام",rb:"Fade Content",on:1},
+ spark:{g:"btn",n:"شرارات عند الضغط",rb:"Click Spark",on:1},
+ glare:{g:"btn",n:"لمعة الأزرار (الكمبيوتر)",rb:"Glare Hover",on:1},
+ star:{g:"btn",n:"حدّ مضيء للعروض والمميز",rb:"Star Border",on:1},
+ fly:{g:"cart",n:"طيران المنتج إلى السلة",rb:"حركة خاصة",on:1},
+ counter:{g:"cart",n:"عدّاد إجمالي السلة",rb:"Counter",on:1},
+ status:{g:"done",n:"علامة نجاح الطلب",rb:"Status Mark",on:1},
+ send:{g:"done",n:"طائرة الإرسال",rb:"Fold Send",on:1},
+ check:{g:"done",n:"مربعات الاختيار",rb:"Spring Check",on:1},
+ reveal:{g:"scroll",n:"عناوين الأقسام أثناء التمرير",rb:"Scroll Reveal",on:1},
+ shiny:{g:"text",n:"لمعة الاسم ونسبة الخصم",rb:"Shiny Text",on:1},
+ blur:{g:"text",n:"عناوين الترحيب والانضمام",rb:"Blur Text",on:1},
+ rotate:{g:"text",n:"أقسام السوق تحت الاسم",rb:"Rotating Text",on:1},
+ count:{g:"text",n:"عدّ الأرقام",rb:"Count Up",on:1},
+ aurora:{g:"bg",n:"شفق أخضر وذهبي أعلى الصفحة",rb:"Soft Aurora",on:0,heavy:1},
+ grain:{g:"bg",n:"تدرج صفحة الانضمام",rb:"Grainient",on:0},
+ spot:{g:"card",n:"ضوء يتبع المؤشر (الكمبيوتر)",rb:"Spotlight Card",on:1},
+ tilt:{g:"card",n:"ميل صورة المنتج (الكمبيوتر)",rb:"Tilted Card",on:1},
+ skel:{g:"load",n:"لمعة الصور أثناء التحميل",rb:"Shiny Text",on:1},
+ menu:{g:"menu",n:"قائمة السوق بالتتابع",rb:"Staggered Menu",on:1},
+ toast:{g:"menu",n:"رسائل تُسحب للإغلاق",rb:"Swipe Toast",on:1},
+ flap:{g:"offer",n:"عدّاد نهاية العرض",rb:"Split Flap Text",on:1},
+ loop:{g:"offer",n:"شريط المتاجر المتحرك",rb:"Logo Loop",on:0},
+ dust:{g:"offer",n:"غبار ذهبي للمناسبات",rb:"Particles",on:0,heavy:1}};
+const FX_G={open:"فتح الصفحات",show:"ظهور المنتجات والمتاجر",btn:"الأزرار",cart:"الإضافة إلى السلة",done:"نجاح الطلب والحفظ",scroll:"التمرير",text:"العناوين والنصوص",bg:"الخلفيات",card:"البطاقات",load:"التحميل والانتظار",menu:"القوائم والرسائل",offer:"العروض والمناسبات"};
+const FX_PAGES={home:"الرئيسية",store:"المتجر",product:"المنتج",cart:"السلة",join:"الانضمام",merchant:"بوابة التاجر"};
+const FX={cfg:null,key:"",low:false,rm:false};
+/* the settings: defaults + what the owner saved */
+function fxCfg(c){const s=(c&&c.fx)||{};const e={};for(const k in FX_DEF){const d=FX_DEF[k],o=(s.e||{})[k]||{};e[k]={on:o.on==null?d.on:+o.on,sp:Math.min(2,Math.max(.5,+o.sp||1)),in:Math.min(3,Math.max(1,+o.in||2)),pg:Array.isArray(o.pg)&&o.pg.length?o.pg:"all",from:o.from||"",to:o.to||""}}return{on:s.on==null?1:+s.on,e}}
+try{FX.rm=matchMedia("(prefers-reduced-motion: reduce)").matches;matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",m=>{FX.rm=m.matches;fxApply()})}catch(e){}
+/* weak device: few cores, little memory, or «save data» — no heavy backgrounds there */
+try{const n=navigator;FX.low=(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||!!(n.connection&&n.connection.saveData)}catch(e){}
+const FX_HOVER=(()=>{try{return matchMedia("(hover:hover) and (pointer:fine)").matches}catch(e){return false}})();
+function fxPage(){try{if(document.querySelector("#jp"))return"join";if(document.getElementById("mxs_l")||(typeof Q!=="undefined"&&Q.get("m")))return"merchant";
+ const sc=document.querySelector("#scrim .sheet");if(sc){if(sc.querySelector("#tot"))return"cart";if(sc.querySelector(".gl,.pd-img"))return"product"}
+ if(typeof S!=="undefined"&&S.st)return"store"}catch(e){}return"home"}
+function fxOn(k){const c=FX.cfg;if(!c||!c.on||FX.rm)return false;const e=c.e[k];if(!e||!e.on)return false;if(FX_DEF[k].heavy&&FX.low)return false;
+ if(e.pg!=="all"&&!e.pg.includes(fxPage()))return false;
+ if(k==="dust"){const d=new Date().toISOString().slice(0,10);if(e.from&&d<e.from)return false;if(e.to&&d>e.to)return false}return true}
+const fxSp=k=>(FX.cfg&&FX.cfg.e[k]?FX.cfg.e[k].sp:1),fxIn=k=>(FX.cfg&&FX.cfg.e[k]?FX.cfg.e[k].in:2);
+const FX_GOLD="#d4a23d";
+/* ---------- the styles every effect uses (scoped by html.fxo-<key>) ---------- */
+const FX_CSS=`
+@keyframes fxIn{from{opacity:0;transform:translateY(var(--fx-d,10px))}to{opacity:1;transform:none}}
+@keyframes fxShine{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes fxBump{0%{transform:scale(1)}35%{transform:scale(1.35)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes fxSpring{0%{transform:scale(.6)}55%{transform:scale(1.18)}80%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+@keyframes fxRing{from{transform:scale(.4);opacity:0}60%{transform:scale(1.08);opacity:1}to{transform:scale(1);opacity:1}}
+@keyframes fxStar{to{--fx-a:360deg}}
+@keyframes fxFuse{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes fxLoop{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes fxGrain{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@property --fx-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+html.fxo-cards .px-rv{filter:blur(calc(var(--fx-in-cards,2) * 2px))}
+html.fxo-cards .px-rv.px-in{filter:none;transition:opacity calc(.55s / var(--fx-sp-cards,1)) ease,transform calc(.55s / var(--fx-sp-cards,1)) cubic-bezier(.2,.8,.2,1),filter calc(.5s / var(--fx-sp-cards,1)) ease;transition-delay:calc(var(--fx-i,0) * 45ms / var(--fx-sp-cards,1))}
+.fx-glare-on{position:relative;overflow:hidden}
+.fx-glare-on>.fx-gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(-30deg,transparent 35%,rgba(255,255,255,calc(var(--fx-in-glare,2) * .14)) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;transition:background-position calc(.65s / var(--fx-sp-glare,1)) ease}
+.fx-glare-on:hover>.fx-gl{background-position:-50% 0}
+html.fxo-star .fs-pct,html.fxo-star .st-c.fx-feat{position:relative;isolation:isolate}
+html.fxo-star .fs-pct::after,html.fxo-star .st-c.fx-feat::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--fx-a),transparent 0 72%,${FX_GOLD} 82%,#fff6d6 86%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:fxStar calc(3.2s / var(--fx-sp-star,1)) linear infinite;pointer-events:none;z-index:-1}
+html.fxo-shiny header.top .sname.fx-sh{background:linear-gradient(110deg,currentColor 38%,#f7d27a 50%,currentColor 62%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxShine calc(5s / var(--fx-sp-shiny,1)) linear infinite}
+html.fxo-shiny .fs-pct{background-image:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);background-size:250% 100%;animation:fxShine calc(3.5s / var(--fx-sp-shiny,1)) linear infinite}
+html.fxo-status .ok-ico{animation:fxRing calc(.55s / var(--fx-sp-status,1)) cubic-bezier(.2,.9,.3,1.3) both}
+html.fxo-status .ok-ico svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:fxDraw calc(.45s / var(--fx-sp-status,1)) calc(.35s / var(--fx-sp-status,1)) ease forwards}
+html.fxo-check input[type=checkbox]:checked{animation:fxSpring calc(.38s / var(--fx-sp-check,1)) ease}
+html.fxo-skel .ph:has(img.wait),html.fxo-skel .ph.fx-wait{background-image:linear-gradient(110deg,transparent 30%,color-mix(in srgb,#fff 55%,transparent) 50%,transparent 70%);background-size:250% 100%;animation:fxShine calc(1.3s / var(--fx-sp-skel,1)) linear infinite}
+html[data-theme=dark].fxo-skel .ph:has(img.wait){background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%)}
+html.fxo-menu #mn .mn-i{animation:fxIn calc(.32s / var(--fx-sp-menu,1)) cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--fx-i,0) * 35ms / var(--fx-sp-menu,1));--fx-d:8px}
+html.fxo-toast #pt-toast{overflow:hidden;touch-action:pan-y;cursor:grab;transition:transform .2s,opacity .2s}
+html.fxo-toast #pt-toast::after{content:"";position:absolute;inset-inline:10px;bottom:3px;height:2px;border-radius:2px;background:${FX_GOLD};transform-origin:inline-start;animation:fxFuse 3.2s linear forwards}
+html.fxo-grain #jp .jp-hero{background:linear-gradient(120deg,#0f3d2e,#1e6b4f,#b8902f,#0f3d2e);background-size:300% 300%;animation:fxGrain calc(18s / var(--fx-sp-grain,1)) ease infinite}
+html.fxo-grain #jp .jp-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(var(--fx-in-grain,2) * .06);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.fx-spot{position:relative}.fx-spot>.fx-sl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,${FX_GOLD} calc(var(--fx-in-spot,2) * 9%),transparent),transparent 70%);z-index:3}
+.fx-spot:hover>.fx-sl{opacity:1}
+.fx-rw{display:inline-block;white-space:pre}
+.fx-rot{display:inline-block;transition:opacity .3s,transform .3s}
+.fx-loop{overflow:hidden;margin:6px 0 2px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.fx-loop>div{display:flex;gap:10px;width:max-content;animation:fxLoop calc(28s / var(--fx-sp-loop,1)) linear infinite}.fx-loop:hover>div,.fx-loop:active>div{animation-play-state:paused}
+.fx-loop span{white-space:nowrap;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.fx-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:calc(var(--fx-in-x,2) * .3)}
+header.top.fx-hasbg>.wrap{position:relative;z-index:1}
+#fx-spark{position:fixed;inset:0;pointer-events:none;z-index:9998}
+.fx-fly{position:fixed;z-index:9997;pointer-events:none;border-radius:14px;object-fit:cover;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.fx-flap{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:4px 0 2px;font-size:10.5px;color:var(--muted)}.fx-flap .fl-s{flex:1 1 100%;font-size:11px}.fx-flap small{font-size:10px;margin-inline-start:1px}
+.fx-flap .fl-u{display:inline-flex;gap:2px;align-items:center}.fx-flap .fl-n{display:inline-flex;gap:1px;direction:ltr}.fx-flap .fl-d{display:inline-block;min-width:10px;padding:1px 1.5px;border-radius:3px;background:#1d2420;color:#f7d27a;font:700 11px/1.25 ui-monospace,Menlo,monospace;text-align:center;direction:ltr;transform-origin:50% 50%;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)}
+html[data-theme=dark] .fx-flap .fl-d{background:#f3ead6;color:#5a3d0b}
+.fx-flap .fl-d.fl-go{animation:fxFlip calc(.42s / var(--fx-sp-flap,1)) ease}.fx-flap .fl-s{font-weight:700;color:var(--ink)}
+@keyframes fxFlip{0%{transform:rotateX(0)}45%{transform:rotateX(88deg)}55%{transform:rotateX(-88deg)}100%{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.fx-loop>div{animation:none}}
+`;
+{const st=document.createElement("style");st.id="fx-css";st.textContent=FX_CSS;document.head.appendChild(st)}
+/* ---------- apply: html classes + speed / intensity variables ---------- */
+function fxApply(){try{const h=document.documentElement;const c=FX.cfg;
+ for(const k in FX_DEF){const on=fxOn(k);h.classList.toggle("fxo-"+k,on);if(c&&c.e[k]){h.style.setProperty("--fx-sp-"+k,c.e[k].sp);h.style.setProperty("--fx-in-"+k,c.e[k].in)}}
+ fxBg()}catch(e){}}
+/* ---------- 1) page entrance (Animated Content) ---------- */
+function fxPageIn(){if(!fxOn("page"))return;const k=fxPage()+"|"+(typeof S!=="undefined"?[S.st||"",S.c||"",S.view||""].join("|"):"");if(k===FX.key)return;const first=!FX.key;FX.key=k;if(first)return;
+ const d=6*fxIn("page"),ms=300/fxSp("page");document.querySelectorAll("#app main.wrap,#app #pfs").forEach(el=>{try{el.animate([{opacity:0,transform:`translateY(${d}px)`},{opacity:1,transform:"none"}],{duration:ms,easing:"cubic-bezier(.2,.8,.2,1)"})}catch(e){}})}
+/* ---------- 2) cards and stores one after another (Fade Content) ---------- */
+let fxCi=0,fxCt=0;const FX_CNT=new Set();
+function fxCards(){if(fxOn("cards")){document.querySelectorAll(".card.px-rv:not([data-fxi])").forEach(c=>{const now=Date.now();if(now-fxCt>600)fxCi=0;fxCt=now;c.dataset.fxi=1;c.style.setProperty("--fx-i",Math.min(11,fxCi++))})}
+ if(fxOn("stores")){const L=[...document.querySelectorAll(".st-c:not([data-fxs]),.fs-dept:not([data-fxs])")];if(L.length){const ms=380/fxSp("stores"),d=5*fxIn("stores");
+  const io=new IntersectionObserver((es)=>{let i=0;for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);const el=e.target;try{el.animate([{opacity:0,transform:`translateY(${d}px) scale(.98)`,filter:"blur(3px)"},{opacity:1,transform:"none",filter:"none"}],{duration:ms,delay:Math.min(8,i++)*50/fxSp("stores"),easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}catch(x){}}},{rootMargin:"0px 0px -5% 0px"});
+  L.forEach(el=>{el.dataset.fxs=1;io.observe(el)})}}}
+/* ---------- 3) click spark (Click Spark) ---------- */
+function fxSpark(x,y){if(!fxOn("spark"))return;let cv=document.getElementById("fx-spark");if(!cv){cv=document.createElement("canvas");cv.id="fx-spark";document.body.appendChild(cv)}
+ const dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);
+ const n=4+2*fxIn("spark"),R=14+6*fxIn("spark"),dur=420/fxSp("spark"),t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/dur);g.clearRect(0,0,innerWidth,innerHeight);const e=1-Math.pow(1-p,3);g.strokeStyle=FX_GOLD;g.lineWidth=2;g.lineCap="round";g.globalAlpha=1-p;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const r1=R*e,r2=r1+8*(1-p);g.beginPath();g.moveTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);g.lineTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2);g.stroke()}
+  if(p<1)requestAnimationFrame(step);else g.clearRect(0,0,innerWidth,innerHeight)};requestAnimationFrame(step)}
+/* ---------- 6) the product flies to the basket ---------- */
+function fxFlyPrep(btn){if(!fxOn("fly"))return null;try{const card=btn.closest(".card,.sheet");const im=card&&card.querySelector(".ph img,.gl img,.pd-img img");
+  if(!im||!im.naturalWidth)return null;
+  const a=im.getBoundingClientRect();if(!a.width)return null;return{src:im.currentSrc||im.src,a}}catch(e){return null}}
+const fxCartEl=()=>{const c=[...document.querySelectorAll("[data-a=cart]")].find(e=>e.getBoundingClientRect().width>0);return c?(c.querySelector(".badge,b")||c):null};
+function fxFly(P,n){if(!P)return;try{const to=fxCartEl();if(!to){if((n||0)<6)setTimeout(()=>fxFly(P,(n||0)+1),70);return}const a=P.a,b=to.getBoundingClientRect();if(!b.width)return;const s=Math.min(a.width,a.height,120);
+  const f=document.createElement("img");f.className="fx-fly";f.src=P.src;f.alt="";Object.assign(f.style,{left:(a.left+a.width/2-s/2)+"px",top:(a.top+a.height/2-s/2)+"px",width:s+"px",height:s+"px"});document.body.appendChild(f);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),ms=620/fxSp("fly");
+  const an=f.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(.55)`,opacity:.95,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.12)`,opacity:.4}],{duration:ms,easing:"cubic-bezier(.45,0,.2,1)"});
+  an.onfinish=()=>{f.remove();try{to.animate([{transform:"scale(1)"},{transform:"scale(1.35)"},{transform:"scale(.92)"},{transform:"scale(1)"}],{duration:380})}catch(e){}};setTimeout(()=>f.remove(),ms+400)}catch(e){}}
+/* ---------- 7) basket total rolls (Counter) ---------- */
+function fxCounter(){if(!fxOn("counter"))return;const c=[...document.querySelectorAll("[data-a=cart]")].find(e=>e.getBoundingClientRect().width>0);const el=c&&[...c.querySelectorAll(".num")].pop();if(!el)return;const v=el.textContent;if(el.__fxv===undefined){el.__fxv=v;return}
+ if(el.__fxv!==v){const up=parseFloat(String(v).replace(/[^\d.]/g,""))>=parseFloat(String(el.__fxv).replace(/[^\d.]/g,""));el.__fxv=v;try{el.animate([{transform:`translateY(${up?60:-60}%)`,opacity:0},{transform:"none",opacity:1}],{duration:280/fxSp("counter"),easing:"cubic-bezier(.2,.8,.2,1)"})}catch(e){}}}
+/* ---------- 9) the paper plane on «send» (Fold Send) ---------- */
+function fxSend(btn){if(!fxOn("send")||btn.disabled)return;try{const r=btn.getBoundingClientRect();const p=document.createElement("div");p.innerHTML=`<svg viewBox="0 0 24 24" width="26" height="26" fill="${FX_GOLD}" aria-hidden="true"><path d="M2 11.5 21 3l-6.5 18-3.2-7.3z"/><path d="M11.3 13.7 21 3" stroke="#fff" stroke-width="1.2"/></svg>`;
+  Object.assign(p.style,{position:"fixed",left:(r.left+r.width/2-13)+"px",top:(r.top+r.height/2-13)+"px",zIndex:9997,pointerEvents:"none"});document.body.appendChild(p);
+  const rtl=document.documentElement.dir!=="ltr";const ms=800/fxSp("send");
+  const an=p.animate([{transform:"translate(0,0) rotate(0) scale(.6)",opacity:0},{transform:"translate(0,-8px) rotate(-8deg) scale(1)",opacity:1,offset:.2},{transform:`translate(${rtl?-160:160}px,-220px) rotate(${rtl?-35:15}deg) scale(.7)`,opacity:0}],{duration:ms,easing:"cubic-bezier(.4,0,.2,1)"});an.onfinish=()=>p.remove();setTimeout(()=>p.remove(),ms+300)}catch(e){}}
+/* ---------- 11) section titles word by word while scrolling (Scroll Reveal) — words, never letters, so Arabic stays joined ---------- */
+function fxWords(el,key,trigger){if(el.dataset.fxw||el.children.length||!el.textContent.trim())return;el.dataset.fxw=1;const txt=el.textContent;el.textContent="";const ws=txt.split(/(\s+)/);const sp=[];
+ for(const w of ws){if(!w)continue;if(/^\s+$/.test(w)){el.appendChild(document.createTextNode(w));continue}const s=document.createElement("span");s.className="fx-rw";s.textContent=w;el.appendChild(s);sp.push(s)}
+ const go=()=>{const ms=420/fxSp(key),bl=2*fxIn(key);sp.forEach((s,i)=>{try{s.animate([{opacity:0,filter:`blur(${bl*2}px)`,transform:"translateY(6px)"},{opacity:1,filter:"none",transform:"none"}],{duration:ms,delay:i*70/fxSp(key),easing:"ease-out",fill:"backwards"})}catch(e){}})};
+ if(trigger==="now")go();else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:"0px 0px -10% 0px"});io.observe(el)}}
+function fxText(){if(fxOn("reveal"))document.querySelectorAll("#pfs .st-ttl,#app main h2,.wl h2").forEach(el=>fxWords(el,"reveal"));
+ if(fxOn("blur"))document.querySelectorAll(".wl-hero h1,#jp .jp-hero h1").forEach(el=>fxWords(el,"blur","now"));
+ if(fxOn("shiny")){const n=document.querySelector("header.top .sname");if(n&&fxPage()==="home")n.classList.add("fx-sh");else if(n)n.classList.remove("fx-sh")}
+ /* Rotating Text: the market's sections, one after another, under the name (only where that line is empty) */
+ if(fxOn("rotate")&&fxPage()==="home"&&typeof S!=="undefined"&&S.cat&&S.cat.kind==="platform"){const sub=document.querySelector("header.top .ssub");
+  if(sub&&!sub.textContent.trim()&&!sub.querySelector(".fx-rot")){const cats=[...new Set((S.cat.products||[]).map(p=>p.category).filter(Boolean))].slice(0,8);if(cats.length>1){const s=document.createElement("span");s.className="fx-rot";s.textContent=cats[0];sub.appendChild(s);let i=0;
+   const tick=()=>{if(!s.isConnected||!fxOn("rotate"))return;i=(i+1)%cats.length;s.style.opacity=0;s.style.transform="translateY(-6px)";setTimeout(()=>{s.textContent=cats[i];s.style.transform="translateY(6px)";requestAnimationFrame(()=>{s.style.opacity=1;s.style.transform="none"})},300);setTimeout(tick,2600/fxSp("rotate"))};setTimeout(tick,2600/fxSp("rotate"))}}}
+ /* Count Up: «4 منتج» on the store cards counts up once when it appears */
+ if(fxOn("count"))document.querySelectorAll(".st-c>span:not([data-fxc])").forEach(el=>{el.dataset.fxc=1;const m=/^(\d+)(\D.*)$/.exec(el.textContent.trim());if(!m||+m[1]<2)return;const n=+m[1],rest=m[2];
+  /* once per store and number in a visit: a redraw (adding to the basket…) never counts again */const ck=((el.parentNode.querySelector("b")||{}).textContent||"")+"|"+n;if(FX_CNT.has(ck))return;FX_CNT.add(ck);
+  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();const t0=performance.now(),ms=900/fxSp("count");const st=t=>{const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+rest;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});io.observe(el)})}
+/* ---------- buttons: glare and the star border on featured stores ---------- */
+function fxButtons(){if(fxOn("glare")&&FX_HOVER)document.querySelectorAll(".add:not([data-fxg]),.btn.primary:not([data-fxg]),[data-a=send]:not([data-fxg])").forEach(b=>{b.dataset.fxg=1;b.classList.add("fx-glare-on");const g=document.createElement("i");g.className="fx-gl";g.setAttribute("aria-hidden","true");b.appendChild(g)});
+ if(fxOn("star")&&typeof S!=="undefined"&&S.cat){const f=((S.cat.featured||{}).stores)||[];if(f.length)document.querySelectorAll(".st-c[data-a=st]").forEach(c=>{const id=c.dataset.v||c.dataset.id||"";if(f.includes(id))c.classList.add("fx-feat")})}}
+/* ---------- cards: spotlight and tilt (desktop) ---------- */
+function fxCardsHover(){if(!FX_HOVER)return;if(fxOn("spot"))document.querySelectorAll(".st-c:not([data-fxp]),.card:not([data-fxp])").forEach(c=>{c.dataset.fxp=1;c.classList.add("fx-spot");const l=document.createElement("i");l.className="fx-sl";l.setAttribute("aria-hidden","true");c.appendChild(l)})}
+document.addEventListener("pointermove",e=>{if(!FX_HOVER)return;const c=e.target.closest&&e.target.closest(".fx-spot");if(c&&fxOn("spot")){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}
+ const im=e.target.closest&&e.target.closest("#scrim .gl,#scrim .pd-img");if(im&&fxOn("tilt")){const r=im.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,a=3*fxIn("tilt");im.style.transform=`perspective(900px) rotateX(${(-y*a).toFixed(2)}deg) rotateY(${(x*a).toFixed(2)}deg)`;im.style.transition="transform .12s";im.__fxt=1}},{passive:true});
+document.addEventListener("pointerout",e=>{const im=e.target.closest&&e.target.closest("#scrim .gl,#scrim .pd-img");if(im&&im.__fxt&&!im.contains(e.relatedTarget)){im.style.transform="";im.__fxt=0}},{passive:true});
+/* ---------- menu, toast ---------- */
+function fxMenu(){if(!fxOn("menu"))return;const m=document.getElementById("mn");if(!m||m.dataset.fxm)return;m.dataset.fxm=1;m.querySelectorAll(".mn-i").forEach((x,i)=>x.style.setProperty("--fx-i",Math.min(14,i)))}
+function fxToast(){if(!fxOn("toast"))return;const t=document.getElementById("pt-toast");if(!t||t.dataset.fxt)return;t.dataset.fxt=1;let x0=null,dx=0;
+ t.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;try{t.setPointerCapture(e.pointerId)}catch(_){}});
+ t.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;t.style.transform=`translateX(${dx}px)`;t.style.opacity=String(Math.max(.2,1-Math.abs(dx)/220))});
+ const end=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>80){t.style.transform=`translateX(${dx>0?400:-400}px)`;t.style.opacity="0";setTimeout(()=>t.remove(),200)}else{t.style.transform="";t.style.opacity=""}};t.addEventListener("pointerup",end);t.addEventListener("pointercancel",end)}
+/* ---------- Split Flap: «ينتهي العرض بعد …» on discounts with an end date (the discount's own end, from the program) ---------- */
+const fxEndOf=id=>{try{const p=(S.cat.products||[]).find(x=>x.id===id);if(!p||!p.offEnd||!(+p.was>+p.price))return 0;const t=Date.parse(p.offEnd);return t>Date.now()&&t-Date.now()<14*864e5?t:0}catch(e){return 0}};
+function fxFlapTxt(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;const p=n=>String(n).padStart(2,"0");return d?[d+"",p(h),p(m),p(x)]:[p(h),p(m),p(x)]}
+function fxFlapPaint(el){const t=+el.dataset.end;const v=fxFlapTxt(t-Date.now());const L=v.length===4?["ي","س","د","ث"]:["س","د","ث"];
+ if(!el.firstChild||el.dataset.n!=String(v.length)){el.dataset.n=v.length;el.innerHTML=`<span class="fl-s">${typeof LL==="function"?LL("ينتهي العرض بعد","Offer ends in"):"ينتهي العرض بعد"}</span>`+v.map((g,i)=>`<span class="fl-u" aria-hidden="true"><span class="fl-n">${[...g].map(c=>`<i class="fl-d">${c}</i>`).join("")}</span><small>${L[i]}</small></span>`).join("");el.setAttribute("role","timer")}
+ else{const us=el.querySelectorAll(".fl-u");v.forEach((g,i)=>{const ds=us[i]?us[i].querySelectorAll(".fl-d"):[];[...g].forEach((c,j)=>{const d=ds[j];if(d&&d.textContent!==c){d.textContent=c;d.classList.remove("fl-go");void d.offsetWidth;d.classList.add("fl-go")}})})}
+ el.setAttribute("aria-label",(typeof LL==="function"?LL("ينتهي العرض بعد ","Offer ends in "):"ينتهي العرض بعد ")+v.join(":"))}
+function fxFlap(){if(!fxOn("flap")){document.querySelectorAll(".fx-flap").forEach(e=>e.remove());return}
+ document.querySelectorAll(".card[data-pid]").forEach(c=>{if(c.querySelector(".fx-flap"))return;const t=fxEndOf(c.dataset.pid);if(!t)return;const at=c.querySelector(".fs-ow")||c.querySelector(".pr");if(!at)return;const el=document.createElement("div");el.className="fx-flap";el.dataset.end=t;at.insertAdjacentElement(at.classList.contains("fs-ow")?"afterend":"beforebegin",el);fxFlapPaint(el)})}
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll(".fx-flap").forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(+el.dataset.end<=Date.now()){el.remove();return}fxFlapPaint(el)})},1000);
+/* ---------- the stores' strip (Logo Loop) ---------- */
+function fxLoop(){const old=document.querySelector("#pfs .fx-loop");if(!fxOn("loop")||typeof S==="undefined"||!S.cat){if(old)old.remove();return}const ttl=document.querySelector("#pfs .st-ttl");const L=(S.cat.stores||[]).map(s=>s.name).filter(Boolean);
+ if(!ttl||L.length<5||old)return;const esc2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const row=L.map(n=>`<span>${esc2(n)}</span>`).join("");
+ ttl.insertAdjacentHTML("afterend",`<div class="fx-loop" aria-hidden="true"><div>${row}${row}</div></div>`)}
+/* ---------- heavy backgrounds: soft aurora (WebGL) and gold dust (2D) in the top bar — paused off screen / tab hidden ---------- */
+const FXB={cv:null,kind:"",raf:0,vis:true,gl:null,t0:0,prog:null,pts:null};
+function fxBg(){const want=fxOn("aurora")?"aurora":fxOn("dust")?"dust":"";const hd=document.querySelector("#app header.top");
+ if(FXB.cv&&(!want||FXB.kind!==want||!FXB.cv.isConnected||FXB.cv.parentNode!==hd)){cancelAnimationFrame(FXB.raf);FXB.cv.remove();FXB.cv=null;FXB.gl=null;FXB.kind="";if(hd)hd.classList.remove("fx-hasbg")}
+ if(!want||!hd||FXB.cv)return;const cv=document.createElement("canvas");cv.className="fx-cv";cv.setAttribute("aria-hidden","true");cv.style.setProperty("--fx-in-x",fxIn(want));hd.classList.add("fx-hasbg");if(getComputedStyle(hd).position==="static")hd.style.position="relative";hd.prepend(cv);FXB.cv=cv;FXB.kind=want;FXB.t0=performance.now();
+ if(want==="aurora"&&!fxAuroraInit(cv)){cv.remove();FXB.cv=null;hd.classList.remove("fx-hasbg");return}
+ if(want==="dust"){FXB.pts=Array.from({length:18+8*fxIn("dust")},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,v:.02+Math.random()*.05,p:Math.random()*6}))}
+ try{new IntersectionObserver(es=>{FXB.vis=es[0].isIntersecting;if(FXB.vis)fxBgLoop()}).observe(hd)}catch(e){}fxBgLoop()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)fxBgLoop()});
+function fxBgLoop(){cancelAnimationFrame(FXB.raf);const f=t=>{if(!FXB.cv||document.hidden||!FXB.vis)return;const cv=FXB.cv;const w=Math.max(1,cv.clientWidth*.5|0),h=Math.max(1,cv.clientHeight*.5|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const s=(t-FXB.t0)/1000*fxSp(FXB.kind);if(FXB.kind==="aurora")fxAuroraDraw(s,w,h);else fxDustDraw(s,w,h);FXB.raf=requestAnimationFrame(f)};FXB.raf=requestAnimationFrame(f)}
+function fxAuroraInit(cv){try{const gl=cv.getContext("webgl",{premultipliedAlpha:false,alpha:true,antialias:false});if(!gl)return false;
+  const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  /* soft aurora: layered noise bands in the platform's green and gold (after React Bits «Soft Aurora») */
+  const fs="precision mediump float;uniform vec2 r;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
+   "void main(){vec2 uv=gl_FragCoord.xy/r;float a=0.;for(int k=0;k<3;k++){float fk=float(k);a+=n(vec2(uv.x*3.+t*.08*(fk+1.),fk*7.+t*.05))*.5/(fk+1.);}float band=smoothstep(.15,.0,abs(uv.y-.55-.25*(a-.4)));"+
+   "vec3 c=mix(vec3(.18,.72,.52),vec3(.95,.78,.35),smoothstep(.3,.8,uv.x+.2*sin(t*.2)));gl_FragColor=vec4(c,band*.85);}";
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+  gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);FXB.gl=gl;FXB.prog={r:gl.getUniformLocation(pr,"r"),t:gl.getUniformLocation(pr,"t")};return true}catch(e){return false}}
+function fxAuroraDraw(s,w,h){const gl=FXB.gl;if(!gl)return;gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(FXB.prog.r,w,h);gl.uniform1f(FXB.prog.t,s);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function fxDustDraw(s,w,h){const g=FXB.cv.getContext("2d");g.clearRect(0,0,w,h);for(const p of FXB.pts){const y=((p.y-s*p.v)%1+1)%1,x=p.x+Math.sin(s*.6+p.p)*.02;g.globalAlpha=.35+.45*Math.abs(Math.sin(s*1.3+p.p));g.fillStyle="#f3cf73";g.beginPath();g.arc(x*w,y*h,p.r,0,7);g.fill()}}
+/* ---------- the clicks: effects run after the action (capture → the store's own handler already ran in the bubble phase or runs untouched) ---------- */
+document.addEventListener("click",e=>{try{const b=e.target.closest&&e.target.closest("button,a,[data-a]");if(!b)return;const a=b.dataset&&b.dataset.a;
+ if(a==="inc"||b.matches(".add,[data-a=send],.btn.primary,[data-a=jpSend],[data-a=jpNext]"))fxSpark(e.clientX||(b.getBoundingClientRect().left+20),e.clientY||(b.getBoundingClientRect().top+20));
+ if(a==="inc"&&b.closest(".card,.sheet")){const P=fxFlyPrep(b);if(P)setTimeout(()=>fxFly(P),0)}
+ if(a==="send")fxSend(b)}catch(x){}},true);
+/* ---------- one pass after every change of the page (batched once per frame) ---------- */
+let fxQ=0;function fxPass(){fxQ=0;try{fxApply();fxPageIn();fxCards();fxText();fxButtons();fxCardsHover();fxMenu();fxToast();fxCounter();fxLoop();fxFlap()}catch(e){}}
+try{new MutationObserver(rs=>{if(fxQ)return;if(!rs.some(r=>r.type!=="attributes"||(r.target!==document.documentElement&&!(r.target.classList&&r.target.classList.contains("fx-rot")))))return;fxQ=requestAnimationFrame(fxPass)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]})}catch(e){}
+/* the settings follow the catalog (and a preview from «إدارة أعمالي»: ?fxp=<settings>, applied to this page only) */
+function fxLoad(c){FX.cfg=fxCfg(c);try{const q=new URLSearchParams(location.search).get("fxp");if(q){const o=JSON.parse(decodeURIComponent(escape(atob(q))));FX.cfg=fxCfg({fx:o})}}catch(e){}fxPass()}
+if(typeof S!=="undefined"){let _fc=S.cat;fxLoad(_fc);try{const d=Object.getOwnPropertyDescriptor(S,"cat");if(d&&d.set){Object.defineProperty(S,"cat",{configurable:true,enumerable:true,get:d.get,set(v){d.set.call(S,v);fxLoad(v)}})}}catch(e){}}
+window.FXE={cfg:()=>FX.cfg,on:fxOn,page:fxPage,def:FX_DEF};
 
 /* ===== (3.74) ONE join form for merchants + «هل تحتاج إلى مساعدة في إنشاء متجرك؟» =====
    The join page form («اصنع متجرك» / «افتح متجرك الآن») stays the only registration form, unchanged. The separate
