@@ -1,11 +1,11 @@
-const C="site-3.128.0";
+const C="site-3.129.0";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icons/icon-192.png"])).catch(()=>{}))});
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n!=="push-cfg"&&n!=="img-v1").map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n!=="push-cfg"&&n!=="img-v1").map(n=>caches.delete(n)))).then(()=>caches.open("img-v1")).then(c=>c.keys().then(ks=>Promise.all(ks.filter(r=>new URL(r.url).origin===location.origin).map(r=>c.delete(r))))).catch(()=>{}).then(()=>self.clients.claim())));
 /* (3.89) صور المنتجات: تُنزَّل مرة واحدة ثم تُعرض من الجهاز فورًا */
 /* (3.109) a picture that did not show is removed from this phone's memory, so the next try is fresh */
 self.addEventListener("message",e=>{const d=e.data||{};if(d&&d.purge)e.waitUntil(caches.open("img-v1").then(c=>Promise.all([].concat(d.purge).slice(0,20).map(u=>c.delete(String(u))))).catch(()=>{}))});
 const trim=async c=>{const k=await c.keys();if(k.length>400)await Promise.all(k.slice(0,k.length-350).map(x=>c.delete(x)))};
-self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET"||q.destination!=="image"||!/^https?:/.test(q.url))return;
+self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET"||q.destination!=="image"||!/^https?:/.test(q.url)||new URL(q.url).origin===location.origin)return;
  e.stopImmediatePropagation();
  e.respondWith((async()=>{let c=null;try{c=await caches.open("img-v1");const hit=await c.match(q.url);if(hit)return hit}catch(x){}
   try{const r=await fetch(q.url,{mode:"cors",credentials:"omit"});
