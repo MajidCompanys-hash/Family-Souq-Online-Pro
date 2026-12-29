@@ -45,7 +45,7 @@
  window.__catPre={u,p:(async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const r=await fetch(U+"/rest/v1/catalog_live?select=biz,doc,published_at&biz=in.(%22%22"+(b?",%22"+b+"%22":"")+")",{headers:{apikey:K,Accept:"application/json"},cache:"no-cache",signal:ac.signal});clearTimeout(tm);
   if(r.ok){const L=await r.json();const h=b?L.find(x=>x.biz===b):L.find(x=>x.biz==="");/* (3.99.1) never another catalog in its place */
-   if(h&&h.doc&&h.doc.fast===true&&Array.isArray(h.doc.products)&&h.doc.products.length&&Date.now()-Date.parse(h.published_at)<9*60000)return new Response(JSON.stringify({ok:true,catalog:h.doc,src:"live"}),{status:200,headers:{"Content-Type":"application/json"}})}}catch(e){}return null})().then(async x=>{if(x)return x;try{if(!/catalog\.html$/.test(location.pathname)){const sb=(bz||"main").replace(/[^\w-]/g,"")||"main";if(localStorage.getItem("st_on_"+sb)==="1")return null;if(!(+localStorage.getItem("st_miss_"+sb)>Date.now())){const ac2=new AbortController(),t2=setTimeout(()=>ac2.abort(),700);const h=await fetch("data/"+sb+"/index.json",{method:"HEAD",cache:"no-cache",signal:ac2.signal}).catch(()=>null);clearTimeout(t2);if(h&&h.ok){try{localStorage.setItem("st_on_"+sb,"1")}catch(e){}return null}if(h&&h.status===404){try{localStorage.setItem("st_miss_"+sb,String(Date.now()+3600e3))}catch(e){}}}}}catch(e){}return fetch(u+"&t="+Date.now())}).catch(()=>null)}}catch(e){}})();
+   if(h&&h.doc&&h.doc.fast===true&&Array.isArray(h.doc.products)&&h.doc.products.length&&Date.now()-Date.parse(h.published_at)<9*60000)return new Response(window.__liveTxt=JSON.stringify({ok:true,catalog:h.doc,src:"live"}),{status:200,headers:{"Content-Type":"application/json"}})}}catch(e){}finally{window.__liveDone=1}return null})().then(async x=>{if(x)return x;try{if(!/catalog\.html$/.test(location.pathname)){const sb=(bz||"main").replace(/[^\w-]/g,"")||"main";if(localStorage.getItem("st_on_"+sb)==="1")return null;if(!(+localStorage.getItem("st_miss_"+sb)>Date.now())){const ac2=new AbortController(),t2=setTimeout(()=>ac2.abort(),700);const h=await fetch("data/"+sb+"/index.json",{method:"HEAD",cache:"no-cache",signal:ac2.signal}).catch(()=>null);clearTimeout(t2);if(h&&h.ok){try{localStorage.setItem("st_on_"+sb,"1")}catch(e){}return null}if(h&&h.status===404){try{localStorage.setItem("st_miss_"+sb,String(Date.now()+3600e3))}catch(e){}}}}}catch(e){}return fetch(u+"&t="+Date.now())}).catch(()=>null)}}catch(e){}})();
 </script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -169,7 +169,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.130.0";
+ const v="3.131.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l sp-mk"><img src="icons/fs-mark.png" alt="" width="84" height="84"></div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -607,7 +607,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.130.0";
+const CAT_VER="3.131.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -2142,7 +2142,7 @@ async function ptCheck(btn,auto){const st=document.querySelector(".rv-st");if(bt
   setTimeout(()=>ptCheck(null,true),700);clearInterval(window._ptT);window._ptT=setInterval(()=>{if(!document.hidden&&document.querySelector(".rv-box [data-a=ptChk]"))ptCheck(null,true);else if(!document.querySelector(".rv-box"))clearInterval(window._ptT)},60000)}}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="ptChk"]');if(b)ptCheck(b)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.querySelector(".rv-box [data-a=ptChk]"))ptCheck(null,true)});
-{let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{wzReq();wzCart()}catch(e){}try{wzJoin()}catch(e){}try{if(!window._jpTo&&document.getElementById("jp-form")){window._jpTo=1;jpToForm()}}catch(e){}},60)}).observe(document.body,{childList:true,subtree:true})}
+{let tm=0;new MutationObserver(()=>{try{const sh_=document.querySelector("#scrim .sheet");if(sh_&&!sh_.querySelector(".wz-p")&&sh_.querySelector("#f_name")){wzReq();wzCart()}}catch(e){}clearTimeout(tm);tm=setTimeout(()=>{try{wzReq();wzCart()}catch(e){}try{wzJoin()}catch(e){}try{if(!window._jpTo&&document.getElementById("jp-form")){window._jpTo=1;jpToForm()}}catch(e){}},60)}).observe(document.body,{childList:true,subtree:true})}
 /* clear a step's error as soon as the person types */
 document.addEventListener("input",e=>{const p=e.target.closest&&e.target.closest(".wz-p");if(p)wzErr(p,"")});
 /* 5) «انضم كعضو» invitation where everyone sees it: right under the stores title (dismissible for a week) */
@@ -2860,6 +2860,7 @@ let xlT=0;new MutationObserver(()=>{clearTimeout(xlT);xlT=setTimeout(xlSite,120)
    so the actual send is short. ===== */
 let fastW=0;const fastWake=()=>{if(Date.now()-fastW<240000)return;fastW=Date.now();try{fetch(API+"?action=ping&t="+Date.now(),{cache:"no-store"}).catch(()=>{})}catch(e){}};
 document.addEventListener("focusin",e=>{const t=e.target;if(t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&!/^(checkbox|radio|search)$/.test(t.type))))fastWake()});
+setTimeout(fastWake,2500);document.addEventListener("pointerdown",fastWake,{passive:true,capture:true});
 if(typeof pdOpen==="function"){const _p=pdOpen;pdOpen=function(){fastWake();return _p.apply(this,arguments)}}
 const FQ_K="qa_q";const fqGet=()=>{try{return JSON.parse(localStorage.getItem(FQ_K)||"[]")}catch(e){return[]}};const fqSet=l=>{try{localStorage.setItem(FQ_K,JSON.stringify(l.slice(-20)))}catch(e){}};
 async function fastPost(body,tries){let j=null;for(let i=0;i<(tries||3);i++){try{j=await apiP(body)}catch(e){j=null}if(j||!navigator.onLine)return j;await new Promise(r=>setTimeout(r,i?3000:1000))}return null}
@@ -4196,19 +4197,11 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 const SBP=(()=>{let c={"u":"https://lvupksocgkcshrssvnaf.supabase.co","k":"sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5"};try{const x=JSON.parse(localStorage.getItem("sbp")||"null");if(x&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(x.u)&&x.k)c=x}catch(e){}return c&&c.u&&c.k?c:null})();
 const SBC={src:"",at:0};
 {const _f=window.fetch.bind(window);window.fetch=async function(u,o){const s=String(u&&u.url||u||"");
- if(SBP&&(!o||!o.method||/^get$/i.test(o.method))&&/[?&]action=catalog(&|$)/.test(s)&&!/[?&]nosb=1/.test(s)){{const lv=await (async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
+ if(SBP&&(!o||!o.method||/^get$/i.test(o.method))&&/[?&]action=catalog(&|$)/.test(s)&&!/[?&]nosb=1/.test(s)){{const lv=(window.__liveDone===1&&(window.__liveDone=2))?(window.__liveTxt?new Response(window.__liveTxt,{status:200,headers:{"Content-Type":"application/json"}}):null):await (async()=>{try{const U="https://lvupksocgkcshrssvnaf.supabase.co",K="sb_publishable_zhH_ogVcQFZxIxHw49iteA_SnVz_0-5";const Q=new URLSearchParams(location.search);const b=(Q.get("b")||"").replace(/[^\w-]/g,"").slice(0,40);
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const r=await fetch(U+"/rest/v1/catalog_live?select=biz,doc,published_at&biz=in.(%22%22"+(b?",%22"+b+"%22":"")+")",{headers:{apikey:K,Accept:"application/json"},cache:"no-cache",signal:ac.signal});clearTimeout(tm);
   if(r.ok){const L=await r.json();const h=b?L.find(x=>x.biz===b):L.find(x=>x.biz==="");/* (3.99.1) never another catalog in its place */
    if(h&&h.doc&&h.doc.fast===true&&Array.isArray(h.doc.products)&&h.doc.products.length&&Date.now()-Date.parse(h.published_at)<9*60000)return new Response(JSON.stringify({ok:true,catalog:h.doc,src:"live"}),{status:200,headers:{"Content-Type":"application/json"}})}}catch(e){}return null})();if(lv)return lv}}
- if(0&&SBP&&(!o||!o.method||/^get$/i.test(o.method))&&/[?&]action=catalog(&|$)/.test(s)&&!/[?&]nosb=1/.test(s)){
-  try{const m=s.match(/[?&]b=([^&]*)/);const b=m?decodeURIComponent(m[1]):"";const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),3500);
-   const q=`${SBP.u}/rest/v1/catalog_docs?select=biz,doc,published_at&biz=in.(${encodeURIComponent(JSON.stringify(b))},%22%22)`;
-   const r=await _f(q,{headers:{apikey:SBP.k,Accept:"application/json"},cache:"no-cache",signal:ac.signal});clearTimeout(tm);
-   if(r.ok){const L=await r.json();const hit=(L||[]).find(x=>x.biz===b)||(L||[]).find(x=>x.biz==="");
-    if(hit&&hit.doc&&Array.isArray(hit.doc.products)){SBC.src="supabase";SBC.at=Date.parse(hit.published_at)||0;
-     return new Response(JSON.stringify({ok:true,catalog:hit.doc,src:"supabase"}),{status:200,headers:{"Content-Type":"application/json"}})}}}catch(e){}
-  SBC.src="google"}
- return _f(u,o)}}
+  return _f(u,o)}}
 
 /* ===== (3.46) partner login accounts and staff — upgrades the existing «دخول التاجر» sheet and the portal's «الحساب» tab:
    • the old link and the PIN keep working exactly as before;
@@ -6218,9 +6211,9 @@ function fsNowPaint(){const top=document.getElementById("fs-top");let c=document
  const n=FSNOW.n,txt=LL(n===1?"شخص واحد يتصفح السوق الآن":(n===2?"شخصان يتصفحان السوق الآن":`${n} ${n<=10?"أشخاص يتصفحون":"شخصًا يتصفحون"} السوق الآن`),n===1?"1 person browsing now":`${n} people browsing now`);
  const h=`<span class="d" aria-hidden="true"></span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.2c2.4.2 4.1 1.8 4.7 4.8"/></svg><span>${esc(txt)}</span>`;
  if(!c){c=document.createElement("div");c.id="fs-now";c.setAttribute("role","status");top.prepend(c)}else if(c.parentElement!==top)top.prepend(c);
- if(c.innerHTML!==h)c.innerHTML=h}
+ if(c.dataset.k!==h.length+txt||!c.firstChild){c.dataset.k=h.length+txt;c.innerHTML=h}}
 async function fsNowTick(){if(FSNOW.busy||!fsNowOn()||document.hidden)return fsNowPaint();FSNOW.busy=true;
- try{const r=await fetch(SBP.u+"/rest/v1/rpc/vis_now",{method:"POST",headers:{apikey:SBP.k,"Content-Type":"application/json"},body:"{}"});const j=r.ok?await r.json():null;FSNOW.n=j&&j.on?+j.n||0:null;FSNOW.at=Date.now()}catch(e){}finally{FSNOW.busy=false}fsNowPaint()}
+ try{const r=await fetch(SBP.u+"/rest/v1/rpc/vis_now",{method:"POST",headers:{apikey:SBP.k,"Content-Type":"application/json"},body:"{}"});const j=r.ok?await r.json():null;FSNOW.n=j&&j.on?+j.n||0:null}catch(e){}finally{FSNOW.at=Date.now();FSNOW.busy=false}fsNowPaint()}
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{if(fsNowOn()&&Date.now()-FSNOW.at>60000)fsNowTick();else fsNowPaint()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})}
 setInterval(fsNowTick,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-FSNOW.at>20000)fsNowTick()});
 document.head.insertAdjacentHTML("beforeend",`<style id="fs_now">
@@ -8581,7 +8574,7 @@ function rfMk(){if(MT||document.getElementById("rf-hx"))return;const w=document.
  if(ti)ti.after(d);else{const sp=w.querySelector(":scope>.sp");sp?sp.before(d):w.appendChild(d)}rfNow()}
 function rfNow(){const el=document.getElementById("rf-now");if(!el)return;let on=false,n=0;try{on=fsNowOn()&&FSNOW.n>=1;n=+FSNOW.n||0}catch(e){}
  if(!on){el.hidden=true;return}el.hidden=false;const h=`<span class="d" aria-hidden="true"></span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.2c2.4.2 4.1 1.8 4.7 4.8"/></svg><b class="rf-n">${n}</b><span class="rf-t">${LL("يتصفحون الآن","browsing now")}</span>`;
- el.setAttribute("aria-label",LL(n===1?"شخص واحد يتصفح السوق الآن":`${n} يتصفحون السوق الآن`,`${n} browsing now`));if(el.innerHTML!==h)el.innerHTML=h}
+ const k_=n+"|"+LL("ar","en");if(el.dataset.k!==k_||!el.firstChild){el.dataset.k=k_;el.setAttribute("aria-label",LL(n===1?"شخص واحد يتصفح السوق الآن":`${n} يتصفحون السوق الآن`,`${n} browsing now`));el.innerHTML=h}}
 /* the in-page pill moves to the top bar */
 try{if(typeof fsNowPaint==="function"){fsNowPaint=function(){try{document.getElementById("fs-now")?.remove()}catch(_){}rfMk();rfNow()}}}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rf]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
@@ -9354,45 +9347,9 @@ setTimeout(()=>{try{window.__ciDraw&&window.__ciDraw()}catch(e){}},1200);
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 
-<script>
-/* (3.86) 1) السلة لا تُمسح بسبب كتالوج ناقص  2) صندوق صادر: الطلب غير المؤكَّد يبقى محفوظًا حتى يُرسل */
-(()=>{try{
- const _d=rfDiff;rfDiff=function(a,b){const r=_d(a,b);return r.some(x=>x.why==="gone")?[]:r}; /* الخادم هو من يقرر التوفر */
- const K="outbox",_f=window.fetch;
- window.fetch=function(u,o){const p=_f.apply(this,arguments);
-  if(!(o&&o.method==="POST"&&typeof o.body==="string"&&o.body.indexOf('"action":"order"')>=0))return p;
-  const old=store.get(K,null);store.set(K,{u:String(u),body:o.body,ts:old&&old.body===o.body?old.ts:Date.now()});
-  p.then(r=>r.clone().json()).then(j=>{if(j&&(j.ok||j.error!=="server")){store.set(K,null);bar()}}).catch(()=>{});return p};
- function bar(msg){let d=document.getElementById("obx");const x=store.get(K,null);
-  if(!x&&!msg){d&&d.remove();return}
-  if(!d){d=document.createElement("div");d.id="obx";d.setAttribute("role","alert");d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:80;background:#fff4d6;color:#4a3500;border:1px solid #e2b64a;border-radius:14px;padding:12px;font-weight:700;text-align:center";document.body.appendChild(d)}
-  const b='style="margin:8px 4px 0;padding:8px 16px;border-radius:10px;border:1px solid #4a3500;background:#fff;color:#4a3500;font:inherit"';
-  if(msg){d.innerHTML=`${msg}<br><button id="obxC" ${b}>حسنًا</button>`;d.querySelector("#obxC").onclick=()=>d.remove();return}
-  const late=Date.now()-x.ts>19800000;
-  d.innerHTML=`${late?"لديك طلب قديم لم يتأكد وصوله. تأكد من المتجر قبل إعادة إرساله.":"لديك طلب لم يتأكد وصوله بعد."}<br><button id="obxS" ${b}>أرسله الآن</button><button id="obxD" ${b}>احذفه</button>`;
-  d.querySelector("#obxD").onclick=()=>{if(confirm("حذف الطلب المحفوظ؟")){store.set(K,null);bar()}};
-  d.querySelector("#obxS").onclick=async e=>{e.target.disabled=true;e.target.textContent="جارٍ الإرسال…";
-   try{const j=await(await _f(x.u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:x.body})).json();
-    if(j.ok){store.set(K,null);store.set("pend",null);S.cart={};saveCart();draw();bar("✓ وصل طلبك. رقم الطلب: "+esc(j.number))}
-    else if(j.error==="server"){bar()}
-    else{store.set(K,null);bar("لم يُقبل الطلب (قد يكون منتج نفد). راجع سلتك وأرسله من جديد.")}}
-   catch(err){bar()}}}
- document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-a="ordWa"]'))setTimeout(()=>{store.set(K,null);bar()},300)});
- window.addEventListener("online",()=>bar());setTimeout(()=>bar(),2500);
-}catch(e){console.error(e)}})();
-</script>
 
-<script>
-/* (3.88) علامة المالك: نجمة هادئة على منتجات متاجري الخاصة، تظهر فقط على جهاز فعّلها (اكتب «نجمتي» في البحث) */
-(()=>{try{
- const get=()=>{try{return localStorage.getItem("mine_star")==="1"}catch(e){return false}};let on=get();
- const st=document.createElement("style");st.textContent='.mine-s{position:relative}.mine-s::after{content:"✦";position:absolute;top:4px;left:6px;z-index:3;font-size:13px;line-height:1;color:#c9a227;opacity:.75;text-shadow:0 0 3px #fff;pointer-events:none}';document.head.appendChild(st);
- const _c=card;card=function(p){const h=_c.apply(this,arguments);
-  return on&&p&&(String(p.m||"").indexOf(PV_ID)===0||pvIs(p))?String(h).replace('class="','class="mine-s '):h};
- document.addEventListener("input",e=>{const i=e.target;if(!i||String(i.value).trim()!=="نجمتي")return;
-  on=!on;try{localStorage.setItem("mine_star",on?"1":"0")}catch(x){}i.value="";alert(on?"فُعّلت نجمة متاجرك على هذا الجهاز ✦":"أُخفيت النجمة");location.reload()},true);
-}catch(e){console.error(e)}})();
-</script>
+
+
 
 <script>
 /* (3.90) واجهة هادئة: خلفية بسيطة حتى تكتمل الصورة ثم تظهر بنعومة، وعند فتح المنتج تظهر الخفيفة فورًا إلى أن تكتمل الكبيرة */
@@ -9405,28 +9362,8 @@ setTimeout(()=>{try{window.__ciDraw&&window.__ciDraw()}catch(e){}},1200);
 }catch(e){console.error(e)}})();
 </script>
 
-<script>
-/* (3.94) تسخين السيرفر: يوقظ Apps Script أثناء التصفح فلا يبدأ باردًا عند إرسال الطلب */
-(()=>{try{let last=0;const warm=()=>{const n=Date.now();if(n-last<180000)return;const p=window.__catPre;if(!p||!p.u)return;last=n;
- fetch(p.u.replace(/action=catalog/,"action=ping"),{mode:"no-cors",cache:"no-store"}).catch(()=>{})};
- setTimeout(warm,2500);document.addEventListener("pointerdown",warm,{passive:true,capture:true})}catch(e){}})();
-</script>
 
-<script>
-/* (3.96) متاجر خاصة إضافية داخل المنصة: مدخل في الصفحة الرئيسية + صندوق الشرح، بنفس نظام «متجري الخاص» */
-(()=>{try{
- const ids=()=>((S.cat||{}).stores||[]).filter(s=>s&&String(s.id).indexOf(PV_ID+"-")===0);
- const _pd=pvDecor;pvDecor=function(){const sid=String(S.st||"");if(sid.indexOf(PV_ID+"-")!==0)return _pd.apply(this,arguments);
-  try{const s=stOf(sid);const h=document.querySelector("#pfs .st-h");if(!s||!h||h.dataset.pv)return;h.dataset.pv=1;
-   if(s.cover)h.insertAdjacentHTML("beforebegin",`<div class="pv-cov"><img src="${esc(s.cover)}" alt="" decoding="async"></div>`);
-   h.insertAdjacentHTML("afterend",`<div class="pv-box"><b>ℹ️ ${LL("كيف يعمل هذا المتجر؟","How does this store work?")}</b>${LL("نجلب منتجاته من موردين معتمدين. اطلب كالمعتاد، ونؤكد التوفر والسعر قبل تأكيد طلبك. لا دفع قبل ذلك.","We source its products from approved suppliers. Order as usual — we confirm availability and price before confirming your order. No payment before that.")}${s.pol||s.ret?`<div class="pv-who" style="margin:6px 0 0">${esc(s.pol||s.ret)}</div>`:""}</div>`)}catch(e){}};
- new MutationObserver(()=>{if(String(S.st||"").indexOf(PV_ID+"-")===0&&document.querySelector("#pfs .st-h:not([data-pv])"))pvDecor()}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
- const _fh=fsHome;fsHome=function(){const h=_fh.apply(this,arguments);try{if(!h)return h;let add="";
-  ids().forEach(s=>{const P=((S.cat||{}).products||[]).filter(p=>p.m===s.id&&!p.out);if(!P.length)return;
-   const ent=`<button class="pv-entry${s.cover?" has-cov":""}" data-a="st" data-v="${esc(s.id)}"${s.cover?` style="background-image:url('${esc(s.cover)}')"`:""}><span class="st-l">${mLogo(s)}</span><span><b>${esc(S.lang==="en"&&s.nameEn?s.nameEn:s.name)}</b><small>${esc(String(s.about||LL("منتجات مختارة نوفرها لك","Hand-picked products we source for you")).slice(0,90))}</small></span><span class="pv-go">${LL("تسوّق ›","Shop ›")}</span></button>`;
-   add+=ent+`<section class="fs-sec pv-sec"><div class="fs-row">${P.slice(0,12).map(p=>card(p)).join("")}</div></section>`});
-  return add?h.replace('<div id="fs-home">','<div id="fs-home">'+add):h}catch(e){return h}};
-}catch(e){console.error(e)}})();
-</script>
+
+
 </body>
 </html>
