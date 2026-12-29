@@ -28,7 +28,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com https://*.supabase.co; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co http://localhost:*; manifest-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<script>/* never inside someone else's frame (clickjacking) */if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script>
+<script>/* never inside someone else's frame (clickjacking) */if(window.top!==window.self){var so_=false;try{so_=window.top.location.origin===location.origin}catch(e){}if(!so_){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}}</script>
 <script>/* (3.68) fast start: (1) the site's plain address uses the store address remembered from the last visit, so the page
    is read once instead of twice (it is checked again in the background and corrected if the owner changed it);
    (2) the catalog is requested now, while the rest of the page is still being read. */
@@ -169,7 +169,7 @@ html body .ps-x{opacity:1;color:var(--muted)}
 #sp-w .sp-c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;opacity:.7;letter-spacing:.02em;direction:ltr}
 @keyframes spB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes spD{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sp-w .sp-l,#sp-w .sp-d i{animation:none}}`;document.head.appendChild(st);
- const v="3.131.0";
+ const v="3.132.0";
  (document.body||document.documentElement).insertAdjacentHTML("afterend",`<div id="sp-w" role="status" aria-live="polite"><div class="sp-l sp-mk"><img src="icons/fs-mark.png" alt="" width="84" height="84"></div><h1>${m[0]}</h1><p>${m[1]} 🛍️</p><div class="sp-d"><i></i><i></i><i></i></div><small>${m[2]}</small><div class="sp-c">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved${v?" · v"+v:""}</div></div>`);
  const t0=Date.now();let done=false;const hide=()=>{if(done)return;done=true;const el=document.getElementById("sp-w");if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),600)};
  const ready=()=>{const app=document.getElementById("app");const tx=app?app.textContent.trim():"";return !!(document.querySelector("header.top")||document.querySelector("#scrim .sheet")||(app&&tx&&tx!=="…"&&!/جارٍ التحميل|Loading/.test(tx)))};
@@ -191,7 +191,7 @@ const I={grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const r3=n=>Math.round((+n||0)*1000)/1000;
-const S={cat:null,lang:store.get("lang",/^ar/i.test(navigator.language||"ar")?"ar":"en"),view:store.get("view",""),q:"",c:"",cart:store.get("cart",{}),me:store.get("me",{}),last:store.get("last",null),modes:{}};
+const S={cat:null,lang:store.get("lang","ar"),view:store.get("view",""),q:"",c:"",cart:store.get("cart",{}),me:store.get("me",{}),last:store.get("last",null),modes:{}};
 try{const cp=Q.get("c");if(cp){const d=JSON.parse(decodeURIComponent(escape(atob(cp.replace(/-/g,"+").replace(/_/g,"/")))));const ph=String(d.ph||"").replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15).replace(/\D/g,"");const same=String(S.me.phone||"").replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15).replace(/\D/g,"").slice(-8)===ph.slice(-8);
  if(!same)S.me={...S.me,name:d.n||"",shop:d.sh||"",phone:d.ph||"",area:d.ci||S.me.area||"",address:same?S.me.address:""};else S.me={...S.me,name:S.me.name||d.n||"",shop:S.me.shop||d.sh||""};if(!S.me.name&&d.sh)S.me.name="";store.set("me",S.me)}}catch(e){}
 const t=k=>T[S.lang][k]||k;
@@ -266,10 +266,42 @@ async function send(){readMe();const tt=totals();const msg=$("#msg");msg.innerHT
    • a network failure is retried once by itself with the same order code (the server keeps one order per code — no duplicates);
    • every failure is noted on the server with its reason, so the store owner can see what went wrong. */
 function ordDiag(stage,error,extra){try{if(!API)return;fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true,body:JSON.stringify({action:"ordfail",stage:String(stage).slice(0,30),error:String(error||"").slice(0,200),cid:((store.get("pend",null)||{}).cid||""),n:Object.keys(S.cart||{}).length,ua:navigator.userAgent.slice(0,120),...(extra||{})})}).catch(()=>{})}catch(e){}}
-{const _f=window.fetch;window.fetch=function(u,o){const isOrd=o&&o.method==="POST"&&typeof o.body==="string"&&o.body.indexOf('"action":"order"')>=0;const p=_f.apply(this,arguments);if(!isOrd)return p;
- return p.then(r=>{if(!r.ok){ordDiag("http",String(r.status));}return r},e=>{ordDiag("net",String(e&&e.message||e));return new Promise(ok=>setTimeout(ok,2500)).then(()=>_f.call(window,u,o)).catch(e2=>{ordDiag("net2",String(e2&&e2.message||e2));throw e2})})}}
-{const _so=send;send=async function(){S._ordRes=null;const r=await _so.apply(this,arguments);try{const j=S._ordRes;const m=document.querySelector("#scrim #msg");const t=m&&m.querySelector(".err")?m.innerText.trim():"";
- if(j&&!j.ok)ordDiag("reject",j.error||"?");else if(!j&&t)ordDiag("client",t.slice(0,160));ordShow()}catch(e){}return r}}
+{const _f=window.fetch;window.fetch=function(u,o){const isOrd=o&&o.method==="POST"&&typeof o.body==="string"&&o.body.indexOf('"action":"order"')>=0;const p=_f.apply(this,arguments);if(!isOrd)return p;obxRec(u,o.body);
+ const fin=p.then(r=>{if(!r.ok){ordDiag("http",String(r.status));}return r},e=>{ordDiag("net",String(e&&e.message||e));return new Promise(ok=>setTimeout(ok,2500)).then(()=>_f.call(window,u,o)).catch(e2=>{ordDiag("net2",String(e2&&e2.message||e2));throw e2})});
+ fin.then(r=>r.clone().json()).then(j=>{if(j&&(j.ok||j.error!=="server"))obxClr();else setTimeout(()=>obxBar(),400)}).catch(()=>setTimeout(()=>obxBar(),400));return fin}}
+/* ===== (3.132) «طلب لم يتأكد وصوله» — the unconfirmed-order box, inside the main code (the old 3.86 copy never ran).
+   Every order send is remembered on this phone until the server answers. If the connection drops and no answer comes,
+   a bar offers «أرسله الآن» / «احذفه». Sending again is safe: the order keeps its id, so the server never records it twice. ===== */
+const OBX_K="outbox";
+const obxRec=(u,body)=>{try{const old=store.get(OBX_K,null);store.set(OBX_K,{u:String(u),body,ts:old&&old.body===body?old.ts:Date.now()})}catch(e){}};
+const obxClr=()=>{try{store.set(OBX_K,null)}catch(e){}obxBar()};
+function obxBar(msg,ico){let d=document.getElementById("obx");let x=null;try{x=store.get(OBX_K,null)}catch(e){}
+ if(!x&&!msg){if(d)d.remove();return}
+ if(!d){d=document.createElement("div");d.id="obx";d.setAttribute("role","alert");document.body.appendChild(d)}
+ if(msg){d.className=ico==="bad"?"obx-bad":"obx-ok";d.innerHTML=`<span class="obx-i" aria-hidden="true">${ico==="bad"?"⚠️":"✅"}</span><div class="obx-t"><b>${msg}</b></div><div class="obx-b"><button type="button" class="btn sm sec" data-a="obxOk">${LL("حسنًا","OK")}</button></div>`;return}
+ const late=Date.now()-(+x.ts||0)>5.5*3600e3;d.className="";
+ d.innerHTML=`<span class="obx-i" aria-hidden="true">⚠️</span><div class="obx-t"><b>${late?LL("لديك طلب قديم لم يتأكد وصوله","An older order was not confirmed"):LL("لديك طلب لم يتأكد وصوله بعد","Your order is not confirmed yet")}</b><small>${late?LL("تأكد من المتجر قبل إعادة إرساله.","Check with the store before sending it again."):LL("ربما انقطع الاتصال لحظة الإرسال. أعد إرساله — لن يُسجَّل الطلب مرتين.","The connection may have dropped. Send it again — it will not be recorded twice.")}</small></div><div class="obx-b"><button type="button" class="btn sm primary" data-a="obxSend">${LL("أرسله الآن","Send it now")}</button><button type="button" class="btn sm sec" data-a="obxDel">${LL("احذفه","Delete it")}</button></div>`}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a=obxOk],[data-a=obxDel],[data-a=obxSend]");if(!b)return;const a=b.dataset.a;
+ if(a==="obxOk"){const d=document.getElementById("obx");if(d)d.remove();obxBar();return}
+ if(a==="obxDel"){if(confirm(LL("حذف الطلب المحفوظ؟","Delete the saved order?")))obxClr();return}
+ let x=null;try{x=store.get(OBX_K,null)}catch(_){}if(!x){obxBar();return}b.disabled=true;b.textContent=LL("جارٍ الإرسال…","Sending…");
+ try{const j=await(await fetch(x.u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:x.body})).json();
+  if(j&&j.ok){try{store.set(OBX_K,null);store.set("pend",null);S.cart={};saveCart();draw()}catch(_){}obxBar(`${LL("وصل طلبك. رقم الطلب:","Your order arrived. Order no:")} <span class="num">${esc(j.number||"")}</span>`)}
+  else if(j&&j.error==="server")obxBar();
+  else{try{store.set(OBX_K,null)}catch(_){}obxBar(LL("لم يُقبل الطلب (ربما نفد منتج). راجع سلتك وأرسله من جديد.","The order was not accepted (an item may be sold out). Review your basket and send it again."),"bad")}}
+ catch(err){obxBar()}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-a="ordWa"]'))setTimeout(obxClr,300)});
+addEventListener("online",()=>obxBar());setTimeout(()=>{try{obxBar()}catch(e){}},2500);
+document.head.insertAdjacentHTML("beforeend",`<style id="obx_css">
+#obx{position:fixed;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:85;max-width:640px;margin-inline:auto;display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:16px;
+ border:1px solid color-mix(in srgb,#d98a00 55%,var(--line));background:color-mix(in srgb,#d98a00 14%,var(--card));color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#obx.obx-ok{border-color:color-mix(in srgb,#22a35a 50%,var(--line));background:color-mix(in srgb,#22a35a 12%,var(--card))}
+#obx .obx-i{font-size:22px;line-height:1}#obx .obx-t{flex:1;min-width:190px;display:grid;gap:3px}#obx .obx-t b{font-size:14.5px}#obx .obx-t small{font-size:12.5px;color:var(--muted)}
+#obx .obx-b{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:520px){#obx .obx-b{width:100%}#obx .obx-b .btn{flex:1}}
+</style>`);
+
+
 function ordShow(){const sh=document.querySelector("#scrim .sheet");const m=sh&&sh.querySelector("#msg");if(!sh||!m)return;const old=sh.querySelector(".ord-al");
  if(!m.querySelector(".err"))return;
  const html=`<div class="ord-al" role="alert">${m.innerHTML}${m.querySelector(".note")?"":`<div class="note">${LL("لم يصل طلبك بعد. اضغط «إعادة المحاولة»، أو أرسله عبر واتساب.","Your order has not arrived yet. Press «Try again», or send it on WhatsApp.")}</div>`}<div class="ord-al-b"><button type="button" class="btn primary" data-a="send">${LL("إعادة المحاولة","Try again")}</button>${(S.cat&&S.cat.wa&&!m.querySelector(".wa"))?`<button type="button" class="btn wa" data-a="ordWa">${LL("إرسال عبر واتساب","Send on WhatsApp")}</button>`:""}</div></div>`;
@@ -518,7 +550,7 @@ function payClean(){try{const u=new URL(location.href);["pay","ord"].forEach(k=>
 async function payStart(no){const ov=document.createElement("div");ov.className="pay-ov";ov.innerHTML=`<div><div class="spin"></div><b>${LL("جارٍ تحويلك إلى صفحة الدفع الآمنة…","Opening the secure payment page…")}</b><span> Apple Pay · Visa · Mastercard · OmanNet</span></div>`;document.body.appendChild(ov);
  try{const j=await apiP({action:"paystart",number:no,ret:payClean()});if(!j.ok||!j.url)throw j.error||"gw";store.set("payNo",no);location.href=j.url}
  catch(e){ov.remove();sheet(`<h2>${LL("تعذر فتح صفحة الدفع","Couldn't open the payment page")}</h2><p class="note">${LL("طلبك محفوظ برقم","Your order is saved as")} <b dir="ltr">${esc(no)}</b>. ${LL("يمكنك المحاولة مرة أخرى، أو الدفع عند الاستلام.","Try again, or pay on delivery.")}</p><div style="display:flex;gap:8px"><button class="btn" data-a="close" style="flex:1">${LL("إغلاق","Close")}</button><button class="btn primary" data-a="payRetry" data-v="${esc(no)}" style="flex:2">${LL("إعادة المحاولة","Try again")}</button></div>`)}}
-{const _sd=send;send=async function(){const pay=(document.querySelector("input[name=pay]:checked")||{}).value;const before=((store.get("hist",[])||[])[0]||{}).number;const r=await _sd.apply(this,arguments);try{const h=(store.get("hist",[])||[])[0];if(pay==="online"&&h&&h.number&&h.number!==before)payStart(h.number)}catch(e){}return r}}
+
 async function payReturn(){const st=Q.get("pay"),no=Q.get("ord");if(!st||!no)return;try{history.replaceState(history.state,"",payClean())}catch(e){}
  if(st==="cancel"){sheet(`<h2>${LL("لم يكتمل الدفع","Payment not completed")}</h2><p class="note">${LL("طلبك","Order")} <b dir="ltr">${esc(no)}</b> ${LL("محفوظ. يمكنك الدفع الآن أو عند الاستلام.","is saved. Pay now or on delivery.")}</p><div style="display:flex;gap:8px"><button class="btn" data-a="close" style="flex:1">${LL("لاحقًا","Later")}</button><button class="btn primary" data-a="payRetry" data-v="${esc(no)}" style="flex:2">${LL("الدفع الآن","Pay now")}</button></div>`);return}
  sheet(`<div style="text-align:center;padding:18px"><div class="spin" style="margin:0 auto 10px"></div><b>${LL("جارٍ التحقق من الدفع…","Verifying payment…")}</b></div>`);
@@ -542,9 +574,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
  try{if(Q.get("join")==="1"){/* handled by the join landing page */}else if(Q.get("cx")==="1"&&typeof cxOpen==="function")cxOpen()}catch(e){}},250)}
 /* payment choice in the cart: "pay now" vs "pay on delivery" as two clear groups */
 T.ar.payNowH="ادفع الآن";T.en.payNowH="Pay now";T.ar.payCodH="أو ادفع عند الاستلام";T.en.payCodH="Or pay on delivery";T.ar.payOthH="أو ادفع لاحقًا";T.en.payOthH="Or pay later";T.ar.payCodOnly="الدفع عند الاستلام";T.en.payCodOnly="Pay on delivery";
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const P=document.querySelector(".pays");if(P&&S.cat.payNow&&!P.classList.contains("pays2")){P.classList.add("pays2");const on=P.querySelector('input[value=online]');const cod=[...P.querySelectorAll("input")].filter(i=>i.value!=="online");
- if(on){on.closest("label").classList.add("pnow");on.closest("label").insertAdjacentHTML("beforebegin",`<div class="pyh">${t("payNowH")}</div>`)}
- if(cod.length){cod[0].closest("label").insertAdjacentHTML("beforebegin",`<div class="pyh">${cod.some(i=>i.value!=="cash"&&i.value!=="card")?t("payOthH"):on?t("payCodH"):t("payCodOnly")}</div>`)}}}catch(e){}return r}}
+
 document.head.insertAdjacentHTML("beforeend",`<style>.pays2{flex-direction:column;align-items:stretch}.pays2 .pyh{font-size:12.5px;font-weight:700;color:var(--muted);margin:4px 2px -2px}.pays2 label{padding:12px 14px;justify-content:flex-start!important;width:100%;box-sizing:border-box}.pays2 label>input{flex:0 0 auto;width:20px!important;height:20px;margin:0;padding:0}.pays2 label.pnow{border:2px solid var(--brand);font-weight:700}.pays2 label:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent)}.apl{background:#000;color:#fff;border-radius:6px;padding:2px 7px;font:600 12.5px/1.4 -apple-system,system-ui;order:3;margin-inline-start:auto}</style>`);
 /* partner portal: suspended screen, operating-fee reminder */
 if(typeof ptDraw==="function"){const _pd=ptDraw;ptDraw=function(){const m=PT.m||{};
@@ -607,7 +637,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.pi-d{border:1px solid var(
 .pd-pol{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}.pd-b{display:flex;gap:8px;padding-top:6px}
 .st-tag{display:block;font-style:normal;font-weight:600;color:var(--brand);margin-top:2px}.st-pol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.st-pol span{font-size:12.5px;background:rgba(0,0,0,.05);border-radius:999px;padding:3px 10px}</style>`);
 /* credit + version on every page (catalog, platform, partner page) */
-const CAT_VER="3.131.0";
+const CAT_VER="3.132.0";
 const crHTML=()=>`<div class="mr-cr" dir="ltr">© ${new Date().getFullYear()} MAJID ALRAMIMI · All rights reserved · v${esc((S.cat&&S.cat.appv)||CAT_VER)}</div>`;
 {const app=document.getElementById("app");const ensure=()=>{if(!app||!app.firstElementChild)return;const last=app.lastElementChild;if(last&&last.classList.contains("mr-cr"))return;const old=app.querySelector(":scope > .mr-cr");if(old)old.remove();app.insertAdjacentHTML("beforeend",crHTML())};
  if(app){new MutationObserver(ensure).observe(app,{childList:true});ensure()}}
@@ -850,12 +880,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!API&&!window._siteTry){window._siteTry=fetch("site.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const q=String((j&&j.q)||"");if(!/^(s|api)=/.test(q))return false;try{localStorage.setItem("fs_siteq",q)}catch(e){}const cur=new URLSearchParams(location.search);const n=new URLSearchParams(q);cur.forEach((v,k)=>{if(!n.has(k))n.set(k,v)});location.replace(location.pathname+"?"+n.toString()+location.hash);return true}).catch(()=>false)}
 /* 2) delivery choice in the cart: through the platform, or directly from the store (still ordered & recorded here) */
 const dirStoreOfCart=()=>{const c=S.cat||{};if(c.kind!=="platform")return null;let l=[];try{l=totals().l}catch(e){return null}if(!l.length)return null;const ms=[...new Set(l.map(x=>{const p=(c.products||[]).find(y=>y.id===x.id);return p&&p.m}))];if(ms.length!==1||!ms[0])return null;const st=(c.stores||[]).find(s=>s.id===ms[0]);if(st&&st.dlv){if(st.dlv==="pf")return null;return{...st,direct:true,mode:st.dlv}}return st&&st.direct?st:null};
-{const _oc2=openCart;openCart=function(){const r=_oc2.apply(this,arguments);try{const st=dirStoreOfCart();if(!st){S.ful="";return r}const P=document.querySelector(".pays");if(!P||document.querySelector(".ful-box"))return r;
- const only=st.dlv==="direct";if(only)S.ful="direct";const on=S.ful==="direct";P.insertAdjacentHTML("beforebegin",`<div class="ful-box"><div class="ful-h">طريقة الاستلام</div>
- ${only?"":`<label class="ful-o${on?"":" on"}"><input type="radio" name="ful" value=""${on?"":" checked"}><span><b>عبر المنصة</b><small>نستلم من المتجر ونوصّل لك، والضمان والاسترجاع علينا.</small></span></label>`}
- <label class="ful-o${on?" on":""}"><input type="radio" name="ful" value="direct"${on?" checked":""}><span><b>مباشرة من ${esc(st.name)}</b><small>يتواصل معك المتجر ويسلّمك بنفسه. يبقى الطلب مسجّلًا في المنصة، ويصلك رمز تسليم تعطيه للمتجر عند الاستلام فقط.</small></span></label></div>`)}catch(e){}return r}}
+
 document.addEventListener("change",e=>{if(e.target&&e.target.name==="ful"){S.ful=e.target.value;document.querySelectorAll(".ful-o").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked))}});
-{const _s2=send;send=async function(){S._ordRes=null;if(!dirStoreOfCart())S.ful="";const r=await _s2.apply(this,arguments);try{const j=S._ordRes;if(j&&j.ok&&j.dcode&&j.ful==="direct"){const box=`<div class="dc-box"><div>رمز التسليم لطلبك المباشر</div><b class="num" dir="ltr">${esc(j.dcode)}</b><p>سيتواصل معك المتجر لترتيب التسليم. أعطه هذا الرمز <u>عند استلام الطلب فقط</u> — فهو إثبات التسليم الذي يحفظ حقك وحقه. احتفظ بصورة لهذه الشاشة.</p></div>`;const sh=document.querySelector("#scrim .sheet");if(sh)sh.insertAdjacentHTML("afterbegin",box);const d=store.get("dcodes",{});d[j.number]=j.dcode;store.set("dcodes",d)}S.ful=""}catch(e){}return r}}
+
 /* 3) partner page: "direct orders" tab with receipt-code confirmation */
 const DPAY={cash:"نقدًا عند الاستلام — تحصّله أنت",card:"بطاقة عند الاستلام — تحصّله أنت",transfer:"تحويل لك",online:"مدفوع إلكترونيًا للمنصة — لا تحصّل شيئًا",credit:"آجل"};
 function ptDir(){const l=(PT.m.dord||[]);const pm=v=>(+v||0).toFixed(3)+" ر.ع";
@@ -1035,11 +1062,7 @@ const BUYH=()=>`<div class="by"><h2>🛡️ ${LL("كيف يعمل الشراء؟
  <div class="by-w"><b>1) ${LL("الشراء عبر إدارة المتجر (مضمون)","Through the store's management (guaranteed)")}</b><ol><li>${LL("تطلب وتدفع لإدارة المتجر.","You order and pay the store's management.")}</li><li>${LL("تنسّق الإدارة مع العضو البائع ليسلّمك المنتج في الوقت المحدد.","The team arranges with the seller to deliver on time.")}</li><li>${LL("بعد استلامك يُحوَّل المال للبائع.","After you receive it, the money goes to the seller.")}</li></ol><p>${LL("مناسب إذا لم تكن تعرف البائع جيدًا — حتى لو كان من العائلة. الضمان والاسترجاع على المنصة.","Best if you don't know the seller well — even family. Guarantee and returns are on the platform.")}</p></div>
  <div class="by-w"><b>2) ${LL("الشراء مباشرة من البائع","Directly from the seller")}</b><ol><li>${LL("تطلب من المنصة ويصل الطلب للبائع مباشرة.","You order here; it goes straight to the seller.")}</li><li>${LL("يتواصل معك البائع ويسلّمك بنفسه، وتدفع له.","The seller contacts you, delivers and you pay them.")}</li><li>${LL("تعطيه رمز التسليم عند الاستلام فقط — فيبقى الطلب مسجّلًا.","Give the delivery code only on receipt — the order stays recorded.")}</li></ol><p>${LL("أسرع وأبسط إذا كنت تعرف البائع. الاتفاق بينكما مباشرة.","Quicker if you know the seller. The deal is between you.")}</p></div>
  <button class="btn primary" data-a="close" style="width:100%">${LL("فهمت","Got it")}</button></div>`;
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const box=document.querySelector(".ful-box");if(box&&!box.dataset.v2){box.dataset.v2=1;const o=box.querySelectorAll(".ful-o");
-  if(o[0]){o[0].querySelector("b").textContent="🛡️ "+LL("الشراء عبر إدارة المتجر — مضمون","Through the store — guaranteed");o[0].querySelector("small").textContent=LL("تدفع للإدارة، وتنسّق هي مع البائع لتسليمك في الوقت المحدد، ثم يُحوَّل المال له بعد استلامك. الضمان والاسترجاع علينا.","Pay the team; they arrange on-time delivery with the seller, then pay the seller after you receive it.")}
-  if(o[1]){const t=o[1].querySelector("b");t.textContent="🤝 "+t.textContent.replace(/^مباشرة من\s*/,LL("الشراء مباشرة من ","Directly from "));o[1].querySelector("small").textContent=LL("تتفق مع البائع ويسلّمك بنفسه وتدفع له — أسرع إن كنت تعرفه. يبقى الطلب مسجّلًا برمز تسليم.","Arrange with the seller directly — quicker if you know them. The order stays recorded with a delivery code.")}
-  box.querySelector(".ful-h").insertAdjacentHTML("beforeend",` <button type="button" class="by-q" data-a="byHow">ℹ️ ${LL("كيف يعمل؟","How?")}</button>`)}
-  else{const P=document.querySelector("#scrim .pays");if(P&&(S.cat||{}).kind==="platform"&&!document.querySelector(".by-note"))P.insertAdjacentHTML("beforebegin",`<div class="by-note">🛡️ ${LL("شراؤك عبر إدارة المتجر مضمون: نسلّمك في الوقت المحدد، ويُحوَّل المال للبائع بعد استلامك.","Your purchase through the store is guaranteed.")} <button type="button" class="by-q" data-a="byHow">${LL("كيف؟","How?")}</button></div>`)}}catch(e){}return r}}
+
 /* 4) suggestions + 5) family delivery people — in the menu */
 function sgSheet(){const me=S.me||{};sheet(`<h2>💡 ${LL("اقتراحاتك تهمّنا","Your suggestions matter")}</h2><p class="note" style="margin:0">${LL("المنصة في مرحلة التجربة، ونصمّمها معكم. اكتب أي فكرة أو ملاحظة تخدم العائلة.","We're in a trial phase and building this with you. Share any idea.")}</p>
  <label class="pf"><span>${LL("اقتراحك","Your suggestion")}</span><textarea id="sg_t" rows="4" maxlength="1200"></textarea></label><label class="pf"><span>${LL("اسمك","Name")}</span><input id="sg_n" value="${esc(me.name||"")}"></label><label class="pf"><span>${LL("هاتفك (لنشكرك ونرد عليك)","Phone")}</span><input id="sg_p" inputmode="tel" dir="ltr" value="${esc(me.phone||"")}"></label>
@@ -1307,9 +1330,7 @@ header.top{-webkit-backface-visibility:hidden;backface-visibility:hidden;transfo
 
 /* ===== cart: "empty the cart" with an inline confirmation and a 6-second undo ===== */
 const CXI={trash:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.8c0-.5.4-.8.8-.8h4.4c.4 0 .8.3.8.8V7M6.5 7l.9 12.2c.1.9.8 1.6 1.7 1.6h5.8c.9 0 1.6-.7 1.7-1.6L17.5 7M10 11v6M14 11v6"/></svg>'};
-{const _ocx=openCart;openCart=function(){const r=_ocx.apply(this,arguments);try{const sh=document.querySelector("#scrim .sheet");const h=sh&&sh.querySelector("h2");if(!h||sh.querySelector(".cx-clr"))return r;const n=totals().n;
- const row=h.parentElement;row.classList.add("cx-hd");h.insertAdjacentHTML("afterend",`<span class="cx-n num">${n}</span>`);
- row.insertAdjacentHTML("afterend",`<div class="cx-bar"><button type="button" class="cx-clr" data-a="cartClr">${CXI.trash}<span>${LL("إفراغ السلة","Empty cart")}</span></button></div>`)}catch(e){}return r}}
+
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
  if(a==="cartClr"){const bar=b.closest(".cx-bar");bar.classList.add("ask");bar.innerHTML=`<span class="cx-q">${LL("إزالة كل المنتجات من السلة؟","Remove everything from the cart?")}</span><button type="button" class="cx-no" data-a="cartKeep">${LL("تراجع","Keep")}</button><button type="button" class="cx-yes" data-a="cartClrY">${LL("نعم، أفرغها","Yes, empty")}</button>`;const y=bar.querySelector(".cx-yes");if(y)y.focus()}
  else if(a==="cartKeep"){const bar=b.closest(".cx-bar");bar.classList.remove("ask");bar.innerHTML=`<button type="button" class="cx-clr" data-a="cartClr">${CXI.trash}<span>${LL("إفراغ السلة","Empty cart")}</span></button>`}
@@ -1654,7 +1675,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(a==="fsFltX"){S.fsF={min:"",max:"",sizes:[],colors:[],m:[],offer:false};closeS();draw();return}},true);
 /* lines keep the chosen size/colour; it is shown in the cart and sent with the order */
 {const _ln=lines;lines=function(){return _ln.apply(this,arguments).map(x=>{const v=String(x.k).split("|")[2];if(v)x.v=v;return x})}}
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{document.querySelectorAll("#scrim .line").forEach(l=>{const k=(l.querySelector("[data-k]")||{}).dataset;const v=k&&String(k.k).split("|")[2];if(v&&!l.querySelector(".fs-v"))l.querySelector(".t b").insertAdjacentHTML("afterend",`<span class="fs-v">${esc(v)}</span>`)})}catch(e){}return r}}
+
 /* filters */
 function fsFltOpen(){const c=S.cat||{};const ps=(c.products||[]).filter(p=>!S.dept||S.dept==="offers"||fsDeptOf(p)===S.dept);const f=S.fsF;
  const sz=[...new Set(ps.flatMap(p=>p.sizes||[]))].slice(0,30),cl=[...new Set(ps.flatMap(p=>p.colors||[]))].slice(0,30);const st=(c.stores||[]).filter(s=>ps.some(p=>p.m===s.id));
@@ -1823,15 +1844,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
 /* checkout: prefill from the account, coupon box, points, discount preview */
 function acFill(a){a=a||acGet();if(!a)return;S.me=S.me||{};if(!S.me.name&&a.name)S.me.name=a.name;if(!S.me.phone&&a.phone)S.me.phone=a.phone;const ad=(a.addr||[])[0];if(ad&&!S.me.address){S.me.address=ad.address;if(ad.area)S.me.area=ad.area}try{store.set("me",S.me)}catch(e){}}
 function cpDiscPreview(){const c=S.cp;if(!c)return 0;let base=0;try{totals().l.forEach(x=>{if(!c.m||x.p.m===c.m)base+=x.qty*x.price})}catch(e){}base=r3(base);if(!base||(c.min&&base<c.min))return 0;let d=c.kind==="fixed"?Math.min(c.val,base):r3(base*Math.min(100,c.val)/100);if(c.cap)d=Math.min(d,c.cap);return r3(d)}
-{const _ocb=openCart;openCart=function(){if(acS()&&acGet())acFill();const r=_ocb.apply(this,arguments);try{const sh=document.querySelector("#scrim .sheet");const tot=document.getElementById("tot");if(!sh||!tot||sh.querySelector(".cp-box"))return r;
- const a=acGet(),L=(S.cat&&S.cat.loyalty)||{};const per=+L.per||100;const d=cpDiscPreview();const tt=totals();const ptsAvail=a&&acS()&&L.on?Math.floor((+a.pts||0)/per):0;const ptsD=S.usePts?Math.min(ptsAvail,Math.floor(Math.max(0,tt.sub-d))):0;
- const html=`<div class="cp-box">${S.cp?`<div class="cp-on"><span>🏷️ <b dir="ltr">${esc(S.cp.code)}</b> — ${S.cp.kind==="fixed"?money(S.cp.val):S.cp.val+"%"} ${d?`<b class="num">−${money(d)}</b>`:`<small>${LL("يُطبّق عند الحد الأدنى","applies above the minimum")} ${S.cp.min?money(S.cp.min):""}</small>`}</span><button class="lnk" data-a="cpX">${LL("إزالة","Remove")}</button></div>`
-  :`<details class="cp-d"><summary>🏷️ ${LL("لديك كوبون خصم؟","Have a coupon?")}</summary><div class="cp-row"><input id="cp_in" dir="ltr" placeholder="CODE" autocapitalize="characters"><button class="btn" data-a="cpApply">${LL("تطبيق","Apply")}</button></div><div id="cp_msg"></div></details>`}
-  ${ptsAvail?`<label class="cp-pts"><input type="checkbox" data-a="ptsTg"${S.usePts?" checked":""}> ${LL(`استخدم نقاطي (${a.pts} نقطة = خصم حتى ${money(ptsAvail)})`,`Use my points (${a.pts} = up to ${money(ptsAvail)} off)`)}</label>`:""}
-  ${d||ptsD?`<div class="cp-sum"><span>${LL("الإجمالي بعد الخصم","Total after discount")}</span><b class="num">${money(Math.max(0,tt.total-d-ptsD))}</b></div>`:""}
-  ${!acS()?`<button class="lnk cp-acc" data-a="acOpen">👤 ${LL("سجّل الدخول لحفظ عنوانك وجمع النقاط","Sign in to save your address and earn points")}</button>`:""}</div>`;
- tot.insertAdjacentHTML("afterend",html)}catch(e){}return r}}
-{const _sb=send;send=async function(){const r=await _sb.apply(this,arguments);try{const j=S._ordRes;if(j&&j.ok){if(j.disc){const sh=document.querySelector("#scrim .sheet");if(sh)sh.insertAdjacentHTML("afterbegin",`<div class="note">🏷️ ${LL("وفّرت","You saved")} <b class="num">${money(j.disc)}</b>${j.ptsEarned?` · +${j.ptsEarned} ${LL("نقطة","points")}`:""}</div>`)}S.cp=null;S.usePts=false;if(acS())acRefresh()}}catch(e){}return r}}
+
+
 /* ratings on cards and in the product sheet */
 {const _crv=card;card=function(p){let h=_crv.apply(this,arguments);if(p&&p.rv&&p.rv.n&&h)h=h.replace('<div class="pn">',`<div class="rv-c" aria-label="${p.rv.avg} / 5"><span>${stars(p.rv.avg)}</span> <small>(${p.rv.n})</small></div><div class="pn">`);return h}}
 {const _pdr=pdOpen;pdOpen=function(id){const r=_pdr.apply(this,arguments);try{const p=(S.cat.products||[]).find(x=>x.id===id);const sh=document.querySelector("#scrim .sheet");if(p&&p.rv&&p.rv.n&&sh&&!sh.querySelector(".rv-l"))sh.insertAdjacentHTML("beforeend",`<div class="rv-l"><div class="fs-lb">${LL("تقييمات الزبائن","Customer reviews")} <span class="rv-big">${stars(p.rv.avg)} ${p.rv.avg}</span> <small>(${p.rv.n})</small></div>${(p.rv.l||[]).map(x=>`<div class="rv-i"><span class="rv-s">${stars(x.st)}</span><b>${esc(x.n||"")}</b>${x.t?`<p>${esc(x.t)}</p>`:""}</div>`).join("")}</div>`)}catch(e){}return r}}
@@ -1858,7 +1872,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   b.disabled=true;const j=await acCall({action:"ddeliv",token:Q.get("d"),no,code});if(j.ok){const o=S.drv.orders.find(x=>x.no===no);o.s="done";drvDraw()}else{b.disabled=false;m.innerHTML=`<div class="err">${j.error==="code"?"الرمز غير صحيح — اطلبه من الزبون عند التسليم.":j.error==="rate"?"محاولات كثيرة، حاول لاحقًا.":"تعذر التأكيد. تحقق من الاتصال."}</div>`}}});
 {const _ldb=load;load=function(){if(Q.get("d"))return drvPage();return _ldb.apply(this,arguments)}}
 /* the delivery code box speaks to every order, not just direct pickups */
-{const _sdc=send;send=async function(){const r=await _sdc.apply(this,arguments);try{const j=S._ordRes;const bx=document.querySelector("#scrim .dc-box");if(j&&j.dcode&&!j.ful&&!bx){const sh=document.querySelector("#scrim .sheet");if(sh)sh.insertAdjacentHTML("afterbegin",`<div class="dc-box"><div>${LL("رمز التسليم لطلبك","Your delivery code")}</div><b class="num" dir="ltr">${esc(j.dcode)}</b><p>${LL("أعطِ هذا الرمز للمندوب عند استلام الطلب فقط — هو إثبات الاستلام.","Give this code to the driver only when you receive the order.")}</p></div>`)}}catch(e){}return r}}
+
 document.head.insertAdjacentHTML("beforeend",`<style>
 .ac-h{display:flex;align-items:center;gap:12px}.ac-h h2{margin:0}.ac-h p{margin:2px 0 0;color:var(--muted);font-size:13px}.ac-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on);font-size:22px;font-weight:700;flex:0 0 auto}
 .ac-pts{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 70%,var(--accent)));color:var(--on)}.ac-pts b{font-size:32px}.ac-pts small{opacity:.85}
@@ -2142,7 +2156,7 @@ async function ptCheck(btn,auto){const st=document.querySelector(".rv-st");if(bt
   setTimeout(()=>ptCheck(null,true),700);clearInterval(window._ptT);window._ptT=setInterval(()=>{if(!document.hidden&&document.querySelector(".rv-box [data-a=ptChk]"))ptCheck(null,true);else if(!document.querySelector(".rv-box"))clearInterval(window._ptT)},60000)}}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="ptChk"]');if(b)ptCheck(b)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.querySelector(".rv-box [data-a=ptChk]"))ptCheck(null,true)});
-{let tm=0;new MutationObserver(()=>{try{const sh_=document.querySelector("#scrim .sheet");if(sh_&&!sh_.querySelector(".wz-p")&&sh_.querySelector("#f_name")){wzReq();wzCart()}}catch(e){}clearTimeout(tm);tm=setTimeout(()=>{try{wzReq();wzCart()}catch(e){}try{wzJoin()}catch(e){}try{if(!window._jpTo&&document.getElementById("jp-form")){window._jpTo=1;jpToForm()}}catch(e){}},60)}).observe(document.body,{childList:true,subtree:true})}
+{let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{wzReq()}catch(e){}try{wzJoin()}catch(e){}try{if(!window._jpTo&&document.getElementById("jp-form")){window._jpTo=1;jpToForm()}}catch(e){}},60)}).observe(document.body,{childList:true,subtree:true})}
 /* clear a step's error as soon as the person types */
 document.addEventListener("input",e=>{const p=e.target.closest&&e.target.closest(".wz-p");if(p)wzErr(p,"")});
 /* 5) «انضم كعضو» invitation where everyone sees it: right under the stores title (dismissible for a week) */
@@ -2178,7 +2192,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>@keyframes actHl{0%,100%{bo
 {const _js2=jpSend;jpSend=async function(){const r=await _js2.apply(this,arguments);try{const d=document.querySelector("#jp .jp-done");const wa=String((S.cat&&(S.cat.wa||S.cat.whatsapp))||"").replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15).replace(/\D/g,"");const n=(document.querySelector(".jp-done b")||{}).textContent||"";
  if(d&&wa&&!d.querySelector(".jd-wa"))d.insertAdjacentHTML("beforeend",`<a class="jp-ghost jd-wa" style="display:block;margin-top:12px;text-align:center" target="_blank" rel="noopener" href="https://wa.me/${wa.length===8?"968"+wa:wa}?text=${encodeURIComponent("مرحبًا، قدّمت طلبًا لصنع متجري في "+((S.cat&&S.cat.store)||"المنصة")+" وأود متابعته 🌷")}">💬 تابع طلبك عبر واتساب</a>`)}catch(e){}return r}}
 /* keep what the shopper typed when the cart redraws (coupon, points, quantity changes) — nothing typed is ever lost */
-{const _oc=openCart;openCart=function(){try{if(document.querySelector("#scrim #f_name"))readMe()}catch(e){}return _oc.apply(this,arguments)}}
+
 
 /* ===== the applicant side: an invite-code box (when the owner set one) and «تتبّع طلبي» — status by request number + phone ===== */
 const pqMe=()=>{try{return JSON.parse(localStorage.getItem("pq_me")||"null")}catch(e){return null}};
@@ -2343,7 +2357,7 @@ function shfGroup(){const sh=document.querySelector("#scrim .sheet");if(!sh||!sh
  for(const[m,g]of by){const s=stOf(m);const d=document.createElement("section");d.className="shf-g";
   d.innerHTML=`<div class="shf-gh"><span class="shf-gl">${s?mLogo(s):"🏬"}</span><b>${esc(s?s.name:LL("المنصة","Platform"))}</b><span class="shf-gt">${money(r3(g.sub))}</span></div>`;g.ls.forEach(l=>d.appendChild(l));box.appendChild(d)}
  if(!sh.querySelector(".shf-note"))box.insertAdjacentHTML("afterend",`<p class="shf-note">🧺 ${LL(`سلتك فيها منتجات من ${by.size} رفوف، ويجهّز كل رف منتجاته.`,`Your cart has items from ${by.size} shelves; each shelf prepares its own items.`)}</p>`)}
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{shfGroup()}catch(e){}return r}}
+
 {const st=document.createElement("style");st.textContent=`
 #pfs.shf{position:relative;padding-top:10px;padding-bottom:4px}
 #pfs.shf .shf-aw{height:16px;margin:0 6px -2px;border-radius:14px 14px 4px 4px;background:repeating-linear-gradient(90deg,var(--brand,#1E4D40) 0 18px,color-mix(in srgb,var(--accent,#C9973F) 75%,#fff) 18px 36px);box-shadow:0 4px 8px -4px rgba(0,0,0,.3)}
@@ -2761,7 +2775,7 @@ if(MT){document.addEventListener("change",async e=>{if(!e.target||e.target.name!
 .mm{margin:0 0 6px}.mm h3{margin:16px 0 6px}.mm-l{display:grid;gap:8px}.mm-o{display:flex;gap:10px;align-items:flex-start;border:1.5px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:16px;padding:12px;cursor:pointer}.mm-o input{margin-top:4px}.mm-o.on{border-color:#B58B43;box-shadow:0 0 0 2px color-mix(in srgb,#D4AE68 40%,transparent)}
 .mm-i{font-size:24px}.mm-o>div{display:grid;gap:3px}.mm-o small{opacity:.8;line-height:1.6}.mm-o ul{margin:4px 0 0;padding-inline-start:18px;font-size:12.5px;line-height:1.7;opacity:.9}`;document.head.appendChild(st)}
 /* ---- the member's chosen way of selling sets the default choice in the cart ---- */
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const st=dirStoreOfCart();if(st&&st.mode==="direct"&&S.ful===undefined){const i=document.querySelector('input[name=ful][value=direct]');if(i&&!i.checked){i.checked=true;S.ful="direct";document.querySelectorAll(".ful-o").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked))}}}catch(e){}return r}}
+
 /* ---- 5) customers can reach a member on WhatsApp / e-mail during the hours the member sets ---- */
 const CT_D=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const ctNow=ct=>{const d=new Date();if((ct.days||[]).length&&!ct.days.includes(d.getDay()))return false;if(!ct.from||!ct.to)return true;const m=d.getHours()*60+d.getMinutes();const p=x=>{const[a,b]=x.split(":");return+a*60+ +b};const f=p(ct.from),t=p(ct.to);return f<=t?m>=f&&m<=t:m>=f||m<=t};
@@ -3175,14 +3189,7 @@ function byBox(p){const c=S.cat||{};if(c.kind!=="platform"||!p||p.demo)return"";
 {const _p=pdOpen;pdOpen=function(id){const r=_p.apply(this,arguments);try{const p=(S.cat.products||[]).find(x=>x.id===id);const sh=document.querySelector("#scrim .sheet");if(p&&sh&&!sh.querySelector(".by-w")){const h=byBox(p);if(h){const at=sh.querySelector(".qa-box,.rv-l");at?at.insertAdjacentHTML("beforebegin",h):sh.insertAdjacentHTML("beforeend",h)}}}catch(e){}return r}}
 /* after the order: where to transfer, and the receipt on WhatsApp */
 function byCopy(t,b){try{navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent=S.lang==="en"?"Copied ✓":"نُسخ ✓";setTimeout(()=>b.textContent=o,1600)})}catch(e){}}
-{const _s=send;send=async function(){const pay=(document.querySelector('input[name="pay"]:checked')||{}).value||"";const ful=S.ful||"";const st=typeof dirStoreOfCart==="function"?dirStoreOfCart():null;
- const r=await _s.apply(this,arguments);try{const sh=document.querySelector("#scrim .sheet");if(pay!=="transfer"||!sh||!sh.querySelector(".ok-ico")||sh.querySelector(".by-tr"))return r;const c=S.cat||{};const en=S.lang==="en";
-  const direct=ful==="direct"&&st&&st.bank;const bk=direct?st.bank:c.bank;const to=direct?byWa(st.wa):byWa(c.wa);const last=S.last||{};if(!bk&&!to)return r;
-  const txt=(en?"Bank transfer for order ":"تحويل بنكي للطلب ")+(last.number||"")+(en?" — amount ":" — المبلغ ")+((+last.total||0).toFixed(3))+(en?" OMR. Receipt attached.":" ر.ع. أرفقت إيصال التحويل.");
-  const html=`<div class="by-tr"><b>🏦 ${en?"Transfer to":"حوّل المبلغ إلى"} ${direct?esc(st.name):(en?"the platform":"حساب المنصة")}</b>${bk?`<div class="by-acc">${bk.b?`<div>${esc(bk.b)}</div>`:""}${bk.h?`<div>${esc(bk.h)}</div>`:""}${bk.a?`<div class="by-n" dir="ltr">${esc(bk.a)}</div><button type="button" class="by-cp" data-a="byCopy" data-v="${esc(bk.a)}">${en?"Copy account number":"نسخ رقم الحساب"}</button>`:""}${bk.m?`<div style="margin-top:8px">📱 ${en?"Or transfer by phone number":"أو التحويل عبر رقم الهاتف"}:</div><div class="by-n" dir="ltr">${esc(bk.m)}</div><button type="button" class="by-cp" data-a="byCopy" data-v="${esc(bk.m)}">${en?"Copy number":"نسخ الرقم"}</button>`:""}</div>`:""}
-   <ol class="by-st"><li>${en?"Transfer the amount above.":"حوّل المبلغ أعلاه."}</li><li>${en?"Send the receipt on WhatsApp.":"أرسل إيصال التحويل على واتساب."}</li><li>${direct?(en?"The seller contacts you and hands over the order with your receiving code.":"يتواصل معك البائع ويسلّمك الطلب برمز الاستلام."):(en?"We collect the item from the seller and deliver it to you; the seller is paid after you receive.":"نستلم الغرض من البائع ونسلّمك إياه، ويُحوَّل للبائع بعد استلامك.")}</li></ol>
-   ${to?`<a class="btn wa center" style="text-decoration:none;display:block" target="_blank" rel="noopener" href="https://wa.me/${to}?text=${encodeURIComponent(txt)}">📤 ${en?"Send the receipt on WhatsApp":"أرسل إيصال التحويل على واتساب"}</a>`:""}</div>`;
-  const anchor=sh.querySelector(".center .num")?sh.querySelector(".center .num").closest(".center"):sh.querySelector("h2");anchor.insertAdjacentHTML("afterend",html)}catch(e){}return r}}
+
 /* ---- the seller introduces themself: registered customers read it and reach them on WhatsApp / Instagram (no number shown) ---- */
 function byMeCard(st){const en=S.lang==="en";if(!st||!(st.intro||st.wa||st.ig))return"";
  if(!byMe())return`<div class="by-me lock"><b>👤 ${en?"About the seller":"عن البائع"}</b><p>🔒 ${en?"Sign in to read the seller's introduction and contact them.":"سجّل الدخول لتقرأ تعريف البائع وتتواصل معه."}</p><button class="by-cp" data-a="acOpen">${en?"Sign in":"تسجيل الدخول"}</button></div>`;
@@ -4025,14 +4032,7 @@ new MutationObserver(()=>{const i=document.getElementById("stp_f");if(i&&i.accep
 /* ---------- 3. who pays delivery ---------- */
 const v38FeeMode=()=>(S.cat||{}).feeOpt||"";
 function v38Fee(){const m=v38FeeMode();if(!m)return"";if(m==="now"||m==="cod")return m;return S.feePay||store.get("feePay","")||"now"}
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const c=S.cat||{};const m=v38FeeMode();const tt=totals();
-  const anyFee=(c.areas||[]).some(a=>+a.fee>0)||tt.fee>0;const sh=document.querySelector("#scrim .sheet");
-  if(sh&&m&&anyFee&&!sh.querySelector(".v38-fee")){const cur=v38Fee();const at=(document.getElementById("f_notes")||{}).closest?document.getElementById("f_notes").closest(".fld"):null;
-   const h=m==="choose"?`<div class="fld v38-fee"><label>${LL("رسوم التوصيل","Delivery fee")}</label><div class="v38-fo">
-    <label class="${cur==="now"?"on":""}"><input type="radio" name="v38fee" value="now"${cur==="now"?" checked":""}><b>${LL("أدفعها مع الطلب","Pay it with the order")}</b><small>${LL("المبلغ كاملًا مرة واحدة","One payment for everything")}</small></label>
-    <label class="${cur==="cod"?"on":""}"><input type="radio" name="v38fee" value="cod"${cur==="cod"?" checked":""}><b>${LL("أدفعها عند الاستلام","Pay it on delivery")}</b><small>${LL("تدفع للمندوب عند وصول الطلب","Pay the driver on arrival")}</small></label></div>${cur==="cod"&&tt.fee?`<div class="note v38-fn">${LL("تدفع الآن","Now")}: <b class="num">${money(tt.sub)}</b> · ${LL("وعند الاستلام","On delivery")}: <b class="num">${money(tt.fee)}</b></div>`:""}</div>`
-    :`<div class="note v38-fee">🚚 ${m==="cod"?LL("رسوم التوصيل تُدفع عند الاستلام.","The delivery fee is paid on delivery."):LL("رسوم التوصيل تُدفع مع الطلب.","The delivery fee is paid with the order.")}</div>`;
-   if(at)at.insertAdjacentHTML("beforebegin",h);else{const tot=document.getElementById("tot");if(tot)tot.insertAdjacentHTML("beforebegin",h)}}}catch(e){}return r}}
+
 document.addEventListener("change",e=>{const t=e.target;if(!t||t.name!=="v38fee")return;S.feePay=t.value;store.set("feePay",t.value);
  const box=t.closest(".v38-fee");if(!box)return;box.querySelectorAll(".v38-fo label").forEach(l=>l.classList.toggle("on",!!l.querySelector("input:checked")));const tt=totals();const n=box.querySelector(".v38-fn");
  if(t.value==="cod"&&tt.fee){const h=`${LL("تدفع الآن","Now")}: <b class="num">${money(tt.sub)}</b> · ${LL("وعند الاستلام","On delivery")}: <b class="num">${money(tt.fee)}</b>`;if(n)n.innerHTML=h;else box.insertAdjacentHTML("beforeend",`<div class="note v38-fn">${h}</div>`)}else if(n)n.remove()});
@@ -4082,7 +4082,7 @@ const v38KgKey=k=>{const p=((S.cat||{}).products||[]).find(x=>x.id===String(k||"
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="inc"],[data-a="dec"]');if(!b||!b.dataset.k||!v38KgKey(b.dataset.k))return;e.stopImmediatePropagation();e.preventDefault();
  const k=b.dataset.k;const cur=+S.cart[k]||0;S.cart[k]=Math.max(0,Math.round((cur+(b.dataset.a==="inc"?.5:-.5))*2)/2);saveCart();refresh()},true);
 document.addEventListener("change",e=>{const x=e.target;if(!x||!x.classList||!x.classList.contains("qin")||!v38KgKey(x.dataset.k))return;e.stopImmediatePropagation();S.cart[x.dataset.k]=Math.max(0,Math.round((+x.value||0)*2)/2);saveCart();refresh()},true);
-{const _oc2=openCart;openCart=function(){const r=_oc2.apply(this,arguments);try{document.querySelectorAll("#scrim .qin").forEach(i=>{if(v38KgKey(i.dataset.k)){i.step="0.5";i.inputMode="decimal";const u=i.closest(".line");if(u&&!u.querySelector(".v38-kgu"))i.insertAdjacentHTML("afterend",`<span class="v38-kgu">${LL("كغ","kg")}</span>`)}})}catch(e){}return r}}
+
 /* ---------- 6. the fish / meat / poultry corner on the market home ---------- */
 const v38FrWhere=()=>{const c=S.cat||{};return c.kind==="platform"&&c.fresh&&c.fresh.on&&!Q.get("m")&&!Q.get("d")&&!Q.get("join")&&!Q.get("intake")&&!S.st&&!S.q&&!S.dept&&!c.closed};
 function v38FrBar(){const c=S.cat||{},f=c.fresh||{};const cats=(f.cats||[]).filter(x=>(c.products||[]).some(p=>p.cat===x&&!p.out));if(!cats.length&&!S.c)return"";const ic=x=>/سمك|أسماك|بحر|روبيان/.test(x)?"🐟":/دجاج|دواجن|طيور/.test(x)?"🐔":/لحم|لحوم|غنم|بقر|ذبائح/.test(x)?"🥩":"🧺";
@@ -4479,7 +4479,7 @@ function spcInject(){const sh=document.querySelector("#scrim .sheet");const pays
  pays.querySelectorAll(".spc-r").forEach(n=>n.remove());const old=sh.querySelector("#spc_box");if(old)old.remove();if(spcHidden(q)){if(q)spcOff(pays);return}
  pays.insertAdjacentHTML("beforeend",`<label class="spc-r"><input type="radio" name="pay" value="salary"${S.me.pay==="salary"?" checked":""}> 💳 ${LL("الدفع عند الراتب","Pay on salary")}</label>`);
  if(S.me.pay==="salary"){pays.closest(".fld").insertAdjacentHTML("afterend",spcPanel(q))}}
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{if(acS()){spcInject();spcQuote().then(()=>{if(document.querySelector("#scrim .pays"))spcInject()})}}catch(e){}return r}}
+
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.closest("#scrim"))return;
  if(t.name==="pay"){readMe();spcInject();if(S.me.pay==="salary")spcQuote(true).then(spcInject);return}
  if(t.id==="spc_due"){SPC.due=t.value;return}
@@ -4487,11 +4487,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.cl
  if(t.id==="spc_dep"){SPC.dep=t.value.trim();spcQuote(true).then(spcInject)}});
 function spOrd(){if(S.me.pay!=="salary")return{};const d=document.getElementById("spc_due");if(d)SPC.due=d.value;
  return{spd:SPC.choice||(SPC.q&&SPC.q.delivery_choice)||"",spdep:SPC.dep===""?"":Math.round(+SPC.dep*1000),spdue:SPC.due}}
-{const _sd=send;send=async function(){readMe();if(S.me.pay==="salary"){const m=document.getElementById("msg");const d=document.getElementById("spc_due");if(d)SPC.due=d.value;
-  const q=SPC.q;const say=x=>{if(m)m.innerHTML=`<div class="err">${esc(x)}</div>`};
-  if(!acS())return say(SPC_ERR.sal_login);if(!q||!q.eligible)return say(LL("الدفع عند الراتب غير متاح لهذا الطلب — راجع السبب أعلاه أو اختر طريقة أخرى.","Salary payment isn't available for this order — see why above or choose another method."));
-  if(!SPC.due)return say(SPC_ERR.sal_due)}
- return _sd.apply(this,arguments)}}
+
 function spAfter(j){SPC.res=j;
  if(!j.ok&&/^sal/.test(j.error||"")){const why=(j.why||[]).map(w=>SPC_WHY[w]).filter(Boolean);setTimeout(()=>{const m=document.getElementById("msg");if(m)m.innerHTML=`<div class="err">${esc(SPC_ERR[j.error]||why.join(" ")||SPC_WHY.db)}</div>`},0);SPC.sig="";return}
  if(j.ok&&j.sp)setTimeout(()=>{const sh=document.querySelector("#scrim .sheet");if(!sh||sh.querySelector(".spc-done"))return;const ok=j.sp.ok;
@@ -4904,7 +4900,6 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
  try{j=await apiP({action:"mpcheck",token:MT,q:{name:pbV("pp_name"),bc,sku:pbV("pp_sku"),unit:pbV("pp_unit"),info:{brand:pbV("pp_brand"),model:pbV("pp_model"),size:pbV("pp_size")}}})}catch(x){}
  b.disabled=false;b.textContent=old;const R=j&&j.ok&&j.one;if(!R)return go();
  if((R.certain||[]).length){if(msg)msg.innerHTML=`<div class="err pb-w"><b>⛔ هذا المنتج موجود مسبقًا في متجرك</b>${pbList(R.certain,x=>PB_R[x.reason]||"")}<div>لا يُضاف المنتج نفسه مرتين. عدّل المنتج الموجود من «منتجاتي» بدل إضافة نسخة جديدة.</div><button class="btn sm" data-a="ptTab" data-v="items">فتح «منتجاتي»</button></div>`;return}
- if(false&&(R.high||[]).length){if(msg)msg.innerHTML=`<div class="err pb-w pb-wh"><b>⚠️ في متجرك منتج مشابه جدًا</b>${pbList(R.high,x=>PB_R[x.reason]||"")}<div>إن كان صنفًا مختلفًا فعلًا فاكتب ما يميّزه في «الحجم أو الوزن أو العبوة» أو «الموديل»، أو أرسله كما هو.</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-a="pbBack">رجوع وتعديل</button><button class="btn sm primary" data-a="pbSendAny">إنه منتج مختلف — أرسله</button></div></div>`;return}
  return go()},true);
 
 /* ---- a batch: duplicates inside the batch, then one check for all against the store ---- */
@@ -4934,13 +4929,11 @@ function pbPrint(id,n,vk){const c0=((PT.m&&PT.m.codes)||{})[id];const it=((PT.m&
  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),60000)},300)}
 function pbDl(id){const c=((PT.m&&PT.m.codes)||{})[id];if(!c||!c.i)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pbSvg(c.i,60)],{type:"image/svg+xml"}));a.download="باركود-"+c.i+".svg";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
- if(a==="pbBack"){const m=document.getElementById("pp_msg");if(m)m.innerHTML="";const s=document.getElementById("pp_size");if(s)s.focus()}
- else if(a==="pbSendAny"){const m=document.getElementById("pp_msg");if(m)m.innerHTML="";const add=document.querySelector('[data-a="ptAdd"]');if(add){add.dataset.pbok="1";add.click();setTimeout(()=>{delete add.dataset.pbok},0)}}
- else if(a==="pbBkAll"){BK.list.forEach(x=>x.warn="");BK._pbok=1;bkGo()}
+ if(a==="pbBkAll"){BK.list.forEach(x=>x.warn="");BK._pbok=1;bkGo()}
  else if(a==="pbBkSkip"){const keep=BK.list.filter(x=>x.warn);BK.list=BK.list.filter(x=>!x.warn);if(!BK.list.length){BK.list=keep;return}BK._pbok=1;await bkGo();BK.list=BK.list.concat(keep);bkSave();if(keep.length)BK.msg=(BK.msg||"")+` بقيت ${keep.length} ${keep.length===1?"بطاقة متشابهة":"بطاقات متشابهة"} محفوظة هنا لمراجعتها.`;bkDraw()}
  else if(a==="pbCode")pbCodeSheet(b.dataset.v);else if(a==="pbPrint")pbPrint(b.dataset.v,1);else if(a==="pbPrintV")pbPrint(b.dataset.v,1,b.dataset.k);else if(a==="pbDl")pbDl(b.dataset.v);else if(a==="pbClose")closeS()});
 document.head.insertAdjacentHTML("beforeend",`<style>.pb-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;margin:6px 0}.pb-h{display:block;font-size:12px;margin-top:3px}
-.pb-w{display:grid;gap:6px;text-align:start}.pb-wh{background:color-mix(in srgb,#c98a1b 12%,transparent);color:inherit;border-color:#c98a1b}.pb-l{display:grid;gap:3px;font-size:13px}.pb-cd{font-size:12px;margin-top:3px;align-self:flex-start}
+.pb-w{display:grid;gap:6px;text-align:start}.pb-l{display:grid;gap:3px;font-size:13px}.pb-cd{font-size:12px;margin-top:3px;align-self:flex-start}
 .bk-er.pb-yel{color:#8a5a00;background:color-mix(in srgb,#c98a1b 14%,transparent)}.pb-bar{background:#fff;border-radius:10px;padding:8px;margin:8px 0}.pb-bar svg{display:block}</style>`);
 
 /* ===== (3.59) الخيارات — the shop: a sold-out (or stopped) size / colour cannot be chosen; its chip is crossed out ===== */
@@ -5240,22 +5233,7 @@ function rfDiff(oldC,newC){const out=[];const O={},N={};(oldC.products||[]).forE
   if(v&&Array.isArray(pn.vout)&&pn.vout.includes(v)){out.push({k,name,why:"vout"});continue}
   if(po){const a=rfPrice(po,m),b=rfPrice(pn,m);if(Math.abs(a-b)>.0005)out.push({k,name,why:"price",from:a,to:b,q})}}
  return out}
-{const _sv=send;send=async function(){if(!uxOn())return _sv.apply(this,arguments);const b=$("[data-a=send]");if(b&&b.dataset.rfBusy)return;
- const keys=Object.keys(S.cart||{}).filter(k=>S.cart[k]>0);if(!keys.length||!S.cat)return _sv.apply(this,arguments);
- if($("#tot"))readMe();const label=b?b.innerHTML:"";const msg=$("#msg");if(msg)msg.innerHTML="";
- if(b){b.dataset.rfBusy="1";b.disabled=true;b.textContent=LL("جارٍ التحقق من الأسعار والتوفر…","Checking prices and stock…")}
- let c=null,cErr="";try{c=await rfFetch(8000,1)}catch(e){cErr=String(e&&e.message||e)}
- const done=()=>{const x=$("[data-a=send]");if(x){delete x.dataset.rfBusy;x.disabled=false;if(label)x.innerHTML=label}};
- /* (3.85) a slow or failed check never stops the order: the server checks prices and stock again when it receives it */
- if(!c&&navigator.onLine){done();ordDiag("check",cErr||"bad");return _sv.apply(this,arguments)}
- if(!c){done();ordDiag("offline","offline");const m=$("#msg");if(m)m.innerHTML=`<div class="err">${navigator.onLine?LL("تعذّر التحقق من الأسعار والتوفر الآن. لم يُرسل الطلب — اضغط «إرسال» مرة أخرى بعد لحظات.","Couldn't check prices and stock right now. Nothing was sent — press «Send» again in a moment."):LL("لا يوجد اتصال بالإنترنت. لم يُرسل الطلب — اتصل ثم اضغط «إرسال» مرة أخرى.","You're offline. Nothing was sent — reconnect and press «Send» again.")}</div>`;return}
- const ch=rfDiff(S.cat,c);S.cat=c;store.set("cat",c);RF.at=Date.now();
- if(ch.length){ch.filter(x=>x.why!=="price").forEach(x=>{delete S.cart[x.k]});saveCart();done();
-  if(!totals().n){closeS();draw();uxTip(LL("المنتجات في سلتك لم تعد متوفرة","The items in your basket are no longer available"));return}
-  openCart();const sh=document.querySelector("#scrim .sheet");const W={gone:LL("لم يعد معروضًا — أُزيل من السلة","No longer listed — removed"),out:LL("نفد — أُزيل من السلة","Sold out — removed"),vout:LL("هذا الخيار نفد — أُزيل من السلة","This option is sold out — removed")};
-  if(sh)sh.insertAdjacentHTML("afterbegin",`<div class="rf-ch" role="alert"><b>${LL("تغيّر شيء في سلتك — راجعها ثم اضغط «إرسال» مرة أخرى","Something in your basket changed — review it, then press «Send» again")}</b><ul>${ch.map(x=>`<li><span>${esc(x.name)}</span> — ${x.why==="price"?`${LL("السعر","price")} <s class="num">${money(x.from)}</s> ← <b class="num">${money(x.to)}</b>`:W[x.why]}</li>`).join("")}</ul><div>${LL("الإجمالي الآن","Total now")}: <b class="num">${money(totals().total)}</b></div></div>`);
-  return}
- done();return _sv.apply(this,arguments)}}
+
 document.head.insertAdjacentHTML("beforeend",`<style>
 #ux-ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:65;display:flex;align-items:center;gap:8px;transform:translate(-50%,calc(var(--p,0)*56px - 60px));opacity:0;pointer-events:none;transition:opacity .12s}
 #ux-ptr.on{opacity:1}#ux-ptr i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card,#fff);color:var(--brand,#1e4b41);box-shadow:0 4px 16px rgba(0,0,0,.18);font-style:normal;font-size:22px;transform:rotate(calc(var(--p,0)*300deg))}
@@ -5644,15 +5622,9 @@ function pvDecor(){try{if(S.st!==PV_ID)return;const s=pvStore();const h=document
 new MutationObserver(()=>{if(S.st===PV_ID&&document.querySelector("#pfs .st-h:not([data-pv])"))pvDecor()}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
 /* 5) the cart: say it plainly, and hold back online / salary payment while availability is not confirmed */
 const pvInCart=()=>{try{return totals().l.filter(x=>pvIs(x.p))}catch(e){return[]}};
-{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const l=pvInCart();const sh=document.querySelector("#scrim .sheet");if(!l.length||!sh||sh.querySelector(".pv-box"))return r;
- sh.querySelectorAll('input[name=pay]').forEach(i=>{if(i.value==="online"||i.value==="salary"){i.disabled=true;if(i.checked){i.checked=false;const c=[...sh.querySelectorAll('input[name=pay]')].find(x=>!x.disabled);if(c)c.checked=true}const lb=i.closest("label");if(lb){lb.style.opacity=".5";lb.title=LL("بعد تأكيد التوفر","After availability is confirmed")}}});
- const tot=sh.querySelector("#tot");const box=`<div class="pv-box"><b>⏳ ${LL(`${l.length} من منتجات سلتك تحتاج تأكيد التوفر`,`${l.length} item(s) in your cart need availability confirmation`)}</b>${LL("نرسل طلبك الآن، ونتواصل معك لتأكيد التوفر والسعر. لا يُؤكَّد الطلب ولا يُطلب الدفع قبل ذلك. الدفع الإلكتروني يُفتح لك بعد التأكيد.","We send your order now and contact you to confirm availability and price. The order isn't confirmed and no payment is asked before that. Online payment opens after confirmation.")}</div>`;
- const hd=sh.querySelector(".line")||sh.querySelector("#tot");if(hd)hd.insertAdjacentHTML("beforebegin",box);else sh.insertAdjacentHTML("beforeend",box)}catch(e){}return r}}
+
 /* 6) after sending: the order is waiting; it is remembered as such in «طلباتي» */
-{const _sd=send;send=async function(){const before=((store.get("hist",[])||[])[0]||{}).number;const r=await _sd.apply(this,arguments);
- try{const j=S._ordRes||{};const h=store.get("hist",[])||[];if(j.ok&&j.pv&&h[0]&&h[0].number===j.number&&h[0].number!==before){h[0].pv=1;h[0].pvOk=0;store.set("hist",h);
-  const sh=document.querySelector("#scrim .sheet");if(sh&&!sh.querySelector(".pv-box")){const n=sh.querySelector("h2.center");const box=`<div class="pv-box"><b>⏳ ${LL("بانتظار تأكيد التوفر","Waiting for availability confirmation")}</b>${LL("طلبك وصل. نتحقق من توفر المنتجات وسعرها ونرسل لك للتأكيد قبل التجهيز — تابعه من «طلباتي».","Your order arrived. We check availability and price, then ask you to confirm before preparing — follow it from «My orders».")}<button class="btn sec" data-a="pvTrack" data-v="${esc(j.number)}" style="margin-top:8px;width:100%">${LL("متابعة حالة الطلب","Track this order")}</button></div>`;
-   if(n){n.textContent=LL("تم استلام طلبك","Order received");const sub=n.nextElementSibling;if(sub&&sub.classList.contains("note"))sub.remove();n.insertAdjacentHTML("afterend",box)}else sh.insertAdjacentHTML("afterbegin",box)}}}catch(e){}return r}}
+
 /* no payment page before confirmation (the server refuses it too) */
 {const _ps=payStart;payStart=function(no){const rec=(store.get("hist",[])||[]).find(x=>x.number===no);if(rec&&rec.pv&&!rec.pvOk){pvTrack(no);return}return _ps.apply(this,arguments)}}
 /* 7) following a boutique order */
@@ -7123,7 +7095,7 @@ function p11CartUi(){try{const d=p11Dl();const sel=document.getElementById("f_ar
   if(sm&&dd&&!sm.querySelector(".stp-dl")){const bits=[];if(dd.fee||dd.ar)bits.push(LL("توصيل المتجر","Store delivery")+": "+(dd.fee?p11Money(dd.fee):LL("حسب المنطقة","by area")));if(+dd.fo)bits.push(LL("مجاني فوق","free over")+" "+p11Money(dd.fo));if(+dd.min)bits.push(LL("الحد الأدنى","minimum")+" "+p11Money(dd.min));
    if(bits.length)sm.insertAdjacentHTML("beforeend",`<small class="stp-dl">🚚 ${esc(bits.join(" · "))}</small>`)}
   const tt=document.getElementById("tot");if(tt&&typeof totHTML==="function")tt.innerHTML=totHTML();const b=document.querySelector("[data-a=send]");if(b&&!b.disabled)b.innerHTML=`${t("send")} · ${money(totals().total)}`}catch(e){}}
-{const _oc11=openCart;openCart=function(){try{p11Mark()}catch(e){}const r=_oc11.apply(this,arguments);p11Css();setTimeout(p11CartUi,0);return r}}
+
 document.addEventListener("change",e=>{if(e.target&&e.target.name==="ful")setTimeout(p11CartUi,0)});
 const p11ShutErr=j=>LL(`لا يمكن إرسال الطلب: ${(j.stores||[]).join("، ")||"المتجر"} مغلق حاليًا. احذف منتجاته من السلة أو اطلب لاحقًا.`,`Can't send: ${(j.stores||[]).join(", ")||"the store"} is closed right now.`);
 const p11MinErr=j=>LL(`الحد الأدنى للطلب المباشر من هذا المتجر ${p11Money(j.min)}`,`This store's minimum for direct orders is ${p11Money(j.min)}`);
@@ -9086,7 +9058,7 @@ const ivRec=n=>(store.get("hist",[])||[]).find(x=>x.number===n)||null;
  let add="";if(+r.disc>0)add+=row(ivT("disc"),"−"+m(r.disc));if(+r.rnd)add+=row(ivT("rnd"),(+r.rnd>0?"+":"−")+m(Math.abs(+r.rnd)));
  if(add){const k='<tr style="background:#1e4b41;color:#fff;font-weight:700">';const i=h.lastIndexOf(k);if(i>0)h=h.slice(0,i)+add+h.slice(i)}}catch(e){}return h}}
 /* keep the discount and rounding of each new order with it on the device */
-{const _sd=send;send=async function(){const r=await _sd.apply(this,arguments);try{const j=S._ordRes||{};if(j&&j.ok&&j.number){const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===j.number);if(i>=0&&(+j.disc||+j.rnd)){h[i]={...h[i],disc:+j.disc||0,rnd:+j.rnd||0,coupon:j.coupon||""};store.set("hist",h)}}ivMount();ivRefresh()}catch(e){}return r}}
+
 function ivRefresh(){const x=document.querySelector("#scrim .ivp-in");if(!x)return;const r=ivRec(x.dataset.n);const f=x.querySelector(".ivp-fit");if(r&&f){f.innerHTML=invHTML(r);ivFit(f)}}
 /* fit the 794-px invoice to the available width (phone, iPad, computer) */
 function ivFit(box){const inner=box.firstElementChild;if(!inner)return;const W=box.clientWidth||Math.min(innerWidth-24,794);
@@ -9342,6 +9314,123 @@ main.pt .pk-panel{background:var(--card,#fff)}
 if(typeof qaSend==="function"){const _qs=qaSend;qaSend=async function(){const r=await _qs.apply(this,arguments);try{window.__ciDraw&&window.__ciDraw()}catch(e){}return r}}
 setTimeout(()=>{try{window.__ciDraw&&window.__ciDraw()}catch(e){}},1200);
 
+
+
+/* ===================== (3.132) السلة وإتمام الطلب — المصدر الوحيد =====================
+   Everything the basket and the order send do is put together here, in the order it applies.
+   Before 3.132 these layers were spread over 24 places in this file. To change the basket or the send, change it HERE.
+   The helpers they use (totals, wzCart, payment, delivery, coupon…) stay in their own sections. */
+/* ---- the basket (openCart): 14 layers, first to last ---- */
+/* openCart 1: payment choice in the cart: "pay now" vs "pay on delivery" as two clear groups */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const P=document.querySelector(".pays");if(P&&S.cat.payNow&&!P.classList.contains("pays2")){P.classList.add("pays2");const on=P.querySelector('input[value=online]');const cod=[...P.querySelectorAll("input")].filter(i=>i.value!=="online");
+ if(on){on.closest("label").classList.add("pnow");on.closest("label").insertAdjacentHTML("beforebegin",`<div class="pyh">${t("payNowH")}</div>`)}
+ if(cod.length){cod[0].closest("label").insertAdjacentHTML("beforebegin",`<div class="pyh">${cod.some(i=>i.value!=="cash"&&i.value!=="card")?t("payOthH"):on?t("payCodH"):t("payCodOnly")}</div>`)}}}catch(e){}return r}}
+/* openCart 2: 2) delivery choice in the cart: through the platform, or directly from the store (still ordered & recorded her */
+{const _oc2=openCart;openCart=function(){const r=_oc2.apply(this,arguments);try{const st=dirStoreOfCart();if(!st){S.ful="";return r}const P=document.querySelector(".pays");if(!P||document.querySelector(".ful-box"))return r;
+ const only=st.dlv==="direct";if(only)S.ful="direct";const on=S.ful==="direct";P.insertAdjacentHTML("beforebegin",`<div class="ful-box"><div class="ful-h">طريقة الاستلام</div>
+ ${only?"":`<label class="ful-o${on?"":" on"}"><input type="radio" name="ful" value=""${on?"":" checked"}><span><b>عبر المنصة</b><small>نستلم من المتجر ونوصّل لك، والضمان والاسترجاع علينا.</small></span></label>`}
+ <label class="ful-o${on?" on":""}"><input type="radio" name="ful" value="direct"${on?" checked":""}><span><b>مباشرة من ${esc(st.name)}</b><small>يتواصل معك المتجر ويسلّمك بنفسه. يبقى الطلب مسجّلًا في المنصة، ويصلك رمز تسليم تعطيه للمتجر عند الاستلام فقط.</small></span></label></div>`)}catch(e){}return r}}
+/* openCart 3: 3) the two ways to buy — clearer words and a small «how does it work?» */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const box=document.querySelector(".ful-box");if(box&&!box.dataset.v2){box.dataset.v2=1;const o=box.querySelectorAll(".ful-o");
+  if(o[0]){o[0].querySelector("b").textContent="🛡️ "+LL("الشراء عبر إدارة المتجر — مضمون","Through the store — guaranteed");o[0].querySelector("small").textContent=LL("تدفع للإدارة، وتنسّق هي مع البائع لتسليمك في الوقت المحدد، ثم يُحوَّل المال له بعد استلامك. الضمان والاسترجاع علينا.","Pay the team; they arrange on-time delivery with the seller, then pay the seller after you receive it.")}
+  if(o[1]){const t=o[1].querySelector("b");t.textContent="🤝 "+t.textContent.replace(/^مباشرة من\s*/,LL("الشراء مباشرة من ","Directly from "));o[1].querySelector("small").textContent=LL("تتفق مع البائع ويسلّمك بنفسه وتدفع له — أسرع إن كنت تعرفه. يبقى الطلب مسجّلًا برمز تسليم.","Arrange with the seller directly — quicker if you know them. The order stays recorded with a delivery code.")}
+  box.querySelector(".ful-h").insertAdjacentHTML("beforeend",` <button type="button" class="by-q" data-a="byHow">ℹ️ ${LL("كيف يعمل؟","How?")}</button>`)}
+  else{const P=document.querySelector("#scrim .pays");if(P&&(S.cat||{}).kind==="platform"&&!document.querySelector(".by-note"))P.insertAdjacentHTML("beforebegin",`<div class="by-note">🛡️ ${LL("شراؤك عبر إدارة المتجر مضمون: نسلّمك في الوقت المحدد، ويُحوَّل المال للبائع بعد استلامك.","Your purchase through the store is guaranteed.")} <button type="button" class="by-q" data-a="byHow">${LL("كيف؟","How?")}</button></div>`)}}catch(e){}return r}}
+/* openCart 4: cart: "empty the cart" with an inline confirmation and a 6-second undo */
+{const _ocx=openCart;openCart=function(){const r=_ocx.apply(this,arguments);try{const sh=document.querySelector("#scrim .sheet");const h=sh&&sh.querySelector("h2");if(!h||sh.querySelector(".cx-clr"))return r;const n=totals().n;
+ const row=h.parentElement;row.classList.add("cx-hd");h.insertAdjacentHTML("afterend",`<span class="cx-n num">${n}</span>`);
+ row.insertAdjacentHTML("afterend",`<div class="cx-bar"><button type="button" class="cx-clr" data-a="cartClr">${CXI.trash}<span>${LL("إفراغ السلة","Empty cart")}</span></button></div>`)}catch(e){}return r}}
+/* openCart 5: lines keep the chosen size/colour; it is shown in the cart and sent with the order */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{document.querySelectorAll("#scrim .line").forEach(l=>{const k=(l.querySelector("[data-k]")||{}).dataset;const v=k&&String(k.k).split("|")[2];if(v&&!l.querySelector(".fs-v"))l.querySelector(".t b").insertAdjacentHTML("afterend",`<span class="fs-v">${esc(v)}</span>`)})}catch(e){}return r}}
+/* openCart 6: checkout: prefill from the account, coupon box, points, discount preview */
+{const _ocb=openCart;openCart=function(){if(acS()&&acGet())acFill();const r=_ocb.apply(this,arguments);try{const sh=document.querySelector("#scrim .sheet");const tot=document.getElementById("tot");if(!sh||!tot||sh.querySelector(".cp-box"))return r;
+ const a=acGet(),L=(S.cat&&S.cat.loyalty)||{};const per=+L.per||100;const d=cpDiscPreview();const tt=totals();const ptsAvail=a&&acS()&&L.on?Math.floor((+a.pts||0)/per):0;const ptsD=S.usePts?Math.min(ptsAvail,Math.floor(Math.max(0,tt.sub-d))):0;
+ const html=`<div class="cp-box">${S.cp?`<div class="cp-on"><span>🏷️ <b dir="ltr">${esc(S.cp.code)}</b> — ${S.cp.kind==="fixed"?money(S.cp.val):S.cp.val+"%"} ${d?`<b class="num">−${money(d)}</b>`:`<small>${LL("يُطبّق عند الحد الأدنى","applies above the minimum")} ${S.cp.min?money(S.cp.min):""}</small>`}</span><button class="lnk" data-a="cpX">${LL("إزالة","Remove")}</button></div>`
+  :`<details class="cp-d"><summary>🏷️ ${LL("لديك كوبون خصم؟","Have a coupon?")}</summary><div class="cp-row"><input id="cp_in" dir="ltr" placeholder="CODE" autocapitalize="characters"><button class="btn" data-a="cpApply">${LL("تطبيق","Apply")}</button></div><div id="cp_msg"></div></details>`}
+  ${ptsAvail?`<label class="cp-pts"><input type="checkbox" data-a="ptsTg"${S.usePts?" checked":""}> ${LL(`استخدم نقاطي (${a.pts} نقطة = خصم حتى ${money(ptsAvail)})`,`Use my points (${a.pts} = up to ${money(ptsAvail)} off)`)}</label>`:""}
+  ${d||ptsD?`<div class="cp-sum"><span>${LL("الإجمالي بعد الخصم","Total after discount")}</span><b class="num">${money(Math.max(0,tt.total-d-ptsD))}</b></div>`:""}
+  ${!acS()?`<button class="lnk cp-acc" data-a="acOpen">👤 ${LL("سجّل الدخول لحفظ عنوانك وجمع النقاط","Sign in to save your address and earn points")}</button>`:""}</div>`;
+ tot.insertAdjacentHTML("afterend",html)}catch(e){}return r}}
+/* openCart 7: keep what the shopper typed when the cart redraws (coupon, points, quantity changes) — nothing typed is ever l */
+{const _oc=openCart;openCart=function(){try{if(document.querySelector("#scrim #f_name"))readMe()}catch(e){}return _oc.apply(this,arguments)}}
+/* openCart 8: 4) the cart, grouped by shelf: each shelf's items under its name with a subtotal */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{shfGroup()}catch(e){}return r}}
+/* openCart 9: the member's chosen way of selling sets the default choice in the cart */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const st=dirStoreOfCart();if(st&&st.mode==="direct"&&S.ful===undefined){const i=document.querySelector('input[name=ful][value=direct]');if(i&&!i.checked){i.checked=true;S.ful="direct";document.querySelectorAll(".ful-o").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked))}}}catch(e){}return r}}
+/* openCart 10: 3. who pays delivery */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const c=S.cat||{};const m=v38FeeMode();const tt=totals();
+  const anyFee=(c.areas||[]).some(a=>+a.fee>0)||tt.fee>0;const sh=document.querySelector("#scrim .sheet");
+  if(sh&&m&&anyFee&&!sh.querySelector(".v38-fee")){const cur=v38Fee();const at=(document.getElementById("f_notes")||{}).closest?document.getElementById("f_notes").closest(".fld"):null;
+   const h=m==="choose"?`<div class="fld v38-fee"><label>${LL("رسوم التوصيل","Delivery fee")}</label><div class="v38-fo">
+    <label class="${cur==="now"?"on":""}"><input type="radio" name="v38fee" value="now"${cur==="now"?" checked":""}><b>${LL("أدفعها مع الطلب","Pay it with the order")}</b><small>${LL("المبلغ كاملًا مرة واحدة","One payment for everything")}</small></label>
+    <label class="${cur==="cod"?"on":""}"><input type="radio" name="v38fee" value="cod"${cur==="cod"?" checked":""}><b>${LL("أدفعها عند الاستلام","Pay it on delivery")}</b><small>${LL("تدفع للمندوب عند وصول الطلب","Pay the driver on arrival")}</small></label></div>${cur==="cod"&&tt.fee?`<div class="note v38-fn">${LL("تدفع الآن","Now")}: <b class="num">${money(tt.sub)}</b> · ${LL("وعند الاستلام","On delivery")}: <b class="num">${money(tt.fee)}</b></div>`:""}</div>`
+    :`<div class="note v38-fee">🚚 ${m==="cod"?LL("رسوم التوصيل تُدفع عند الاستلام.","The delivery fee is paid on delivery."):LL("رسوم التوصيل تُدفع مع الطلب.","The delivery fee is paid with the order.")}</div>`;
+   if(at)at.insertAdjacentHTML("beforebegin",h);else{const tot=document.getElementById("tot");if(tot)tot.insertAdjacentHTML("beforebegin",h)}}}catch(e){}return r}}
+/* openCart 11: half-kilo steps in the cart */
+{const _oc2=openCart;openCart=function(){const r=_oc2.apply(this,arguments);try{document.querySelectorAll("#scrim .qin").forEach(i=>{if(v38KgKey(i.dataset.k)){i.step="0.5";i.inputMode="decimal";const u=i.closest(".line");if(u&&!u.querySelector(".v38-kgu"))i.insertAdjacentHTML("afterend",`<span class="v38-kgu">${LL("كغ","kg")}</span>`)}})}catch(e){}return r}}
+/* openCart 12: (3.56) «الدفع عند الراتب»: the option shown in the basket */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{if(acS()){spcInject();spcQuote().then(()=>{if(document.querySelector("#scrim .pays"))spcInject()})}}catch(e){}return r}}
+/* openCart 13: 5) the cart: say it plainly, and hold back online / salary payment while availability is not confirmed */
+{const _oc=openCart;openCart=function(){const r=_oc.apply(this,arguments);try{const l=pvInCart();const sh=document.querySelector("#scrim .sheet");if(!l.length||!sh||sh.querySelector(".pv-box"))return r;
+ sh.querySelectorAll('input[name=pay]').forEach(i=>{if(i.value==="online"||i.value==="salary"){i.disabled=true;if(i.checked){i.checked=false;const c=[...sh.querySelectorAll('input[name=pay]')].find(x=>!x.disabled);if(c)c.checked=true}const lb=i.closest("label");if(lb){lb.style.opacity=".5";lb.title=LL("بعد تأكيد التوفر","After availability is confirmed")}}});
+ const tot=sh.querySelector("#tot");const box=`<div class="pv-box"><b>⏳ ${LL(`${l.length} من منتجات سلتك تحتاج تأكيد التوفر`,`${l.length} item(s) in your cart need availability confirmation`)}</b>${LL("نرسل طلبك الآن، ونتواصل معك لتأكيد التوفر والسعر. لا يُؤكَّد الطلب ولا يُطلب الدفع قبل ذلك. الدفع الإلكتروني يُفتح لك بعد التأكيد.","We send your order now and contact you to confirm availability and price. The order isn't confirmed and no payment is asked before that. Online payment opens after confirmation.")}</div>`;
+ const hd=sh.querySelector(".line")||sh.querySelector("#tot");if(hd)hd.insertAdjacentHTML("beforebegin",box);else sh.insertAdjacentHTML("beforeend",box)}catch(e){}return r}}
+/* openCart 14: (3.111) closed stores and direct orders: the basket marks and explains them */
+{const _oc11=openCart;openCart=function(){try{p11Mark()}catch(e){}const r=_oc11.apply(this,arguments);p11Css();setTimeout(p11CartUi,0);return r}}
+/* ---- sending the order (send): 10 layers, first to last ---- */
+/* send 1: (3.85) sending an order: nothing fails silently */
+{const _so=send;send=async function(){S._ordRes=null;const r=await _so.apply(this,arguments);try{const j=S._ordRes;const m=document.querySelector("#scrim #msg");const t=m&&m.querySelector(".err")?m.innerText.trim():"";
+ if(j&&!j.ok)ordDiag("reject",j.error||"?");else if(!j&&t)ordDiag("client",t.slice(0,160));ordShow()}catch(e){}return r}}
+/* send 2: online payment: after the order is saved, go to the secure payment page */
+{const _sd=send;send=async function(){const pay=(document.querySelector("input[name=pay]:checked")||{}).value;const before=((store.get("hist",[])||[])[0]||{}).number;const r=await _sd.apply(this,arguments);try{const h=(store.get("hist",[])||[])[0];if(pay==="online"&&h&&h.number&&h.number!==before)payStart(h.number)}catch(e){}return r}}
+/* send 3: 2) delivery choice in the cart: through the platform, or directly from the store (still ordered & recorded her */
+{const _s2=send;send=async function(){S._ordRes=null;if(!dirStoreOfCart())S.ful="";const r=await _s2.apply(this,arguments);try{const j=S._ordRes;if(j&&j.ok&&j.dcode&&j.ful==="direct"){const box=`<div class="dc-box"><div>رمز التسليم لطلبك المباشر</div><b class="num" dir="ltr">${esc(j.dcode)}</b><p>سيتواصل معك المتجر لترتيب التسليم. أعطه هذا الرمز <u>عند استلام الطلب فقط</u> — فهو إثبات التسليم الذي يحفظ حقك وحقه. احتفظ بصورة لهذه الشاشة.</p></div>`;const sh=document.querySelector("#scrim .sheet");if(sh)sh.insertAdjacentHTML("afterbegin",box);const d=store.get("dcodes",{});d[j.number]=j.dcode;store.set("dcodes",d)}S.ful=""}catch(e){}return r}}
+/* send 4: checkout: prefill from the account, coupon box, points, discount preview */
+{const _sb=send;send=async function(){const r=await _sb.apply(this,arguments);try{const j=S._ordRes;if(j&&j.ok){if(j.disc){const sh=document.querySelector("#scrim .sheet");if(sh)sh.insertAdjacentHTML("afterbegin",`<div class="note">🏷️ ${LL("وفّرت","You saved")} <b class="num">${money(j.disc)}</b>${j.ptsEarned?` · +${j.ptsEarned} ${LL("نقطة","points")}`:""}</div>`)}S.cp=null;S.usePts=false;if(acS())acRefresh()}}catch(e){}return r}}
+/* send 5: the delivery code box speaks to every order, not just direct pickups */
+{const _sdc=send;send=async function(){const r=await _sdc.apply(this,arguments);try{const j=S._ordRes;const bx=document.querySelector("#scrim .dc-box");if(j&&j.dcode&&!j.ful&&!bx){const sh=document.querySelector("#scrim .sheet");if(sh)sh.insertAdjacentHTML("afterbegin",`<div class="dc-box"><div>${LL("رمز التسليم لطلبك","Your delivery code")}</div><b class="num" dir="ltr">${esc(j.dcode)}</b><p>${LL("أعطِ هذا الرمز للمندوب عند استلام الطلب فقط — هو إثبات الاستلام.","Give this code to the driver only when you receive the order.")}</p></div>`)}}catch(e){}return r}}
+/* send 6: after the order: where to transfer, and the receipt on WhatsApp */
+{const _s=send;send=async function(){const pay=(document.querySelector('input[name="pay"]:checked')||{}).value||"";const ful=S.ful||"";const st=typeof dirStoreOfCart==="function"?dirStoreOfCart():null;
+ const r=await _s.apply(this,arguments);try{const sh=document.querySelector("#scrim .sheet");if(pay!=="transfer"||!sh||!sh.querySelector(".ok-ico")||sh.querySelector(".by-tr"))return r;const c=S.cat||{};const en=S.lang==="en";
+  const direct=ful==="direct"&&st&&st.bank;const bk=direct?st.bank:c.bank;const to=direct?byWa(st.wa):byWa(c.wa);const last=S.last||{};if(!bk&&!to)return r;
+  const txt=(en?"Bank transfer for order ":"تحويل بنكي للطلب ")+(last.number||"")+(en?" — amount ":" — المبلغ ")+((+last.total||0).toFixed(3))+(en?" OMR. Receipt attached.":" ر.ع. أرفقت إيصال التحويل.");
+  const html=`<div class="by-tr"><b>🏦 ${en?"Transfer to":"حوّل المبلغ إلى"} ${direct?esc(st.name):(en?"the platform":"حساب المنصة")}</b>${bk?`<div class="by-acc">${bk.b?`<div>${esc(bk.b)}</div>`:""}${bk.h?`<div>${esc(bk.h)}</div>`:""}${bk.a?`<div class="by-n" dir="ltr">${esc(bk.a)}</div><button type="button" class="by-cp" data-a="byCopy" data-v="${esc(bk.a)}">${en?"Copy account number":"نسخ رقم الحساب"}</button>`:""}${bk.m?`<div style="margin-top:8px">📱 ${en?"Or transfer by phone number":"أو التحويل عبر رقم الهاتف"}:</div><div class="by-n" dir="ltr">${esc(bk.m)}</div><button type="button" class="by-cp" data-a="byCopy" data-v="${esc(bk.m)}">${en?"Copy number":"نسخ الرقم"}</button>`:""}</div>`:""}
+   <ol class="by-st"><li>${en?"Transfer the amount above.":"حوّل المبلغ أعلاه."}</li><li>${en?"Send the receipt on WhatsApp.":"أرسل إيصال التحويل على واتساب."}</li><li>${direct?(en?"The seller contacts you and hands over the order with your receiving code.":"يتواصل معك البائع ويسلّمك الطلب برمز الاستلام."):(en?"We collect the item from the seller and deliver it to you; the seller is paid after you receive.":"نستلم الغرض من البائع ونسلّمك إياه، ويُحوَّل للبائع بعد استلامك.")}</li></ol>
+   ${to?`<a class="btn wa center" style="text-decoration:none;display:block" target="_blank" rel="noopener" href="https://wa.me/${to}?text=${encodeURIComponent(txt)}">📤 ${en?"Send the receipt on WhatsApp":"أرسل إيصال التحويل على واتساب"}</a>`:""}</div>`;
+  const anchor=sh.querySelector(".center .num")?sh.querySelector(".center .num").closest(".center"):sh.querySelector("h2");anchor.insertAdjacentHTML("afterend",html)}catch(e){}return r}}
+/* send 7: (3.56) «الدفع عند الراتب»: the option at checkout and its agreement */
+{const _sd=send;send=async function(){readMe();if(S.me.pay==="salary"){const m=document.getElementById("msg");const d=document.getElementById("spc_due");if(d)SPC.due=d.value;
+  const q=SPC.q;const say=x=>{if(m)m.innerHTML=`<div class="err">${esc(x)}</div>`};
+  if(!acS())return say(SPC_ERR.sal_login);if(!q||!q.eligible)return say(LL("الدفع عند الراتب غير متاح لهذا الطلب — راجع السبب أعلاه أو اختر طريقة أخرى.","Salary payment isn't available for this order — see why above or choose another method."));
+  if(!SPC.due)return say(SPC_ERR.sal_due)}
+ return _sd.apply(this,arguments)}}
+/* send 8: (3.103) prices and availability are checked against the live catalogue before sending */
+{const _sv=send;send=async function(){if(!uxOn())return _sv.apply(this,arguments);const b=$("[data-a=send]");if(b&&b.dataset.rfBusy)return;
+ const keys=Object.keys(S.cart||{}).filter(k=>S.cart[k]>0);if(!keys.length||!S.cat)return _sv.apply(this,arguments);
+ if($("#tot"))readMe();const label=b?b.innerHTML:"";const msg=$("#msg");if(msg)msg.innerHTML="";
+ if(b){b.dataset.rfBusy="1";b.disabled=true;b.textContent=LL("جارٍ التحقق من الأسعار والتوفر…","Checking prices and stock…")}
+ let c=null,cErr="";try{c=await rfFetch(8000,1)}catch(e){cErr=String(e&&e.message||e)}
+ const done=()=>{const x=$("[data-a=send]");if(x){delete x.dataset.rfBusy;x.disabled=false;if(label)x.innerHTML=label}};
+ /* (3.85) a slow or failed check never stops the order: the server checks prices and stock again when it receives it */
+ if(!c&&navigator.onLine){done();ordDiag("check",cErr||"bad");return _sv.apply(this,arguments)}
+ if(!c){done();ordDiag("offline","offline");const m=$("#msg");if(m)m.innerHTML=`<div class="err">${navigator.onLine?LL("تعذّر التحقق من الأسعار والتوفر الآن. لم يُرسل الطلب — اضغط «إرسال» مرة أخرى بعد لحظات.","Couldn't check prices and stock right now. Nothing was sent — press «Send» again in a moment."):LL("لا يوجد اتصال بالإنترنت. لم يُرسل الطلب — اتصل ثم اضغط «إرسال» مرة أخرى.","You're offline. Nothing was sent — reconnect and press «Send» again.")}</div>`;return}
+ const ch=rfDiff(S.cat,c);S.cat=c;store.set("cat",c);RF.at=Date.now();
+ if(ch.length){ch.filter(x=>x.why!=="price").forEach(x=>{delete S.cart[x.k]});saveCart();done();
+  if(!totals().n){closeS();draw();uxTip(LL("المنتجات في سلتك لم تعد متوفرة","The items in your basket are no longer available"));return}
+  openCart();const sh=document.querySelector("#scrim .sheet");const W={gone:LL("لم يعد معروضًا — أُزيل من السلة","No longer listed — removed"),out:LL("نفد — أُزيل من السلة","Sold out — removed"),vout:LL("هذا الخيار نفد — أُزيل من السلة","This option is sold out — removed")};
+  if(sh)sh.insertAdjacentHTML("afterbegin",`<div class="rf-ch" role="alert"><b>${LL("تغيّر شيء في سلتك — راجعها ثم اضغط «إرسال» مرة أخرى","Something in your basket changed — review it, then press «Send» again")}</b><ul>${ch.map(x=>`<li><span>${esc(x.name)}</span> — ${x.why==="price"?`${LL("السعر","price")} <s class="num">${money(x.from)}</s> ← <b class="num">${money(x.to)}</b>`:W[x.why]}</li>`).join("")}</ul><div>${LL("الإجمالي الآن","Total now")}: <b class="num">${money(totals().total)}</b></div></div>`);
+  return}
+ done();return _sv.apply(this,arguments)}}
+/* send 9: 6) after sending: the order is waiting; it is remembered as such in «طلباتي» */
+{const _sd=send;send=async function(){const before=((store.get("hist",[])||[])[0]||{}).number;const r=await _sd.apply(this,arguments);
+ try{const j=S._ordRes||{};const h=store.get("hist",[])||[];if(j.ok&&j.pv&&h[0]&&h[0].number===j.number&&h[0].number!==before){h[0].pv=1;h[0].pvOk=0;store.set("hist",h);
+  const sh=document.querySelector("#scrim .sheet");if(sh&&!sh.querySelector(".pv-box")){const n=sh.querySelector("h2.center");const box=`<div class="pv-box"><b>⏳ ${LL("بانتظار تأكيد التوفر","Waiting for availability confirmation")}</b>${LL("طلبك وصل. نتحقق من توفر المنتجات وسعرها ونرسل لك للتأكيد قبل التجهيز — تابعه من «طلباتي».","Your order arrived. We check availability and price, then ask you to confirm before preparing — follow it from «My orders».")}<button class="btn sec" data-a="pvTrack" data-v="${esc(j.number)}" style="margin-top:8px;width:100%">${LL("متابعة حالة الطلب","Track this order")}</button></div>`;
+   if(n){n.textContent=LL("تم استلام طلبك","Order received");const sub=n.nextElementSibling;if(sub&&sub.classList.contains("note"))sub.remove();n.insertAdjacentHTML("afterend",box)}else sh.insertAdjacentHTML("afterbegin",box)}}}catch(e){}return r}}
+/* send 10: keep the discount and rounding of each new order with it on the device */
+{const _sd=send;send=async function(){const r=await _sd.apply(this,arguments);try{const j=S._ordRes||{};if(j&&j.ok&&j.number){const h=store.get("hist",[])||[];const i=h.findIndex(x=>x.number===j.number);if(i>=0&&(+j.disc||+j.rnd)){h[i]={...h[i],disc:+j.disc||0,rnd:+j.rnd||0,coupon:j.coupon||""};store.set("hist",h)}}ivMount();ivRefresh()}catch(e){}return r}}
+/* openCart 15: the three steps (السلة ← بياناتك ← التوصيل والدفع) are built here, the moment the basket is drawn */
+{const _ow=openCart;openCart=function(){const r=_ow.apply(this,arguments);try{wzReq();wzCart()}catch(e){}return r}}
+/* ===================== end of the basket and the order ===================== */
 
 }
 </script>
